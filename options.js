@@ -178,8 +178,7 @@ function providerLabel(p) {
 // Which pane the list is serving. It began as the translation pane's own
 // navigation; read-aloud had a dropdown for the same job, which meant the same
 // question wore two shapes, and only one of them could show a key tick or say
-// which provider is in use (asked for on 2026-08-30: "the provider choice in
-// options should look the same as translation's").
+// which provider is in use.
 let listSec = "setup";
 
 // What the list is a list OF, and what each row has to say about a provider:
@@ -409,7 +408,7 @@ function paintShowKey(inputId, wrapId) {
 // "When you are done here, switch the popup's engine over" is a to-do. Once the
 // popup IS on the own-key engine it has been done, and a permanent line under
 // the primary button is telling the reader to do something they already did.
-// Read only — writing `engine` from this page was ruled out (HCI audit §五).
+// Read only — writing `engine` from this page was ruled out.
 function paintAfterSetupNote(engine) {
   const el = $("optAfterSetup");
   if (el) el.hidden = engine === "byo";
@@ -696,8 +695,8 @@ function persistForProvider(pl) {
   // Resolve only when the write has COMMITTED (the set callback), not when it
   // was fired. The probe that follows this promise reads storage in the
   // worker; a fire-and-forget set let that read land on yesterday's model —
-  // the first Save-and-test after a switch failed, the second passed
-  // (reported 2026-09-01 with an Ollama 404).
+  // the first Save-and-test after a switch failed (an Ollama 404), the second
+  // passed.
   return new Promise((resolve) =>
     chrome.storage.sync.set({ byoModelBy: Object.assign({}, modelsBy) }, resolve)
   ).then(() => (pl.typedKey ? saveKey(pl.provider.id, pl.typedKey) : undefined));
@@ -771,7 +770,7 @@ function sendToBackground(msg) {
 // The button goes to its busy label BEFORE the permission request, so a click
 // always changes something on screen. Without that, a permission prompt the user
 // dismisses (its callback never fires) looks exactly like a dead button — which
-// is what happened on the real machine.
+// is what happened in practice.
 // `adopt` says whether finishing this makes the provider the one in use. Saving
 // and testing a key does; asking a provider what models it has does not.
 // Takes the busy label already resolved, not a key and a fallback as two loose
@@ -1148,8 +1147,8 @@ function showSection(name) {
 // Same shape as the language list: what the popup shows (kept) and the rest,
 // with + and ×. The names come from this computer (chrome.fontSettings through
 // fonts.js) and the kept list lives in storage.local — per machine, because
-// two computers share almost no fonts (the reference Mac and Windows had 22
-// in common), so a synced list would be mostly grey on the other one.
+// two computers share almost no fonts (a Mac and a Windows PC can have as few
+// as 22 in common), so a synced list would be mostly grey on the other one.
 // A row shows its name in its own font, and pressing the name previews it on
 // the strip above at real subtitle size. The probe (fonts.js) says which of
 // the fonts can draw the translation language; that drives the count line,
@@ -1177,7 +1176,7 @@ function fontLangName(code) {
 // It starts on the language of the videos the reader watches (the most
 // recent original language; English when none is known), and the mirror's
 // white line, the switch and the count all follow it. One control, one
-// subject (settled 2026-09-07).
+// subject.
 function recentLang() {
   const target = fontTargetLang();
   return fontLangsSeen.find((c) => c !== target && LANGS && LANGS.get(c)) || "";
@@ -1358,7 +1357,7 @@ function fontRow(f, kept) {
   const btn = document.createElement("button");
   btn.type = "button";
   if (f.imported) {
-    // Same stroke system as the other icons (the spec bars emoji as icons).
+    // Same stroke system as the other icons (no emoji as icons).
     btn.className = "olang-btn drop";
     btn.innerHTML = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>';
     const dl = t("fontsImportDelete", "删除导入的字体");
@@ -1546,9 +1545,9 @@ function onFontLangChange() {
 // Pressing a name tries it in the mirror — on the lines whose language is
 // the one being looked at, and only those. The white line is always that
 // language, so it always changes; the yellow line is the translation
-// language, so it changes only when that is the language picked. A
-// real-machine finding (2026-09-07): looking at Korean and pressing a
-// Korean face changed the Chinese line too, which reads as wrong. When
+// language, so it changes only when that is the language picked. Looking
+// at Korean and pressing a Korean face used to change the Chinese line too,
+// which reads as wrong. When
 // nothing is being tried, each line shows the font really in force for it
 // (origFont / transFont from the popup). Pressing the tried row again
 // puts the mirror back.
@@ -2093,10 +2092,10 @@ function paintTtsVoices(p) {
   // means Chrome has not built its voice table YET: getVoices() answers with
   // an empty array until it has, and announces it with voiceschanged — but
   // only if the table was not ALREADY built when we asked. Open this page with
-  // the default provider selected and the event never comes: measured on a
-  // real machine, 0 voices at load and 199 a moment later, with the menu still
-  // empty because nothing repainted. Reported as "the browser built-in one
-  // cannot be chosen at all".
+  // the default provider selected and the event never comes: measured, 0
+  // voices at load and 199 a moment later, with the menu still empty because
+  // nothing repainted — which reads as "the browser built-in one cannot be
+  // chosen at all".
   //
   // So the painter heals itself rather than trusting one event or one poll at
   // startup: whenever it draws an empty local list, it tries again shortly.
@@ -2181,7 +2180,7 @@ function paintTtsVoices(p) {
     }
   } else if (p.localVoices) {
     // Ordinary voices in the open, the machine packs at the bottom under
-    // their own heading — the maintainer's call; single source in providers.js so the
+    // their own heading, on purpose; single source in providers.js so the
     // popup renders the identical shape.
     const split = P.tts.localVoiceSplit(window.speechSynthesis, state.targetLang);
     split.normal.forEach((v) => add(sel, v));
@@ -2562,8 +2561,8 @@ function initReadaloud() {
   // the table was not already built when we asked. Open this page a second
   // time, or open it after anything else has warmed the engine, and the event
   // never comes: the picker for the engine everybody starts on stays empty and
-  // there is nothing to select. Reported from a real machine as "the browser
-  // built-in one cannot be chosen at all". So ask again, a few times, briefly.
+  // there is nothing to select, which reads as "the browser built-in one
+  // cannot be chosen at all". So ask again, a few times, briefly.
   if (synth && typeof synth.addEventListener === "function") {
     synth.addEventListener("voiceschanged", () => {
       const p = ttsProvider();
@@ -2853,7 +2852,7 @@ function initReadaloud() {
     // was not the one on screen. When that was the browser's own engine its
     // honest "nothing to synthesize" arrived here as a bare no-audio reply and
     // was painted "connection failed", for a request that never left the
-    // machine. Reproduced 2026-08-24 with the storage row to prove it.
+    // machine.
     sendToBackground({ type: "ttsTest", voice: $("ttsVoiceSel").value,
       provider: p.id, targetLang: state.targetLang })
       .then((resp) => {
@@ -3103,8 +3102,8 @@ function initCrossPageSync() {
           // wiring function, not reachable from this listener. Calling it
           // here threw a ReferenceError that the listener swallowed, the
           // repaint below never ran, and the voided catalogue stayed on
-          // screen looking exactly as if this branch did not exist. (The local
-          // review notes' "node --check passes ≠ the scope is right", again.)
+          // screen looking exactly as if this branch did not exist. (A syntax
+          // check passing does not mean the scope is right.)
           const vm = $("ttsVoiceMsg");
           if (vm) { vm.textContent = ""; vm.hidden = true; }
         }
@@ -3172,7 +3171,7 @@ function initStartTarget() {
 // wrong language can still find their own. Applying a change re-reads every
 // string on the page — a reload is the one honest way to do that everywhere.
 // The skin picker. Same card as the interface language, for the same reason
-// (design spec §5: a setting nobody touches twice a year does not belong in the
+// (a setting nobody touches twice a year does not belong in the
 // popup) — but unlike the language it does NOT reload. Skins are paint: the
 // attribute changes and this page repaints under you, which is the only preview
 // worth having. A drawn-to-scale fake popup would be a second model of a

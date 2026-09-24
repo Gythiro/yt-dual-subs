@@ -35,7 +35,7 @@ const DEFAULTS = {
   byoProvider: "",             // providers.js id
   byoModel: "",                // empty = the provider's default model
   byoBaseUrl: "",              // custom provider only (https, validated)
-  ttsBaseUrl: "",              // custom read-aloud endpoint (its own key: D105)
+  ttsBaseUrl: "",              // custom read-aloud endpoint (its own key)
   updateNotes: true,           // open release notes page after feature updates
   // Steady-cruise backdoor keys (no UI here or anywhere yet): content.js
   // sizes read-aloud with them in dense stretches; listed to keep the
@@ -552,8 +552,8 @@ async function paintEngineStatus() {
   // what it does not say is that the setting is in force right now and nothing
   // will be translated while it stands. Own-key mode is not auto mode, so every
   // sentence below this point was skipped and the line simply went quiet on a
-  // video — three real-machine walks picked this out of the dropdown to see
-  // what it was and went back to the video waiting for subtitles.
+  // video — people pick this out of the dropdown to see what it is and go
+  // back to the video waiting for subtitles.
   // After the wrong-tab sentence and before everything about THIS video:
   // someone standing on a channel page needs to be told where the subtitles
   // live first, and after that nothing below is true anyway while the engine
@@ -678,8 +678,7 @@ async function refreshTtsStatus() {
   } catch (_e) { /* no voice shown, the line still counts */ }
   // A bare "skipped 2" reads as a fault. Most of the time it is not one — the
   // translation simply had not arrived for those lines yet, which is the
-  // engine catching up, not failing. Say which it was; the reason took two
-  // rounds of guessing to establish when the number stood alone.
+  // engine catching up, not failing. Say which it was.
   const why = skipWhyText(r.tts.skipWhy);
   const counts = (r.tts.skipped && why)
     ? tsub("ttsStatusCountsWhy",
@@ -736,11 +735,11 @@ async function refreshTtsStatus() {
 // The completeness switch's door. Shows only when THIS video at THIS speed is
 // audibly cutting tails (over/spoken >= 15%, at least 6 cuts, 12 lines heard,
 // rate >= 1.25) and the switch is off — the case where the reader does not
-// know the cure exists (four-way review Q2, 4/4: hint over default-change; the panel
-// put the bar anywhere in 15-25%). It shipped at 25% — a number from BEFORE
+// know the cure exists (a hint rather than a changed default; the bar could sit
+// anywhere in 15-25%). It shipped at 25% — a number from BEFORE
 // the speech-rate slope landed beside it: post-slope a 2x video runs ~20-25%
 // cut (measured 2026-09-01, 84% -> 25% on the same clip), so the door never
-// opened and the owner reported exactly that. One tap flips the real setting;
+// opened. One tap flips the real setting;
 // "never" is a permanent per-machine dismissal, matching its words.
 function paintCompleteHint(r) {
   const row = $("ttsCompleteHint");
@@ -836,8 +835,7 @@ function skipWhyText(code) {
   if (code === "netfail") return t("ttsSkipNoNet", "连不上这家服务商");
   // Everything else is a provider's own refusal code (429, quota, auth…).
   // These used to map to the empty string, so the reader saw a bare
-  // "skipped 40" with nothing to act on — reported in exactly those words
-  // ("明明跳过了很多 它却不显示", 2026-08-31).
+  // "skipped 40" with nothing to act on.
   if (code) return t("ttsSkipRefused", "服务商拒绝了请求");
   return "";
 }
@@ -851,7 +849,7 @@ function ttsStatusA11y(el) {
 // The switch, both volumes and the voice are per-video decisions (the
 // competitor ships all four in its popup too), so they live here at one hop;
 // region, testing and adding providers stay on the options page behind the
-// status button (HCI audit, 设计规范 §5). Exactly one of the two head rows shows.
+// status button. Exactly one of the two head rows shows.
 
 // Can this provider actually speak, right now, without visiting the settings
 // page? A stored key is NOT enough: the key is saved before the test runs, so
@@ -1063,7 +1061,7 @@ function familyVoices(p) {
 
 // The machine answers late, and sometimes never announces it: getVoices() is
 // empty until Chrome has built its table, and "voiceschanged" does not fire if
-// the table was already built when we asked (D67 refuted the poll shape on the
+// the table was already built when we asked (polling was ruled out on the
 // settings page for the same reason). So heal the paint rather than time the
 // machine — whenever this row draws an empty local list, draw it again shortly.
 function localVoiceLate() {
@@ -1192,7 +1190,8 @@ function initTtsWatch() {
 // ---- font picker -----------------------------------------------------------
 // What the font dropdown offers: "System default", then the fonts the reader
 // keeps (settings page, storage.local — per machine, because two computers
-// share almost no fonts: the reference Mac and Windows had 22 in common), and
+// share almost no fonts: a Mac and a Windows PC can have as few as 22 in
+// common), and
 // the stored value itself when it is neither. Every offered font is installed
 // on THIS computer (chrome.fontSettings, read through fonts.js), and one that
 // cannot draw the line it is being picked for is listed but disabled — the
@@ -1671,7 +1670,7 @@ function paintByoPanel() {
 
 // A native select is as wide as its WIDEST option, not the one it is showing.
 // With "SiliconFlow · 未验证" in the list, "DeepL" sat in a box twice the width
-// of the word — reported from the real machine with a screenshot. So the box
+// of the word. So the box
 // asks for what is on screen; the CSS cap on half the row still applies, and a
 // longer name simply hits it.
 function fitPickWidth(sel) {
@@ -1732,7 +1731,7 @@ function paintModelBtn(model) {
   }
   // Until something is set up, "配置…" is the only way in and stays. After, the
   // way to the settings page rides the menu's last row: three hit areas on this
-  // line would be two too many (方案 §二, grok's ruling).
+  // line would be two too many.
   if (cfg) cfg.hidden = shown;
   if (row) row.classList.toggle("has-model", shown);
   if (!shown) closeModelMenu();
@@ -2209,7 +2208,7 @@ function startPoll(tabId) {
     if (!s || !s.ok) return;
     if (!s.running) { stopPoll(); return; }
     // Rate-limit waits get a live countdown — a frozen "generating…" over a
-    // 2-minute gate reads as a hang (reported from the real machine). The seconds come from the
+    // 2-minute gate reads as a hang. The seconds come from the
     // run's own waitUntil (whole-track gate) or the BYO lane's session gate.
     const waitUntil = Number(s.waitUntil) || 0;
     if (waitUntil > Date.now()) {
@@ -2522,7 +2521,7 @@ function wire() {
   if (pick) pick.addEventListener("change", onPickProvider);
 
   // ---- the model menu ----
-  // The row is the entry (设计规范 §5-3: status is the door). One hit area,
+  // The row is the entry — status is the door. One hit area,
   // one menu, and the settings page on its last row.
   const modelBtn = $("byoModelBtn");
   if (modelBtn) {
@@ -2635,8 +2634,7 @@ function wire() {
   });
 
   // "try dragging": flash the grip on the page. Answering with the label itself
-  // when there is no YouTube tab — a dead-feeling button is what we just spent a
-  // whole round fixing elsewhere.
+  // when there is no YouTube tab — a button that does nothing feels dead.
   $("tryDrag").addEventListener("click", async () => {
     const tab = await getActiveTab();
     const resp = tab && tab.id != null
@@ -2740,7 +2738,7 @@ function wire() {
   $("exportStop").addEventListener("click", onExportStop);
 
   // reset all — behind an inline confirm. A native confirm() closes the popup
-  // (设计规范 §二; the export card's panel is the precedent), and the text says
+  // (the export card's panel is the precedent), and the text says
   // what goes: every setting, the keys on this machine, and the per-provider
   // model/voice memory, which used to vanish without a word. Focus lands on
   // the SAFE button: Enter must not be the destructive path.

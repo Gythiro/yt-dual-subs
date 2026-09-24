@@ -13,7 +13,7 @@
 //
 // The content script is NOT routed through this: it shows four short strings
 // (drag-handle tips, toggle title, the auto-dub toast) and follows the browser
-// locale under an override. Known, accepted, recorded in the design spec —
+// locale under an override. Known and accepted —
 // wiring it through the background was not worth the orphan-lifecycle surface.
 (() => {
   "use strict";

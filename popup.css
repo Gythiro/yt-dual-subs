@@ -45,7 +45,7 @@ body::-webkit-scrollbar-thumb { background: var(--scroll); border-radius: 8px; }
 body::-webkit-scrollbar-thumb:hover { background: var(--line-hi); }
 body::-webkit-scrollbar-track { background: transparent; }
 
-/* Option C: browser-default surfaces come from OUR palette. */
+/* Browser-default surfaces come from OUR palette. */
 ::selection { background: var(--accent-dim); color: var(--txt); }
 input[type="range"], input[type="checkbox"] { accent-color: var(--accent); }
 a { text-underline-offset: 3px; }
@@ -425,7 +425,7 @@ select:focus { border-color: var(--accent); }
 
 /* The menu: what is in use, what was used recently, what this key already
    fetched — and, last, the way to the full list on the settings page. An
-   inline panel rather than a floating layer (设计规范 §2). */
+   inline panel rather than a floating layer. */
 .pmenu {
   margin: 8px 0 0; padding: 4px;
   border: 1px solid var(--line); border-radius: 8px;
@@ -434,8 +434,8 @@ select:focus { border-color: var(--accent); }
 }
 /* The menu scrolls inside its own box, so it grows its own scrollbar — and an
    unstyled one is the browser's wide light default, a slab brighter than
-   anything else on the card (reported with a screenshot, 2026-09-01). Same
-   palette as the body's bar (设计规范 §一). */
+   anything else on the card. Same
+   palette as the body's bar. */
 .pmenu::-webkit-scrollbar { width: 8px; }
 .pmenu::-webkit-scrollbar-thumb { background: var(--scroll); border-radius: 8px; }
 .pmenu::-webkit-scrollbar-thumb:hover { background: var(--line-hi); }

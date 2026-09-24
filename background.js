@@ -54,7 +54,7 @@ const cfg = {
   byoSiteBy: {},
   // custom-speech only. Its OWN key on purpose: byoBaseUrl already belongs to
   // the translation pane's custom entry, and two editable endpoints sharing
-  // one key overwrite each other (the D105 scar).
+  // one key overwrite each other.
   ttsBaseUrl: "",
   ttsModelBy: {}         // per-provider speech-model override (settings page)
 };
@@ -103,8 +103,8 @@ const cfgReady = new Promise((resolve) => {
 // Chrome guarantees no order between the two pipelines. On the losing side
 // the probe resolved yesterday's provider/model — the first Save-and-test
 // after switching to Ollama asked it for the previous provider's model and
-// got a 404 dressed as "接口拒绝了请求" (reported 2026-09-01, every first
-// click). One fresh read per probe; playback paths stay on the mirror.
+// got a 404 dressed as "接口拒绝了请求", on every first click. One fresh read
+// per probe; playback paths stay on the mirror.
 function cfgRefresh() {
   return new Promise((resolve) => {
     chrome.storage.sync.get(
@@ -816,7 +816,7 @@ async function gtxFetch(text, targetLang, attempt) {
 // ---------------------------------------------------------------------------
 // adapter: byo (llm / deepl)
 // ---------------------------------------------------------------------------
-// Measured on the China-region endpoints (R3-S3): roughly one connection in
+// Measured on the China-region endpoints: roughly one connection in
 // several is dropped at handshake. gtx can shrug that off — content.js re-asks
 // when the cue is active, and auto falls back to YouTube's own translation —
 // but a BYO request has no fallback and takes a whole sentence (or eight) down
@@ -1147,7 +1147,7 @@ async function llmOnceGrouped(groups, targetLang, target) {
 // Asking for the translation of a sentence to be split back into exactly K
 // pieces is the one instruction weaker models drop lines on, and the risk
 // compounds with the number of sentences in the request — playback only ever
-// asks for one at a time. Measured (tests/export-live.js): qwen-flash drops a
+// asks for one at a time. Measured: qwen-flash drops a
 // line on 5 of 5 grouped requests of 24 lines, and translates the same 24 lines
 // flat without a slip.
 //
@@ -1322,8 +1322,8 @@ function summarizeJob(messages, label) {
 
 // The prompts name the target language, but a small model summarizing an
 // English track happily ignores that for a chunk or two — the panel then
-// mixes chapters in two languages (reported 2026-09-01, screenshot: English
-// TLDR over a Chinese chapter). For a target written in a script Latin text
+// mixes chapters in two languages (an English TLDR over a Chinese
+// chapter). For a target written in a script Latin text
 // cannot fake, that wrongness is measurable; for Latin targets it is not, and
 // the check stays out of the way.
 // Serbian is deliberately NOT here, though its Cyrillic is as distinctive as
@@ -1463,8 +1463,8 @@ function redactSecrets(text) {
 // an account which is not allowed to make this call (no balance, no identity
 // check, a model not enabled, a region block, or a local server that has not
 // been told to allow us). Merging them cost a real user two rounds of checking
-// a key that was never wrong, and cost us the ability to tell from his report
-// which of the two he had actually hit.
+// a key that was never wrong, and cost us the ability to tell from the report
+// which of the two they had actually hit.
 async function throwForStatus(res, who) {
   if (res.ok) return;
   const s = res.status;
@@ -1577,7 +1577,7 @@ function googleVoiceName(t, lang) {
 // the worker resolved a DIFFERENT provider from the one on screen, and the
 // honest answer it gave for the browser's own engine — "nothing to synthesize"
 // — was rendered by the page as "connection failed", for a request that never
-// touched the network. Measured on a real machine 2026-08-24.
+// touched the network. Reproduced 2026-08-24.
 // The override only picks WHICH provider; the key, host permission and voice
 // checks below are unchanged, so naming a provider you have not configured
 // gets the real "no key" answer instead of a spurious success.
@@ -2870,8 +2870,8 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
       // voice by an opaque token and sends the human name separately, which
       // ttsVoices collects for exactly this reason — and this line used to
       // drop it on the floor, turning that provider's menu into a column of
-      // tokens. Nobody saw it because it was the one provider never called
-      // for real until 2026-08-29.
+      // tokens. It went unnoticed because that provider had never been called
+      // for real.
       .then((r) => sendResponse({ ok: true, voices: r.voices,
         names: r.names || null, listable: r.listable,
         forKey: r.forKey || "", forBase: r.forBase || "" }))

@@ -649,7 +649,7 @@
       // Only this page's video. A preview player hovered on the home page, or
       // another player on the page, fetches its own track through the same
       // hook; letting it replace the source made exports fail and language
-      // changes fall into the scrape path for the rest of the video (D156).
+      // changes fall into the scrape path for the rest of the video.
       const vidHere = videoIdFromLocation();
       if (vidHere && vidOfUrl(url) !== vidHere) return;
       if (hasTlang(url)) {
@@ -658,7 +658,7 @@
         // then every request the player makes carries tlang=, and waiting
         // for a tlang-free URL means waiting forever — six seconds later the
         // video is declared cue-less while a perfectly reusable capture just
-        // went by (reported 2026-09-01: a Russian video with that selection
+        // went by (e.g. a Russian video with that selection
         // preloaded showed no subtitles until a manual track change). The
         // URL minus its tlang IS the source-track URL: lang= still names the
         // source language, and the pot holds for both legs — produceCues has
@@ -789,8 +789,8 @@
 
   // The only way captions can be turned on inside a short: there is no CC
   // button for content.js to click. loadModule alone does NOT arm them —
-  // measured 2026-07-27 on a short with one caption track, with the account's
-  // CC preference off: the module loaded, the player kept "Subtitles/CC turned
+  // measured 2026-07-27 on a short with one caption track, with the CC
+  // preference off: the module loaded, the player kept "Subtitles/CC turned
   // off", and no timedtext was ever fetched, through two full nocues windows.
   // SELECTING a track is what arms them (same call the auto-dub track fix
   // makes). loadModule still goes first — it is what makes the captions module,
@@ -875,7 +875,7 @@
             // way, and switching under it would restart the download — so wait
             // first. But swiping shorts quickly leaves the PREVIOUS short's
             // selection in place while nothing is fetched for the new one:
-            // measured on a real profile as cur=en/asr, no timedtext, a minute
+            // observed as cur=en/asr, no timedtext, a minute
             // of blank video, and swiping past and back fixed it. So patience
             // has a limit: turn captions off and straight back ON — the same
             // track, never a different language — which is what makes the
@@ -1045,8 +1045,8 @@
   // and the video slows toward it, never below 76% of the user's own rate
   // (the clamp a 200k-user competitor shipped). The moment the rate turns up
   // anywhere we did not put it, the dial moved under us. That used to latch a
-  // hands-off for the REST of the video — and the first muted completeness run
-  // caught the latch tripping at second zero of a fresh video: YouTube's own
+  // hands-off for the REST of the video — and the latch could trip at second
+  // zero of a fresh video: YouTube's own
   // session-rate restore (the "remember my speed" write) landed while the
   // first line's fit was already held, read as "the user grabbed the dial",
   // and every rate ask for the whole video was ignored (applied:0, player
@@ -1055,7 +1055,7 @@
   // let go, tell content the new base, and let the next line decide against
   // it. A viewer's explicit choice still wins every gap — we never overwrite
   // it while not holding — and a dense line slowing under them is exactly
-  // what the sizing (and D114's completeness mode) is FOR.
+  // what the sizing (and the completeness mode) is FOR.
   let rateSavedBase = -1;       // the user's own rate, to give back
   let rateSet = -1;             // what the player actually became after our set
   let rateMoved = false;        // the dial moved under a hold JUST NOW (edge,
@@ -1063,7 +1063,7 @@
   // Who owns the rate right now, said out loud. This side is the only one that
   // knows: content used to work it out by watching the element and reading
   // back our own slowdown as the viewer's choice — three separate bugs from
-  // one wrong signal (采样器根修-方案 §二). Quiet when nothing changed, so a
+  // one wrong signal. Quiet when nothing changed, so a
   // per-line duck does not turn into a message storm.
   let rateSaid = "";
   function rateReport(p) {
@@ -1113,13 +1113,13 @@
     }
     if (rateSavedBase < 0) rateSavedBase = base;
     // Snap UP to the player's 0.05 steps ourselves: its own snapping rounds
-    // DOWN (measured on the real player), which would cut under the floor.
+    // DOWN (measured on YouTube's own player), which would cut under the floor.
     // The epsilon keeps float dust (0.9*20 = 18.000…004) from ceiling one
     // step too far.
     //
     // The floor here is DEFENSE, not policy: content's sizing already floors
     // its asks (0.76 of the user's rate normally, 0.25 in "read everything"
-    // mode — D114). When this line still said 0.76 it silently clamped every
+    // mode). When this line still said 0.76 it silently clamped every
     // completeness ask back up, and the first muted 2x run read over=37/40
     // with the sizing believing fits it never got. A quarter of the user's
     // rate matches the deepest ask content can make; anything below that is
@@ -1170,7 +1170,7 @@
       if (d.type === "bye") {
         // The content script's extension was reloaded or removed. Without this
         // the config stayed and every later navigation still fetched and
-        // parsed both tracks for a listener that was gone (D156).
+        // parsed both tracks for a listener that was gone.
         cfg = null;
         try { clearTlangRetry(); } catch (_e) { /* not armed */ }
         return;

@@ -7,7 +7,7 @@
 //      draw before it may be offered for a line in that language. A font that
 //      is offered and cannot draw the line is worse than none: the browser
 //      swaps glyphs in from somewhere else, silently, and the picker looks
-//      like it worked. The user's rule (2026-09-04): what can be picked must
+//      like it worked. The rule: what can be picked must
 //      exist on this computer and must really draw this line.
 //   2. css() — the ONE way a stored font value becomes a CSS font-family. A
 //      font name is a string that came from outside (the OS, or later a file
@@ -174,7 +174,7 @@
   // ---- 2. the fifteen keys that shipped through 3.6 -----------------------
   // Kept so a stored value keeps rendering exactly as it did. They are no
   // longer offered as choices: four of them (Roboto, Noto Sans, Inter,
-  // Garamond) did not exist on the reference Mac at all, and a category such
+  // Garamond) did not exist on a test Mac at all, and a category such
   // as 「适合中文」 is a stack, not a font. The label of a legacy key is what
   // the popup shows while it is still the stored value.
   const SYSTEM_STACK = 'system-ui, -apple-system, "Segoe UI", sans-serif';
@@ -227,8 +227,8 @@
 
   // ---- installed fonts -----------------------------------------------------
   // chrome.fontSettings.getFontList — the only silent way to learn what is
-  // installed (no install-time warning, no runtime prompt; measured on both of
-  // the reference machines). The same permission also carries set*/clear*
+  // installed (no install-time warning, no runtime prompt; checked on macOS
+  // and Windows). The same permission also carries set*/clear*
   // methods that would change the browser's default fonts for every site;
   // this extension never calls them, and docs-consistency fails the build if
   // a call appears (it is the one line that keeps PRIVACY.md's promise true).

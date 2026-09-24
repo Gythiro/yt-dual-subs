@@ -4,7 +4,7 @@
 // It used to live in options.js with a second, older copy in popup.js — the
 // popup's button only appears when the status line shows a warning, which is
 // exactly when someone presses it, and that copy still printed the format
-// D125 had replaced. One builder, two buttons.
+// that had since been replaced. One builder, two buttons.
 //
 // Everything here is written for whoever reads a bug report, in English by
 // design; nothing in it is painted into the UI. Keys are never printed, a
@@ -175,7 +175,7 @@
       L.push("granted-hosts: " + (hosts.length ? hosts.join(", ") : "none optional granted"));
       }
     } catch (_e) { /* older browser or no permissions API: say nothing */ }
-    // Two commands ship with no default key (D95), so "the shortcut does nothing"
+    // Two commands ship with no default key, so "the shortcut does nothing"
     // is most often "nothing is bound". Chrome answers that; we could not.
     try {
       if (chrome.commands && chrome.commands.getAll) {
@@ -186,8 +186,8 @@
       }
     } catch (_e) { /* ignore */ }
     // A machine with no speech voices installed reports the same "it says
-    // nothing" as a misconfigured provider (A14 shipped a usability predicate
-    // for exactly this), and only the count tells them apart.
+    // nothing" as a misconfigured provider, and only the count tells them
+    // apart.
     try {
       if (typeof speechSynthesis !== "undefined" && speechSynthesis.getVoices) {
         const vs = speechSynthesis.getVoices() || [];
@@ -197,7 +197,7 @@
           : 0;
         // Cold, the synchronous getVoices() is an empty list that fills a moment
         // later (the read-aloud pane has a retry loop for exactly this); "0
-        // installed" here sent support down the no-voices road (A14) for a page
+        // installed" here sent support down the no-voices road for a page
         // that had simply been opened a second ago.
         L.push(vs.length
           ? "browser-voices: " + vs.length + " installed" +
@@ -232,7 +232,7 @@
   try { pages = await askYouTubeTabs(); } catch (_e) { pages = []; }
     if (!pages.length) {
       // Nobody answered. That is two situations, and the bundle used to report
-      // both as "no YouTube tab open": on the real machine, straight after a
+      // both as "no YouTube tab open": in practice, straight after a
       // reload, a watch page WAS open — its content script predated the
       // update and had gone quiet, as orphans are built to. They cannot be
       // told apart from here: without the "tabs" permission (deliberately not
@@ -252,7 +252,7 @@
         L.push("page" + n + ": " + diagPageRef(r.href));
         // engineStatus already carries all of this; the bundle used to keep four
         // fields of it and drop the rest on the floor — including every number
-        // the read-aloud investigations of 2026-08/09 were actually conducted on
+        // a read-aloud problem is actually diagnosed from
         // (the playback rate, the cut count, why lines were skipped) and both
         // "why is it behaving like this" flags (rate-limited, recovering).
         L.push("video-engine" + n + ": " + (r.engine || "none yet") +
@@ -280,7 +280,7 @@
             (s.err ? ", err=" + s.err : ""));
           // The last few takeovers, in the trace's own shorthand: which cue was
           // cut, by how much, and how long the arm was willing to wait. Reading
-          // these off a live tab is what every one of those investigations did.
+          // these off a live tab is how such problems get diagnosed.
           // Three cut shapes come down the trace. "take" carries the index of the
           // line that TOOK OVER (content.js says so: the cut line's own index is
           // gone by claim time), "lcancel" the index of the line that was

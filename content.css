@@ -130,15 +130,14 @@ html.ytds-active .caption-window {
    around the lines still click through to the player. The bracketed
    -webkit- twin matters: the player forces user-select:none down the tree,
    and Chrome still reads the prefixed form. */
-/* The toggle button's pull-out corner and its menu. Extension palette
-   (设计规范 §一): surfaces #1f2124/#27292c, text #f1f1f1, accent #3ea6ff. */
+/* The toggle button's pull-out corner and its menu. Extension palette:
+   surfaces #1f2124/#27292c, text #f1f1f1, accent #3ea6ff. */
 .ytds-toggle { position: relative; }
 /* The menu zone. Two designs failed before this one: a 17px hover-only corner
-   square (small, cornered, invisible — "小三角太难按了"), then a full-height
+   square (small, cornered, invisible, too hard to hit), then a full-height
    seam-and-chevron bar whose hairline floated outside the icon's capsule and
-   looked broken at rest (seen on real screenshots — geometry assertions alone
-   missed it, which is exactly what the design rules' "look at the render"
-   step exists for). Now: the HIT AREA stays the full right flank of the
+   looked broken at rest (visible on a real render — geometry assertions alone
+   missed it). Now: the HIT AREA stays the full right flank of the
    button — invisible, finger-sized — and the only resting visual is a small
    chevron tucked by the icon. Hovering the zone lights a rounded pill inset
    inside the button, so what highlights is clearly part of the same control,
@@ -180,7 +179,7 @@ button.ytds-toggle:focus-visible {
   background: transparent; color: #f1f1f1; text-align: left;
   font: 400 13px/1.35 Roboto, Arial, sans-serif; cursor: pointer;
   /* Long locales wrap — never ellipsis: a menu label cut to "Select t…" is
-     worse than a taller row (design spec: size for the longest language). */
+     worse than a taller row. Size for the longest language. */
   white-space: normal;
 }
 .ytds-mi:hover { background: #27292c; }
@@ -309,8 +308,7 @@ button.ytds-toggle:focus-visible {
    user having to read a hint in the popup. Scale, not position — see above. */
 #ytds-overlay.ytds-hint .ytds-handle {
   opacity: 1;
-  /* 1.8x peak over 4 cycles — 1.42x/3 was reported as "not big enough", and
-     both reviewers landed on the same number independently. The glow is what
+  /* 1.8x peak over 4 cycles — 1.42x/3 was not big enough. The glow is what
      carries it over busy, high-contrast footage. */
   animation: ytds-grip 0.85s ease-in-out 4;
   box-shadow: 0 0 14px rgba(255, 255, 255, 0.85), 0 1px 4px rgba(0, 0, 0, 0.6);
@@ -334,9 +332,9 @@ button.ytds-toggle:focus-visible {
   display: inline-block;                /* a bare span cannot transform */
   color: #3ea6ff;
   text-shadow: 0 0 10px rgba(62, 166, 255, 0.95), 0 0 3px rgba(62, 166, 255, 0.8);
-  /* The grip's numbers exactly: 1.42x/3 was judged "not big enough" there,
-     and 1.7x/4 was judged the same HERE (owner, 2026-09-01) — so the arrow
-     gets the full 1.8 peak the grip earned, plus the halo below. */
+  /* The grip's numbers exactly: 1.42x/3 was not big enough there, and 1.7x/4
+     was not enough HERE either — so the arrow gets the full 1.8 peak the grip
+     earned, plus the halo below. */
   animation: ytds-menu-nudge 0.85s ease-in-out 4;
 }
 /* The arrow is 9px even at 1.8x, so the BUTTON carries a halo too — on dark
@@ -353,7 +351,7 @@ button.ytds-toggle:focus-visible {
   86%      { transform: scale(1.08); }
 }
 /* The one-time callout that says what the arrow IS — the pulse catches the
-   eye, the words carry the meaning (owner asked for both). Extension tokens,
+   eye, the words carry the meaning, so it has both. Extension tokens,
    not YouTube's; clickable = the context entrance itself. */
 .ytds-menu-bubble {
   position: absolute;

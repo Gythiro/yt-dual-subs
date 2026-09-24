@@ -134,7 +134,7 @@
                   data-i18n="popupByoConfigure">配置…</button>
         </div>
         <!-- An inline panel, not a floating layer: a popup is 360px wide and
-             360px is not where an overlay wants to live (设计规范 §2 — the
+             360px is not where an overlay wants to live (the
              export confirmation took the same shape for the same reason). -->
         <div class="pmenu" id="byoModelMenu" hidden role="menu"
              data-i18n-aria="popupModelPick" aria-label="翻译模型"></div>
@@ -153,13 +153,13 @@
 
     <!-- ============================ 朗读 ============================ -->
     <!-- Read-aloud lives one click deep, not three: the switch and the volume
-         are per-video decisions (HCI audit, 设计规范 §5), while voice, region
+         are per-video decisions, while voice, region
          and ducking stay on the options page. Exactly one of the two rows shows:
          the setup row until a provider with a key exists, the switch after. -->
     <section class="card" id="ttsCard">
       <h2 class="card-title" data-i18n="optNavReadaloud">朗读</h2>
 
-      <!-- The empty state IS the entry (§5-3): without this row the feature is
+      <!-- The empty state IS the entry: without this row the feature is
            invisible until someone wanders into the options page. -->
       <div class="row row-split" id="ttsSetupRow" hidden>
         <span class="tts-off" data-i18n="ttsEnableLabel">在视频里朗读译文</span>
@@ -174,8 +174,8 @@
         </label>
       </div>
 
-      <!-- The mid-watch adjustments, most-touched first: both volumes (the HCI
-           case that opened this file), then the voice. -->
+      <!-- The mid-watch adjustments, most-touched first: both volumes, then
+           the voice. -->
       <div class="row" id="ttsVolRow" hidden>
         <label for="ttsVol"><span data-i18n="ttsVolLabel">朗读音量</span>
           <b id="ttsVolV">100%</b></label>
@@ -201,7 +201,7 @@
                 aria-haspopup="true" aria-expanded="false"
                 data-i18n-aria="ttsVoiceLabel" aria-label="音色"></button>
       </div>
-      <!-- Inline, like the model menu it is a twin of (设计规范 §2). -->
+      <!-- Inline, like the model menu it is a twin of. -->
       <div class="pmenu" id="ttsVoiceMenu" hidden role="menu"
            data-i18n-aria="ttsVoiceLabel" aria-label="音色"></div>
 
@@ -219,7 +219,7 @@
               data-i18n-title="ttsOpenSettings" data-i18n-aria="ttsOpenSettings"></button>
       <!-- Shows itself only when THIS video at THIS speed is cutting line
            tails and the completeness switch is off — a door, not a resident
-           control (交互架构 §5-4: transient, self-hiding, one tap). -->
+           control: transient, self-hiding, one tap. -->
       <p class="engine-msg warn" id="ttsCompleteHint" role="status" hidden>
         <span data-i18n="ttsCompleteHintText">此倍速下不少句子被截断。开启后画面会按需放慢，尽量把每句读完。</span>
         <button type="button" class="link" id="ttsCompleteHintOn" data-i18n="ttsCompleteHintOn">开启</button>
@@ -276,8 +276,8 @@
     <!-- ====================== 行样式（标签页） ====================== -->
     <!-- Folded by default, and the state sticks (storage.local): styling is
          intense for a week after install and then never touched, so the ten
-         controls only stay on screen for the people actually using them
-         (§5-4). The chevron transition is decorative, so it may animate. -->
+         controls only stay on screen for the people actually using them.
+         The chevron transition is decorative, so it may animate. -->
     <section class="card card-fold" id="lineCard">
       <button type="button" class="fold-head" id="lineFold"
               aria-expanded="false" aria-controls="lineBody">
@@ -454,7 +454,7 @@
       <button id="reset" type="button" class="reset" data-i18n="resetAll">重置全部设置</button>
       <p class="ver">v<span id="version"></span></p>
     </div>
-    <!-- Reset asks first. A native confirm() closes the popup (设计规范 §二),
+    <!-- Reset asks first. A native confirm() closes the popup,
          so this is the export card's inline panel again; the text names what
          goes — the keys and the per-provider model/voice memory used to vanish
          without a word. -->

@@ -53,8 +53,8 @@
   // Hand-drawn, not from Simple Icons (kept outside the generated markers):
   // the custom endpoint is anyone's OpenAI-compatible server — most often a
   // box of the user's own (Ollama, LM Studio) — so it wears a server stack.
-  // No status light: an LED nothing drives would always be lying (the icon
-  // review, 2026-08-28). The vent slots are holes, so they take the tint.
+  // No status light: an LED nothing drives would always be lying. The vent
+  // slots are holes, so they take the tint.
   PATHS.custom =
     '<svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" xmlns="http://www.w3.org/2000/svg"><path d="M4 3.5h16a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2zm1.5 3.1a1 1 0 0 0 0 1.8h6a1 1 0 1 0 0-1.8h-6zM4 12.5h16a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2zm1.5 3.1a1 1 0 0 0 0 1.8h6a1 1 0 1 0 0-1.8h-6z"/></svg>';
 

@@ -15,7 +15,7 @@
 // chain-of-thought mode, which triples latency and can return an empty content
 // field. DashScope takes enable_thinking:false to turn it off — measured on
 // deepseek-v4-flash: 7.2s -> 1.8s for the same six-line batch, identical output
-// (R3-S3, 2026-07-25). Never send it to a provider that has not been checked:
+// (2026-07-25). Never send it to a provider that has not been checked:
 // OpenAI rejects unknown body params outright.
 //
 // models[] is a SHORT curated list for the dropdown, and only for providers we
@@ -60,7 +60,7 @@
       origin: "https://generativelanguage.googleapis.com",
       // "…-latest" tracks the current flash model. Pinning a version is how the
       // default goes stale: gemini-2.0-flash answers 429 "quota exceeded" on a
-      // free key (verified R3-S3), which reads to the user as a broken add-on.
+      // free key (verified), which reads to the user as a broken add-on.
       defaultModel: "gemini-flash-latest",
       models: ["gemini-flash-latest", "gemini-flash-lite-latest"],
       keyUrl: "https://aistudio.google.com/apikey",
@@ -76,7 +76,7 @@
       keyUrl: "https://platform.claude.com/settings/keys",
       pricingUrl: "https://platform.claude.com/docs/en/about-claude/pricing",
       // Anthropic blocks browser-originated calls unless this opt-in is present.
-      // UNVERIFIED — no key on hand; see 01-S3实测结果.md §3.
+      // UNVERIFIED — not yet tried against a live key.
       extraHeaders: { "anthropic-dangerous-direct-browser-access": "true" },
       tint: "#D97757", initials: "C"
     },
@@ -149,11 +149,11 @@
       altOrigins: ["https://dashscope-intl.aliyuncs.com"],
       short: "百炼", shortKey: "provQwenShort", kind: "llm",
       // The generic host serves workspace-scoped ("sk-ws-…") Bailian keys too,
-      // verified R3-S3 — so users never need the custom-endpoint path for it.
+      // verified — so users never need the custom-endpoint path for it.
       baseUrl: "https://dashscope.aliyuncs.com/compatible-mode/v1",
       origin: "https://dashscope.aliyuncs.com",
       defaultModel: "qwen-flash",
-      // Verified working on this endpoint (R3-S3). deepseek-v4-flash only keeps
+      // Verified working on this endpoint. deepseek-v4-flash only keeps
       // its 1.8s figure because of extraBody below.
       models: ["qwen-flash", "deepseek-v4-flash", "qwen3.7-flash"],
       keyUrl: "https://bailian.console.aliyun.com/?tab=model#/api-key",
@@ -272,7 +272,7 @@
       keyUrl: "",
       pricingUrl: "",
       // Slate, not the plain grey it shared with Grok — the two sat in the
-      // list as the same colourless tile (the icon review, 2026-08-28).
+      // list as the same colourless tile.
       tint: "#5C6B7A", initials: "…"
     }
   ];
@@ -282,7 +282,7 @@
 
   function get(id) { return BY_ID[id] || null; }
 
-  // Every origin we may ever ask for, for the manifest whitelist + audits.
+  // Every origin we may ever ask for, for the manifest whitelist and its checks.
   function allOrigins() {
     const out = [];
     for (const p of PROVIDERS) {
@@ -449,7 +449,7 @@
   // (Kore) lives in, and the fetch answering with them is positive proof they
   // work in this language. So pressing "fetch" made the thirty best voices,
   // and the default among them, vanish from the menu until you pressed the way
-  // back. Reported on a real machine as "拉取音色后变成这样了".
+  // back.
   // So: the echo is COLLAPSED onto the short name, not dropped. Same one-entry-
   // per-voice result, same short spelling that follows the reader — but the
   // voice stays on the menu. Confirmed names come first: they are the better
@@ -479,9 +479,9 @@
   // Anything else is returned untouched rather than mangled into a guess.
   // The nine ElevenLabs ids this extension ships are that service's own
   // long-standing defaults, and every one of them has a name people know it
-  // by. Without this the menu is nine twenty-character tokens — measured on a
-  // real machine and reported as "the voices are all garbled", which is
-  // exactly what an opaque id looks like when the row beside it says Achernar.
+  // by. Without this the menu is nine twenty-character tokens, which read as
+  // "the voices are all garbled" — exactly what an opaque id looks like when
+  // the row beside it says Achernar.
   const ELEVEN_NAMES = {
     "21m00Tcm4TlvDq8ikWAM": ["Rachel", "f"],
     "AZnzlk1XvdvUeBnXmlld": ["Domi", "f"],
@@ -543,9 +543,9 @@
   // the base language only.
   // Apple ships two packs of machine voices with every Mac — Eloquence (the
   // eight names below, each cloned per language) and the Effects novelties.
-  // Measured on a real profile: 111 of 199 voices were these. They are
+  // Measured on one Mac: 111 of 199 voices were these. They are
   // accessibility voices, not junk, so they stay choosable — but at the
-  // BOTTOM, under their own heading (the maintainer's call, 2026-08-24),
+  // BOTTOM, under their own heading,
   // burying the usable ones. Matched by the base name before the bracket;
   // macOS localises voice names on non-English systems, in which case the
   // match simply misses and the voice stays in the main list — degraded, not
@@ -572,7 +572,7 @@
   // Mandarin voices cmn-Hans-CN as often as zh-CN, and a reader whose target
   // is zh then matched nothing — which fell through to "show everything" and
   // put all hundred-and-ninety-odd voices of every language in the menu. That
-  // is the list a real profile produced. The other groups here are the same story in
+  // is the list one real browser produced. The other groups here are the same story in
   // languages we also translate into.
   const TTS_LANG_KIN = [
     ["zh", "cmn", "yue", "wuu", "hak", "nan"],
@@ -672,7 +672,7 @@
   // voice fetched for one language must not be NAMED by a menu when the
   // engine will not use it for the language being read now.
   // Chirp 3 HD locales, per Google's published list (untested against a live
-  // key — the machine-check clause of the read-aloud test drive covers this).
+  // key).
   // A target language that is not in the family is an honest unsupportedTarget,
   // never an English voice mangling someone else's language.
   const GOOGLE_TTS_LANG = {
@@ -813,8 +813,8 @@
   // spoken is the translation, which can be any of the 50 target languages,
   // so a voice pinned to one language would be wrong the moment the user
   // switches targets. Their two hosts ship in optional_host_permissions
-  // together with the PRIVACY paragraph and the store justification (§7.5C —
-  // the same change or nothing).
+  // together with the PRIVACY paragraph and the store justification — the
+  // same change or nothing.
   const TTS_PROVIDERS = [
     {
       id: "openai-tts", name: "OpenAI TTS", short: "OpenAI", kind: "openai-speech",
@@ -879,7 +879,7 @@
       // on promising the opposite in twenty languages.
       id: "local-speech", name: "浏览器内置（免费）", nameKey: "provLocalSpeech",
       // shortKey too: the bare short leaked Chinese into nineteen
-      // locales' popup voice row (spotted in the de cuthint shot, 2026-09-01).
+      // locales' popup voice row.
       short: "浏览器", shortKey: "provLocalSpeechShort", kind: "local-speech",
       baseUrl: "", origin: "",
       keyless: true,
@@ -915,8 +915,8 @@
       // A spread rather than all forty-eight (a wall of names helps nobody):
       // Mandarin personas of both genders, the international-flavoured ones,
       // and the dialects — which are the reason to pick this provider at all.
-      // Widened 12→22 on the maintainer's "阿里这个音色特别好" (2026-08-28);
-      // the full documented list stays in the official voice-list page.
+      // Widened from 12 to 22 because these voices are the draw; the full
+      // documented list stays in the official voice-list page.
       voices: [
         "Cherry", "Serena", "Ethan", "Chelsie", "Momo", "Vivian", "Moon",
         "Kai", "Neil", "Seren", "Nofish",
@@ -990,7 +990,7 @@
       // The Multilingual neural family switches language by itself — the only
       // kind that can follow a translation whose language the user may change.
       // Multilingual voices only — one voice follows the user across all fifty
-      // target languages (the strategy decided 2026-08-20). The home locale is
+      // target languages. The home locale is
       // still audible in the accent, so the list covers the flavours our users
       // actually read in rather than only American English: Chinese first,
       // since "the Chinese voices are better elsewhere" is what prompted this.
@@ -1015,10 +1015,10 @@
       // The read-aloud twin of the translation pane's "custom": a local TTS
       // server speaking the OpenAI shape (Piper wrappers, Kokoro-FastAPI,
       // openai-edge-tts all ship /v1/audio/speech). Same rules as its sibling:
-      // the address is ITS OWN key (ttsBaseUrl — D105 is the scar from two
-      // editable endpoints sharing one), an empty key means "send no
+      // the address is ITS OWN key (ttsBaseUrl — two editable endpoints
+      // sharing one key overwrite each other), an empty key means "send no
       // Authorization header", and the voice is hand-typed because these
-      // servers rarely publish a voice list (D109).
+      // servers rarely publish a voice list.
       id: "custom-speech", name: "Custom (OpenAI-compatible)", nameKey: "byoCustom",
       // `GET /v1/audio/voices` is what the self-hosted OpenAI-compatible
       // speech servers answer on — AllTalk, Kokoro-FastAPI, openai-edge-tts

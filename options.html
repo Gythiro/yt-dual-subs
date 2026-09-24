@@ -264,7 +264,7 @@
           <div class="ostep-art">
             <!-- Shows the difference instead of asserting it. HTML, not SVG:
                  SVG text neither wraps nor shrinks, and this card is all text
-                 (design spec §6-3, after the en overflow). The English lines
+                 (the English version overflowed). The English lines
                  are the shared "foreign original"; the yellow lines are what
                  a reader of the CURRENT UI language sees as its translation —
                  English UI shows the Spanish demo, same precedent as
@@ -304,8 +304,7 @@
           <div class="ostep-art">
             <!-- The arrow is the whole lesson, so it is the one accent-colored
                  shape; the menu is four blank pills on purpose — labels are
-                 the real menu's job, and SVG text neither wraps nor localizes
-                 (设计规范 §6-3). -->
+                 the real menu's job, and SVG text neither wraps nor localizes. -->
             <div class="odemo" role="img" data-i18n-aria="startS4Alt"
                  aria-label="播放器示意图：右下角字幕开关旁有一个小箭头，点开是一个小菜单">
               <svg viewBox="0 0 300 170" aria-hidden="true">
@@ -380,7 +379,7 @@
            that says which language the mirror's white line and the right
            column's switch are about. Every name here is read from this
            computer (chrome.fontSettings via fonts.js); the popup offers the
-           left column, per line. Settled in a three-way review, 2026-09-07. -->
+           left column, per line. -->
       <div class="ofont-frame" id="fontFrame" aria-hidden="true">
         <div class="ytds-prev-line ytds-prev-orig" id="fontPrevOrig" lang="en" dir="auto" data-i18n="sampleOrig">The quick brown fox</div>
         <div class="ytds-prev-line ytds-prev-trans" id="fontPrevTrans" dir="auto" data-i18n="sampleTrans">敏捷的棕色狐狸</div>
@@ -423,7 +422,7 @@
     <!-- --------------------------------- about ---------------------------- -->
     <!-- ------------------------------- read-aloud -------------------------- -->
     <section class="odetail" id="secReadaloud" hidden>
-      <!-- Two groups on purpose (HCI audit §5): the one-time setup half and the
+      <!-- Two groups on purpose: the one-time setup half and the
            playback half people come back for. The playback half stays locked
            until the STORED provider has its key — a switch that cannot sound
            must not accept a tick (the popup enforces the same gate). -->
@@ -450,14 +449,14 @@
            which provider is in use, which a dropdown cannot. The select stays
            as this pane's state (every painter here reads it) and as the way a
            keyboard reader can still change provider; it is the LIST that is on
-           screen (asked for on 2026-08-30: the same choice should look the
-           same on both panes). -->
+           screen (the same choice should look the same on both panes). -->
       <div class="ofield" id="ttsProviderField" hidden>
         <label for="ttsProviderSel" data-i18n="byoProviderLabel">服务商</label>
         <select id="ttsProviderSel"></select>
       </div>
       <!-- custom-speech only: the server's address, its own key on purpose
-           (ttsBaseUrl — never byoBaseUrl, see the D105 scar). Same labels as
+           (ttsBaseUrl — never byoBaseUrl: two editable endpoints sharing one
+           key overwrite each other). Same labels as
            the translation pane's custom row: they are one idea. -->
       <div class="ofield" id="ttsBaseUrlRow" hidden>
         <label for="ttsBaseUrl" data-i18n="byoBaseLabel">接口地址</label>
@@ -564,8 +563,8 @@
       <!-- No data-i18n: paintTtsUse writes this line, because which of the
            three reasons it is (no key / no region / this browser cannot speak)
            is only known at paint time. The text below is the fallback the
-           first paint replaces; data-i18n-keep sanctions it for the leak
-           scanner the same way it already does for the runtime. -->
+           first paint replaces; data-i18n-keep marks it as an intended
+           fallback, the same way it already does for the runtime. -->
       <p class="oneed" id="ttsNeedKey" hidden data-i18n-keep>
         还没填 Key，这个服务商暂时用不了。
       </p>
@@ -591,7 +590,7 @@
           <input type="range" id="ttsDuckPct" min="0" max="100" step="5" />
         </div>
         <!-- Completeness over speed: the ONE mechanism that survives the
-             physics at 2x (设计定案 D114). Off = today's behaviour exactly. -->
+             physics at 2x. Off = today's behaviour exactly. -->
         <div class="orow">
           <label class="ochk"><input type="checkbox" id="ttsComplete" />
             <span data-i18n="ttsCompleteLabel">尽量每句读完（密集处画面会更慢）</span></label>
@@ -632,7 +631,7 @@
       </div>
       <p class="ohint" data-i18n="uiSkinHint">只影响这个扩展自己的弹窗和设置页。视频上那两行字幕的字体、颜色、字号，在弹窗的「行样式」里调。</p>
       <!-- Keyboard shortcuts live here and not in the popup: they are bound
-           once and never touched again (design spec §5, the two-layer rule).
+           once and never touched again; the popup is for what changes per video.
            The keys themselves belong to Chrome — this row is a door to its
            page, plus one sentence saying nothing is bound until you bind it,
            which is the only thing a page with no default keys must say. -->
