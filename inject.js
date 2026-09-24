@@ -219,9 +219,9 @@
       const start = typeof ev.tStartMs === "number" ? ev.tStartMs : 0;
       const dur = typeof ev.dDurationMs === "number" ? ev.dDurationMs : 0;
       // lastOff = absolute time of the event's last word. Manual tracks have no
-      // per-word segs, so lastOff === start — sentence grouping in content.js
-      // reads the pause as (next.start - lastOff), which for manual tracks is
-      // roughly the cue duration and therefore almost always a sentence break.
+      // per-word segs, so lastOff === start there — and sentence grouping in
+      // content.js, which reads a pause as (next.start - lastOff), measures a
+      // manual track's pauses from each cue's end instead.
       cues.push({ start, dur, text, lastOff: start + off });
     }
     return cues;

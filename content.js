@@ -294,6 +294,10 @@
   const PAUSE_BREAK_MS = 600;   // word-level silence that ends a sentence
   const MAX_GROUP_WORDS = 32;   // sentence cap (space-separated word count)
   const MAX_GROUP_CHARS = 280;  // second cap: CJK sources (no spaces) + URL safety
+  // A manual track's line is a person's line break, far shorter than an asr
+  // window, so the word cap alone let eight short lyric lines into one group.
+  // Four is about what the word cap leaves an asr track.
+  const MAX_MANUAL_GROUP_CUES = 4;
   const PREFETCH_GROUPS = 4;    // ~28s lookahead at the measured ~7s/group
   const GTX_FALLBACK_FAILS = 3; // network failures before auto falls back to tlang
   const PENDING_ELLIPSIS_MS = 400; // show "…" if the active group is still in flight
@@ -4204,22 +4208,45 @@
   //      overlap by seconds, so cue-gap math is useless; lastOff (from
   //      inject.js) is the only honest pause signal.
   //   3. word/char caps, cutting back at the largest pause seen in the group.
-  // Manual tracks degrade naturally to one-cue groups via rules 1 and 2
-  // (lastOff === start there, so the "pause" spans the whole cue).
+  // Rule 2 needs word timing, and a manual track has none: lastOff === start
+  // on every cue, so measured from there the "pause" spanned the whole cue and
+  // every cue became a sentence of its own — a phrase broken across two cues
+  // ("…with a smart" | "watch, and…") went out as two requests and came back
+  // as two unrelated translations. On a manual track with no word timing
+  // anywhere, the pause is measured from where the cue stops being shown: a
+  // person put that end there. Never on an asr track, where a cue's end is the
+  // scrolling window's, seconds past the next cue's start — and its one-word
+  // cues carry no offset of their own either, so even one such cue measured
+  // that way swallows the real pause after it.
   // The live overlay keeps its groups in module state; export needs the same
   // grouping over a DIFFERENT cue array (the complete track fetched for the
   // download), so the algorithm itself is pure and both callers own their result.
   function buildSentenceGroups(list) {
-    const built = computeSentenceGroups(list);
+    const built = computeSentenceGroups(list, cueTrackKind);
     sentGroups = built.groups;
     cueToGroup = built.cueToGroup;
   }
 
-  function computeSentenceGroups(list) {
+  // The word cap counts words by the spaces between them, so it only bounds a
+  // group in a script that has those spaces. A Chinese, Japanese or Thai
+  // subtitle line is one or two "words" by that count, and such tracks seldom
+  // end a line in a full stop: merged from cue ends, one Japanese track ran to
+  // sixteen lines — fifty seconds under a single translation — before the
+  // character cap stopped it. Those tracks keep one group per line.
+  function spacedScript(list) {
+    const words = list.map((c) => c.text.split(/\s+/).filter(Boolean).length).sort((a, b) => a - b);
+    return words.length > 0 && words[Math.floor(words.length / 2)] >= 3;
+  }
+
+  function computeSentenceGroups(list, trackKind) {
     const groups = [];
     const toGroup = new Array(list.length);
     const wc = (t2) => t2.split(/\s+/).filter(Boolean).length;
     let s = 0, words = 0, chars = 0, maxPause = -1, maxPauseAt = -1;
+    // Decided for the whole track, not per cue (see the rules above).
+    const fromCueEnd = trackKind === "manual" &&
+      !list.some((c) => typeof c.lastOff === "number" && c.lastOff > c.start) &&
+      spacedScript(list);
 
     const flush = (endIdx) => {                 // cues [s..endIdx] become a group
       const g = groups.length;
@@ -4239,18 +4266,23 @@
       chars += c.text.length + 1;
       const isLast = i === list.length - 1;
       // clamp: defends against a corrupt lastOff earlier than the cue start
-      const anchor = Math.max(c.start, typeof c.lastOff === "number" ? c.lastOff : c.start);
+      const anchor = fromCueEnd && typeof c.end === "number"
+        ? c.end
+        : Math.max(c.start, typeof c.lastOff === "number" ? c.lastOff : c.start);
       const pause = isLast ? Infinity : list[i + 1].start - anchor;
 
       if (isLast || pause > PAUSE_BREAK_MS || SENT_END_RE.test(c.text)) {
         flush(i);
         continue;
       }
-      if (pause > maxPause) { maxPause = pause; maxPauseAt = i; }
+      // Manual lines often meet with no gap at all, so their pauses tie; the
+      // cut then goes at the LAST tie, or every capped group would be one line.
+      if (pause > maxPause || (fromCueEnd && pause === maxPause)) { maxPause = pause; maxPauseAt = i; }
 
       const next = list[i + 1];
       if (words + wc(next.text) > MAX_GROUP_WORDS ||
-          chars + next.text.length > MAX_GROUP_CHARS) {
+          chars + next.text.length > MAX_GROUP_CHARS ||
+          (fromCueEnd && i + 2 - s > MAX_MANUAL_GROUP_CUES)) {
         // over cap: cut at the best pause recorded inside this group, then
         // REPLAY from the cut (s advances every flush ⟹ the loop terminates)
         const cut = maxPauseAt >= s ? maxPauseAt : i;
@@ -4508,7 +4540,7 @@
     // scrolling ASR track. Same sentence detection, different consumer — only
     // the read-aloud path ever looks at it.
     if (cueAligned != null && !cueSameLang && cueTrackKind === "asr") {
-      const built = computeSentenceGroups(cueList);
+      const built = computeSentenceGroups(cueList, cueTrackKind);
       speechSpans = built.groups;
       cueToSpan = built.cueToGroup;
     } else { speechSpans = null; cueToSpan = null; }
@@ -4987,7 +5019,9 @@
   // entirely; a partly-translated one is re-sent whole, because a sentence with
   // a hole in it translates worse than it saves.
   function buildExportChunks(cues) {
-    const built = computeSentenceGroups(cues);
+    // Same track as the one on screen (inject builds the export from the
+    // source it captured for this video), so the same kind.
+    const built = computeSentenceGroups(cues, cueTrackKind);
     const known = watchedTranslations();
     const chunks = [];
     let cur = [], lines = 0, chars = 0;
