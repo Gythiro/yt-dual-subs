@@ -590,7 +590,10 @@ input[type="color"]::-webkit-color-swatch { border: 0; border-radius: 4px; }
 
 /* ============================ EXPORT ============================ */
 .export-btn {
-  width: 100%; padding: 11px; font-size: 14px; font-weight: 600;
+  /* A skin may change this button's face (neon sets a monospace one); its
+     height must not follow. A button's line-height is "normal" unless set,
+     and "normal" is read from the font's own metrics. */
+  width: 100%; padding: 11px; font-size: 14px; font-weight: 600; line-height: 1.3;
   background: var(--accent); color: #06121f;
   border: 0; border-radius: 8px; cursor: pointer;
   transition: filter .12s, opacity .12s;
@@ -627,7 +630,10 @@ input[type="color"]::-webkit-color-swatch { border: 0; border-radius: 4px; }
 .confirm-txt { margin: 0; font-size: 13.5px; line-height: 1.5; color: var(--txt); }
 .confirm-row { display: flex; gap: 8px; }
 .confirm-go, .confirm-no {
-  flex: 1; padding: 9px; font-size: 13px; font-weight: 600;
+  /* A skin may change this button's face (neon sets a monospace one); its
+     height must not follow. A button's line-height is "normal" unless set,
+     and "normal" is read from the font's own metrics. */
+  flex: 1; padding: 9px; font-size: 13px; font-weight: 600; line-height: 1.3;
   border-radius: 7px; cursor: pointer; border: 1px solid transparent;
   transition: filter .12s, color .12s, border-color .12s;
 }
