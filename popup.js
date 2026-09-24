@@ -43,6 +43,9 @@ const DEFAULTS = {
   ttsCruise: true,
   ttsCruiseRate: 1.25,
   ttsCruiseVideo: 0.85,
+  // Split-sizing backdoor keys, on the same terms as cruise.
+  ttsSplit: false,
+  ttsSplitShare: 0.5,
   order: "orig-top",           // "orig-top" | "trans-top"
   rowGap: 4,
   position: "bottom",          // "top" | "center" | "bottom"

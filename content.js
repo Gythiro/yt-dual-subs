@@ -74,6 +74,14 @@
     ttsCruise: true,
     ttsCruiseRate: 1.25,
     ttsCruiseVideo: 0.85,
+    // Split the difference — backdoor keys on the same terms as cruise. A line
+    // that overruns its cue is paid for from both sides at once: the picture
+    // takes ttsSplitShare of the overrun (0.5 = even) and the speech the rest,
+    // instead of the speech alone speeding up to its ceiling before the
+    // picture moves at all. Off by default, which leaves the sizing as it
+    // was; cruise stands aside while it is on.
+    ttsSplit: false,
+    ttsSplitShare: 0.5,
     // Read every line to its end, letting the picture sink as deep as the
     // line needs (floored at 25% of the user's own rate) instead of holding
     // the 0.76 floor and cutting the tail. Off by default: it trades speed
@@ -2375,6 +2383,38 @@
     const snapped = Math.ceil(Math.max(0.25 * base, abs) * 20 - 1e-9) / 20;
     return snapped >= base ? base : snapped;
   }
+  // Split sizing is on — and "read everything", which sinks the picture as
+  // far as each line needs, is off: that mode keeps its own sizing whole.
+  function ttsSplitting() {
+    return !!settings.ttsSplit && !settings.ttsComplete;
+  }
+  function ttsSplitShare() {
+    const s = Number(settings.ttsSplitShare);
+    return isFinite(s) ? Math.max(0, Math.min(1, s)) : 0.5;
+  }
+  // A line that needs more than its cue gives, paid for from both sides: the
+  // picture slows by a share of the overrun and the speech takes the rest, so
+  // the two end together. Solved picture first, on a step the player can take,
+  // then the speech from what that step really gives — solving both from the
+  // exact share would promise the speech time the rounded picture does not
+  // give. A slowdown too small for a step leaves the picture alone. When the
+  // speech would pass its ceiling first, it holds there and the picture takes
+  // the rest; when even the picture's floor cannot hold the line, null: that
+  // line goes to bounded drift like any other. `need` is against the viewer's
+  // own rate; the returned fit is an absolute rate, as inject takes it.
+  function ttsSplitFor(need, vRate, rateCap) {
+    if (!(need > 1)) return { rate: 1, fit: undefined };
+    const floor = ttsSnapRate(vRate * TTS_VIDEO_FLOOR, vRate);
+    const ideal = vRate / (1 + ttsSplitShare() * (need - 1));
+    let played = ttsSnapRate(Math.max(ideal, floor), vRate);
+    let rate = (need * played) / vRate;
+    if (rate > rateCap + 1e-6) {
+      played = Math.floor(((vRate * rateCap) / need) * 20 + 1e-9) / 20;
+      if (played < floor - 1e-9) return null;
+      rate = (need * played) / vRate;
+    }
+    return { rate, fit: played < vRate ? played : undefined };
+  }
   // The comfortable ceiling was tuned for 1x viewing and stayed ABSOLUTE while
   // the need it faces scales with the viewer's rate (ownNeed = dur*vRate/own):
   // at 2x the viewer already accepts 2x original audio, yet speech held at 1.4
@@ -3070,6 +3110,25 @@
     // video's own clock.
     let fit, borrowed = 0;
     const rateCap = ttsRateMaxFor(vRate);
+    const split = ttsSplitting() ? ttsSplitFor(ownNeed, vRate, rateCap) : null;
+    if (split) {
+      audio.playbackRate = split.rate;
+      fit = split.fit;
+      if (ttsDebtMs > TTS_DEBT_CLEAR_MS) {
+        audio.playbackRate = ttsCruiseSpeech(audio.playbackRate, rateCap);
+        // Owing: the picture holds at the cruise speed instead of going back
+        // up to the viewer's rate, which would cancel the repayment.
+        if (fit == null) fit = ttsSnapRate(ttsCruiseFit(undefined, vRate), vRate);
+      }
+      ttsTraceAdd({ k: "fit", vt: v ? Math.round(v.currentTime * 1000) : -1,
+        dur: Math.round(durMs), left: Math.round(ownMs), own: Math.round(ownMs),
+        debt: Math.round(ttsDebtMs), bor: 0,
+        need: Math.round(ownNeed * 100) / 100,
+        rate: Math.round((audio.playbackRate || 1) * 100) / 100,
+        fit: fit == null ? -1 : Math.round(fit * 100) / 100,
+        cru: false, zone: "split", spl: ttsSplitShare() });
+      return fit;
+    }
     // The floor as the player will really run it: what the picture gives at
     // 0.76 is counted at the 0.05 step it rounds up to, not at 0.76.
     if (ownNeed > (rateCap * vRate) / ttsSnapRate(vRate * TTS_VIDEO_FLOOR, vRate)) {
@@ -3107,7 +3166,7 @@
       audio.playbackRate = Math.min(cap, needRate);
       if (needRate > cap && fit == null) fit = (cap * leftMs) / durMs;
     }
-    if (ttsCruising) {
+    if (ttsCruising && !ttsSplitting()) {
       audio.playbackRate = ttsCruiseSpeech(audio.playbackRate, cap);
       fit = ttsCruiseFit(fit, vRate);
     }
@@ -3123,7 +3182,7 @@
       need: Math.round(needRate * 100) / 100,
       rate: Math.round((audio.playbackRate || 1) * 100) / 100,
       fit: fit == null ? -1 : Math.round(fit * 100) / 100,
-      cru: ttsCruising });
+      cru: ttsCruising && !ttsSplitting(), zone: ttsSplitting() ? "over" : "" });
     return fit;
   }
 
@@ -3586,7 +3645,11 @@
     // cannot correct.
     rate = 1; fit = undefined;
     const rateCap = ttsRateMaxFor(vRate);           // same rate-following
-    if (ownNeed > (rateCap * vRate) / ttsSnapRate(vRate * TTS_VIDEO_FLOOR, vRate) &&
+    const split = ttsSplitting() && ownMs ? ttsSplitFor(ownNeed, vRate, rateCap) : null;
+    if (split) {                                    // same split as the audio path
+      rate = split.rate;
+      fit = split.fit;
+    } else if (ownNeed > (rateCap * vRate) / ttsSnapRate(vRate * TTS_VIDEO_FLOOR, vRate) &&
         ownMs) {                                    // ceiling as audio
       fit = settings.ttsComplete                    // same complete-mode floor
         ? Math.max(vRate * TTS_COMPLETE_FLOOR,      // as the audio path above
@@ -3600,14 +3663,19 @@
       leftMs = (wallHave + borrow) * played;
       needRate = est / (wallHave + borrow);
     }
-    if (needRate > 1) {
+    if (!split && needRate > 1) {
       rate = Math.min(rateCap, needRate);           // no urgent gear on an
       if (needRate > rateCap && fit == null) {      // estimate (deliberate)
         fit = (rateCap * leftMs) / est;
       }
     }
-    if (ttsDebtMs > TTS_DEBT_CLEAR_MS) rate = ttsCruiseSpeech(rate, rateCap);
-    if (ttsCruising) {
+    if (ttsDebtMs > TTS_DEBT_CLEAR_MS) {
+      rate = ttsCruiseSpeech(rate, rateCap);
+      // Owing under split sizing: the picture holds at the cruise speed rather
+      // than going back to the viewer's rate (same as the audio path).
+      if (split && fit == null) fit = ttsSnapRate(ttsCruiseFit(undefined, vRate), vRate);
+    }
+    if (ttsCruising && !ttsSplitting()) {
       rate = ttsCruiseSpeech(rate, rateCap);
       fit = ttsCruiseFit(fit, vRate);
     }
@@ -3628,7 +3696,10 @@
       est: Math.round(est), left: Math.round(leftMs), own: Math.round(ownMs),
       pen: netPenalty, debt: Math.round(ttsDebtMs),
       need: Math.round(needRate * 100) / 100, rate: Math.round(rate * 100) / 100,
-      fit: fit == null ? -1 : Math.round(fit * 100) / 100, cru: ttsCruising });
+      fit: fit == null ? -1 : Math.round(fit * 100) / 100,
+      cru: ttsCruising && !ttsSplitting(),
+      zone: split ? "split" : (ttsSplitting() ? "over" : ""),
+      spl: ttsSplitting() ? ttsSplitShare() : undefined });
     try { synth.cancel(); } catch (_e) { /* ignore */ }
     // Somebody else's pause is still our silence. The flag is global — another
     // extension, a stray call, our own pause across a video change — and a
