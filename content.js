@@ -307,6 +307,17 @@
   const PREFETCH_SCALE_MAX = 2;
   const GTX_FALLBACK_FAILS = 3; // network failures before auto falls back to tlang
   const PENDING_ELLIPSIS_MS = 400; // show "…" if the active group is still in flight
+  // A failed line was asked for again only when the viewer moved on or sought:
+  // paused on it, or on a long line, the "…" stayed up after the service had
+  // long recovered. It is asked again in place, a few times, further apart each
+  // time — only after failures that time can fix (network, rate limit, an
+  // unclassified server error). A refused key, a used-up allowance or a reply
+  // in the wrong shape would fail the same way again, and on an own key every
+  // attempt is billed.
+  const RETRY_DELAYS_MS = [2000, 5000, 15000];
+  let retryTimer = null;
+  let retryGroup = -1;          // the group the attempts below belong to
+  let retryCount = 0;           // attempts made for it during this visit
   const SENT_END_RE = /[.!?…。！？]["'""''」』》】)）\]]?\s*$/;
 
   // fallback (rendered-scrape) mode
@@ -3968,6 +3979,7 @@
       if (activeCueIdx !== -1) {
         activeCueIdx = -1;
         activeGroupIdx = -1;              // no cue ⟹ no group (explicit invariant)
+        cancelRetry();
         setOriginal("");
         setTranslation("", "");
       }
@@ -3977,7 +3989,9 @@
     if (idx === activeCueIdx) return;     // same sentence — no re-render, no jitter
     activeCueIdx = idx;
     // set BEFORE rendering: group gtx callbacks paint iff activeGroupIdx matches
+    const prevGroupIdx = activeGroupIdx;
     activeGroupIdx = (cueToGroup && cueToGroup[idx] != null) ? cueToGroup[idx] : -1;
+    if (activeGroupIdx !== prevGroupIdx) cancelRetry();
 
     const cue = cueList[idx];
     setOriginal(cue.text);
@@ -4432,9 +4446,36 @@
         }
         // shed and stale were never sent: they say nothing about whether the
         // endpoint answers, so they neither count as a failure nor clear one.
+        retryInPlace(gIdx, resp);
       }
     ));
     if (!sent) transInflight.delete(ik);   // nothing left; do not wait on a reply
+  }
+
+  // Ask again for the line on screen after a failure that time can fix (see
+  // RETRY_DELAYS_MS). Anything else, and any line the viewer has already left,
+  // waits for the next visit as before.
+  function retryInPlace(gIdx, resp) {
+    if (!resp || resp.shed || resp.stale) return;       // never sent: asked again on arrival
+    if (!(resp.netfail || resp.code === "limited" || !resp.code)) return;
+    if (gIdx !== activeGroupIdx) return;
+    if (retryGroup !== gIdx) { retryGroup = gIdx; retryCount = 0; }
+    if (retryCount >= RETRY_DELAYS_MS.length) return;   // a move or a seek asks again
+    if (retryTimer) clearTimeout(retryTimer);
+    const vid = cueVideoId, epoch = cueEpoch;
+    retryTimer = setTimeout(() => {
+      retryTimer = null;
+      if (epoch !== cueEpoch || vid !== cueVideoId || activeGroupIdx !== gIdx) return;
+      retryCount++;
+      gtxRequestGroup(gIdx, true);
+    }, RETRY_DELAYS_MS[retryCount]);
+  }
+
+  // A new visit to a line starts its own attempts; leaving one ends them.
+  function cancelRetry() {
+    if (retryTimer) { clearTimeout(retryTimer); retryTimer = null; }
+    retryGroup = -1;
+    retryCount = 0;
   }
 
   function onCues(data) {
@@ -5483,6 +5524,7 @@
     cueTrackKind = "";
     cueSameLang = false;
     clearPendingTimer();
+    cancelRetry();
     nocuesFallback = false;
     transInflight.clear();
     cueEpoch++;                       // invalidate any in-flight gtx callbacks
