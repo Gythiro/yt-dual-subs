@@ -521,6 +521,18 @@
   "optAfterSetup": {
     "message": "Når du er færdig her, så åbn udvidelsens popup og sæt Motor til ”Egen nøgle”."
   },
+  "optPrefetchLabel": {
+    "message": "Oversæt forud"
+  },
+  "optPrefetchLean": {
+    "message": "Sparsom: kun de næste to sætninger"
+  },
+  "optPrefetchStandard": {
+    "message": "Standard: længere forud ved højere hastighed"
+  },
+  "optPrefetchHint": {
+    "message": "Gælder for alle udbydere med egen nøgle. Sparsom sender færre forespørgsler og koster mindre, til gengæld må du nogle gange vente lidt, når du springer rundt; den gratis motor påvirkes ikke."
+  },
   "optTrademark": {
     "message": "Alle udbydernavne og logoer er varemærker tilhørende deres respektive ejere. Denne udvidelse er ikke tilknyttet, godkendt eller sponsoreret af nogen af dem; mærkerne vises kun for at pege på det API, du valgte."
   },

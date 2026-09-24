@@ -485,6 +485,18 @@
   "optAfterSetup": {
     "message": "Kun olet valmis, avaa laajennuksen ponnahdusikkuna ja aseta moottoriksi \"Oma avain\"."
   },
+  "optPrefetchLabel": {
+    "message": "Käännä etukäteen"
+  },
+  "optPrefetchLean": {
+    "message": "Säästö: vain kaksi seuraavaa lausetta"
+  },
+  "optPrefetchStandard": {
+    "message": "Tavallinen: suuremmalla nopeudella pidemmälle"
+  },
+  "optPrefetchHint": {
+    "message": "Koskee kaikkia omalla avaimella käytettäviä palveluja. Säästö lähettää vähemmän pyyntöjä ja maksaa vähemmän, mutta hypätessä joutuu joskus odottamaan hetken; ilmaiseen moottoriin tämä ei vaikuta."
+  },
   "optTrademark": {
     "message": "Kaikki palveluntarjoajien nimet ja logot ovat omistajiensa tavaramerkkejä. Tämä laajennus ei ole sidoksissa niihin, eivätkä ne tue tai sponsoroi sitä; merkit näytetään vain tunnistamaan valitsemasi API."
   },

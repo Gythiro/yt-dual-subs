@@ -86,6 +86,9 @@
     // jumps 5s); 2 or 3 plays at that speed while the key is down and gives
     // the rate back on release, a short press still jumping 5s.
     holdSpeed: 0,
+    // How far ahead own-key translation looks: "standard" (the window
+    // below, growing with the speed) or "lean" (the next two sentences).
+    byoPrefetch: "standard",
     // Read every line to its end, letting the picture sink as deep as the
     // line needs (floored at 25% of the user's own rate) instead of holding
     // the 0.76 floor and cutting the tail. Off by default: it trades speed
@@ -312,6 +315,12 @@
   // Four is about what the word cap leaves an asr track.
   const MAX_MANUAL_GROUP_CUES = 4;
   const PREFETCH_GROUPS = 4;    // ~28s lookahead at the measured ~7s/group
+  // An own-key reader who chose "lean" pays for the next two sentences only,
+  // whatever the speed (six cues on the per-cue path), and waits a moment now
+  // and then after a skip. The free engine costs nothing and always looks
+  // the standard distance.
+  const PREFETCH_GROUPS_LEAN = 2;
+  const PREFETCH_AHEAD_LEAN = 6;
   // The look-ahead is counted in sentences of VIDEO, but what it has to cover is
   // WALL time: at 4x those 28 seconds go by in 7, and one rate-limit backoff
   // empties them. It grows with the speed the video is really playing at, up to
@@ -4515,6 +4524,7 @@
     if (cueSameLang) return;                    // nothing to translate at all
     if (cueAligned != null) return;             // tlang handles the translation
     if (!settings.enabled || !cueList) return;
+    const lean = settings.engine === "byo" && settings.byoPrefetch === "lean";
     const scale = prefetchScale();
     if (cueToGroup && sentGroups) {
       // group mode: warm the next few SENTENCES (same ~28s lookahead as the
@@ -4523,12 +4533,14 @@
       const at = Math.max(0, Math.min(startIdx, cueToGroup.length - 1));
       const g0 = cueToGroup[at];
       if (g0 == null || g0 < 0) return;
-      const gEnd = Math.min(sentGroups.length - 1, g0 + Math.ceil(PREFETCH_GROUPS * scale));
+      const gEnd = Math.min(sentGroups.length - 1,
+        g0 + (lean ? PREFETCH_GROUPS_LEAN : Math.ceil(PREFETCH_GROUPS * scale)));
       for (let g = g0 + 1; g <= gEnd; g++) gtxRequestGroup(g, false);
       return;
     }
     const from = Math.max(0, startIdx);
-    const to = Math.min(cueList.length - 1, from + Math.ceil(PREFETCH_AHEAD * scale));
+    const to = Math.min(cueList.length - 1,
+      from + (lean ? PREFETCH_AHEAD_LEAN : Math.ceil(PREFETCH_AHEAD * scale)));
     for (let i = from; i <= to; i++) gtxRequest(i);
   }
 

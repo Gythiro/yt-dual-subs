@@ -485,6 +485,18 @@
   "optAfterSetup": {
     "message": "Cuando termines, abre el popup de la extensión y pon Motor en «Tu propia clave»."
   },
+  "optPrefetchLabel": {
+    "message": "Traducir por adelantado"
+  },
+  "optPrefetchLean": {
+    "message": "Ahorro: solo las dos frases siguientes"
+  },
+  "optPrefetchStandard": {
+    "message": "Estándar: más adelante a más velocidad"
+  },
+  "optPrefetchHint": {
+    "message": "Se aplica a todos los proveedores con clave propia. El modo ahorro hace menos solicitudes y cuesta menos, a cambio de alguna espera breve cuando saltas; el motor gratuito no cambia."
+  },
   "optTrademark": {
     "message": "Los nombres y logotipos de los proveedores son marcas comerciales de sus respectivos propietarios. Esta extensión no está afiliada, avalada ni patrocinada por ninguno de ellos; las marcas se muestran solo para identificar la API que hayas elegido."
   },

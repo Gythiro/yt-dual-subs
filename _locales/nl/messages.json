@@ -521,6 +521,18 @@
   "optAfterSetup": {
     "message": "Als je hier klaar bent, open je de popup van de extensie en zet je Engine op \"Je eigen sleutel\"."
   },
+  "optPrefetchLabel": {
+    "message": "Vooruit vertalen"
+  },
+  "optPrefetchLean": {
+    "message": "Zuinig: alleen de volgende twee zinnen"
+  },
+  "optPrefetchStandard": {
+    "message": "Standaard: verder vooruit bij hogere snelheid"
+  },
+  "optPrefetchHint": {
+    "message": "Geldt voor alle aanbieders met een eigen sleutel. Zuinig stuurt minder verzoeken en kost minder, in ruil voor af en toe even wachten als je verspringt; de gratis vertaler verandert niet."
+  },
   "optTrademark": {
     "message": "Alle namen en logo's van aanbieders zijn merken van hun respectieve eigenaren. Deze extensie is niet verbonden met, aanbevolen of gesponsord door een van hen; de merken staan er alleen om de API aan te wijzen die jij koos."
   },

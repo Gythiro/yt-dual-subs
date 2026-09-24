@@ -521,6 +521,18 @@
   "optAfterSetup": {
     "message": "Ha itt kész vagy, nyisd meg a bővítmény popupját, és állítsd a Motort „Saját kulcs”-ra."
   },
+  "optPrefetchLabel": {
+    "message": "Előre fordítás"
+  },
+  "optPrefetchLean": {
+    "message": "Takarékos: csak a következő két mondat"
+  },
+  "optPrefetchStandard": {
+    "message": "Normál: nagyobb sebességnél messzebbre"
+  },
+  "optPrefetchHint": {
+    "message": "Minden saját kulcsos szolgáltatóra érvényes. A takarékos kevesebb kérést küld és kevesebbe kerül, cserébe ugráláskor néha várni kell egy kicsit; az ingyenes motorra nincs hatással."
+  },
   "optTrademark": {
     "message": "Minden szolgáltatói név és logó a mindenkori tulajdonos védjegye. Ez a bővítmény egyikükkel sem áll kapcsolatban, nem támogatják és nem szponzorálják; a jelek csak a választott API azonosítására szolgálnak."
   },

@@ -485,6 +485,18 @@
   "optAfterSetup": {
     "message": "Une fois terminé ici, ouvrez la fenêtre de l’extension et réglez Moteur sur « Votre propre clé »."
   },
+  "optPrefetchLabel": {
+    "message": "Traduire à l’avance"
+  },
+  "optPrefetchLean": {
+    "message": "Économe : seulement les deux phrases suivantes"
+  },
+  "optPrefetchStandard": {
+    "message": "Standard : plus loin à vitesse élevée"
+  },
+  "optPrefetchHint": {
+    "message": "S’applique à tous les fournisseurs avec clé personnelle. Le mode économe envoie moins de requêtes et coûte moins cher, au prix d’une courte attente de temps en temps quand vous sautez ; le moteur gratuit n’est pas concerné."
+  },
   "optTrademark": {
     "message": "Tous les noms et logos de fournisseurs sont des marques de leurs propriétaires respectifs. Cette extension n’est affiliée, approuvée ni sponsorisée par aucun d’entre eux ; les marques sont affichées uniquement pour identifier l’API choisie."
   },

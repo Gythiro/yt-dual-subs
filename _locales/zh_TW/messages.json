@@ -521,6 +521,18 @@
   "optAfterSetup": {
     "message": "設定好之後回到擴充功能彈窗，把「翻譯引擎」切到「自備 Key」。"
   },
+  "optPrefetchLabel": {
+    "message": "往前預讀"
+  },
+  "optPrefetchLean": {
+    "message": "省流量：只翻下兩句"
+  },
+  "optPrefetchStandard": {
+    "message": "標準：倍速越快翻得越遠"
+  },
+  "optPrefetchHint": {
+    "message": "對所有自帶 Key 的服務商生效。省流量請求更少、花費更少，代價是跳著看的時候偶爾要等一下；免費引擎不受影響。"
+  },
   "optTrademark": {
     "message": "各服務商名稱與標誌均為其各自所有者的商標。本擴充功能與它們沒有任何關聯，也未獲其背書或贊助；標誌僅用於標示你所選擇的介面。"
   },

@@ -47,6 +47,7 @@ const DEFAULTS = {
   ttsSplit: false,
   ttsSplitShare: 0.5,
   holdSpeed: 0,                // → held: 0 = the player's own keys; 2 or 3 = that speed
+  byoPrefetch: "standard",     // own-key look-ahead: standard | lean (settings page)
   order: "orig-top",           // "orig-top" | "trans-top"
   rowGap: 4,
   position: "bottom",          // "top" | "center" | "bottom"

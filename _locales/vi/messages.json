@@ -485,6 +485,18 @@
   "optAfterSetup": {
     "message": "Khi xong, mở popup tiện ích và đặt Công cụ thành \"Khóa của bạn\"."
   },
+  "optPrefetchLabel": {
+    "message": "Dịch trước"
+  },
+  "optPrefetchLean": {
+    "message": "Tiết kiệm: chỉ hai câu kế tiếp"
+  },
+  "optPrefetchStandard": {
+    "message": "Tiêu chuẩn: xa hơn khi tốc độ cao hơn"
+  },
+  "optPrefetchHint": {
+    "message": "Áp dụng cho mọi nhà cung cấp dùng khóa riêng. Chế độ tiết kiệm gửi ít yêu cầu hơn và tốn ít tiền hơn, đổi lại đôi khi phải chờ một chút khi tua; công cụ miễn phí không bị ảnh hưởng."
+  },
   "optTrademark": {
     "message": "Mọi tên và logo nhà cung cấp đều là thương hiệu của chủ sở hữu tương ứng. Tiện ích này không liên kết với, không được chứng thực hay tài trợ bởi bất kỳ bên nào trong số đó; các nhãn hiệu chỉ được hiển thị để nhận diện API bạn đã chọn."
   },

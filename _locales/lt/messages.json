@@ -521,6 +521,18 @@
   "optAfterSetup": {
     "message": "Kai čia baigsi, atidaryk plėtinio langelį ir nustatyk Engine į „Savas raktas“."
   },
+  "optPrefetchLabel": {
+    "message": "Versti iš anksto"
+  },
+  "optPrefetchLean": {
+    "message": "Taupiai: tik kiti du sakiniai"
+  },
+  "optPrefetchStandard": {
+    "message": "Įprastai: didesniu greičiu toliau į priekį"
+  },
+  "optPrefetchHint": {
+    "message": "Taikoma visiems tiekėjams su savu raktu. Taupus režimas siunčia mažiau užklausų ir kainuoja mažiau, bet šokinėjant kartais tenka trumpai palaukti; nemokamas variklis nesikeičia."
+  },
   "optTrademark": {
     "message": "Visi teikėjų pavadinimai ir logotipai yra jų savininkų prekių ženklai. Šis plėtinys su jais nesusijęs, jų nepatvirtintas ir nerėmimas; ženklai rodomi tik tam, kad atpažintum pasirinktą API."
   },

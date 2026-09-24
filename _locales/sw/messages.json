@@ -521,6 +521,18 @@
   "optAfterSetup": {
     "message": "Ukimaliza hapa, fungua ibukizi ya kiendelezi na uweke Injini kuwa \"Ufunguo wako\"."
   },
+  "optPrefetchLabel": {
+    "message": "Tafsiri mapema"
+  },
+  "optPrefetchLean": {
+    "message": "Kubana: sentensi mbili zinazofuata tu"
+  },
+  "optPrefetchStandard": {
+    "message": "Kawaida: mbele zaidi kasi ikiwa juu"
+  },
+  "optPrefetchHint": {
+    "message": "Inahusu watoa huduma wote wenye ufunguo wako. Kubana hutuma maombi machache na hugharimu kidogo, ila ukiruka-ruka wakati mwingine utasubiri kidogo; injini ya bure haiathiriki."
+  },
   "optTrademark": {
     "message": "Majina na nembo zote za watoa huduma ni alama za biashara za wamiliki wao. Kiendelezi hiki hakihusiani, hakikubaliwi wala hakifadhiliwi na yeyote kati yao; alama zinaonyeshwa tu kutambua API uliyochagua."
   },

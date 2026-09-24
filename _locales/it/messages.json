@@ -485,6 +485,18 @@
   "optAfterSetup": {
     "message": "Quando hai finito, apri il popup dell'estensione e imposta Motore su \"Chiave personale (LLM / DeepL)\"."
   },
+  "optPrefetchLabel": {
+    "message": "Traduci in anticipo"
+  },
+  "optPrefetchLean": {
+    "message": "Risparmio: solo le due frasi successive"
+  },
+  "optPrefetchStandard": {
+    "message": "Standard: più avanti a velocità maggiore"
+  },
+  "optPrefetchHint": {
+    "message": "Vale per tutti i fornitori con chiave propria. Il risparmio invia meno richieste e costa meno, al prezzo di una breve attesa ogni tanto quando salti; il motore gratuito non cambia."
+  },
   "optTrademark": {
     "message": "Tutti i nomi e i loghi dei provider sono marchi dei rispettivi titolari. Questa estensione non è affiliata, approvata né sponsorizzata da nessuno di loro; i marchi servono solo a identificare l'API scelta."
   },

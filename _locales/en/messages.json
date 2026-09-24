@@ -521,6 +521,18 @@
   "optAfterSetup": {
     "message": "When you are done here, open the extension popup and set Engine to \"Your own key\"."
   },
+  "optPrefetchLabel": {
+    "message": "Translate ahead"
+  },
+  "optPrefetchLean": {
+    "message": "Lean: only the next two sentences"
+  },
+  "optPrefetchStandard": {
+    "message": "Standard: further ahead at higher speeds"
+  },
+  "optPrefetchHint": {
+    "message": "Applies to every own-key provider. Lean sends fewer requests and costs less, at the price of an occasional short wait when you skip around; the free engine is unaffected."
+  },
   "optTrademark": {
     "message": "All provider names and logos are trademarks of their respective owners. This extension is not affiliated with, endorsed by or sponsored by any of them; the marks are shown only to identify the API you picked."
   },

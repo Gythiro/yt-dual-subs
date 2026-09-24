@@ -521,6 +521,18 @@
   "optAfterSetup": {
     "message": "När du är klar här, öppna tilläggets popup och sätt Motorn till ”Egen nyckel”."
   },
+  "optPrefetchLabel": {
+    "message": "Översätt i förväg"
+  },
+  "optPrefetchLean": {
+    "message": "Sparsam: bara de två nästa meningarna"
+  },
+  "optPrefetchStandard": {
+    "message": "Standard: längre fram vid högre hastighet"
+  },
+  "optPrefetchHint": {
+    "message": "Gäller alla leverantörer med egen nyckel. Sparsam skickar färre förfrågningar och kostar mindre, mot att du ibland får vänta en kort stund när du hoppar runt; den kostnadsfria motorn påverkas inte."
+  },
   "optTrademark": {
     "message": "Alla leverantörsnamn och logotyper är varumärken som tillhör sina ägare. Det här tillägget är inte kopplat till, godkänt av eller sponsrat av någon av dem; märkena visas bara för att peka ut det API du valde."
   },

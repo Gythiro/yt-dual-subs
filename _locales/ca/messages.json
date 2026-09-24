@@ -521,6 +521,18 @@
   "optAfterSetup": {
     "message": "Quan acabis aquí, obre el popup de l'extensió i posa Motor a \"Clau pròpia\"."
   },
+  "optPrefetchLabel": {
+    "message": "Traduir per endavant"
+  },
+  "optPrefetchLean": {
+    "message": "Estalvi: només les dues frases següents"
+  },
+  "optPrefetchStandard": {
+    "message": "Estàndard: més endavant a més velocitat"
+  },
+  "optPrefetchHint": {
+    "message": "Val per a tots els proveïdors amb clau pròpia. L'estalvi fa menys peticions i costa menys, a canvi d'alguna espera curta quan salteu; el motor gratuït no canvia."
+  },
   "optTrademark": {
     "message": "Tots els noms i logotips dels proveïdors són marques dels seus respectius propietaris. Aquesta extensió no està afiliada, avalada ni patrocinada per cap d'ells; les marques es mostren només per identificar l'API que has triat."
   },

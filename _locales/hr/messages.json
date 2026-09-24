@@ -521,6 +521,18 @@
   "optAfterSetup": {
     "message": "Kad ovdje završiš, otvori prozorčić proširenja i postavi Mehanizam na „Vlastiti ključ“."
   },
+  "optPrefetchLabel": {
+    "message": "Prevodi unaprijed"
+  },
+  "optPrefetchLean": {
+    "message": "Štedljivo: samo sljedeće dvije rečenice"
+  },
+  "optPrefetchStandard": {
+    "message": "Standardno: dalje unaprijed pri većoj brzini"
+  },
+  "optPrefetchHint": {
+    "message": "Vrijedi za sve pružatelje s vlastitim ključem. Štedljivo šalje manje zahtjeva i manje košta, uz povremeno kratko čekanje kad preskačete; besplatni prevoditelj se ne mijenja."
+  },
   "optTrademark": {
     "message": "Svi nazivi i logotipi pružatelja zaštitni su znakovi njihovih vlasnika. Ovo proširenje nije povezano s njima, nije odobreno ni sponzorirano od njih; oznake služe samo za prepoznavanje API-ja kojeg odabereš."
   },

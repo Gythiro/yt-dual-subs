@@ -485,6 +485,18 @@
   "optAfterSetup": {
     "message": "Când termini aici, deschide fereastra extensiei și setează Motorul pe „Cheia ta”."
   },
+  "optPrefetchLabel": {
+    "message": "Tradu în avans"
+  },
+  "optPrefetchLean": {
+    "message": "Economic: doar următoarele două propoziții"
+  },
+  "optPrefetchStandard": {
+    "message": "Standard: mai departe la viteză mai mare"
+  },
+  "optPrefetchHint": {
+    "message": "Se aplică tuturor furnizorilor cu cheie proprie. Modul economic trimite mai puține solicitări și costă mai puțin, cu prețul unei scurte așteptări din când în când la sărituri; motorul gratuit nu se schimbă."
+  },
   "optTrademark": {
     "message": "Toate numele și logo-urile furnizorilor sunt mărci ale proprietarilor respectivi. Această extensie nu este afiliată, susținută sau sponsorizată de niciunul dintre ei; mărcile sunt afișate doar pentru a identifica API-ul ales."
   },

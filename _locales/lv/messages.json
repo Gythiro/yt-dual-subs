@@ -521,6 +521,18 @@
   "optAfterSetup": {
     "message": "Kad šeit esi gatavs, atver paplašinājuma lodziņu un iestati Engine uz „Sava atslēga“."
   },
+  "optPrefetchLabel": {
+    "message": "Tulkot uz priekšu"
+  },
+  "optPrefetchLean": {
+    "message": "Taupīgi: tikai nākamie divi teikumi"
+  },
+  "optPrefetchStandard": {
+    "message": "Standarta: lielākā ātrumā tālāk uz priekšu"
+  },
+  "optPrefetchHint": {
+    "message": "Attiecas uz visiem pakalpojumiem ar savu atslēgu. Taupīgais sūta mazāk pieprasījumu un maksā mazāk, bet lēkājot reizēm jāpagaida īsu brīdi; bezmaksas dzinējs netiek ietekmēts."
+  },
   "optTrademark": {
     "message": "Visi sniedzēju nosaukumi un logotipi ir to īpašnieku preču zīmes. Šis paplašinājums nav ar tiem saistīts, nav to apstiprināts vai sponsorēts; zīmes rāda tikai, lai atpazītu API, ko izvēlies."
   },

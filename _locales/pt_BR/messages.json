@@ -485,6 +485,18 @@
   "optAfterSetup": {
     "message": "Quando terminar aqui, abra o popup da extensão e defina Mecanismo como \"Chave própria (LLM / DeepL)\"."
   },
+  "optPrefetchLabel": {
+    "message": "Traduzir adiante"
+  },
+  "optPrefetchLean": {
+    "message": "Econômico: só as duas próximas frases"
+  },
+  "optPrefetchStandard": {
+    "message": "Padrão: mais adiante em velocidade maior"
+  },
+  "optPrefetchHint": {
+    "message": "Vale para todos os provedores com chave própria. O econômico faz menos solicitações e custa menos, em troca de uma espera curta de vez em quando ao pular; o mecanismo gratuito não muda."
+  },
   "optTrademark": {
     "message": "Todos os nomes e logotipos dos provedores são marcas de seus respectivos donos. Esta extensão não é afiliada, endossada nem patrocinada por nenhum deles; as marcas aparecem só para identificar a API que você escolheu."
   },

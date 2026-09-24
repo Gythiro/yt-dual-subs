@@ -485,6 +485,18 @@
   "optAfterSetup": {
     "message": "Kui oled siin valmis, ava laienduse hüpikaken ja sea Mootoriks „Oma võti“."
   },
+  "optPrefetchLabel": {
+    "message": "Tõlgi ette"
+  },
+  "optPrefetchLean": {
+    "message": "Säästlik: ainult järgmised kaks lauset"
+  },
+  "optPrefetchStandard": {
+    "message": "Tavaline: suurema kiirusega kaugemale ette"
+  },
+  "optPrefetchHint": {
+    "message": "Kehtib kõigile oma võtmega teenusepakkujatele. Säästlik saadab vähem päringuid ja maksab vähem, kuid hüpates tuleb vahel veidi oodata; tasuta mootorit see ei mõjuta."
+  },
   "optTrademark": {
     "message": "Kõik teenusepakkujate nimed ja logod on nende vastavate omanike kaubamärgid. See laiendus ei ole ühegagi neist seotud, nende heaks kiidetud ega sponsoreeritud; märke näidatakse ainult valitud API tuvastamiseks."
   },

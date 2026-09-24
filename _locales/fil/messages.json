@@ -521,6 +521,18 @@
   "optAfterSetup": {
     "message": "Pagkatapos dito, buksan ang popup ng extension at i-set ang Engine sa “Sarili mong key”."
   },
+  "optPrefetchLabel": {
+    "message": "Isalin nang maaga"
+  },
+  "optPrefetchLean": {
+    "message": "Tipid: ang susunod na dalawang pangungusap lang"
+  },
+  "optPrefetchStandard": {
+    "message": "Karaniwan: mas malayo kapag mas mabilis"
+  },
+  "optPrefetchHint": {
+    "message": "Para sa lahat ng provider na may sariling key. Ang tipid ay mas kaunting request at mas mura, pero minsan may kaunting hintay kapag tumatalon ka; walang epekto sa libreng engine."
+  },
   "optTrademark": {
     "message": "Ang lahat ng pangalan at logo ng provider ay trademark ng kani-kanilang may-ari. Hindi kaanib, hindi endorsed, at hindi sponsored ng kahit sino sa kanila ang extension na 'to; ipinapakita ang marka para lang makilala ang API na pinili mo."
   },

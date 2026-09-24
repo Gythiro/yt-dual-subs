@@ -521,6 +521,18 @@
   "optAfterSetup": {
     "message": "配好之后回到扩展弹窗，把「翻译引擎」切到「自带 Key」。"
   },
+  "optPrefetchLabel": {
+    "message": "往前预读"
+  },
+  "optPrefetchLean": {
+    "message": "省流：只翻下两句"
+  },
+  "optPrefetchStandard": {
+    "message": "标准：倍速越快翻得越远"
+  },
+  "optPrefetchHint": {
+    "message": "对所有自带 Key 的服务商生效。省流请求更少、花得更少，代价是跳着看的时候偶尔要等一下；免费引擎不受影响。"
+  },
   "optTrademark": {
     "message": "各服务商名称与标志均为其各自所有者的商标。本扩展与它们没有任何关联，也未获其背书或赞助；标志仅用于标识你所选择的接口。"
   },

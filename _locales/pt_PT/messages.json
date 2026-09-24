@@ -485,6 +485,18 @@
   "optAfterSetup": {
     "message": "Quando terminar, abra o popup da extensão e defina Motor como \"A sua chave\"."
   },
+  "optPrefetchLabel": {
+    "message": "Traduzir antecipadamente"
+  },
+  "optPrefetchLean": {
+    "message": "Poupança: só as duas frases seguintes"
+  },
+  "optPrefetchStandard": {
+    "message": "Padrão: mais à frente a maior velocidade"
+  },
+  "optPrefetchHint": {
+    "message": "Aplica-se a todos os fornecedores com chave própria. O modo poupança faz menos pedidos e custa menos, em troca de uma curta espera de vez em quando ao saltar; o motor gratuito não muda."
+  },
   "optTrademark": {
     "message": "Todos os nomes e logótipos dos fornecedores são marcas comerciais dos respetivos proprietários. Esta extensão não está associada, apoiada nem patrocinada por nenhum deles; as marcas são apresentadas apenas para identificar a API que escolheu."
   },

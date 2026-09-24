@@ -521,6 +521,18 @@
   "optAfterSetup": {
     "message": "Keď tu budeš hotový, otvor vyskakovacie okno rozšírenia a nastav Prekladač na „Vlastný kľúč“."
   },
+  "optPrefetchLabel": {
+    "message": "Prekladať dopredu"
+  },
+  "optPrefetchLean": {
+    "message": "Úsporne: len ďalšie dve vety"
+  },
+  "optPrefetchStandard": {
+    "message": "Štandardne: pri vyššej rýchlosti ďalej dopredu"
+  },
+  "optPrefetchHint": {
+    "message": "Platí pre všetkých poskytovateľov s vlastným kľúčom. Úsporný režim posiela menej požiadaviek a stojí menej, len pri preskakovaní sa občas chvíľu čaká; bezplatného prekladača sa to netýka."
+  },
   "optTrademark": {
     "message": "Všetky názvy a logá poskytovateľov sú ochrannými známkami ich vlastníkov. Toto rozšírenie s nimi nie je nijako spojené, nie je nimi schválené ani sponzorované; značky slúžia len na identifikáciu zvoleného API."
   },

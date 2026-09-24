@@ -1851,6 +1851,7 @@ function initAbout() {
   try { ver = chrome.runtime.getManifest().version; } catch (_e) { /* ignore */ }
   $("aboutVer").textContent = ver || "—";
   initUiLocale();
+  initPrefetch();
   initUiSkin();
   wireTablistKeys($("plist"), ".pitem");
   nameSkipLinks();
@@ -3284,6 +3285,19 @@ function initUiSkin() {
       mark(S.get(ch[S.KEY].newValue).id);
     });
   } catch (_e) { /* ignore */ }
+}
+
+// How far ahead own-key translation looks: standard (the next sentences,
+// further at higher speeds) or lean (the next two, whatever the speed).
+function initPrefetch() {
+  const sel = $("byoPrefetch");
+  if (!sel) return;
+  chrome.storage.sync.get({ byoPrefetch: "standard" }, (got) => {
+    sel.value = got && got.byoPrefetch === "lean" ? "lean" : "standard";
+  });
+  sel.addEventListener("change", () => {
+    chrome.storage.sync.set({ byoPrefetch: sel.value === "lean" ? "lean" : "standard" });
+  });
 }
 
 function initUiLocale() {

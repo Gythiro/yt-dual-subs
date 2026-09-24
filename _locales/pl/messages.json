@@ -485,6 +485,18 @@
   "optAfterSetup": {
     "message": "Gdy skończysz, otwórz okno rozszerzenia i ustaw silnik na „Własny klucz”."
   },
+  "optPrefetchLabel": {
+    "message": "Tłumacz z wyprzedzeniem"
+  },
+  "optPrefetchLean": {
+    "message": "Oszczędnie: tylko dwa następne zdania"
+  },
+  "optPrefetchStandard": {
+    "message": "Standardowo: dalej naprzód przy większej prędkości"
+  },
+  "optPrefetchHint": {
+    "message": "Dotyczy wszystkich dostawców z własnym kluczem. Tryb oszczędny wysyła mniej zapytań i kosztuje mniej, za cenę krótkiego czekania od czasu do czasu przy przeskakiwaniu; darmowy silnik się nie zmienia."
+  },
   "optTrademark": {
     "message": "Wszystkie nazwy i logotypy dostawców są znakami towarowymi ich właścicieli. To rozszerzenie nie jest z nimi powiązane, nie jest przez nich rekomendowane ani sponsorowane; znaki służą wyłącznie do identyfikacji wybranego API."
   },

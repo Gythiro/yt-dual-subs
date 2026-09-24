@@ -485,6 +485,18 @@
   "optAfterSetup": {
     "message": "İşiniz bitince eklenti penceresini açın ve Motor'u \"Kendi anahtarınız (LLM / DeepL)\" olarak ayarlayın."
   },
+  "optPrefetchLabel": {
+    "message": "Önceden çevir"
+  },
+  "optPrefetchLean": {
+    "message": "Tasarruflu: yalnızca sonraki iki cümle"
+  },
+  "optPrefetchStandard": {
+    "message": "Standart: hız arttıkça daha ileriye"
+  },
+  "optPrefetchHint": {
+    "message": "Kendi anahtarınızı kullanan tüm sağlayıcılar için geçerlidir. Tasarruflu mod daha az istek gönderir ve daha ucuzdur; karşılığında atlarken ara sıra kısa bir bekleme olur. Ücretsiz motor etkilenmez."
+  },
   "optTrademark": {
     "message": "Tüm sağlayıcı adları ve logoları ilgili sahiplerinin ticari markalarıdır. Bu eklenti bunlardan hiçbiriyle bağlantılı değildir, onlar tarafından onaylanmamış veya desteklenmemiştir; işaretler yalnızca seçtiğin API'yi tanımlamak için gösterilir."
   },

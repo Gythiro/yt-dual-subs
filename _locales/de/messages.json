@@ -485,6 +485,18 @@
   "optAfterSetup": {
     "message": "Wenn du hier fertig bist, öffne das Popup der Erweiterung und setze die Engine auf „Eigener Schlüssel“."
   },
+  "optPrefetchLabel": {
+    "message": "Vorausübersetzen"
+  },
+  "optPrefetchLean": {
+    "message": "Sparsam: nur die nächsten zwei Sätze"
+  },
+  "optPrefetchStandard": {
+    "message": "Standard: bei höherem Tempo weiter voraus"
+  },
+  "optPrefetchHint": {
+    "message": "Gilt für alle Anbieter mit eigenem Schlüssel. Sparsam schickt weniger Anfragen und kostet weniger, dafür wartest du beim Springen gelegentlich kurz; der kostenlose Dienst bleibt unberührt."
+  },
   "optTrademark": {
     "message": "Alle Anbieternamen und Logos sind Marken ihrer jeweiligen Inhaber. Diese Erweiterung ist mit keinem von ihnen verbunden, wird von ihnen weder empfohlen noch gesponsert; die Marken dienen nur zur Identifizierung der gewählten API."
   },

@@ -521,6 +521,18 @@
   "optAfterSetup": {
     "message": "Kalau sudah selesai di sini, buka popup ekstensi dan setel Engine ke \"Kunci kamu\"."
   },
+  "optPrefetchLabel": {
+    "message": "Terjemahkan lebih dulu"
+  },
+  "optPrefetchLean": {
+    "message": "Hemat: hanya dua kalimat berikutnya"
+  },
+  "optPrefetchStandard": {
+    "message": "Standar: lebih jauh saat kecepatan lebih tinggi"
+  },
+  "optPrefetchHint": {
+    "message": "Berlaku untuk semua penyedia dengan kunci sendiri. Mode hemat mengirim lebih sedikit permintaan dan lebih murah, tapi sesekali perlu menunggu sebentar saat melompat; mesin gratis tidak terpengaruh."
+  },
   "optTrademark": {
     "message": "Semua nama dan logo penyedia adalah merek dagang pemiliknya masing-masing. Ekstensi ini tidak terafiliasi, didukung, atau disponsori oleh siapa pun dari mereka; merek ditampilkan hanya untuk menandai API yang kamu pilih."
   },

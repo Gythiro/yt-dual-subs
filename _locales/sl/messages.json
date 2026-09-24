@@ -521,6 +521,18 @@
   "optAfterSetup": {
     "message": "Ko končaš tukaj, odpri pojavno okno razširitve in nastavi Prevajalnik na „Lastni ključ“."
   },
+  "optPrefetchLabel": {
+    "message": "Prevajaj vnaprej"
+  },
+  "optPrefetchLean": {
+    "message": "Varčno: samo naslednji dve povedi"
+  },
+  "optPrefetchStandard": {
+    "message": "Standardno: pri večji hitrosti dlje naprej"
+  },
+  "optPrefetchHint": {
+    "message": "Velja za vse ponudnike z lastnim ključem. Varčni način pošlje manj zahtev in stane manj, zato je pri preskakovanju včasih treba malo počakati; brezplačni prevajalnik se ne spremeni."
+  },
   "optTrademark": {
     "message": "Vsa imena in logotipi ponudnikov so blagovne znamke njihovih lastnikov. Ta razširitev ni z njimi povezana, je ne podpirajo in je ne sponzorirajo; znamke so prikazane samo zato, da prepoznaš API, ki si ga izbral."
   },

@@ -521,6 +521,18 @@
   "optAfterSetup": {
     "message": "Bila dah siap sini, buka pop timbul sambungan dan set Enjin ke “Kunci sendiri”."
   },
+  "optPrefetchLabel": {
+    "message": "Terjemah lebih awal"
+  },
+  "optPrefetchLean": {
+    "message": "Jimat: dua ayat seterusnya sahaja"
+  },
+  "optPrefetchStandard": {
+    "message": "Standard: lebih jauh bila laju lebih tinggi"
+  },
+  "optPrefetchHint": {
+    "message": "Untuk semua penyedia dengan kunci sendiri. Mod jimat hantar kurang permintaan dan lebih murah, tapi kadang kena tunggu sekejap bila melompat; enjin percuma tak terjejas."
+  },
   "optTrademark": {
     "message": "Semua nama dan logo penyedia ialah tanda dagangan pemilik masing-masing. Sambungan ni tidak berkaitan, diluluskan atau ditaja oleh mana-mana mereka; tanda tu ditunjukkan hanya untuk kenal API yang kamu pilih."
   },
