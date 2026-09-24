@@ -800,6 +800,15 @@
   "cmdToggleTransLine": {
     "message": "Näita või peida tõlkerida"
   },
+  "cmdReplaySentence": {
+    "message": "Kuula lause uuesti"
+  },
+  "cmdPrevSentence": {
+    "message": "Eelmine lause"
+  },
+  "cmdNextSentence": {
+    "message": "Järgmine lause"
+  },
   "optShortcutsLabel": {
     "message": "Kiirklahvid"
   },
@@ -807,7 +816,7 @@
     "message": "Määra kiirklahvid"
   },
   "optShortcutsHint": {
-    "message": "Need klahvid kuuluvad Chrome'ile, mitte laiendusele. Algselt pole midagi seotud; siduda saab kolm asja: subtiitrid sisse/välja, ettelugemine sisse/välja ja tõlkerida näita või peida."
+    "message": "Need klahvid kuuluvad Chrome'ile, mitte laiendusele. Algselt pole midagi seotud; siduda saab kuus asja: subtiitrid sisse/välja, ettelugemine sisse/välja, tõlkerida näita või peida ning lause uuesti kuulamine, eelmine ja järgmine lause."
   },
   "optShortcutsFallback": {
     "message": "Siit see leht ei avanenud — kleebi chrome://extensions/shortcuts aadressiribale."

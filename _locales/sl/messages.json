@@ -611,6 +611,15 @@
   "cmdToggleTransLine": {
     "message": "Pokaži ali skrij vrstico prevoda"
   },
+  "cmdReplaySentence": {
+    "message": "Ponovno predvajaj poved"
+  },
+  "cmdPrevSentence": {
+    "message": "Prejšnja poved"
+  },
+  "cmdNextSentence": {
+    "message": "Naslednja poved"
+  },
   "optShortcutsLabel": {
     "message": "Bližnjice na tipkovnici"
   },
@@ -618,7 +627,7 @@
     "message": "Nastavi bližnjice"
   },
   "optShortcutsHint": {
-    "message": "Te tipke hrani Chrome, ne razširitev. Na začetku ni nič vezanega; vezati se dajo tri stvari: podnapisi vklop/izklop, branje naglas vklop/izklop in prikaz ali skritje vrstice prevoda."
+    "message": "Te tipke hrani Chrome, ne razširitev. Na začetku ni nič vezanega; vezati se da šest stvari: podnapisi vklop/izklop, branje naglas vklop/izklop, prikaz ali skritje vrstice prevoda ter ponovno predvajanje povedi, prejšnja in naslednja poved."
   },
   "optShortcutsFallback": {
     "message": "Chrome te strani od tod ni odprl — prilepi chrome://extensions/shortcuts v naslovno vrstico."

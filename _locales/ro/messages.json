@@ -800,6 +800,15 @@
   "cmdToggleTransLine": {
     "message": "Afișează sau ascunde linia de traducere"
   },
+  "cmdReplaySentence": {
+    "message": "Redă din nou propoziția"
+  },
+  "cmdPrevSentence": {
+    "message": "Propoziția anterioară"
+  },
+  "cmdNextSentence": {
+    "message": "Propoziția următoare"
+  },
   "optShortcutsLabel": {
     "message": "Scurtături de tastatură"
   },
@@ -807,7 +816,7 @@
     "message": "Setează scurtăturile"
   },
   "optShortcutsHint": {
-    "message": "Chrome păstrează aceste taste, nu extensia. La început nu e asociat nimic; se pot asocia trei lucruri: subtitrări pornit/oprit, citire cu voce tare pornit/oprit și afișarea sau ascunderea liniei de traducere."
+    "message": "Chrome păstrează aceste taste, nu extensia. La început nu e asociat nimic; se pot asocia șase lucruri: subtitrări pornit/oprit, citire cu voce tare pornit/oprit, afișarea sau ascunderea liniei de traducere, precum și redarea din nou a propoziției, propoziția anterioară sau următoare."
   },
   "optShortcutsFallback": {
     "message": "De aici pagina nu s-a deschis — lipește chrome://extensions/shortcuts în bara de adrese."

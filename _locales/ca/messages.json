@@ -611,6 +611,15 @@
   "cmdToggleTransLine": {
     "message": "Mostra o amaga la línia de traducció"
   },
+  "cmdReplaySentence": {
+    "message": "Torna a escoltar la frase"
+  },
+  "cmdPrevSentence": {
+    "message": "Frase anterior"
+  },
+  "cmdNextSentence": {
+    "message": "Frase següent"
+  },
   "optShortcutsLabel": {
     "message": "Dreceres de teclat"
   },
@@ -618,7 +627,7 @@
     "message": "Defineix les dreceres"
   },
   "optShortcutsHint": {
-    "message": "Chrome es reserva aquestes tecles, no l'extensió. De bon començament no n'hi ha cap d'assignada; se'n poden vincular tres: subtítols sí/no, lectura en veu alta sí/no, i mostrar o amagar la línia de traducció."
+    "message": "Chrome es reserva aquestes tecles, no l'extensió. De bon començament no n'hi ha cap d'assignada; se'n poden vincular sis: subtítols sí/no, lectura en veu alta sí/no, mostrar o amagar la línia de traducció, i tornar a escoltar la frase, anar a l'anterior o a la següent."
   },
   "optShortcutsFallback": {
     "message": "Chrome no ha obert aquesta pàgina des d'aquí — enganxa chrome://extensions/shortcuts a la barra d'adreces."

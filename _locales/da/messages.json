@@ -611,6 +611,15 @@
   "cmdToggleTransLine": {
     "message": "Vis eller skjul oversættelseslinjen"
   },
+  "cmdReplaySentence": {
+    "message": "Afspil sætningen igen"
+  },
+  "cmdPrevSentence": {
+    "message": "Forrige sætning"
+  },
+  "cmdNextSentence": {
+    "message": "Næste sætning"
+  },
   "optShortcutsLabel": {
     "message": "Tastaturgenveje"
   },
@@ -618,7 +627,7 @@
     "message": "Angiv genveje"
   },
   "optShortcutsHint": {
-    "message": "Chrome holder de her taster, ikke udvidelsen. Ingenting er bundet fra start; tre ting kan være det: undertekster til/fra, oplæsning til/fra og vis eller skjul oversættelseslinjen."
+    "message": "Chrome holder de her taster, ikke udvidelsen. Ingenting er bundet fra start; seks ting kan være det: undertekster til/fra, oplæsning til/fra, vis eller skjul oversættelseslinjen samt afspil sætningen igen, forrige eller næste sætning."
   },
   "optShortcutsFallback": {
     "message": "Chrome ville ikke åbne den side herfra — sæt chrome://extensions/shortcuts ind i adresselinjen."

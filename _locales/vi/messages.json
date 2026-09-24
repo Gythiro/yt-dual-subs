@@ -800,6 +800,15 @@
   "cmdToggleTransLine": {
     "message": "Hiện hoặc ẩn dòng dịch"
   },
+  "cmdReplaySentence": {
+    "message": "Nghe lại câu này"
+  },
+  "cmdPrevSentence": {
+    "message": "Câu trước"
+  },
+  "cmdNextSentence": {
+    "message": "Câu tiếp theo"
+  },
   "optShortcutsLabel": {
     "message": "Phím tắt"
   },
@@ -807,7 +816,7 @@
     "message": "Đặt phím tắt"
   },
   "optShortcutsHint": {
-    "message": "Chrome giữ các phím này, không phải tiện ích. Ban đầu chưa gán gì; có thể gán ba thao tác: bật/tắt phụ đề, bật/tắt đọc to, và hiện hoặc ẩn dòng dịch."
+    "message": "Chrome giữ các phím này, không phải tiện ích. Ban đầu chưa gán gì; có thể gán sáu thao tác: bật/tắt phụ đề, bật/tắt đọc to, hiện hoặc ẩn dòng dịch, và nghe lại câu, câu trước hoặc câu tiếp theo."
   },
   "optShortcutsFallback": {
     "message": "Trang đó không mở được từ đây — dán chrome://extensions/shortcuts vào thanh địa chỉ."

@@ -800,6 +800,15 @@
   "cmdToggleTransLine": {
     "message": "Mostrar u ocultar la línea de traducción"
   },
+  "cmdReplaySentence": {
+    "message": "Volver a oír la frase"
+  },
+  "cmdPrevSentence": {
+    "message": "Frase anterior"
+  },
+  "cmdNextSentence": {
+    "message": "Frase siguiente"
+  },
   "optShortcutsLabel": {
     "message": "Atajos de teclado"
   },
@@ -807,7 +816,7 @@
     "message": "Configurar atajos"
   },
   "optShortcutsHint": {
-    "message": "Chrome se reserva estas teclas, no la extensión. Al inicio no hay nada asignado; se pueden vincular tres acciones: subtítulos sí/no, lectura en voz alta sí/no y mostrar u ocultar la línea de traducción."
+    "message": "Chrome se reserva estas teclas, no la extensión. Al inicio no hay nada asignado; se pueden vincular seis acciones: subtítulos sí/no, lectura en voz alta sí/no, mostrar u ocultar la línea de traducción, y volver a oír la frase, ir a la anterior o a la siguiente."
   },
   "optShortcutsFallback": {
     "message": "Desde aquí no se pudo abrir esa página: pega chrome://extensions/shortcuts en la barra de direcciones."

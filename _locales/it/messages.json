@@ -800,6 +800,15 @@
   "cmdToggleTransLine": {
     "message": "Mostra o nascondi la riga di traduzione"
   },
+  "cmdReplaySentence": {
+    "message": "Riascolta la frase"
+  },
+  "cmdPrevSentence": {
+    "message": "Frase precedente"
+  },
+  "cmdNextSentence": {
+    "message": "Frase successiva"
+  },
   "optShortcutsLabel": {
     "message": "Scorciatoie da tastiera"
   },
@@ -807,7 +816,7 @@
     "message": "Imposta le scorciatoie"
   },
   "optShortcutsHint": {
-    "message": "Chrome tiene questi tasti, non l'estensione. All'inizio non è assegnato nulla; si possono assegnare tre cose: sottotitoli on/off, lettura ad alta voce on/off e mostra o nascondi la riga di traduzione."
+    "message": "Chrome tiene questi tasti, non l'estensione. All'inizio non è assegnato nulla; si possono assegnare sei cose: sottotitoli on/off, lettura ad alta voce on/off, mostra o nascondi la riga di traduzione, e riascolta la frase, frase precedente o successiva."
   },
   "optShortcutsFallback": {
     "message": "Da qui la pagina non si è aperta: incolla chrome://extensions/shortcuts nella barra degli indirizzi."

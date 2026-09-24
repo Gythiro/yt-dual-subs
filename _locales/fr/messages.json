@@ -800,6 +800,15 @@
   "cmdToggleTransLine": {
     "message": "Afficher ou masquer la ligne de traduction"
   },
+  "cmdReplaySentence": {
+    "message": "Réécouter la phrase"
+  },
+  "cmdPrevSentence": {
+    "message": "Phrase précédente"
+  },
+  "cmdNextSentence": {
+    "message": "Phrase suivante"
+  },
   "optShortcutsLabel": {
     "message": "Raccourcis clavier"
   },
@@ -807,7 +816,7 @@
     "message": "Définir les raccourcis"
   },
   "optShortcutsHint": {
-    "message": "Chrome conserve ces touches, pas l’extension. Rien n’est attribué au départ ; trois actions peuvent l’être : sous-titres on/off, lecture à voix haute on/off, et afficher ou masquer la ligne de traduction."
+    "message": "Chrome conserve ces touches, pas l’extension. Rien n’est attribué au départ ; six actions peuvent l’être : sous-titres on/off, lecture à voix haute on/off, afficher ou masquer la ligne de traduction, et réécouter la phrase, passer à la précédente ou à la suivante."
   },
   "optShortcutsFallback": {
     "message": "Impossible d’ouvrir cette page d’ici — collez chrome://extensions/shortcuts dans la barre d’adresse."

@@ -800,6 +800,15 @@
   "cmdToggleTransLine": {
     "message": "Näytä tai piilota käännösrivi"
   },
+  "cmdReplaySentence": {
+    "message": "Toista lause uudelleen"
+  },
+  "cmdPrevSentence": {
+    "message": "Edellinen lause"
+  },
+  "cmdNextSentence": {
+    "message": "Seuraava lause"
+  },
   "optShortcutsLabel": {
     "message": "Pikanäppäimet"
   },
@@ -807,7 +816,7 @@
     "message": "Aseta pikanäppäimet"
   },
   "optShortcutsHint": {
-    "message": "Chrome pitää nämä näppäimet, ei laajennus. Aluksi mitään ei ole sidottu; sidottavissa on kolme: tekstitykset päälle/pois, ääneen luku päälle/pois ja käännösrivin näyttäminen tai piilottaminen."
+    "message": "Chrome pitää nämä näppäimet, ei laajennus. Aluksi mitään ei ole sidottu; sidottavissa on kuusi: tekstitykset päälle/pois, ääneen luku päälle/pois, käännösrivin näyttäminen tai piilottaminen sekä lauseen toisto, edellinen ja seuraava lause."
   },
   "optShortcutsFallback": {
     "message": "Sivu ei auennut täältä — liitä chrome://extensions/shortcuts osoiteriville."

@@ -611,6 +611,15 @@
   "cmdToggleTransLine": {
     "message": "Onyesha au ficha mstari wa tafsiri"
   },
+  "cmdReplaySentence": {
+    "message": "Sikiliza sentensi tena"
+  },
+  "cmdPrevSentence": {
+    "message": "Sentensi iliyotangulia"
+  },
+  "cmdNextSentence": {
+    "message": "Sentensi inayofuata"
+  },
   "optShortcutsLabel": {
     "message": "Njia za mkato za kibodi"
   },
@@ -618,7 +627,7 @@
     "message": "Weka njia za mkato"
   },
   "optShortcutsHint": {
-    "message": "Chrome ndiye anayeshika vitufe hivi, si kiendelezi. Hakuna kilichofungwa mwanzoni; vitu vitatu vinaweza: washa/zima manukuu, washa/zima kusoma kwa sauti, na onyesha au ficha mstari wa tafsiri."
+    "message": "Chrome ndiye anayeshika vitufe hivi, si kiendelezi. Hakuna kilichofungwa mwanzoni; vitu sita vinaweza: washa/zima manukuu, washa/zima kusoma kwa sauti, onyesha au ficha mstari wa tafsiri, na sikiliza sentensi tena, sentensi iliyotangulia au inayofuata."
   },
   "optShortcutsFallback": {
     "message": "Chrome haikufungua ukurasa huo kutoka hapa — bandika chrome://extensions/shortcuts kwenye upau wa anwani."

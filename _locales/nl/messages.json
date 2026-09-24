@@ -611,6 +611,15 @@
   "cmdToggleTransLine": {
     "message": "Vertaalregel tonen of verbergen"
   },
+  "cmdReplaySentence": {
+    "message": "Zin opnieuw afspelen"
+  },
+  "cmdPrevSentence": {
+    "message": "Vorige zin"
+  },
+  "cmdNextSentence": {
+    "message": "Volgende zin"
+  },
   "optShortcutsLabel": {
     "message": "Sneltoetsen"
   },
@@ -618,7 +627,7 @@
     "message": "Sneltoetsen instellen"
   },
   "optShortcutsHint": {
-    "message": "Chrome houdt deze toetsen bij, niet de extensie. In het begin is er niets gekoppeld; drie dingen kunnen dat: ondertitels aan/uit, voorlezen aan/uit, en de vertaalregel tonen of verbergen."
+    "message": "Chrome houdt deze toetsen bij, niet de extensie. In het begin is er niets gekoppeld; zes dingen kunnen dat: ondertitels aan/uit, voorlezen aan/uit, de vertaalregel tonen of verbergen, en de zin opnieuw afspelen, naar de vorige of de volgende zin."
   },
   "optShortcutsFallback": {
     "message": "Chrome opende die pagina hier niet — plak chrome://extensions/shortcuts in de adresbalk."

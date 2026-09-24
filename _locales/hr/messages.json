@@ -611,6 +611,15 @@
   "cmdToggleTransLine": {
     "message": "Prikaži ili sakrij redak prijevoda"
   },
+  "cmdReplaySentence": {
+    "message": "Ponovno pusti rečenicu"
+  },
+  "cmdPrevSentence": {
+    "message": "Prethodna rečenica"
+  },
+  "cmdNextSentence": {
+    "message": "Sljedeća rečenica"
+  },
   "optShortcutsLabel": {
     "message": "Tipkovni prečaci"
   },
@@ -618,7 +627,7 @@
     "message": "Postavi prečace"
   },
   "optShortcutsHint": {
-    "message": "Ove tipke drži Chrome, ne proširenje. Na početku ništa nije dodijeljeno; mogu se vezati tri stvari: titlovi uklj./isklj., čitanje naglas uklj./isklj. i prikaz ili sakrivanje retka prijevoda."
+    "message": "Ove tipke drži Chrome, ne proširenje. Na početku ništa nije dodijeljeno; može se vezati šest stvari: titlovi uklj./isklj., čitanje naglas uklj./isklj., prikaz ili sakrivanje retka prijevoda te ponovno puštanje rečenice, prethodna i sljedeća rečenica."
   },
   "optShortcutsFallback": {
     "message": "Chrome tu stranicu odavde nije otvorio — zalijepi chrome://extensions/shortcuts u adresnu traku."

@@ -611,6 +611,15 @@
   "cmdToggleTransLine": {
     "message": "Vis eller skjul oversettelseslinjen"
   },
+  "cmdReplaySentence": {
+    "message": "Spill av setningen igjen"
+  },
+  "cmdPrevSentence": {
+    "message": "Forrige setning"
+  },
+  "cmdNextSentence": {
+    "message": "Neste setning"
+  },
   "optShortcutsLabel": {
     "message": "Tastatursnarveier"
   },
@@ -618,7 +627,7 @@
     "message": "Sett snarveier"
   },
   "optShortcutsHint": {
-    "message": "Chrome eier disse tastene, ikke utvidelsen. Ingenting er bundet fra starten; tre ting kan være det: undertekster av/på, les høyt av/på, og vis eller skjul oversettelseslinjen."
+    "message": "Chrome eier disse tastene, ikke utvidelsen. Ingenting er bundet fra starten; seks ting kan være det: undertekster av/på, les høyt av/på, vis eller skjul oversettelseslinjen, og spill av setningen igjen, forrige eller neste setning."
   },
   "optShortcutsFallback": {
     "message": "Chrome ville ikke åpne den siden herfra — lim inn chrome://extensions/shortcuts i adresselinjen."

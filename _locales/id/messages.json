@@ -611,6 +611,15 @@
   "cmdToggleTransLine": {
     "message": "Tampil atau sembunyikan baris terjemahan"
   },
+  "cmdReplaySentence": {
+    "message": "Putar ulang kalimat ini"
+  },
+  "cmdPrevSentence": {
+    "message": "Kalimat sebelumnya"
+  },
+  "cmdNextSentence": {
+    "message": "Kalimat berikutnya"
+  },
   "optShortcutsLabel": {
     "message": "Pintasan papan ketik"
   },
@@ -618,7 +627,7 @@
     "message": "Setel pintasan"
   },
   "optShortcutsHint": {
-    "message": "Chrome yang memegang tombol-tombol ini, bukan ekstensi. Awalnya tidak ada yang terikat; tiga hal bisa diikat: subtitle nyala/mati, baca nyaring nyala/mati, dan tampil atau sembunyikan baris terjemahan."
+    "message": "Chrome yang memegang tombol-tombol ini, bukan ekstensi. Awalnya tidak ada yang terikat; enam hal bisa diikat: subtitle nyala/mati, baca nyaring nyala/mati, tampil atau sembunyikan baris terjemahan, serta putar ulang kalimat, kalimat sebelumnya atau berikutnya."
   },
   "optShortcutsFallback": {
     "message": "Chrome tidak mau membuka halaman itu dari sini — tempel chrome://extensions/shortcuts ke bilah alamat."

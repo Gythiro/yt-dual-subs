@@ -800,6 +800,15 @@
   "cmdToggleTransLine": {
     "message": "번역 줄 표시 또는 숨기기"
   },
+  "cmdReplaySentence": {
+    "message": "이 문장 다시 듣기"
+  },
+  "cmdPrevSentence": {
+    "message": "이전 문장"
+  },
+  "cmdNextSentence": {
+    "message": "다음 문장"
+  },
   "optShortcutsLabel": {
     "message": "키보드 단축키"
   },
@@ -807,7 +816,7 @@
     "message": "단축키 설정"
   },
   "optShortcutsHint": {
-    "message": "이 키는 확장 프로그램이 아니라 Chrome이 관리합니다. 처음에는 아무 기능도 지정되어 있지 않으며, 자막 켜기/끄기, 소리 내어 읽기 켜기/끄기, 번역 줄 표시/숨기기 세 가지를 지정할 수 있습니다."
+    "message": "이 키는 확장 프로그램이 아니라 Chrome이 관리합니다. 처음에는 아무 기능도 지정되어 있지 않으며, 자막 켜기/끄기, 소리 내어 읽기 켜기/끄기, 번역 줄 표시/숨기기, 이 문장 다시 듣기, 이전 문장, 다음 문장 여섯 가지를 지정할 수 있습니다."
   },
   "optShortcutsFallback": {
     "message": "여기에서는 그 페이지를 열 수 없습니다. chrome://extensions/shortcuts 를 주소창에 붙여 넣으세요."

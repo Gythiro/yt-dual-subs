@@ -611,6 +611,15 @@
   "cmdToggleTransLine": {
     "message": "Tunjuk atau sorok baris terjemahan"
   },
+  "cmdReplaySentence": {
+    "message": "Main semula ayat ini"
+  },
+  "cmdPrevSentence": {
+    "message": "Ayat sebelumnya"
+  },
+  "cmdNextSentence": {
+    "message": "Ayat seterusnya"
+  },
   "optShortcutsLabel": {
     "message": "Pintasan papan kekunci"
   },
@@ -618,7 +627,7 @@
     "message": "Set pintasan"
   },
   "optShortcutsHint": {
-    "message": "Chrome yang pegang kekunci ni, bukan sambungan. Tiada yang diikat pada mulanya; tiga benda boleh: sari kata hidup/mati, baca kuat hidup/mati, dan tunjuk atau sorok baris terjemahan."
+    "message": "Chrome yang pegang kekunci ni, bukan sambungan. Tiada yang diikat pada mulanya; enam benda boleh: sari kata hidup/mati, baca kuat hidup/mati, tunjuk atau sorok baris terjemahan, serta main semula ayat, ayat sebelumnya atau seterusnya."
   },
   "optShortcutsFallback": {
     "message": "Chrome tak buka halaman tu dari sini — tampal chrome://extensions/shortcuts ke bar alamat."

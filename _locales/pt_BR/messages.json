@@ -800,6 +800,15 @@
   "cmdToggleTransLine": {
     "message": "Mostrar ou ocultar a linha de tradução"
   },
+  "cmdReplaySentence": {
+    "message": "Ouvir a frase de novo"
+  },
+  "cmdPrevSentence": {
+    "message": "Frase anterior"
+  },
+  "cmdNextSentence": {
+    "message": "Próxima frase"
+  },
   "optShortcutsLabel": {
     "message": "Atalhos de teclado"
   },
@@ -807,7 +816,7 @@
     "message": "Definir atalhos"
   },
   "optShortcutsHint": {
-    "message": "O Chrome reserva essas teclas, não a extensão. Nada vem vinculado de início; três ações podem ser: ligar/desligar legendas, ligar/desligar a leitura em voz alta e mostrar ou ocultar a linha de tradução."
+    "message": "O Chrome reserva essas teclas, não a extensão. Nada vem vinculado de início; seis ações podem ser: ligar/desligar legendas, ligar/desligar a leitura em voz alta, mostrar ou ocultar a linha de tradução, e ouvir a frase de novo, ir para a anterior ou a próxima."
   },
   "optShortcutsFallback": {
     "message": "A página não abriu daqui — cole chrome://extensions/shortcuts na barra de endereços."

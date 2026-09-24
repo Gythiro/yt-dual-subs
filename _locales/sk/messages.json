@@ -611,6 +611,15 @@
   "cmdToggleTransLine": {
     "message": "Zobraziť alebo skryť riadok prekladu"
   },
+  "cmdReplaySentence": {
+    "message": "Prehrať vetu znova"
+  },
+  "cmdPrevSentence": {
+    "message": "Predchádzajúca veta"
+  },
+  "cmdNextSentence": {
+    "message": "Nasledujúca veta"
+  },
   "optShortcutsLabel": {
     "message": "Klávesové skratky"
   },
@@ -618,7 +627,7 @@
     "message": "Nastaviť skratky"
   },
   "optShortcutsHint": {
-    "message": "Tieto klávesy si ponecháva Chrome, nie rozšírenie. Na začiatku nie je nič priradené; priradiť sa dajú tri veci: zapnutie/vypnutie titulkov, zapnutie/vypnutie čítania nahlas a zobrazenie alebo skrytie riadka prekladu."
+    "message": "Tieto klávesy si ponecháva Chrome, nie rozšírenie. Na začiatku nie je nič priradené; priradiť sa dá šesť vecí: zapnutie/vypnutie titulkov, zapnutie/vypnutie čítania nahlas, zobrazenie alebo skrytie riadka prekladu a prehratie vety znova, predchádzajúca alebo nasledujúca veta."
   },
   "optShortcutsFallback": {
     "message": "Odtiaľto sa stránka neotvorila — vlož chrome://extensions/shortcuts do adresného riadka."

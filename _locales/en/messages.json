@@ -611,6 +611,15 @@
   "cmdToggleTransLine": {
     "message": "Show or hide the translation line"
   },
+  "cmdReplaySentence": {
+    "message": "Replay this sentence"
+  },
+  "cmdPrevSentence": {
+    "message": "Previous sentence"
+  },
+  "cmdNextSentence": {
+    "message": "Next sentence"
+  },
   "optShortcutsLabel": {
     "message": "Keyboard shortcuts"
   },
@@ -618,7 +627,7 @@
     "message": "Set shortcuts"
   },
   "optShortcutsHint": {
-    "message": "Chrome keeps these keys, not the extension. Nothing is bound to begin with; three things can be: subtitles on/off, read aloud on/off, and show or hide the translation line."
+    "message": "Chrome keeps these keys, not the extension. Nothing is bound to begin with; six things can be: subtitles on/off, read aloud on/off, show or hide the translation line, and replay this sentence, go to the previous one or the next."
   },
   "optShortcutsFallback": {
     "message": "Chrome would not open that page from here — paste chrome://extensions/shortcuts into the address bar."

@@ -611,6 +611,15 @@
   "cmdToggleTransLine": {
     "message": "Rodyti arba slėpti vertimo eilutę"
   },
+  "cmdReplaySentence": {
+    "message": "Pakartoti sakinį"
+  },
+  "cmdPrevSentence": {
+    "message": "Ankstesnis sakinys"
+  },
+  "cmdNextSentence": {
+    "message": "Kitas sakinys"
+  },
   "optShortcutsLabel": {
     "message": "Spartieji klavišai"
   },
@@ -618,7 +627,7 @@
     "message": "Nustatyti sparčiuosius"
   },
   "optShortcutsHint": {
-    "message": "Šiuos klavišus laiko Chrome, ne plėtinys. Iš pradžių niekas nepriskirta; galima susieti tris dalykus: subtitrus įj./išj., skaitymą garsiai įj./išj. ir vertimo eilutės rodymą arba slėpimą."
+    "message": "Šiuos klavišus laiko Chrome, ne plėtinys. Iš pradžių niekas nepriskirta; galima susieti šešis dalykus: subtitrus įj./išj., skaitymą garsiai įj./išj., vertimo eilutės rodymą arba slėpimą ir sakinio pakartojimą, ankstesnį ar kitą sakinį."
   },
   "optShortcutsFallback": {
     "message": "Chrome to puslapio iš čia neatidarė — įklijuok chrome://extensions/shortcuts į adreso juostą."

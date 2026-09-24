@@ -611,6 +611,15 @@
   "cmdToggleTransLine": {
     "message": "Rādīt vai slēpt tulkojuma rindu"
   },
+  "cmdReplaySentence": {
+    "message": "Atskaņot teikumu vēlreiz"
+  },
+  "cmdPrevSentence": {
+    "message": "Iepriekšējais teikums"
+  },
+  "cmdNextSentence": {
+    "message": "Nākamais teikums"
+  },
   "optShortcutsLabel": {
     "message": "Īsinājumtaustiņi"
   },
@@ -618,7 +627,7 @@
     "message": "Iestatīt īsinājumus"
   },
   "optShortcutsHint": {
-    "message": "Šos taustiņus tur Chrome, ne paplašinājums. Sākumā nekas nav piesaistīts; var piesaistīt trīs lietas: subtitrus iesl./izsl., skaļu lasīšanu iesl./izsl. un tulkojuma rindas rādīšanu vai slēpšanu."
+    "message": "Šos taustiņus tur Chrome, ne paplašinājums. Sākumā nekas nav piesaistīts; var piesaistīt sešas lietas: subtitrus iesl./izsl., skaļu lasīšanu iesl./izsl., tulkojuma rindas rādīšanu vai slēpšanu un teikuma atkārtošanu, iepriekšējo vai nākamo teikumu."
   },
   "optShortcutsFallback": {
     "message": "Chrome to lapu no šejienes neatvēra — ielīmē chrome://extensions/shortcuts adreses joslā."

@@ -80,6 +80,15 @@
     },
     "toggle-translation-line": {
       "description": "__MSG_cmdToggleTransLine__"
+    },
+    "replay-sentence": {
+      "description": "__MSG_cmdReplaySentence__"
+    },
+    "previous-sentence": {
+      "description": "__MSG_cmdPrevSentence__"
+    },
+    "next-sentence": {
+      "description": "__MSG_cmdNextSentence__"
     }
   },
   "action": {

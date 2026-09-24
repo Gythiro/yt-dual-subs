@@ -1758,6 +1758,7 @@
     enabled: '<svg class="ytds-mi-icon" ' + MENU_SVG_ATTRS + '><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M6.5 12.2h6.5M6.5 15.4h9.5"/></svg>',
     ttsEnabled: '<svg class="ytds-mi-icon" ' + MENU_SVG_ATTRS + '><path d="M4.5 10v4h3l4.5 3.8V6.2L7.5 10h-3z"/><path d="M15.2 9.6a3.6 3.6 0 0 1 0 4.8M17.6 7.6a6.6 6.6 0 0 1 0 8.8"/></svg>',
     selectText: '<svg class="ytds-mi-icon" ' + MENU_SVG_ATTRS + '><rect x="3.2" y="6.6" width="13.6" height="4.8" rx="1.4"/><path d="M6 9h8M6 16.4h12"/></svg>',
+    replaySentence: '<svg class="ytds-mi-icon" ' + MENU_SVG_ATTRS + '><path d="M5.2 12a6.8 6.8 0 1 0 2-4.8"/><path d="M4.8 4.6v3.8h3.8"/><path d="M10.6 9.6v4.8l3.9-2.4z"/></svg>',
     summary: '<svg class="ytds-mi-icon" ' + MENU_SVG_ATTRS + '><rect x="5" y="4" width="14" height="16" rx="2"/><path d="M8.5 9h7M8.5 12.5h7M8.5 16h4.5"/></svg>',
     openOptions: '<svg class="ytds-mi-icon" ' + MENU_SVG_ATTRS + '><circle cx="12" cy="12" r="3.1"/><path d="M12 4.6v2.2M12 17.2v2.2M4.6 12h2.2M17.2 12h2.2M6.9 6.9l1.5 1.5M15.6 15.6l1.5 1.5M17.1 6.9l-1.5 1.5M8.4 15.6l-1.5 1.5"/></svg>'
   };
@@ -1773,6 +1774,11 @@
     // Its own SHORT key, not the popup checkbox's sentence: a menu row is a
     // name, and the sentence wrapped to two lines and read as an action.
     { key: "selectText", label: () => ct("menuSelectText", "选中复制") },
+    // Hear the sentence on screen again (see sentenceNav). It moves the video
+    // and opens nothing, so it has no arrow; with no subtitles to go by it is
+    // not offered at all.
+    { key: "replaySentence", label: () => ct("cmdReplaySentence", "重听这一句"), action: true,
+      bare: true, shown: () => !!navSentences(), run: () => sentenceNav("again") },
     { key: "summary", label: () => ct("menuSummary", "总结"), action: true,
       run: () => openSummary() },
     { key: "openOptions", label: () => ct("openOptions", "设置"), action: true,
@@ -1792,7 +1798,7 @@
     if (!menuEl) return;
     for (const el of menuEl.querySelectorAll(".ytds-mi[data-key]")) {
       const k = el.getAttribute("data-key");
-      if (k === "openOptions" || k === "summary") continue;   // action rows, not switches
+      if (!el.hasAttribute("aria-pressed")) continue;   // action rows, not switches
       el.setAttribute("aria-pressed", settings[k] ? "true" : "false");
     }
   }
@@ -1845,6 +1851,7 @@
       try { rows[next].focus(); } catch (_e) { /* ignore */ }
     });
     for (const row of MENU_ROWS) {
+      if (row.shown && !row.shown()) continue;
       // The switches and the actions live apart: ONE visible seam before the
       // first action row is what tells a row that flips from a row that does.
       if (row.action && !menuEl.querySelector(".ytds-msep")) {
@@ -1858,7 +1865,7 @@
       b.setAttribute("data-key", row.key);
       b.innerHTML = (MENU_ICONS[row.key] || "") +
         '<span class="ytds-mi-label"></span>' +
-        (row.action ? MENU_GO_SVG : MENU_STATE_SVG);
+        (row.bare ? "" : row.action ? MENU_GO_SVG : MENU_STATE_SVG);
       b.querySelector(".ytds-mi-label").textContent = row.label();
       if (!row.action) b.setAttribute("aria-pressed", settings[row.key] ? "true" : "false");
       b.addEventListener("click", (e) => {
@@ -2072,6 +2079,49 @@
   window.addEventListener("keyup", onHoldKeyUp, true);
   window.addEventListener("blur", onHoldBlur);
   document.addEventListener("visibilitychange", onHoldVisibility);
+
+  // ---- a sentence at a time: again / back / on -----------------------------
+  // YouTube's own ←/→ jump five seconds, which lands mid-word. These go by the
+  // sentence the subtitles show — the same detection the translation's and the
+  // voice's sentence groups come from, run over the same cues, whichever of
+  // those the track has. Each lands 10ms inside its sentence, so the line on
+  // screen is that sentence's and not the tail of the one before. "Again" also
+  // plays a paused video — it is for hearing the sentence again; back and on
+  // only move.
+  const NAV_INTO_MS = 10;
+  let navGroups = null;
+  let navGroupsFor = null;      // the cue list navGroups was computed from
+  function navSentences() {
+    if (!cueList || !cueList.length) return null;
+    if (navGroupsFor !== cueList) {
+      navGroups = computeSentenceGroups(cueList, cueTrackKind).groups;
+      navGroupsFor = cueList;
+    }
+    return navGroups;
+  }
+  function sentenceNav(to) {
+    if (orphaned || isAdShowing()) return false;
+    const v = getVideo();
+    const groups = navSentences();
+    if (!v || !groups || !groups.length) return false;
+    const now = v.currentTime * 1000;
+    // The sentence under the playhead — or, in the pause after one, that one.
+    let at = -1;
+    for (let i = 0; i < groups.length; i++) {
+      if (cueList[groups[i].startIdx].start <= now) at = i;
+      else break;
+    }
+    const j = to === "prev" ? at - 1 : to === "next" ? at + 1 : at;
+    if (j < 0 || j >= groups.length) return false;
+    v.currentTime = (cueList[groups[j].startIdx].start + NAV_INTO_MS) / 1000;
+    if (to === "again" && v.paused) {
+      try {
+        const played = v.play();
+        if (played && played.catch) played.catch(() => { /* a refusal changes nothing */ });
+      } catch (_e) { /* ignore */ }
+    }
+    return true;
+  }
 
   // ---- in-player quick toggle (YouTube control bar) ------------------------
   // A small button in the player's right-controls that flips the whole
@@ -5036,6 +5086,12 @@
     if (msg.type === "openSummary") {
       openSummary();
       sendResponse({ ok: true });
+      return;                                               // sync reply
+    }
+    // A sentence-at-a-time shortcut, forwarded by the worker (see sentenceNav).
+    if (msg.type === "sentenceNav") {
+      const to = msg.to === "prev" || msg.to === "next" ? msg.to : "again";
+      sendResponse({ ok: sentenceNav(to) });
       return;                                               // sync reply
     }
     if (msg.type === "engineStatus") {

@@ -800,6 +800,15 @@
   "cmdToggleTransLine": {
     "message": "Çeviri satırını göster veya gizle"
   },
+  "cmdReplaySentence": {
+    "message": "Bu cümleyi yeniden oynat"
+  },
+  "cmdPrevSentence": {
+    "message": "Önceki cümle"
+  },
+  "cmdNextSentence": {
+    "message": "Sonraki cümle"
+  },
   "optShortcutsLabel": {
     "message": "Klavye kısayolları"
   },
@@ -807,7 +816,7 @@
     "message": "Kısayolları ayarla"
   },
   "optShortcutsHint": {
-    "message": "Bu tuşları Chrome tutar, uzantı değil. Başlangıçta hiçbir şey atanmaz; üç şey atanabilir: altyazı aç/kapat, sesli okuma aç/kapat ve çeviri satırını göster veya gizle."
+    "message": "Bu tuşları Chrome tutar, uzantı değil. Başlangıçta hiçbir şey atanmaz; altı şey atanabilir: altyazı aç/kapat, sesli okuma aç/kapat, çeviri satırını göster veya gizle, cümleyi yeniden oynat, önceki ve sonraki cümle."
   },
   "optShortcutsFallback": {
     "message": "Sayfa buradan açılmadı — chrome://extensions/shortcuts adresini adres çubuğuna yapıştırın."

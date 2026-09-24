@@ -800,6 +800,15 @@
   "cmdToggleTransLine": {
     "message": "Übersetzungszeile ein- oder ausblenden"
   },
+  "cmdReplaySentence": {
+    "message": "Satz noch einmal abspielen"
+  },
+  "cmdPrevSentence": {
+    "message": "Vorheriger Satz"
+  },
+  "cmdNextSentence": {
+    "message": "Nächster Satz"
+  },
   "optShortcutsLabel": {
     "message": "Tastenkürzel"
   },
@@ -807,7 +816,7 @@
     "message": "Kürzel festlegen"
   },
   "optShortcutsHint": {
-    "message": "Chrome behält diese Tasten, nicht die Erweiterung. Anfangs ist nichts belegt; drei Dinge können es sein: Untertitel ein/aus, Vorlesen ein/aus und die Übersetzungszeile ein- oder ausblenden."
+    "message": "Chrome behält diese Tasten, nicht die Erweiterung. Anfangs ist nichts belegt; sechs Dinge können es sein: Untertitel ein/aus, Vorlesen ein/aus, die Übersetzungszeile ein- oder ausblenden sowie den Satz noch einmal abspielen, zum vorherigen oder zum nächsten Satz springen."
   },
   "optShortcutsFallback": {
     "message": "Von hier aus ließ sich die Seite nicht öffnen — füge chrome://extensions/shortcuts in die Adressleiste ein."

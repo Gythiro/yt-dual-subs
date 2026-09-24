@@ -611,6 +611,15 @@
   "cmdToggleTransLine": {
     "message": "A fordítósor mutatása vagy elrejtése"
   },
+  "cmdReplaySentence": {
+    "message": "Mondat újrajátszása"
+  },
+  "cmdPrevSentence": {
+    "message": "Előző mondat"
+  },
+  "cmdNextSentence": {
+    "message": "Következő mondat"
+  },
   "optShortcutsLabel": {
     "message": "Billentyűparancsok"
   },
@@ -618,7 +627,7 @@
     "message": "Parancsok beállítása"
   },
   "optShortcutsHint": {
-    "message": "Ezeket a billentyűket a Chrome tartja, nem a bővítmény. Kezdetben semmi nincs kötve; három dolog lehet: felirat be/ki, felolvasás be/ki, és a fordítósor mutatása vagy elrejtése."
+    "message": "Ezeket a billentyűket a Chrome tartja, nem a bővítmény. Kezdetben semmi nincs kötve; hat dolog lehet: felirat be/ki, felolvasás be/ki, a fordítósor mutatása vagy elrejtése, valamint a mondat újrajátszása, az előző és a következő mondat."
   },
   "optShortcutsFallback": {
     "message": "A Chrome innen nem nyitotta meg azt az oldalt — illeszd a chrome://extensions/shortcuts címet a címsorba."

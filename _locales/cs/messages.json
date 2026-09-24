@@ -800,6 +800,15 @@
   "cmdToggleTransLine": {
     "message": "Zobrazit nebo skrýt řádek překladu"
   },
+  "cmdReplaySentence": {
+    "message": "Přehrát větu znovu"
+  },
+  "cmdPrevSentence": {
+    "message": "Předchozí věta"
+  },
+  "cmdNextSentence": {
+    "message": "Další věta"
+  },
   "optShortcutsLabel": {
     "message": "Klávesové zkratky"
   },
@@ -807,7 +816,7 @@
     "message": "Nastavit zkratky"
   },
   "optShortcutsHint": {
-    "message": "Tyto klávesy si ponechává Chrome, ne rozšíření. Na začátku není nic přiřazeno; přiřadit lze tři věci: zapnutí/vypnutí titulků, zapnutí/vypnutí čtení nahlas a zobrazení nebo skrytí řádku překladu."
+    "message": "Tyto klávesy si ponechává Chrome, ne rozšíření. Na začátku není nic přiřazeno; přiřadit lze šest věcí: zapnutí/vypnutí titulků, zapnutí/vypnutí čtení nahlas, zobrazení nebo skrytí řádku překladu a přehrání věty znovu, přechod na předchozí nebo další větu."
   },
   "optShortcutsFallback": {
     "message": "Odsud se stránka neotevřela — vložte chrome://extensions/shortcuts do adresního řádku."

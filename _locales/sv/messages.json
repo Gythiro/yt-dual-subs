@@ -611,6 +611,15 @@
   "cmdToggleTransLine": {
     "message": "Visa eller dölj översättningsraden"
   },
+  "cmdReplaySentence": {
+    "message": "Spela upp meningen igen"
+  },
+  "cmdPrevSentence": {
+    "message": "Föregående mening"
+  },
+  "cmdNextSentence": {
+    "message": "Nästa mening"
+  },
   "optShortcutsLabel": {
     "message": "Kortkommandon"
   },
@@ -618,7 +627,7 @@
     "message": "Ange kortkommandon"
   },
   "optShortcutsHint": {
-    "message": "Chrome håller de här tangenterna, inte tillägget. Ingenting är bundet från början; tre saker kan vara det: undertexter på/av, uppläsning på/av och visa eller dölja översättningsraden."
+    "message": "Chrome håller de här tangenterna, inte tillägget. Ingenting är bundet från början; sex saker kan vara det: undertexter på/av, uppläsning på/av, visa eller dölja översättningsraden samt spela upp meningen igen, föregående eller nästa mening."
   },
   "optShortcutsFallback": {
     "message": "Chrome ville inte öppna den sidan härifrån — klistra in chrome://extensions/shortcuts i adressfältet."

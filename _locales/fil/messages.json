@@ -611,6 +611,15 @@
   "cmdToggleTransLine": {
     "message": "Ipakita o itago ang linya ng pagsasalin"
   },
+  "cmdReplaySentence": {
+    "message": "Ulitin ang pangungusap"
+  },
+  "cmdPrevSentence": {
+    "message": "Nakaraang pangungusap"
+  },
+  "cmdNextSentence": {
+    "message": "Susunod na pangungusap"
+  },
   "optShortcutsLabel": {
     "message": "Mga keyboard shortcut"
   },
@@ -618,7 +627,7 @@
     "message": "I-set ang mga shortcut"
   },
   "optShortcutsHint": {
-    "message": "Chrome ang may hawak ng mga key na 'to, hindi ang extension. Walang naka-bind sa simula; tatlo ang puwede: subtitle on/off, basahin nang malakas on/off, at ipakita o itago ang linya ng pagsasalin."
+    "message": "Chrome ang may hawak ng mga key na 'to, hindi ang extension. Walang naka-bind sa simula; anim ang puwede: subtitle on/off, basahin nang malakas on/off, ipakita o itago ang linya ng pagsasalin, at ulitin ang pangungusap, pumunta sa nakaraan o sa susunod."
   },
   "optShortcutsFallback": {
     "message": "Ayaw buksan ng Chrome ang page na 'yon mula rito — i-paste ang chrome://extensions/shortcuts sa address bar."

@@ -800,6 +800,15 @@
   "cmdToggleTransLine": {
     "message": "Pokaż lub ukryj linię tłumaczenia"
   },
+  "cmdReplaySentence": {
+    "message": "Odtwórz zdanie ponownie"
+  },
+  "cmdPrevSentence": {
+    "message": "Poprzednie zdanie"
+  },
+  "cmdNextSentence": {
+    "message": "Następne zdanie"
+  },
   "optShortcutsLabel": {
     "message": "Skróty klawiszowe"
   },
@@ -807,7 +816,7 @@
     "message": "Ustaw skróty"
   },
   "optShortcutsHint": {
-    "message": "Chrome zachowuje te klawisze, nie rozszerzenie. Na początku nic nie jest przypisane; można powiązać trzy rzeczy: napisy włącz/wyłącz, czytanie na głos włącz/wyłącz oraz pokaż lub ukryj linię tłumaczenia."
+    "message": "Chrome zachowuje te klawisze, nie rozszerzenie. Na początku nic nie jest przypisane; można powiązać sześć rzeczy: napisy włącz/wyłącz, czytanie na głos włącz/wyłącz, pokaż lub ukryj linię tłumaczenia oraz odtwórz zdanie ponownie, poprzednie lub następne zdanie."
   },
   "optShortcutsFallback": {
     "message": "Stąd ta strona się nie otworzyła — wklej chrome://extensions/shortcuts w pasku adresu."

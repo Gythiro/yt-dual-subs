@@ -611,6 +611,15 @@
   "cmdToggleTransLine": {
     "message": "開關譯文行（只留原文）"
   },
+  "cmdReplaySentence": {
+    "message": "重聽這一句"
+  },
+  "cmdPrevSentence": {
+    "message": "上一句"
+  },
+  "cmdNextSentence": {
+    "message": "下一句"
+  },
   "optShortcutsLabel": {
     "message": "鍵盤快速鍵"
   },
@@ -618,7 +627,7 @@
     "message": "設定快速鍵"
   },
   "optShortcutsHint": {
-    "message": "快捷鍵由 Chrome 管，不在這個擴充功能裡。預設一個都沒綁；能綁的有三件：開關字幕、開關朗讀、開關譯文行。"
+    "message": "快捷鍵由 Chrome 管，不在這個擴充功能裡。預設一個都沒綁；能綁的有六件：開關字幕、開關朗讀、開關譯文行，以及重聽這一句、上一句、下一句。"
   },
   "optShortcutsFallback": {
     "message": "這一頁從這裡打不開。把 chrome://extensions/shortcuts 貼到網址列。"

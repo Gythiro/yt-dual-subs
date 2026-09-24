@@ -800,6 +800,15 @@
   "cmdToggleTransLine": {
     "message": "翻訳行の表示／非表示"
   },
+  "cmdReplaySentence": {
+    "message": "この文をもう一度"
+  },
+  "cmdPrevSentence": {
+    "message": "前の文へ"
+  },
+  "cmdNextSentence": {
+    "message": "次の文へ"
+  },
   "optShortcutsLabel": {
     "message": "キーボードショートカット"
   },
@@ -807,7 +816,7 @@
     "message": "ショートカットを設定"
   },
   "optShortcutsHint": {
-    "message": "これらのキーは拡張機能ではなくChromeが管理します。最初は何も割り当てられていません。割り当てできるのは字幕のオン/オフ、読み上げのオン/オフ、翻訳行の表示/非表示の3つです。"
+    "message": "これらのキーは拡張機能ではなくChromeが管理します。最初は何も割り当てられていません。割り当てできるのは字幕のオン/オフ、読み上げのオン/オフ、翻訳行の表示/非表示、この文をもう一度、前の文へ、次の文への6つです。"
   },
   "optShortcutsFallback": {
     "message": "このページはここからは開けませんでした。chrome://extensions/shortcuts をアドレスバーに貼り付けてください。"

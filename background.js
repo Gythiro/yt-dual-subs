@@ -2659,13 +2659,33 @@ const COMMAND_KEYS = {
   // setting has always existed; it lived four clicks deep in the line-style
   // panel, which is the wrong depth for something done that often. A command
   // with no suggested key costs nothing to everyone who never binds it, and
-  // costs no room in the player menu, which is already at five items and opens
+  // costs no room in the player menu, which is already at six items and opens
   // over the picture.
   "toggle-translation-line": ["showTranslation", true]
 };
 
+// A sentence at a time is not a setting: it moves the video in the tab in
+// front, whose subtitle layer knows where its sentences start. So these do
+// query the tab — and with no subtitle layer there, the press goes nowhere.
+const NAV_COMMANDS = {
+  "replay-sentence": "again",
+  "previous-sentence": "prev",
+  "next-sentence": "next"
+};
+
 if (chrome.commands && chrome.commands.onCommand) {
   chrome.commands.onCommand.addListener((command) => {
+    const to = NAV_COMMANDS[command];
+    if (to) {
+      chrome.tabs.query({ active: true, lastFocusedWindow: true }, (tabs) => {
+        const tab = tabs && tabs[0];
+        if (!tab || tab.id == null) return;
+        chrome.tabs.sendMessage(tab.id, { type: "sentenceNav", to }, () => {
+          if (chrome.runtime.lastError) { /* no subtitle layer in that tab */ }
+        });
+      });
+      return;
+    }
     const pair = COMMAND_KEYS[command];
     if (!pair) return;                     // a name we do not own
     const [key, dflt] = pair;
