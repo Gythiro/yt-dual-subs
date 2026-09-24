@@ -299,6 +299,12 @@
   // Four is about what the word cap leaves an asr track.
   const MAX_MANUAL_GROUP_CUES = 4;
   const PREFETCH_GROUPS = 4;    // ~28s lookahead at the measured ~7s/group
+  // The look-ahead is counted in sentences of VIDEO, but what it has to cover is
+  // WALL time: at 4x those 28 seconds go by in 7, and one rate-limit backoff
+  // empties them. It grows with the speed the video is really playing at, up to
+  // this many times — the same wall-clock reach as 1x all the way to 2x, and
+  // past that every extra sentence is one more request a seek would throw away.
+  const PREFETCH_SCALE_MAX = 2;
   const GTX_FALLBACK_FAILS = 3; // network failures before auto falls back to tlang
   const PENDING_ELLIPSIS_MS = 400; // show "…" if the active group is still in flight
   const SENT_END_RE = /[.!?…。！？]["'""''」』》】)）\]]?\s*$/;
@@ -4151,6 +4157,7 @@
     if (cueSameLang) return;                    // nothing to translate at all
     if (cueAligned != null) return;             // tlang handles the translation
     if (!settings.enabled || !cueList) return;
+    const scale = prefetchScale();
     if (cueToGroup && sentGroups) {
       // group mode: warm the next few SENTENCES (same ~28s lookahead as the
       // per-cue window, at a third of the requests). The active group itself is
@@ -4158,13 +4165,22 @@
       const at = Math.max(0, Math.min(startIdx, cueToGroup.length - 1));
       const g0 = cueToGroup[at];
       if (g0 == null || g0 < 0) return;
-      const gEnd = Math.min(sentGroups.length - 1, g0 + PREFETCH_GROUPS);
+      const gEnd = Math.min(sentGroups.length - 1, g0 + Math.ceil(PREFETCH_GROUPS * scale));
       for (let g = g0 + 1; g <= gEnd; g++) gtxRequestGroup(g, false);
       return;
     }
     const from = Math.max(0, startIdx);
-    const to = Math.min(cueList.length - 1, from + PREFETCH_AHEAD);
+    const to = Math.min(cueList.length - 1, from + Math.ceil(PREFETCH_AHEAD * scale));
     for (let i = from; i <= to; i++) gtxRequest(i);
+  }
+
+  // How many times the 1x look-ahead to warm: the speed the video is actually
+  // playing at (read-aloud's own slowdown included — that is real time too),
+  // never less than 1x, never more than PREFETCH_SCALE_MAX.
+  function prefetchScale() {
+    const v = getVideo();
+    const r = v ? v.playbackRate : 1;
+    return r > 1 ? Math.min(PREFETCH_SCALE_MAX, r) : 1;
   }
 
   // Timestamp-match a translation cue for a given original start (ms), used
