@@ -46,6 +46,7 @@ const DEFAULTS = {
   // Split-sizing backdoor keys, on the same terms as cruise.
   ttsSplit: false,
   ttsSplitShare: 0.5,
+  holdSpeed: 0,                // → held: 0 = the player's own keys; 2 or 3 = that speed
   order: "orig-top",           // "orig-top" | "trans-top"
   rowGap: 4,
   position: "bottom",          // "top" | "center" | "bottom"

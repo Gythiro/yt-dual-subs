@@ -82,6 +82,10 @@
     // was; cruise stands aside while it is on.
     ttsSplit: false,
     ttsSplitShare: 0.5,
+    // → held down: 0 leaves the player's own keys alone (each auto-repeat
+    // jumps 5s); 2 or 3 plays at that speed while the key is down and gives
+    // the rate back on release, a short press still jumping 5s.
+    holdSpeed: 0,
     // Read every line to its end, letting the picture sink as deep as the
     // line needs (floored at 25% of the user's own rate) instead of holding
     // the 0.76 floor and cutting the tail. Off by default: it trades speed
@@ -392,6 +396,13 @@
     try { sumClose(); } catch (_e) { /* ignore */ }
     try { document.removeEventListener("mousedown", onDocMouseDownForMenu, true); } catch (_e) { /* ignore */ }
     try { document.removeEventListener("keydown", onKeyDownForMenu, true); } catch (_e) { /* ignore */ }
+    // A held → gives the rate back before the listeners go: nobody will be
+    // here to hear the key come up.
+    try { holdEnd(); } catch (_e) { /* ignore */ }
+    try { window.removeEventListener("keydown", onHoldKeyDown, true); } catch (_e) { /* ignore */ }
+    try { window.removeEventListener("keyup", onHoldKeyUp, true); } catch (_e) { /* ignore */ }
+    try { window.removeEventListener("blur", onHoldBlur); } catch (_e) { /* ignore */ }
+    try { document.removeEventListener("visibilitychange", onHoldVisibility); } catch (_e) { /* ignore */ }
     try { document.removeEventListener("selectionchange", flushHeldLines); } catch (_e) { /* ignore */ }
     try { window.removeEventListener("mouseup", onAnyMouseUp, true); } catch (_e) { /* ignore */ }
     try { window.removeEventListener("click", onStrayClick, true); } catch (_e) { /* ignore */ }
@@ -1900,6 +1911,124 @@
     e.stopPropagation();
   }
   document.addEventListener("keydown", onKeyDownForMenu, true);
+
+  // ---- → held: play faster while the key is down --------------------------
+  // YouTube answers → with a 5s jump on keydown and another on every
+  // auto-repeat, so holding it skips ahead in 5s leaps. With holdSpeed set, →
+  // is taken before the player sees it. Up again within HOLD_TAP_MS, the press
+  // is handed back to the player as it was (its own 5s jump and its own mark
+  // on screen); still down after that, the picture plays at holdSpeed until
+  // the key comes up, then goes back to the rate it had — the rate itself is
+  // inject's to set and to give back, because only inject knows whose rate the
+  // player is at. ← stays the player's: holding it already steps back 5s at a
+  // time, and a browser cannot play a video backwards.
+  const HOLD_TAP_MS = 300;
+  let holdDownAt = 0;           // the → press in progress (0 = none)
+  let holdTimer = 0;
+  let holdActive = false;       // the held speed is on
+  let holdReplay = false;       // the press being handed back to the player
+  let holdMark = null;          // the speed shown on the picture while held
+
+  function holdEligible(e) {
+    const speed = Number(settings.holdSpeed);
+    if (speed !== 2 && speed !== 3) return false;
+    if (e.key !== "ArrowRight" || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return false;
+    if (orphaned || isShorts() || isAdShowing()) return false;
+    // A player that is on screen: the watch page's, or the miniplayer while it
+    // plays — the same one the player's own arrow keys would move. The hidden
+    // player a home page keeps around is not.
+    const p = getPlayer();
+    const box = p && p.getBoundingClientRect ? p.getBoundingClientRect() : null;
+    if (!box || !(box.width > 0 && box.height > 0)) return false;
+    if (menuEl) return false;                         // the player menu steers with arrows
+    const a = document.activeElement;
+    if (a && (a.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))) return false;
+    // The player's own menus and sliders steer with the arrows too.
+    if (a && a.closest && a.closest(".ytp-settings-menu, .ytp-popup, [role='menu'], " +
+        "[role='listbox'], [role='slider']")) return false;
+    return true;
+  }
+  function onHoldKeyDown(e) {
+    if (holdReplay) return;                           // our own hand-back: let it through
+    if (holdDownAt) {
+      if (e.key !== "ArrowRight") return;             // other keys during a press are theirs
+    } else if (!holdEligible(e)) {
+      return;
+    }
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    if (holdDownAt) return;                           // auto-repeat while held: swallowed
+    holdDownAt = Date.now();
+    holdTimer = setTimeout(holdStart, HOLD_TAP_MS);
+  }
+  function onHoldKeyUp(e) {
+    if (e.key !== "ArrowRight" || !holdDownAt || holdReplay) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    const held = holdActive;
+    holdEnd();
+    if (!held) holdTap();
+  }
+  function holdStart() {
+    holdTimer = 0;
+    if (!holdDownAt || holdActive || orphaned) return;
+    holdActive = true;
+    ttsStop();                                        // read-aloud rests while the picture races
+    try {
+      window.postMessage({ source: "ytds-content", type: "holdRate", on: true,
+        rate: Number(settings.holdSpeed) }, "*");
+    } catch (_e) { /* ignore */ }
+    const p = getPlayer();
+    if (p) {
+      if (!holdMark) {
+        holdMark = document.createElement("div");
+        holdMark.className = "ytds-hold";
+        holdMark.setAttribute("aria-hidden", "true");
+      }
+      holdMark.textContent = Number(settings.holdSpeed) + "× ▶▶";
+      if (holdMark.parentNode !== p) p.appendChild(holdMark);
+    }
+  }
+  // Also what a lost focus does: a window that loses focus with the key down
+  // never hears it come up.
+  function holdEnd() {
+    if (holdTimer) { clearTimeout(holdTimer); holdTimer = 0; }
+    const was = holdActive;
+    holdDownAt = 0;
+    holdActive = false;
+    if (!was) return;
+    try { window.postMessage({ source: "ytds-content", type: "holdRate", on: false }, "*"); }
+    catch (_e) { /* ignore */ }
+    if (holdMark) { try { holdMark.remove(); } catch (_e) { /* ignore */ } }
+  }
+  // The short press, given back to the player as a press, so it jumps with its
+  // own on-screen mark. A player that does not take it (it may ignore a press
+  // it did not see from the keyboard, or one on a page without focus) still
+  // gets its 5s: if the playhead has not moved, it is moved here.
+  function holdTap() {
+    const v = getVideo();
+    const t0 = v ? v.currentTime : 0;
+    holdReplay = true;
+    try {
+      const o = { key: "ArrowRight", code: "ArrowRight", bubbles: true, cancelable: true, composed: true };
+      document.dispatchEvent(new KeyboardEvent("keydown", o));
+      document.dispatchEvent(new KeyboardEvent("keyup", o));
+    } catch (_e) { /* ignore */ }
+    holdReplay = false;
+    setTimeout(() => {
+      const v2 = getVideo();
+      if (!v2 || v2 !== v || orphaned) return;
+      if (Math.abs(v2.currentTime - t0) >= 2.5) return;   // the player took it
+      try { v2.currentTime = Math.min(isFinite(v2.duration) ? v2.duration : Infinity, t0 + 5); }
+      catch (_e) { /* ignore */ }
+    }, 150);
+  }
+  function onHoldBlur() { holdEnd(); }
+  function onHoldVisibility() { if (document.hidden) holdEnd(); }
+  window.addEventListener("keydown", onHoldKeyDown, true);
+  window.addEventListener("keyup", onHoldKeyUp, true);
+  window.addEventListener("blur", onHoldBlur);
+  document.addEventListener("visibilitychange", onHoldVisibility);
 
   // ---- in-player quick toggle (YouTube control bar) ------------------------
   // A small button in the player's right-controls that flips the whole
@@ -4090,7 +4219,9 @@
     // of a sentence is deep into the sentence, and measuring from the slice
     // said "just arrived" — the whole sentence then played from the top
     // against a window that only had its tail left.
-    ttsOnCue(idx, cue, Math.max(0, t - ttsLineStartMs(idx)));
+    // Not while → is held: the picture is racing, and the line after the key
+    // comes up is the first one read.
+    if (!holdActive) ttsOnCue(idx, cue, Math.max(0, t - ttsLineStartMs(idx)));
   }
 
   // What the translation line shows when there is nothing to translate:

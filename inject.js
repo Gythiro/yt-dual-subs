@@ -1066,6 +1066,12 @@
   // one wrong signal. Quiet when nothing changed, so a
   // per-line duck does not turn into a message storm.
   let rateSaid = "";
+  // The → key held down plays the picture faster for as long as it is held,
+  // then gives back exactly the rate it had. A held speed-up is nobody's new
+  // choice, so while it lasts the rate reported as the viewer's is the one
+  // saved here, not what the player is running at.
+  let holdBase = -1;            // the viewer's own rate while a hold is on
+  let holdSet = -1;             // what the picture became under the hold
   function rateReport(p) {
     let cur = 0;
     try {
@@ -1074,7 +1080,7 @@
     const applied = rateSet >= 0 ? rateSet : 0;
     // The viewer's own rate: what we saved when we took the wheel, or simply
     // what the player is at when we are not holding it.
-    const base = rateSavedBase >= 0 ? rateSavedBase : cur;
+    const base = holdBase >= 0 ? holdBase : (rateSavedBase >= 0 ? rateSavedBase : cur);
     const stamp = applied + "|" + base + "|" + (rateMoved ? 1 : 0);
     if (stamp === rateSaid) return;
     rateSaid = stamp;
@@ -1088,9 +1094,40 @@
     rateSavedBase = -1; rateSet = -1;
     rateReport(p);
   }
+  // The player's own API stops at 2x (getAvailablePlaybackRates ends there,
+  // and setPlaybackRate(3) lands on 2), so the held speed goes onto the video
+  // element itself. Giving it back goes through the API AND the element: the
+  // API alone leaves the element where the hold put it whenever the player
+  // believes nothing changed. A read-aloud slowdown in force when the hold
+  // begins is set aside — its base is the viewer's rate, and the next line
+  // asks again once the key is up.
+  function holdRate(p, on, rate) {
+    if (typeof p.getPlaybackRate !== "function" ||
+        typeof p.setPlaybackRate !== "function") return;
+    const v = typeof p.querySelector === "function" ? p.querySelector("video") : null;
+    if (!v) return;
+    if (on) {
+      if (holdBase < 0) {
+        holdBase = rateSavedBase >= 0 ? rateSavedBase : p.getPlaybackRate();
+        rateSavedBase = -1; rateSet = -1;
+      }
+      v.playbackRate = rate;
+      holdSet = v.playbackRate;
+    } else if (holdBase >= 0) {
+      // Only if the picture is still where the hold put it: a rate changed
+      // while the key was down is the viewer's own, and stays.
+      if (v.playbackRate === holdSet) {
+        p.setPlaybackRate(holdBase);
+        v.playbackRate = holdBase;
+      }
+      holdBase = -1; holdSet = -1;
+    }
+    rateReport(p);
+  }
   function shareRate(p, on, fit) {
     if (typeof p.getPlaybackRate !== "function" ||
         typeof p.setPlaybackRate !== "function") return;
+    if (holdBase >= 0) return;                  // a held speed-up has the wheel
     const cur = p.getPlaybackRate();
     if (!on || typeof fit !== "number" || !(fit > 0)) {
       rateRestore(p, cur);                      // line over, or this line fits
@@ -1211,6 +1248,10 @@
         produceExport(d.targetLang, d.exportId);
       } else if (d.type === "ttsDuck") {
         duck(!!d.on, d.pct, d.fit, !!d.nav);
+      } else if (d.type === "holdRate") {
+        const p = activePlayer();
+        const r = Number(d.rate);
+        if (p) holdRate(p, !!d.on, r >= 1 && r <= 4 ? r : 2);
       }
     } catch (_e) { /* never throw */ }
   }, false);
