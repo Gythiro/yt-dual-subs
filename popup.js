@@ -281,7 +281,6 @@ function paintPreview() {
   if (!ov || !o || !t) return;
 
   ov.style.flexDirection = state.order === "trans-top" ? "column" : "column-reverse";
-  ov.style.gap = (Number(state.rowGap) || 0) / 2 + "px"; // preview is ~half scale
 
   // scale font sizes to the compact preview strip (~half of player px)
   o.style.fontFamily = fontStack(state.origFont);
@@ -321,6 +320,15 @@ function paintPreview() {
     }
     pv.style.opacity = state.enabled ? "1" : "0.4";
   }
+
+  // The gap at the strip's ~half scale — but only as wide as the strip has
+  // room for: it is 92px tall, and a gap the player can take would push one
+  // line out of sight here. The number beside the slider says the real gap.
+  const wantGap = (Number(state.rowGap) || 0) / 2;
+  ov.style.gap = "0px";
+  const box = ov.parentElement;
+  const room = box ? box.clientHeight - ov.offsetHeight - 6 : wantGap;
+  ov.style.gap = Math.max(0, Math.min(wantGap, room)) + "px";
 }
 
 // ---- segmented controls --------------------------------------------------

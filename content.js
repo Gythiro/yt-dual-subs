@@ -244,6 +244,7 @@
   let overlay = null;
   let origEl = null;
   let transEl = null;
+  let lastGapCss = "";         // the line gap last drawn (see styleOverlay)
   let handleEl = null;
 
   // drag bookkeeping (listeners live on the handle, so they die with overlay)
@@ -911,9 +912,12 @@
     const halfW = orect.width ? (orect.width / 2 / rect.width) * 100 : 0;
     const halfH = orect.height ? (orect.height / 2 / rect.height) * 100 : 0;
     const gripPct = (HANDLE_ROOM_PX / rect.height) * 100;
+    // cy is where the box is DRAWN; the stored centre sits the gap offset
+    // below it (see gapShiftPx), and so do its bounds.
+    const shiftPct = (gapShiftPx() / rect.height) * 100;
     const xpct = clampRange(((cx - rect.left) / rect.width) * 100, halfW, 100 - halfW);
-    const ypct = clampRange(((cy - rect.top) / rect.height) * 100,
-                            halfH + gripPct, 100 - halfH);
+    const ypct = clampRange(((cy - rect.top) / rect.height) * 100 + shiftPct,
+                            halfH + gripPct + shiftPct, 100 - halfH + shiftPct);
     settings.posMode = "custom";
     settings.posXpct = xpct;
     settings.posYpct = ypct;
@@ -1017,8 +1021,9 @@
     const halfW = (orect.width / 2 / rect.width) * 100;
     const halfH = (orect.height / 2 / rect.height) * 100;
     const gripPct = (HANDLE_ROOM_PX / rect.height) * 100;
+    const shiftPct = (gapShiftPx() / rect.height) * 100;   // drawn above the stored centre
     const x = clampRange(settings.posXpct, halfW, 100 - halfW);
-    const y = clampRange(settings.posYpct, halfH + gripPct, 100 - halfH);
+    const y = clampRange(settings.posYpct, halfH + gripPct + shiftPct, 100 - halfH + shiftPct);
     if (Math.abs(x - settings.posXpct) < 0.3 && Math.abs(y - settings.posYpct) < 0.3) {
       return;                                   // already inside: no reflow
     }
@@ -1061,7 +1066,7 @@
             // (class mutations retriggered this at animation midpoints).
             // Heights are not animated, so o.height is safe to use.
             const baseBottom = settings.posMode === "custom"
-              ? p.top + (clampPct(settings.posYpct) / 100) * p.height + o.height / 2
+              ? p.top + (clampPct(settings.posYpct) / 100) * p.height - gapShiftPx() + o.height / 2
               : p.bottom - (isShorts() ? 0.18 : 0.08) * p.height;
             const intrude = baseBottom - (b.top - 6);
             if (intrude > 0) lift = Math.min(Math.round(intrude), 160);
@@ -1082,6 +1087,17 @@
   // toggle mid-hover) — re-check on resize too.
   window.addEventListener("resize", scheduleLift);
 
+  // The gap between the two lines opens upward: past its default the lower
+  // line stays where it was put and only the upper one moves. The bottom
+  // preset does that by itself, being anchored at its bottom edge; a dragged
+  // position is stored as the box's CENTRE, so the box is drawn this much
+  // higher than stored — and the drag, the clamp and the control-bar lift all
+  // read the stored centre back through the same offset.
+  function gapShiftPx() {
+    const g = Number(settings.rowGap);
+    return isFinite(g) ? (Math.max(0, g) - DEFAULTS.rowGap) / 2 : 0;
+  }
+
   // Apply ONLY positioning (shared by styleOverlay + live drag feedback).
   function applyPosition() {
     if (!overlay) return;
@@ -1090,8 +1106,9 @@
       const x = clampPct(settings.posXpct);
       const y = clampPct(settings.posYpct);
       overlay.style.left = x + "%";
-      overlay.style.top = controlsLift
-        ? "calc(" + y + "% - " + controlsLift + "px)"
+      const up = controlsLift + gapShiftPx();
+      overlay.style.top = up
+        ? "calc(" + y + "% " + (up > 0 ? "- " : "+ ") + Math.abs(up) + "px)"
         : y + "%";
       overlay.style.bottom = "auto";
       overlay.style.transform = "translate(-50%, -50%)";
@@ -1216,7 +1233,21 @@
     origEl.style.display = settings.showOriginal ? "" : "none";
     transEl.style.display = settings.showTranslation ? "" : "none";
 
+    // A new gap on a dragged position moves the box's top by half of it (see
+    // gapShiftPx) while the box itself grows at once. Eased like the control
+    // bar lift, the lower line would dip and float back on every step of the
+    // slider — so that move is made instantly.
+    const gapNow = overlay.style.gap;
+    const gapMoved = settings.posMode === "custom" && gapNow !== lastGapCss;
+    lastGapCss = gapNow;
+    if (gapMoved) overlay.classList.add("ytds-notrans");
     applyPosition();
+    if (gapMoved) {
+      void overlay.offsetHeight;
+      requestAnimationFrame(() => {
+        if (overlay && !dragging) overlay.classList.remove("ytds-notrans");
+      });
+    }
     updateEmptyState();
   }
 
