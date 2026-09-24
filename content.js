@@ -4379,9 +4379,11 @@
         if (resp && resp.netfail) {
           gtxNetFails++;
           maybeFallBackToTlang();
-        } else if (resp && !resp.shed) {
+        } else if (resp && !resp.shed && !resp.stale) {
           gtxNetFails = 0;           // a real HTTP answer — the endpoint is reachable
         }
+        // shed and stale were never sent: they say nothing about whether the
+        // endpoint answers, so they neither count as a failure nor clear one.
       }
     ));
     if (!sent) transInflight.delete(ik);   // nothing left; do not wait on a reply
