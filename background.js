@@ -376,6 +376,11 @@ const gtxLane = makeLane({
   maxBatch: 1,
   maxBatchChars: Infinity,
   persistKey: "ytdsGtxGate",
+  // A watched line that is still waiting when the next one comes up has no
+  // screen left to go to. Keep only the newest per tab: played fast under a
+  // backoff, the lines already gone would otherwise go out first, 1.2s apart,
+  // and the one on screen would never reach the front.
+  singleUrgent: true,
   send: (texts, targetLang) => gtxFetch(texts[0], targetLang).then((out) => [out])
 });
 
@@ -578,9 +583,15 @@ function enqueue(lane, job) {
     // the gate opens they all go out, all succeed, all get billed, and every
     // reply is dropped by content's staleness check. Before the lane existed
     // these were 429s the provider refused.
+    // A job that names its owner (the tab it is for) replaces only that
+    // owner's waiting line; two tabs playing at once share this lane, and one
+    // screen moving on says nothing about the other.
+    const keep = [];
     for (const stale of lane.qUrgent.splice(0)) {
+      if (job.owner != null && stale.owner !== job.owner) { keep.push(stale); continue; }
       stale.reject(tag(new Error(lane.id + " superseded"), { stale: true, code: "stale" }));
     }
+    lane.qUrgent.push(...keep);
   }
   (job.urgent ? lane.qUrgent : lane.qNormal).push(job);
   // Each kind wakes its own pump on a lane that keeps a slot for the watched
@@ -743,7 +754,7 @@ async function pump(lane, only) {
 // behaviour the shedding exists to prevent. A worker is killed after thirty
 // seconds idle and a deep backoff outlasts that, so this is the ordinary case
 // rather than a corner of one.
-async function translate(text, targetLang, urgent) {
+async function translate(text, targetLang, urgent, owner) {
   await cfgReady;
   await hydrated;
   const lane = laneFor();
@@ -751,7 +762,7 @@ async function translate(text, targetLang, urgent) {
   const cached = cacheGet(cacheKey);
   if (cached !== undefined) return Promise.resolve(cached);  // hits skip the gate
   return new Promise((resolve, reject) =>
-    enqueue(lane, { text, targetLang, cacheKey, urgent: !!urgent, resolve, reject }));
+    enqueue(lane, { text, targetLang, cacheKey, urgent: !!urgent, owner, resolve, reject }));
 }
 
 // ---------------------------------------------------------------------------
@@ -2775,7 +2786,8 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     return false;
   }
   if (msg && msg.type === "translate") {
-    translate(msg.text, msg.targetLang, msg.urgent)
+    translate(msg.text, msg.targetLang, msg.urgent,
+      sender && sender.tab ? sender.tab.id : undefined)
       .then((translated) => sendResponse({ ok: true, translated }))
       .catch((err) => sendResponse({
         ok: false,
