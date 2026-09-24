@@ -2366,6 +2366,15 @@
   // the user's own rate for a line that needs it, never further.
   const TTS_COMPLETE_FLOOR = 0.25;
   const TTS_FIT_CEILING = TTS_RATE_MAX / TTS_VIDEO_FLOOR;
+  // The player takes a rate only in 0.05 steps, and inject rounds every ask UP
+  // (the player's own rounding goes down, under the floor): asked for 0.76, a
+  // 1x video plays at 0.80. Time the sizing counts on has to be counted at the
+  // rate the picture will really run, or it counts on time the player never
+  // gives. The same expression as inject's, epsilon and all.
+  function ttsSnapRate(abs, base) {
+    const snapped = Math.ceil(Math.max(0.25 * base, abs) * 20 - 1e-9) / 20;
+    return snapped >= base ? base : snapped;
+  }
   // The comfortable ceiling was tuned for 1x viewing and stayed ABSOLUTE while
   // the need it faces scales with the viewer's rate (ownNeed = dur*vRate/own):
   // at 2x the viewer already accepts 2x original audio, yet speech held at 1.4
@@ -3061,7 +3070,9 @@
     // video's own clock.
     let fit, borrowed = 0;
     const rateCap = ttsRateMaxFor(vRate);
-    if (ownNeed > rateCap / TTS_VIDEO_FLOOR) {
+    // The floor as the player will really run it: what the picture gives at
+    // 0.76 is counted at the 0.05 step it rounds up to, not at 0.76.
+    if (ownNeed > (rateCap * vRate) / ttsSnapRate(vRate * TTS_VIDEO_FLOOR, vRate)) {
       // Spend the free tier first. The picture goes to its floor, which buys
       // real speaking time and costs no drift, and only what is STILL missing
       // after that is borrowed. Skipping the slowdown here and borrowing the
@@ -3080,11 +3091,12 @@
         : vRate * TTS_VIDEO_FLOOR;
       // What the cue is worth in wall time once the picture is at that floor,
       // against what the line needs at the comfortable ceiling.
-      const wallHave = ownMs / fit;
+      const played = ttsSnapRate(fit, vRate);
+      const wallHave = ownMs / played;
       const wallWant = durMs / rateCap;
       borrowed = Math.min(Math.max(0, wallWant - wallHave),
         Math.max(0, TTS_DEBT_MAX_MS - ttsDebtMs));
-      leftMs = (wallHave + borrowed) * fit;         // back to video ms
+      leftMs = (wallHave + borrowed) * played;      // back to video ms
       needRate = durMs / (wallHave + borrowed);
     }
     // Past 60% of the cap a line that still will not fit gets one gear beyond
@@ -3574,16 +3586,18 @@
     // cannot correct.
     rate = 1; fit = undefined;
     const rateCap = ttsRateMaxFor(vRate);           // same rate-following
-    if (ownNeed > rateCap / TTS_VIDEO_FLOOR && ownMs) {   // ceiling as audio
+    if (ownNeed > (rateCap * vRate) / ttsSnapRate(vRate * TTS_VIDEO_FLOOR, vRate) &&
+        ownMs) {                                    // ceiling as audio
       fit = settings.ttsComplete                    // same complete-mode floor
         ? Math.max(vRate * TTS_COMPLETE_FLOOR,      // as the audio path above
             Math.min((rateCap * ownMs) / est, vRate * TTS_VIDEO_FLOOR))
         : vRate * TTS_VIDEO_FLOOR;                  // same free tier first
-      const wallHave = ownMs / fit;
+      const played = ttsSnapRate(fit, vRate);       // counted as the player runs it
+      const wallHave = ownMs / played;
       const wallWant = est / rateCap;
       const borrow = Math.min(Math.max(0, wallWant - wallHave),
         Math.max(0, TTS_DEBT_MAX_MS - ttsDebtMs) * 0.5);
-      leftMs = (wallHave + borrow) * fit;
+      leftMs = (wallHave + borrow) * played;
       needRate = est / (wallHave + borrow);
     }
     if (needRate > 1) {
