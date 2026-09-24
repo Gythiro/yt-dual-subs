@@ -130,7 +130,7 @@
   // it is the only outside string this script ever writes into CSS.
   function fontStack(key) {
     const F = self.YTDS_FONTS;
-    if (!F) return 'system-ui, -apple-system, "Segoe UI", sans-serif';
+    if (!F) return '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
     let css = F.css(key);
     // An imported face is registered on this page under a name minted per
     // page (importAlias): the stored id is unique to this reader and would

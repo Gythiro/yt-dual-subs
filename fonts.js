@@ -177,7 +177,13 @@
   // Garamond) did not exist on a test Mac at all, and a category such
   // as 「适合中文」 is a stack, not a font. The label of a legacy key is what
   // the popup shows while it is still the stored value.
-  const SYSTEM_STACK = 'system-ui, -apple-system, "Segoe UI", sans-serif';
+  // No system-ui here. It is the OS interface face, and where that face has
+  // Han (Microsoft YaHei UI on a Chinese Windows, Yu Gothic UI on a Japanese
+  // one) it draws every Han character before the browser's language-aware
+  // fallback is reached — so a line's lang attribute never gets to pick
+  // Japanese or Chinese shapes. The faces named here carry no Han, so Han
+  // falls through to sans-serif, which the browser resolves per language.
+  const SYSTEM_STACK = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
   const LEGACY = {
     system:  { stack: SYSTEM_STACK, i18n: "fontSystem", label: "System default" },
     roboto:  { stack: 'Roboto, "YouTube Noto", sans-serif', label: "Roboto" },
@@ -187,7 +193,7 @@
     times:   { stack: '"Times New Roman", Times, serif', label: "Times New Roman" },
     mono:    { stack: '"Courier New", ui-monospace, monospace', i18n: "fontMono", label: "Monospace" },
     cjk:     { stack: '"PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif', i18n: "fontCjk", label: "CJK-friendly" },
-    inter:   { stack: 'Inter, "Segoe UI Variable", system-ui, sans-serif', label: "Inter" },
+    inter:   { stack: 'Inter, "Segoe UI Variable", -apple-system, "Segoe UI", Roboto, sans-serif', label: "Inter" },
     verdana: { stack: "Verdana, Geneva, sans-serif", label: "Verdana" },
     tahoma:  { stack: "Tahoma, Geneva, Verdana, sans-serif", label: "Tahoma" },
     trebuchet: { stack: '"Trebuchet MS", Tahoma, sans-serif', label: "Trebuchet MS" },
