@@ -397,6 +397,10 @@ const byoLane = makeLane({
   maxBatch: 8,
   maxBatchChars: 1800,
   persistKey: "ytdsByoGate",
+  // Same reason as the Google lane, with a bill attached: stale lines that
+  // wait out a backoff do not cost an extra request here — they ride along in
+  // the watched one, and every one of them is paid for and then discarded.
+  singleUrgent: true,
   send: byoSend
 });
 
@@ -908,13 +912,14 @@ async function byoAlignedSend(texts, targetLang) {
 // Queued on the byo lane as a solo job so it still respects pacing and backoff.
 // Not cached here: the caller owns per-cue caching (the same fragment can mean
 // different things in a different sentence).
-function translateAligned(texts, targetLang, urgent) {
+function translateAligned(texts, targetLang, urgent, owner) {
   return cfgReady.then(() => {
     if (cfg.engine !== "byo") return { aligned: false, translated: "" };
     return new Promise((resolve, reject) => enqueue(byoLane, {
       text: texts.join(" "),
       targetLang,
       urgent: !!urgent,
+      owner,
       solo: true,
       cacheKey: "",
       send: () => byoAlignedSend(texts, targetLang).then((r) => [r]),
@@ -2803,7 +2808,8 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     return true; // keep the message channel open for the async response
   }
   if (msg && msg.type === "translateAligned") {
-    translateAligned(msg.texts, msg.targetLang, msg.urgent)
+    translateAligned(msg.texts, msg.targetLang, msg.urgent,
+      sender && sender.tab ? sender.tab.id : undefined)
       .then((r) => sendResponse(Object.assign({ ok: true }, r)))
       .catch((err) => sendResponse({
         ok: false,
