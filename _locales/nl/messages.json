@@ -663,6 +663,28 @@
   "popupByoNotSet": {
     "message": "niet ingesteld"
   },
+  "popupUsage": {
+    "message": "Deze video: $IN$ invoer · $OUT$ uitvoer (tokens)",
+    "placeholders": {
+      "in": {
+        "content": "$1"
+      },
+      "out": {
+        "content": "$2"
+      }
+    }
+  },
+  "popupUsageSome": {
+    "message": " (plus $N$ verzoeken waarvoor de aanbieder geen verbruik meldde)",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupUsageNone": {
+    "message": "Deze video: deze aanbieder meldt het verbruik niet in zijn antwoorden — kijk in zijn console"
+  },
   "popupByoPick": {
     "message": "Vertaalaanbieder"
   },

@@ -554,6 +554,28 @@
   "popupByoNotSet": {
     "message": "nie ustawiono"
   },
+  "popupUsage": {
+    "message": "Ten film: wejście $IN$ · wyjście $OUT$ tokenów",
+    "placeholders": {
+      "in": {
+        "content": "$1"
+      },
+      "out": {
+        "content": "$2"
+      }
+    }
+  },
+  "popupUsageSome": {
+    "message": " (oraz $N$ zapytań, dla których dostawca nie podał zużycia)",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupUsageNone": {
+    "message": "Ten film: ten dostawca nie podaje zużycia w odpowiedziach — sprawdź w jego konsoli"
+  },
   "popupByoPick": {
     "message": "Dostawca tłumaczeń"
   },

@@ -663,6 +663,28 @@
   "popupByoNotSet": {
     "message": "nav iestatīts"
   },
+  "popupUsage": {
+    "message": "Šis video: ievade $IN$ · izvade $OUT$ marķieri",
+    "placeholders": {
+      "in": {
+        "content": "$1"
+      },
+      "out": {
+        "content": "$2"
+      }
+    }
+  },
+  "popupUsageSome": {
+    "message": " (un vēl $N$ pieprasījumi, kuriem pakalpojums patēriņu nenorādīja)",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupUsageNone": {
+    "message": "Šis video: šis pakalpojums atbildēs nenorāda patēriņu — skatiet tā konsolē"
+  },
   "popupByoPick": {
     "message": "Tulkojuma sniedzējs"
   },

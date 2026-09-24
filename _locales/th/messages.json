@@ -554,6 +554,28 @@
   "popupByoNotSet": {
     "message": "ยังไม่ตั้งค่า"
   },
+  "popupUsage": {
+    "message": "วิดีโอนี้: อินพุต $IN$ · เอาต์พุต $OUT$ โทเค็น",
+    "placeholders": {
+      "in": {
+        "content": "$1"
+      },
+      "out": {
+        "content": "$2"
+      }
+    }
+  },
+  "popupUsageSome": {
+    "message": " (และอีก $N$ คำขอที่ผู้ให้บริการไม่ได้แจ้งการใช้งาน)",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupUsageNone": {
+    "message": "วิดีโอนี้: ผู้ให้บริการรายนี้ไม่แจ้งการใช้งานในคำตอบ — ดูในคอนโซลของผู้ให้บริการ"
+  },
   "popupByoPick": {
     "message": "ผู้ให้บริการแปล"
   },

@@ -663,6 +663,28 @@
   "popupByoNotSet": {
     "message": "ni nastavljeno"
   },
+  "popupUsage": {
+    "message": "Ta video: vhod $IN$ · izhod $OUT$ žetonov",
+    "placeholders": {
+      "in": {
+        "content": "$1"
+      },
+      "out": {
+        "content": "$2"
+      }
+    }
+  },
+  "popupUsageSome": {
+    "message": " (in še $N$ zahtev, za katere ponudnik ni sporočil porabe)",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupUsageNone": {
+    "message": "Ta video: ta ponudnik porabe v odgovorih ne sporoča — poglejte v njegovo konzolo"
+  },
   "popupByoPick": {
     "message": "Ponudnik prevoda"
   },

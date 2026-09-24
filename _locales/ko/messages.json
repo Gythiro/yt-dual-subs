@@ -554,6 +554,28 @@
   "popupByoNotSet": {
     "message": "미설정"
   },
+  "popupUsage": {
+    "message": "이 동영상: 입력 $IN$ · 출력 $OUT$ 토큰",
+    "placeholders": {
+      "in": {
+        "content": "$1"
+      },
+      "out": {
+        "content": "$2"
+      }
+    }
+  },
+  "popupUsageSome": {
+    "message": " (사용량을 알려 주지 않은 요청 $N$건 별도)",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupUsageNone": {
+    "message": "이 동영상: 이 서비스는 응답에 사용량을 알려 주지 않습니다 — 서비스 콘솔에서 확인하세요"
+  },
   "popupByoPick": {
     "message": "번역 제공업체"
   },

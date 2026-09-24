@@ -663,6 +663,28 @@
   "popupByoNotSet": {
     "message": "ikke satt opp"
   },
+  "popupUsage": {
+    "message": "Denne videoen: $IN$ inn · $OUT$ ut (tokens)",
+    "placeholders": {
+      "in": {
+        "content": "$1"
+      },
+      "out": {
+        "content": "$2"
+      }
+    }
+  },
+  "popupUsageSome": {
+    "message": " (pluss $N$ forespørsler leverandøren ikke oppga bruk for)",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupUsageNone": {
+    "message": "Denne videoen: leverandøren oppgir ikke bruk i svarene sine — se konsollen deres"
+  },
   "popupByoPick": {
     "message": "Oversettelsesleverandør"
   },

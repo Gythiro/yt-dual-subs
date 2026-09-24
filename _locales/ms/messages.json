@@ -663,6 +663,28 @@
   "popupByoNotSet": {
     "message": "belum diset"
   },
+  "popupUsage": {
+    "message": "Video ini: $IN$ input · $OUT$ output (token)",
+    "placeholders": {
+      "in": {
+        "content": "$1"
+      },
+      "out": {
+        "content": "$2"
+      }
+    }
+  },
+  "popupUsageSome": {
+    "message": " (serta $N$ permintaan lagi yang penggunaannya tidak dilaporkan penyedia)",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupUsageNone": {
+    "message": "Video ini: penyedia ni tak laporkan penggunaan dalam balasannya — tengok konsolnya"
+  },
   "popupByoPick": {
     "message": "Penyedia terjemahan"
   },

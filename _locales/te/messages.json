@@ -663,6 +663,28 @@
   "popupByoNotSet": {
     "message": "సెటప్ లేదు"
   },
+  "popupUsage": {
+    "message": "ఈ వీడియో: ఇన్‌పుట్ $IN$ · అవుట్‌పుట్ $OUT$ టోకెన్లు",
+    "placeholders": {
+      "in": {
+        "content": "$1"
+      },
+      "out": {
+        "content": "$2"
+      }
+    }
+  },
+  "popupUsageSome": {
+    "message": " (ఇంకా $N$ అభ్యర్థనలకు సేవ వినియోగాన్ని చెప్పలేదు)",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupUsageNone": {
+    "message": "ఈ వీడియో: ఈ సేవ జవాబుల్లో వినియోగాన్ని చెప్పదు — దాని కన్సోల్‌లో చూడు"
+  },
   "popupByoPick": {
     "message": "అనువాద ప్రొవైడర్"
   },

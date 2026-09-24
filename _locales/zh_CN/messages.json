@@ -663,6 +663,28 @@
   "popupByoNotSet": {
     "message": "还没配置"
   },
+  "popupUsage": {
+    "message": "本视频：输入 $IN$ · 输出 $OUT$ token",
+    "placeholders": {
+      "in": {
+        "content": "$1"
+      },
+      "out": {
+        "content": "$2"
+      }
+    }
+  },
+  "popupUsageSome": {
+    "message": "（另有 $N$ 次请求这家没报用量）",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupUsageNone": {
+    "message": "本视频：这家不随回复报告用量——去它的后台看"
+  },
   "popupByoPick": {
     "message": "翻译服务商"
   },

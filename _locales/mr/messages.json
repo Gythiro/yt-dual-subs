@@ -663,6 +663,28 @@
   "popupByoNotSet": {
     "message": "सेट नाही"
   },
+  "popupUsage": {
+    "message": "हा व्हिडिओ: इनपुट $IN$ · आउटपुट $OUT$ टोकन",
+    "placeholders": {
+      "in": {
+        "content": "$1"
+      },
+      "out": {
+        "content": "$2"
+      }
+    }
+  },
+  "popupUsageSome": {
+    "message": " (आणखी $N$ विनंत्या, ज्यांचा खर्च सेवेने सांगितला नाही)",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupUsageNone": {
+    "message": "हा व्हिडिओ: ही सेवा उत्तरात खर्च सांगत नाही — तिचं कन्सोल बघ"
+  },
   "popupByoPick": {
     "message": "भाषांतर प्रोव्हायडर"
   },

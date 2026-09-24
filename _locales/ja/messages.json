@@ -554,6 +554,28 @@
   "popupByoNotSet": {
     "message": "未設定"
   },
+  "popupUsage": {
+    "message": "この動画：入力 $IN$ · 出力 $OUT$ トークン",
+    "placeholders": {
+      "in": {
+        "content": "$1"
+      },
+      "out": {
+        "content": "$2"
+      }
+    }
+  },
+  "popupUsageSome": {
+    "message": "（ほかに使用量が返されなかったリクエストが $N$ 件）",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupUsageNone": {
+    "message": "この動画：このサービスは応答で使用量を返しません。サービスのコンソールで確認してください"
+  },
   "popupByoPick": {
     "message": "翻訳プロバイダー"
   },

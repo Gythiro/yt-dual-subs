@@ -554,6 +554,28 @@
   "popupByoNotSet": {
     "message": "chưa thiết lập"
   },
+  "popupUsage": {
+    "message": "Video này: $IN$ đầu vào · $OUT$ đầu ra (token)",
+    "placeholders": {
+      "in": {
+        "content": "$1"
+      },
+      "out": {
+        "content": "$2"
+      }
+    }
+  },
+  "popupUsageSome": {
+    "message": " (cùng $N$ yêu cầu mà nhà cung cấp không báo mức dùng)",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupUsageNone": {
+    "message": "Video này: nhà cung cấp này không báo mức dùng trong phản hồi — xem trong bảng điều khiển của họ"
+  },
   "popupByoPick": {
     "message": "Nhà cung cấp dịch"
   },

@@ -663,6 +663,28 @@
   "popupByoNotSet": {
     "message": "सेट नहीं"
   },
+  "popupUsage": {
+    "message": "यह वीडियो: इनपुट $IN$ · आउटपुट $OUT$ टोकन",
+    "placeholders": {
+      "in": {
+        "content": "$1"
+      },
+      "out": {
+        "content": "$2"
+      }
+    }
+  },
+  "popupUsageSome": {
+    "message": " (और $N$ अनुरोध, जिनका खर्च सेवा ने नहीं बताया)",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupUsageNone": {
+    "message": "यह वीडियो: यह सेवा जवाब में खर्च नहीं बताती — इसका कंसोल देखो"
+  },
   "popupByoPick": {
     "message": "अनुवाद प्रदाता"
   },

@@ -663,6 +663,28 @@
   "popupByoNotSet": {
     "message": "ikke sat op"
   },
+  "popupUsage": {
+    "message": "Denne video: $IN$ ind · $OUT$ ud (tokens)",
+    "placeholders": {
+      "in": {
+        "content": "$1"
+      },
+      "out": {
+        "content": "$2"
+      }
+    }
+  },
+  "popupUsageSome": {
+    "message": " (plus $N$ forespørgsler, som udbyderen ikke oplyste forbrug for)",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupUsageNone": {
+    "message": "Denne video: udbyderen oplyser ikke forbrug i sine svar — se dens konsol"
+  },
   "popupByoPick": {
     "message": "Oversættelsesudbyder"
   },

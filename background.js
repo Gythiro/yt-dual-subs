@@ -253,7 +253,9 @@ async function resolveByo(opts) {
   if ((!opts || opts.needModel !== false) && p.kind === "llm" && !model) {
     throw tag(new Error("no model"), { noKey: true, code: "noModel" });
   }
-  return { provider: p, endpoint, origin, model, key };
+  // `meter` (see newMeter) rides along so every request made for this target
+  // is counted against the send that asked for it.
+  return { provider: p, endpoint, origin, model, key, meter: (opts && opts.meter) || null };
 }
 
 // Host permission is granted from the popup (a user gesture is required, which
@@ -707,6 +709,7 @@ async function pump(lane, only) {
         }
         if (lane.id === "byo") noteByoStatus("");
         const nsHeld = cacheNs() === nsBefore;
+        try { shareMeter(outs && outs.meter, batch); } catch (_e) { /* bookkeeping */ }
         batch.forEach((job, i) => {
           const out = (outs && outs[i] !== undefined) ? outs[i] : "";
           // Solo jobs resolve with an object and cache on the content side.
@@ -718,7 +721,9 @@ async function pump(lane, only) {
       } catch (err) {
         // Settle first. Everything below is bookkeeping, and a throw in any of
         // it would leave these jobs held by a promise nobody settles — from
-        // the content script's side, the worker simply stops answering.
+        // the content script's side, the worker simply stops answering. What
+        // a failed request still cost goes out with the failure.
+        try { shareMeter(err && err.meter, batch); } catch (_e) { /* bookkeeping */ }
         for (const job of batch) job.reject(err);
         if (err && err.rateLimited && era === lane.era) {
           lane.era++;
@@ -758,7 +763,9 @@ async function pump(lane, only) {
 // behaviour the shedding exists to prevent. A worker is killed after thirty
 // seconds idle and a deep backoff outlasts that, so this is the ordinary case
 // rather than a corner of one.
-async function translate(text, targetLang, urgent, owner) {
+// `usageTo`, when given, receives this line's share of what its request cost
+// (see shareMeter); a line served from the cache cost nothing and gets none.
+async function translate(text, targetLang, urgent, owner, usageTo) {
   await cfgReady;
   await hydrated;
   const lane = laneFor();
@@ -766,7 +773,7 @@ async function translate(text, targetLang, urgent, owner) {
   const cached = cacheGet(cacheKey);
   if (cached !== undefined) return Promise.resolve(cached);  // hits skip the gate
   return new Promise((resolve, reject) =>
-    enqueue(lane, { text, targetLang, cacheKey, urgent: !!urgent, owner, resolve, reject }));
+    enqueue(lane, { text, targetLang, cacheKey, urgent: !!urgent, owner, usageTo, resolve, reject }));
 }
 
 // ---------------------------------------------------------------------------
@@ -846,11 +853,13 @@ async function withNetRetry(run) {
   }
 }
 
-async function byoSend(texts, targetLang) {
-  const t = await resolveByo();
-  return withNetRetry(() => (t.provider.kind === "deepl"
-    ? deeplTranslate(texts, targetLang, t)
-    : llmTranslate(texts, targetLang, t)));
+function byoSend(texts, targetLang) {
+  return metered(async (meter) => {
+    const t = await resolveByo({ meter });
+    return withNetRetry(() => (t.provider.kind === "deepl"
+      ? deeplTranslate(texts, targetLang, t)
+      : llmTranslate(texts, targetLang, t)));
+  });
 }
 
 // ---------------------------------------------------------------------------
@@ -893,8 +902,8 @@ async function llmAligned(texts, targetLang, target) {
   return llmOnce(texts, targetLang, target, { aligned: true });
 }
 
-async function byoAlignedSend(texts, targetLang) {
-  const t = await resolveByo();
+async function byoAlignedSend(texts, targetLang, meter) {
+  const t = await resolveByo({ meter });
   return withNetRetry(async () => {
     if (t.provider.kind === "deepl") {
       // One request: the fragments as the payload, the whole sentence as
@@ -912,7 +921,7 @@ async function byoAlignedSend(texts, targetLang) {
 // Queued on the byo lane as a solo job so it still respects pacing and backoff.
 // Not cached here: the caller owns per-cue caching (the same fragment can mean
 // different things in a different sentence).
-function translateAligned(texts, targetLang, urgent, owner) {
+function translateAligned(texts, targetLang, urgent, owner, usageTo) {
   return cfgReady.then(() => {
     if (cfg.engine !== "byo") return { aligned: false, translated: "" };
     return new Promise((resolve, reject) => enqueue(byoLane, {
@@ -920,9 +929,10 @@ function translateAligned(texts, targetLang, urgent, owner) {
       targetLang,
       urgent: !!urgent,
       owner,
+      usageTo,
       solo: true,
       cacheKey: "",
-      send: () => byoAlignedSend(texts, targetLang).then((r) => [r]),
+      send: () => metered((meter) => byoAlignedSend(texts, targetLang, meter).then((r) => [r])),
       resolve,
       reject
     }));
@@ -1029,6 +1039,66 @@ function llmMessages(texts, targetLang) {
 // opts.aligned  use the fragment-splitting prompt instead of the plain one
 // opts.messages override the prompt entirely (export's grouped protocol)
 // opts.unpack   override the reply parser to match those messages
+// ---------------------------------------------------------------------------
+// what a request cost
+// ---------------------------------------------------------------------------
+// Counted from the provider's own usage block, never estimated. Every attempt
+// that reached the provider counts — a batch halved and asked again after a
+// malformed answer was paid for each time — and an answer that came back
+// without a usage block is counted as unreported rather than guessed at.
+function newMeter() {
+  return { in: 0, out: 0, reported: 0, unreported: 0 };
+}
+function meterAdd(meter, usage) {
+  if (!meter) return;
+  const num = (x) => (typeof x === "number" && isFinite(x) && x >= 0 ? x : -1);
+  const u = usage || {};
+  const tin = num(u.prompt_tokens) >= 0 ? num(u.prompt_tokens) : num(u.input_tokens);
+  const tout = num(u.completion_tokens) >= 0 ? num(u.completion_tokens) : num(u.output_tokens);
+  if (tin < 0 && tout < 0) { meter.unreported++; return; }
+  meter.in += Math.max(0, tin);
+  meter.out += Math.max(0, tout);
+  meter.reported++;
+}
+// One send, metered: its meter rides out on the answer (the lane's array) or
+// on the error, so pump() can hand each line in the batch its share.
+function metered(run) {
+  const meter = newMeter();
+  return run(meter).then(
+    (r) => { if (r && typeof r === "object") r.meter = meter; return r; },
+    (err) => { if (err && typeof err === "object") err.meter = meter; throw err; });
+}
+// A batch's usage, shared out to the lines that rode in it by their length —
+// largest remainder, so the shares add up to exactly what the provider said.
+// Added, not assigned: a summary asked twice for its language paid twice.
+function shareMeter(meter, jobs) {
+  if (!meter || !(meter.reported || meter.unreported)) return;
+  if (!jobs.some((j) => j.usageTo)) return;
+  const weight = jobs.map((j) => Math.max(1, String(j.text || "").length));
+  const all = weight.reduce((a, b) => a + b, 0);
+  const split = (total) => {
+    const exact = weight.map((w) => (total * w) / all);
+    const share = exact.map(Math.floor);
+    let left = total - share.reduce((a, b) => a + b, 0);
+    const byRest = exact.map((x, i) => [x - Math.floor(x), i]).sort((a, b) => b[0] - a[0]);
+    for (let k = 0; left > 0 && k < byRest.length; k++, left--) share[byRest[k][1]]++;
+    return share;
+  };
+  const ins = split(meter.in);
+  const outs = split(meter.out);
+  jobs.forEach((j, i) => {
+    const u = j.usageTo;
+    if (!u) return;
+    u.in = (u.in || 0) + ins[i];
+    u.out = (u.out || 0) + outs[i];
+    u.unreported = !!u.unreported || meter.unreported > 0;
+  });
+}
+// What a reply says it cost: nothing at all when nothing was asked of anyone.
+function spent(usageTo) {
+  return usageTo && usageTo.in !== undefined ? usageTo : undefined;
+}
+
 async function llmOnce(texts, targetLang, target, opts) {
   const bareOk = !!(opts && opts.bareOk);
   // extraBody carries provider-specific switches (see providers.js) — notably
@@ -1080,6 +1150,8 @@ async function llmOnce(texts, targetLang, target, opts) {
     }
     throw tag(new Error("llm bad json"), { badShape: true, code: "badShape" });
   }
+  // Paid for from here on, whatever the answer turns out to be worth.
+  meterAdd(target.meter, data && data.usage);
   const choice = data && data.choices && data.choices[0];
   const msg = (choice && choice.message) || null;
   const content = (msg && msg.content) || "";
@@ -1231,8 +1303,8 @@ async function deeplExport(groups, targetLang, target) {
   return reshapeLike(await deeplTranslate(flat, targetLang, target, flat.join(" ")), groups);
 }
 
-async function byoExportSend(groups, targetLang) {
-  const t = await resolveByo();
+async function byoExportSend(groups, targetLang, meter) {
+  const t = await resolveByo({ meter });
   return withNetRetry(() => (t.provider.kind === "deepl"
     ? deeplExport(groups, targetLang, t)
     : llmExport(groups, targetLang, t)));
@@ -1243,7 +1315,7 @@ async function byoExportSend(groups, targetLang) {
 // chunk that is dropped is a hole in the file, not a cue that will be re-asked
 // for a second later. Not urgent either — a video playing in the tab keeps
 // priority over a download the user is watching a progress line for.
-function translateExport(groups, targetLang) {
+function translateExport(groups, targetLang, usageTo) {
   return cfgReady.then(() => {
     if (cfg.engine !== "byo") {
       throw tag(new Error("export needs an own-key engine"), { code: "noProvider" });
@@ -1252,10 +1324,11 @@ function translateExport(groups, targetLang) {
       text: groups.map((g) => g.join(" ")).join(" "),
       targetLang,
       urgent: false,
+      usageTo,
       solo: true,
       noShed: true,
       cacheKey: "",
-      send: () => byoExportSend(groups, targetLang).then((r) => [r]),
+      send: () => metered((meter) => byoExportSend(groups, targetLang, meter).then((r) => [r])),
       resolve,
       reject
     }));
@@ -1304,8 +1377,8 @@ function sumOnceMessages(chunk, targetLang) {
 }
 // DeepL holds a byo slot but has no chat endpoint — a summary cannot go there,
 // and saying so beats a 404 dressed up as a connection failure.
-async function sumLlm(messages) {
-  const target = await resolveByo({});
+async function sumLlm(messages, meter) {
+  const target = await resolveByo({ meter });
   if (target.provider.kind !== "llm") {
     throw tag(new Error("summary needs a chat model"), { needLlm: true, code: "needLlm" });
   }
@@ -1322,15 +1395,16 @@ async function sumLlm(messages) {
   }
   return text;
 }
-function summarizeJob(messages, label) {
+function summarizeJob(messages, label, usageTo) {
   return cfgReady.then(() => new Promise((resolve, reject) => enqueue(byoLane, {
     text: label,
     targetLang: "",
     urgent: false,
+    usageTo,
     solo: true,
     noShed: true,
     cacheKey: "",
-    send: () => sumLlm(messages).then((r) => [r]),
+    send: () => metered((meter) => sumLlm(messages, meter).then((r) => [r])),
     resolve,
     reject
   })));
@@ -1385,8 +1459,8 @@ function sumStrict(messages, targetLang) {
   return messages.map((m, i) => (i === 0
     ? { role: m.role, content: m.content + note } : m));
 }
-async function sumJobChecked(messages, targetLang, label) {
-  const first = await summarizeJob(messages, label);
+async function sumJobChecked(messages, targetLang, label, usageTo) {
+  const first = await summarizeJob(messages, label, usageTo);
   const text = String(Array.isArray(first) ? (first[0] || "") : (first || ""));
   if (sumLangHolds(text, targetLang)) return text;
   // The retry is a bonus attempt on top of an answer already paid for, so it
@@ -1397,7 +1471,7 @@ async function sumJobChecked(messages, targetLang, label) {
   // That was worse than before the language check existed.
   let again;
   try {
-    again = await summarizeJob(sumStrict(messages, targetLang), label + " retry");
+    again = await summarizeJob(sumStrict(messages, targetLang), label + " retry", usageTo);
   } catch (_e) {
     return text;
   }
@@ -1447,6 +1521,8 @@ async function deeplTranslate(texts, targetLang, target, context) {
   } catch (_e) {
     throw tag(new Error("deepl bad json"), { badShape: true, code: "badShape" });
   }
+  // DeepL's answer carries no token count: a request made, cost unreported.
+  if (target.meter) target.meter.unreported++;
   const list = data && data.translations;
   if (!Array.isArray(list) || list.length !== texts.length) {
     throw tag(new Error("deepl bad shape"), { badShape: true, code: "badShape" });
@@ -2826,9 +2902,11 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     return false;
   }
   if (msg && msg.type === "translate") {
+    // What this line cost rides back with it, answered or not (see shareMeter).
+    const usageTo = {};
     translate(msg.text, msg.targetLang, msg.urgent,
-      sender && sender.tab ? sender.tab.id : undefined)
-      .then((translated) => sendResponse({ ok: true, translated }))
+      sender && sender.tab ? sender.tab.id : undefined, usageTo)
+      .then((translated) => sendResponse({ ok: true, translated, usage: spent(usageTo) }))
       .catch((err) => sendResponse({
         ok: false,
         error: String(err),
@@ -2839,14 +2917,16 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
         authFailed: !!(err && err.authFailed),
         noPerm: !!(err && err.noPerm),
         noKey: !!(err && err.noKey),
-        whyKey: failKey(err)
+        whyKey: failKey(err),
+        usage: spent(usageTo)
       }));
     return true; // keep the message channel open for the async response
   }
   if (msg && msg.type === "translateAligned") {
+    const usageTo = {};
     translateAligned(msg.texts, msg.targetLang, msg.urgent,
-      sender && sender.tab ? sender.tab.id : undefined)
-      .then((r) => sendResponse(Object.assign({ ok: true }, r)))
+      sender && sender.tab ? sender.tab.id : undefined, usageTo)
+      .then((r) => sendResponse(Object.assign({ ok: true }, r, { usage: spent(usageTo) })))
       .catch((err) => sendResponse({
         ok: false,
         error: String(err),
@@ -2854,13 +2934,15 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
         netfail: !!(err && err.netfail),
         shed: !!(err && err.shed),
         stale: !!(err && err.stale),
-        whyKey: failKey(err)
+        whyKey: failKey(err),
+        usage: spent(usageTo)
       }));
     return true;
   }
   if (msg && msg.type === "exportTranslate") {
-    translateExport(msg.groups || [], msg.targetLang)
-      .then((values) => sendResponse({ ok: true, values }))
+    const usageTo = {};
+    translateExport(msg.groups || [], msg.targetLang, usageTo)
+      .then((values) => sendResponse({ ok: true, values, usage: spent(usageTo) }))
       .catch((err) => sendResponse({
         ok: false,
         error: String(err),
@@ -2869,7 +2951,8 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
         stale: !!(err && err.stale),
         authFailed: !!(err && err.authFailed),
         noPerm: !!(err && err.noPerm),
-        noKey: !!(err && err.noKey)
+        noKey: !!(err && err.noKey),
+        usage: spent(usageTo)
       }));
     return true;
   }
@@ -2891,24 +2974,27 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     return true;
   }
   if (msg && msg.type === "sumMap") {
-    sumJobChecked(sumMapMessages(String(msg.text || ""), msg.targetLang), msg.targetLang, "sum map")
-      .then((v) => sendResponse({ ok: true, notes: v }))
+    const usageTo = {};
+    sumJobChecked(sumMapMessages(String(msg.text || ""), msg.targetLang), msg.targetLang, "sum map", usageTo)
+      .then((v) => sendResponse({ ok: true, notes: v, usage: spent(usageTo) }))
       .catch((err) => sendResponse({ ok: false,
-        code: (err && err.code) || "failed", error: String(err) }));
+        code: (err && err.code) || "failed", error: String(err), usage: spent(usageTo) }));
     return true;
   }
   if (msg && msg.type === "sumReduce") {
-    sumJobChecked(sumReduceMessages((msg.notes || []).map(String), msg.targetLang), msg.targetLang, "sum reduce")
-      .then((v) => sendResponse({ ok: true, summary: v }))
+    const usageTo = {};
+    sumJobChecked(sumReduceMessages((msg.notes || []).map(String), msg.targetLang), msg.targetLang, "sum reduce", usageTo)
+      .then((v) => sendResponse({ ok: true, summary: v, usage: spent(usageTo) }))
       .catch((err) => sendResponse({ ok: false,
-        code: (err && err.code) || "failed", error: String(err) }));
+        code: (err && err.code) || "failed", error: String(err), usage: spent(usageTo) }));
     return true;
   }
   if (msg && msg.type === "sumOnce") {
-    sumJobChecked(sumOnceMessages(String(msg.text || ""), msg.targetLang), msg.targetLang, "sum once")
-      .then((v) => sendResponse({ ok: true, summary: v }))
+    const usageTo = {};
+    sumJobChecked(sumOnceMessages(String(msg.text || ""), msg.targetLang), msg.targetLang, "sum once", usageTo)
+      .then((v) => sendResponse({ ok: true, summary: v, usage: spent(usageTo) }))
       .catch((err) => sendResponse({ ok: false,
-        code: (err && err.code) || "failed", error: String(err) }));
+        code: (err && err.code) || "failed", error: String(err), usage: spent(usageTo) }));
     return true;
   }
   if (msg && msg.type === "ttsModels") {

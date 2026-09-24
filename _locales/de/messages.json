@@ -554,6 +554,28 @@
   "popupByoNotSet": {
     "message": "nicht eingerichtet"
   },
+  "popupUsage": {
+    "message": "Dieses Video: $IN$ Eingabe · $OUT$ Ausgabe (Tokens)",
+    "placeholders": {
+      "in": {
+        "content": "$1"
+      },
+      "out": {
+        "content": "$2"
+      }
+    }
+  },
+  "popupUsageSome": {
+    "message": " (dazu $N$ Anfragen, für die der Anbieter keinen Verbrauch gemeldet hat)",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupUsageNone": {
+    "message": "Dieses Video: Dieser Anbieter meldet den Verbrauch nicht in seinen Antworten — siehe seine Konsole"
+  },
   "popupByoPick": {
     "message": "Übersetzungsanbieter"
   },

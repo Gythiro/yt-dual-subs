@@ -663,6 +663,28 @@
   "popupByoNotSet": {
     "message": "δεν έχει ρυθμιστεί"
   },
+  "popupUsage": {
+    "message": "Αυτό το βίντεο: $IN$ είσοδος · $OUT$ έξοδος (tokens)",
+    "placeholders": {
+      "in": {
+        "content": "$1"
+      },
+      "out": {
+        "content": "$2"
+      }
+    }
+  },
+  "popupUsageSome": {
+    "message": " (και $N$ ακόμη αιτήματα για τα οποία ο πάροχος δεν ανέφερε χρήση)",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupUsageNone": {
+    "message": "Αυτό το βίντεο: ο πάροχος δεν αναφέρει τη χρήση στις απαντήσεις του — δείτε την κονσόλα του"
+  },
   "popupByoPick": {
     "message": "Πάροχος μετάφρασης"
   },

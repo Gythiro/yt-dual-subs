@@ -464,6 +464,44 @@ const BYO_FIX_ON_SETUP = new Set([
   "noPerm", "noModel", "noModelEmpty", "badBaseUrl", "urlHasKey"
 ]);
 
+// What this video has cost with the own key in use: the provider's own token
+// counts, which the page adds up from the usage each reply carries. Nothing is
+// estimated — a provider whose replies carry no usage is said to, and there is
+// no line at all until own-key work has been done on this video.
+function paintUsage(spend) {
+  const el = $("byoUsage");
+  if (!el) return;
+  const s = state.engine === "byo" && spend ? spend : null;
+  if (!s || !(s.reported > 0 || s.unreported > 0)) {
+    el.hidden = true;
+    el.textContent = "";
+    return;
+  }
+  if (s.reported > 0) {
+    const a = compactCount(s.in), b = compactCount(s.out);
+    let text = tsub("popupUsage", [a, b], "本视频：输入 " + a + " · 输出 " + b + " token");
+    if (s.unreported > 0) {
+      const n = String(s.unreported);
+      text += tsub("popupUsageSome", [n], "（另有 " + n + " 次请求这家没报用量）");
+    }
+    el.textContent = text;
+  } else {
+    el.textContent = t("popupUsageNone", "本视频：这家不随回复报告用量——去它的后台看");
+  }
+  el.hidden = false;
+}
+// 12345 → "12K" / "1.2万": short, and in the reader's own number words.
+function compactCount(n) {
+  let lang = "";
+  try { lang = String(self.YTDS_I18N.effectiveLang() || "").replace("_", "-"); } catch (_e) { /* ignore */ }
+  try {
+    return new Intl.NumberFormat(lang || undefined,
+      { notation: "compact", maximumFractionDigits: 1 }).format(Number(n) || 0);
+  } catch (_e) {
+    return String(Number(n) || 0);
+  }
+}
+
 // The summary button appears only where its panel can open: a page with a
 // player. Everything else about "can this be summarised" — a free engine, no
 // key, a video with no caption track — is answered by the panel itself, in the
@@ -498,6 +536,7 @@ async function paintEngineStatus() {
     : null;
   if (r && r.ok) noteTabLang(r.lang);
   paintSumBtn(r);
+  paintUsage(r && r.ok ? r.spend : null);
 
   const onByo = state.engine === "byo";
   let limited = false;

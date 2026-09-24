@@ -554,6 +554,28 @@
   "popupByoNotSet": {
     "message": "não configurado"
   },
+  "popupUsage": {
+    "message": "Este vídeo: $IN$ de entrada · $OUT$ de saída (tokens)",
+    "placeholders": {
+      "in": {
+        "content": "$1"
+      },
+      "out": {
+        "content": "$2"
+      }
+    }
+  },
+  "popupUsageSome": {
+    "message": " (mais $N$ pedidos cujo consumo o fornecedor não indicou)",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupUsageNone": {
+    "message": "Este vídeo: este fornecedor não indica o consumo nas respostas — consulte a consola dele"
+  },
   "popupByoPick": {
     "message": "Fornecedor de tradução"
   },

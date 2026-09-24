@@ -663,6 +663,28 @@
   "popupByoNotSet": {
     "message": "সেটআপ হয়নি"
   },
+  "popupUsage": {
+    "message": "এই ভিডিও: ইনপুট $IN$ · আউটপুট $OUT$ টোকেন",
+    "placeholders": {
+      "in": {
+        "content": "$1"
+      },
+      "out": {
+        "content": "$2"
+      }
+    }
+  },
+  "popupUsageSome": {
+    "message": " (আরও $N$টা অনুরোধের খরচ এই পরিষেবা জানায়নি)",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupUsageNone": {
+    "message": "এই ভিডিও: এই পরিষেবা উত্তরের সঙ্গে খরচ জানায় না — ওদের কনসোলে দেখো"
+  },
   "popupByoPick": {
     "message": "অনুবাদ পরিষেবাদাতা"
   },

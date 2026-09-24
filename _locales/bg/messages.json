@@ -663,6 +663,28 @@
   "popupByoNotSet": {
     "message": "не е настроено"
   },
+  "popupUsage": {
+    "message": "Този видеоклип: $IN$ входни · $OUT$ изходни токена",
+    "placeholders": {
+      "in": {
+        "content": "$1"
+      },
+      "out": {
+        "content": "$2"
+      }
+    }
+  },
+  "popupUsageSome": {
+    "message": " (и още $N$ заявки, за които доставчикът не е върнал разход)",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupUsageNone": {
+    "message": "Този видеоклип: доставчикът не връща разхода в отговорите си — вижте в конзолата му"
+  },
   "popupByoPick": {
     "message": "Доставчик на превод"
   },

@@ -663,6 +663,28 @@
   "popupByoNotSet": {
     "message": "sense configurar"
   },
+  "popupUsage": {
+    "message": "Aquest vídeo: $IN$ d'entrada · $OUT$ de sortida (tokens)",
+    "placeholders": {
+      "in": {
+        "content": "$1"
+      },
+      "out": {
+        "content": "$2"
+      }
+    }
+  },
+  "popupUsageSome": {
+    "message": " (i $N$ peticions més de les quals el proveïdor no ha informat)",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupUsageNone": {
+    "message": "Aquest vídeo: aquest proveïdor no informa del consum a les respostes — consulta la seva consola"
+  },
   "popupByoPick": {
     "message": "Proveïdor de traducció"
   },

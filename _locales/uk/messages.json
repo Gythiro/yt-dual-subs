@@ -663,6 +663,28 @@
   "popupByoNotSet": {
     "message": "не налаштовано"
   },
+  "popupUsage": {
+    "message": "Це відео: вхід $IN$ · вихід $OUT$ токенів",
+    "placeholders": {
+      "in": {
+        "content": "$1"
+      },
+      "out": {
+        "content": "$2"
+      }
+    }
+  },
+  "popupUsageSome": {
+    "message": " (і ще $N$ запитів, для яких сервіс не повідомив витрату)",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupUsageNone": {
+    "message": "Це відео: цей сервіс не повідомляє витрату у відповідях — дивіться в його консолі"
+  },
   "popupByoPick": {
     "message": "Провайдер перекладу"
   },

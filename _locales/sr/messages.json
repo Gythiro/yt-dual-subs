@@ -663,6 +663,28 @@
   "popupByoNotSet": {
     "message": "није подешено"
   },
+  "popupUsage": {
+    "message": "Овај видео: улаз $IN$ · излаз $OUT$ токена",
+    "placeholders": {
+      "in": {
+        "content": "$1"
+      },
+      "out": {
+        "content": "$2"
+      }
+    }
+  },
+  "popupUsageSome": {
+    "message": " (и још $N$ захтева за које добављач није јавио потрошњу)",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupUsageNone": {
+    "message": "Овај видео: овај добављач не јавља потрошњу у одговорима — погледајте његову конзолу"
+  },
   "popupByoPick": {
     "message": "Провајдер превода"
   },

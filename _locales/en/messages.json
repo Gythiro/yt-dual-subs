@@ -663,6 +663,28 @@
   "popupByoNotSet": {
     "message": "not set up"
   },
+  "popupUsage": {
+    "message": "This video: $IN$ in · $OUT$ out tokens",
+    "placeholders": {
+      "in": {
+        "content": "$1"
+      },
+      "out": {
+        "content": "$2"
+      }
+    }
+  },
+  "popupUsageSome": {
+    "message": " (plus $N$ requests the provider reported no usage for)",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupUsageNone": {
+    "message": "This video: this provider does not report usage in its replies — see its console"
+  },
   "popupByoPick": {
     "message": "Translation provider"
   },

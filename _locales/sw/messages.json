@@ -663,6 +663,28 @@
   "popupByoNotSet": {
     "message": "haijawekwa"
   },
+  "popupUsage": {
+    "message": "Video hii: $IN$ ingizo · $OUT$ tokeo (tokeni)",
+    "placeholders": {
+      "in": {
+        "content": "$1"
+      },
+      "out": {
+        "content": "$2"
+      }
+    }
+  },
+  "popupUsageSome": {
+    "message": " (pamoja na maombi $N$ ambayo mtoa huduma hakuripoti matumizi yake)",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupUsageNone": {
+    "message": "Video hii: mtoa huduma huyu haripoti matumizi katika majibu yake — angalia dashibodi yake"
+  },
   "popupByoPick": {
     "message": "Mtoa huduma wa tafsiri"
   },

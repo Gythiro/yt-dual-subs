@@ -663,6 +663,28 @@
   "popupByoNotSet": {
     "message": "nenustatyta"
   },
+  "popupUsage": {
+    "message": "Šis vaizdo įrašas: įvestis $IN$ · išvestis $OUT$ žetonų",
+    "placeholders": {
+      "in": {
+        "content": "$1"
+      },
+      "out": {
+        "content": "$2"
+      }
+    }
+  },
+  "popupUsageSome": {
+    "message": " (ir dar $N$ užklausos, kurių sąnaudų tiekėjas nenurodė)",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupUsageNone": {
+    "message": "Šis vaizdo įrašas: šis tiekėjas atsakymuose nenurodo sąnaudų — žiūrėkite jo konsolėje"
+  },
   "popupByoPick": {
     "message": "Vertimo teikėjas"
   },

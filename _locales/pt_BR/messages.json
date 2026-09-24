@@ -554,6 +554,28 @@
   "popupByoNotSet": {
     "message": "não configurado"
   },
+  "popupUsage": {
+    "message": "Este vídeo: $IN$ de entrada · $OUT$ de saída (tokens)",
+    "placeholders": {
+      "in": {
+        "content": "$1"
+      },
+      "out": {
+        "content": "$2"
+      }
+    }
+  },
+  "popupUsageSome": {
+    "message": " (mais $N$ solicitações cujo uso o provedor não informou)",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupUsageNone": {
+    "message": "Este vídeo: este provedor não informa o uso nas respostas — veja no console dele"
+  },
   "popupByoPick": {
     "message": "Provedor de tradução"
   },

@@ -343,6 +343,35 @@
 
   // bookkeeping
   let currentVideoId = videoIdFromLocation();
+
+  // What own-key work on the video on screen has cost, per provider, from the
+  // usage the worker hands back with each reply — the provider's own numbers,
+  // shared out per line. Only this video is kept: the popup's line is about
+  // it, and a reply that lands after the viewer moved on counts for nothing
+  // here (the provider's console has every call).
+  let spendVideo = "";
+  let spend = new Map();        // provider id -> { in, out, reported, unreported }
+  function spendTag() {
+    return { vid: cueVideoId || currentVideoId || "", provider: settings.byoProvider || "" };
+  }
+  function noteSpend(resp, tag) {
+    const u = resp && resp.usage;
+    if (!u || !tag || !tag.vid || tag.vid !== (cueVideoId || currentVideoId)) return;
+    if (spendVideo !== tag.vid) { spendVideo = tag.vid; spend = new Map(); }
+    const s = spend.get(tag.provider) || { in: 0, out: 0, reported: 0, unreported: 0 };
+    const tin = Number(u.in) || 0;
+    const tout = Number(u.out) || 0;
+    s.in += tin;
+    s.out += tout;
+    if (tin + tout > 0) s.reported++;
+    if (u.unreported) s.unreported++;
+    spend.set(tag.provider, s);
+  }
+  function spendNow() {
+    const vid = cueVideoId || currentVideoId;
+    if (!vid || vid !== spendVideo) return null;
+    return spend.get(settings.byoProvider || "") || null;
+  }
   let nocuesFallback = false;   // true once we've committed to scrape mode
   let blankRecoveries = 0;      // paced re-asks when the overlay stays empty
   let blankNextAt = 0;          // earliest next recovery (the pacing half)
@@ -1618,10 +1647,12 @@
   function sumRun(chunks, name) {
     const myEpoch = sumEpoch;
     const total = chunks.length;
+    const spendFor = spendTag();
     if (total === 1) {
       sumProgress(0, 1, myEpoch);
       extCall(() => chrome.runtime.sendMessage(
         { type: "sumOnce", text: chunks[0], targetLang: settings.targetLang }, (resp) => {
+          if (!chrome.runtime.lastError) noteSpend(resp, spendFor);
           if (myEpoch !== sumEpoch) return;
           if (chrome.runtime.lastError || !resp || !resp.ok) { sumFail(resp); return; }
           sumKeep(name, resp.summary, 0);
@@ -1642,6 +1673,7 @@
         if (!good.length) { sumFail(null); return; }
         extCall(() => chrome.runtime.sendMessage(
           { type: "sumReduce", notes: good, targetLang: settings.targetLang }, (resp) => {
+            if (!chrome.runtime.lastError) noteSpend(resp, spendFor);
             if (myEpoch !== sumEpoch) return;
             if (chrome.runtime.lastError || !resp || !resp.ok) { sumFail(resp); return; }
             sumKeep(name, resp.summary, failed);
@@ -1652,6 +1684,7 @@
       sumProgress(i, total, myEpoch);
       extCall(() => chrome.runtime.sendMessage(
         { type: "sumMap", text: chunks[i], targetLang: settings.targetLang }, (resp) => {
+          if (!chrome.runtime.lastError) noteSpend(resp, spendFor);
           if (myEpoch !== sumEpoch) return;
           if (chrome.runtime.lastError || !resp || !resp.ok) { failed++; notes[i] = null; }
           else notes[i] = resp.notes;
@@ -4450,11 +4483,13 @@
     transInflight.add(idx);
     const reqVid = cueVideoId;
     const reqEpoch = cueEpoch;
+    const spendFor = spendTag();
     const sent = extCall(() => chrome.runtime.sendMessage(
       { type: "translate", text: cue.text, targetLang: settings.targetLang },
       (resp) => {
         transInflight.delete(idx);
         if (chrome.runtime.lastError) return;       // worker asleep; retried on demand
+        noteSpend(resp, spendFor);
         if (reqEpoch !== cueEpoch) return;          // loop restarted / re-config
         if (reqVid !== cueVideoId) return;          // navigated away
         if (resp && resp.ok && resp.translated) {
@@ -4692,6 +4727,7 @@
     transInflight.add(ik);
     const reqVid = cueVideoId;
     const reqEpoch = cueEpoch;
+    const spendFor = spendTag();
     // Aligned mode (own-key engines only): ask for one line per cue so the
     // translation line turns over with the original instead of standing still
     // for the whole sentence. A single-cue group is already aligned by
@@ -4711,6 +4747,7 @@
       (resp) => {
         transInflight.delete(ik);
         if (chrome.runtime.lastError) return;       // worker asleep; retried on demand
+        noteSpend(resp, spendFor);                     // paid for, whatever happens next
         if (reqEpoch !== cueEpoch) return;          // loop restarted / re-config
         if (reqVid !== cueVideoId) return;          // navigated away
         // Aligned answer: one line per cue, cached per cue so the normal
@@ -4952,10 +4989,12 @@
       if (text !== lastSource) return;        // caption already moved on
       if (text === lastTransSource) return;   // identical text already shown
       const token = ++lastReqToken;
+      const spendFor = spendTag();
       extCall(() => chrome.runtime.sendMessage(
         { type: "translate", text, targetLang: settings.targetLang },
         (resp) => {
           if (chrome.runtime.lastError) return;
+          noteSpend(resp, spendFor);
           if (token !== lastReqToken) return;
           if (text !== lastSource) return;
           if (resp && resp.ok && resp.translated) {
@@ -5124,6 +5163,10 @@
         // (the same value the overlay's lang attribute carries). The popup's
         // font picker uses it to say which fonts cannot draw this line.
         lang: trackLang(),
+        // What own-key work on this video has cost with the provider in use,
+        // as the provider reported it (see noteSpend). The popup draws the
+        // line under the own-key panel from this.
+        spend: settings.engine === "byo" ? spendNow() : null,
         fellBack: gtxFellBack,
         // "gtx because YouTube's own translation is rate-limited" — either
         // this track's own 429, or the cross-video gate steering new videos
@@ -5474,11 +5517,13 @@
   }
 
   function sendExportChunk(groups) {
+    const spendFor = spendTag();
     return new Promise((resolve) => {
       const sent = extCall(() => chrome.runtime.sendMessage(
         { type: "exportTranslate", groups, targetLang: settings.targetLang },
         (resp) => {
           if (chrome.runtime.lastError) { resolve({ ok: false, code: "worker" }); return; }
+          noteSpend(resp, spendFor);
           resolve(resp || { ok: false, code: "worker" });
         }
       ));

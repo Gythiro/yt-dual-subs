@@ -663,6 +663,28 @@
   "popupByoNotSet": {
     "message": "inte inställt"
   },
+  "popupUsage": {
+    "message": "Den här videon: $IN$ in · $OUT$ ut (tokens)",
+    "placeholders": {
+      "in": {
+        "content": "$1"
+      },
+      "out": {
+        "content": "$2"
+      }
+    }
+  },
+  "popupUsageSome": {
+    "message": " (plus $N$ förfrågningar som leverantören inte rapporterade förbrukning för)",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupUsageNone": {
+    "message": "Den här videon: leverantören rapporterar inte förbrukning i sina svar — se dess konsol"
+  },
   "popupByoPick": {
     "message": "Översättningsleverantör"
   },

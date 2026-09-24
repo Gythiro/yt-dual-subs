@@ -554,6 +554,28 @@
   "popupByoNotSet": {
     "message": "non configuré"
   },
+  "popupUsage": {
+    "message": "Cette vidéo : $IN$ en entrée · $OUT$ en sortie (jetons)",
+    "placeholders": {
+      "in": {
+        "content": "$1"
+      },
+      "out": {
+        "content": "$2"
+      }
+    }
+  },
+  "popupUsageSome": {
+    "message": " (et $N$ requêtes pour lesquelles le fournisseur n’a pas indiqué la consommation)",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupUsageNone": {
+    "message": "Cette vidéo : ce fournisseur n’indique pas la consommation dans ses réponses — voyez sa console"
+  },
   "popupByoPick": {
     "message": "Fournisseur de traduction"
   },

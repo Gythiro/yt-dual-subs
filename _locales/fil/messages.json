@@ -663,6 +663,28 @@
   "popupByoNotSet": {
     "message": "hindi pa naka-set"
   },
+  "popupUsage": {
+    "message": "Video na 'to: $IN$ input · $OUT$ output na token",
+    "placeholders": {
+      "in": {
+        "content": "$1"
+      },
+      "out": {
+        "content": "$2"
+      }
+    }
+  },
+  "popupUsageSome": {
+    "message": " (at $N$ pang request na walang iniulat na paggamit ang provider)",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupUsageNone": {
+    "message": "Video na 'to: hindi iniuulat ng provider na 'to ang paggamit sa mga sagot nito — tingnan sa console nito"
+  },
   "popupByoPick": {
     "message": "Provider ng pagsasalin"
   },

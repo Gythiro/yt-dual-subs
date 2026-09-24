@@ -663,6 +663,28 @@
   "popupByoNotSet": {
     "message": "செட்டப் இல்லை"
   },
+  "popupUsage": {
+    "message": "இந்த வீடியோ: உள்ளீடு $IN$ · வெளியீடு $OUT$ டோக்கன்",
+    "placeholders": {
+      "in": {
+        "content": "$1"
+      },
+      "out": {
+        "content": "$2"
+      }
+    }
+  },
+  "popupUsageSome": {
+    "message": " (இன்னும் $N$ கோரிக்கைகளுக்கு சேவை பயன்பாட்டைச் சொல்லவில்லை)",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupUsageNone": {
+    "message": "இந்த வீடியோ: இந்தச் சேவை பதில்களில் பயன்பாட்டைச் சொல்வதில்லை — அதன் கன்சோலில் பார்"
+  },
   "popupByoPick": {
     "message": "மொழிபெயர்ப்பு வழங்குநர்"
   },

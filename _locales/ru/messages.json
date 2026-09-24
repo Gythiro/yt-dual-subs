@@ -554,6 +554,28 @@
   "popupByoNotSet": {
     "message": "не настроено"
   },
+  "popupUsage": {
+    "message": "Это видео: вход $IN$ · выход $OUT$ токенов",
+    "placeholders": {
+      "in": {
+        "content": "$1"
+      },
+      "out": {
+        "content": "$2"
+      }
+    }
+  },
+  "popupUsageSome": {
+    "message": " (и ещё $N$ запросов, по которым сервис не сообщил расход)",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupUsageNone": {
+    "message": "Это видео: сервис не сообщает расход в ответах — смотрите в его консоли"
+  },
   "popupByoPick": {
     "message": "Провайдер"
   },

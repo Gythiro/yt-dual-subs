@@ -662,6 +662,28 @@
   "popupByoNotSet": {
     "message": "還沒設定"
   },
+  "popupUsage": {
+    "message": "這部影片：輸入 $IN$ · 輸出 $OUT$ token",
+    "placeholders": {
+      "in": {
+        "content": "$1"
+      },
+      "out": {
+        "content": "$2"
+      }
+    }
+  },
+  "popupUsageSome": {
+    "message": "（另有 $N$ 次請求這家沒回報用量）",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupUsageNone": {
+    "message": "這部影片：這家不隨回覆回報用量——請到它的後台查看"
+  },
   "popupByoPick": {
     "message": "翻譯服務商"
   },

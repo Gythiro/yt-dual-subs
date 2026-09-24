@@ -554,6 +554,28 @@
   "popupByoNotSet": {
     "message": "nenastaveno"
   },
+  "popupUsage": {
+    "message": "Toto video: vstup $IN$ · výstup $OUT$ tokenů",
+    "placeholders": {
+      "in": {
+        "content": "$1"
+      },
+      "out": {
+        "content": "$2"
+      }
+    }
+  },
+  "popupUsageSome": {
+    "message": " (a dalších $N$ požadavků, u kterých poskytovatel spotřebu neuvedl)",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupUsageNone": {
+    "message": "Toto video: tento poskytovatel spotřebu v odpovědích neuvádí — podívejte se do jeho konzole"
+  },
   "popupByoPick": {
     "message": "Poskytovatel překladu"
   },

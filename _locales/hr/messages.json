@@ -663,6 +663,28 @@
   "popupByoNotSet": {
     "message": "nije postavljeno"
   },
+  "popupUsage": {
+    "message": "Ovaj video: ulaz $IN$ · izlaz $OUT$ tokena",
+    "placeholders": {
+      "in": {
+        "content": "$1"
+      },
+      "out": {
+        "content": "$2"
+      }
+    }
+  },
+  "popupUsageSome": {
+    "message": " (i još $N$ zahtjeva za koje pružatelj nije javio potrošnju)",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupUsageNone": {
+    "message": "Ovaj video: ovaj pružatelj ne javlja potrošnju u odgovorima — pogledajte njegovu konzolu"
+  },
   "popupByoPick": {
     "message": "Pružatelj prijevoda"
   },

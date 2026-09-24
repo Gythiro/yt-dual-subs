@@ -554,6 +554,28 @@
   "popupByoNotSet": {
     "message": "neconfigurat"
   },
+  "popupUsage": {
+    "message": "Acest videoclip: $IN$ intrare · $OUT$ ieșire (tokeni)",
+    "placeholders": {
+      "in": {
+        "content": "$1"
+      },
+      "out": {
+        "content": "$2"
+      }
+    }
+  },
+  "popupUsageSome": {
+    "message": " (plus $N$ solicitări pentru care furnizorul nu a raportat consumul)",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupUsageNone": {
+    "message": "Acest videoclip: furnizorul nu raportează consumul în răspunsuri — vezi în consola lui"
+  },
   "popupByoPick": {
     "message": "Furnizor de traducere"
   },

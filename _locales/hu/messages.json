@@ -663,6 +663,28 @@
   "popupByoNotSet": {
     "message": "nincs beállítva"
   },
+  "popupUsage": {
+    "message": "Ez a videó: $IN$ bemeneti · $OUT$ kimeneti token",
+    "placeholders": {
+      "in": {
+        "content": "$1"
+      },
+      "out": {
+        "content": "$2"
+      }
+    }
+  },
+  "popupUsageSome": {
+    "message": " (és további $N$ kérés, amelynek a fogyasztását a szolgáltató nem jelezte)",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupUsageNone": {
+    "message": "Ez a videó: ez a szolgáltató nem jelzi a fogyasztást a válaszaiban — nézd meg a konzolján"
+  },
   "popupByoPick": {
     "message": "Fordítószolgáltató"
   },
