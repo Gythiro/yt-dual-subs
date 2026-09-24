@@ -1261,7 +1261,7 @@
   // the pending text is flushed when the selection collapses. Nothing about
   // the clock is touched — cueTick, the look-ahead and read-aloud all carry
   // on, only these two nodes stand still.
-  let pendingOrig = null, pendingTrans = null;
+  let pendingOrig = null, pendingTrans = null, pendingNote = false;
   function selectionInside(el) {
     if (!settings.selectText || !el) return false;
     let s = null;
@@ -1279,13 +1279,25 @@
     updateEmptyState();
   }
 
-  function setTranslation(text, forSource) {
+  // A note is a sentence ABOUT the line — why it has no translation — shown
+  // where the translation would be. It goes in its own smaller, lighter span
+  // so that it cannot be read as the translation.
+  function paintTrans(text, note) {
+    if (!note || !text) { transEl.textContent = text; return; }
+    const span = document.createElement("span");
+    span.className = "ytds-note";
+    span.textContent = text;
+    transEl.textContent = "";
+    transEl.appendChild(span);
+  }
+
+  function setTranslation(text, forSource, note) {
     if (!ensureOverlay()) return;
     const next = text || "";
     if (arguments.length > 1) lastTransSource = forSource || "";
-    if (selectionInside(transEl)) { pendingTrans = next; return; }
+    if (selectionInside(transEl)) { pendingTrans = next; pendingNote = !!note; return; }
     pendingTrans = null;
-    transEl.textContent = next;
+    paintTrans(next, !!note);
     updateEmptyState();
   }
 
@@ -1310,7 +1322,7 @@
       origEl.textContent = pendingOrig; pendingOrig = null;
     }
     if (pendingTrans !== null && !selectionInside(transEl)) {
-      transEl.textContent = pendingTrans; pendingTrans = null;
+      paintTrans(pendingTrans, pendingNote); pendingTrans = null;
     }
     updateEmptyState();
   }
@@ -4662,7 +4674,7 @@
         }
         // shed and stale were never sent: they say nothing about whether the
         // endpoint answers, so they neither count as a failure nor clear one.
-        retryInPlace(gIdx, resp);
+        if (!retryInPlace(gIdx, resp)) sayWhy(gIdx, resp);
       }
     ));
     if (!sent) transInflight.delete(ik);   // nothing left; do not wait on a reply
@@ -4670,13 +4682,13 @@
 
   // Ask again for the line on screen after a failure that time can fix (see
   // RETRY_DELAYS_MS). Anything else, and any line the viewer has already left,
-  // waits for the next visit as before.
+  // waits for the next visit as before. True when another attempt is coming.
   function retryInPlace(gIdx, resp) {
-    if (!resp || resp.shed || resp.stale) return;       // never sent: asked again on arrival
-    if (!(resp.netfail || resp.code === "limited" || !resp.code)) return;
-    if (gIdx !== activeGroupIdx) return;
+    if (!resp || resp.shed || resp.stale) return false; // never sent: asked again on arrival
+    if (!(resp.netfail || resp.code === "limited" || !resp.code)) return false;
+    if (gIdx !== activeGroupIdx) return false;
     if (retryGroup !== gIdx) { retryGroup = gIdx; retryCount = 0; }
-    if (retryCount >= RETRY_DELAYS_MS.length) return;   // a move or a seek asks again
+    if (retryCount >= RETRY_DELAYS_MS.length) return false;   // a move or a seek asks again
     if (retryTimer) clearTimeout(retryTimer);
     const vid = cueVideoId, epoch = cueEpoch;
     retryTimer = setTimeout(() => {
@@ -4685,6 +4697,36 @@
       retryCount++;
       gtxRequestGroup(gIdx, true);
     }, RETRY_DELAYS_MS[retryCount]);
+    return true;
+  }
+
+  // The line on screen failed and nothing more will be tried for it on this
+  // visit: say why where its translation would be, instead of leaving the "…"
+  // up for as long as the line lasts. A line ahead that failed says nothing
+  // until it is the one on screen and fails there.
+  function sayWhy(gIdx, resp) {
+    if (!resp || resp.shed || resp.stale) return;       // never sent: nothing to report
+    if (gIdx !== activeGroupIdx || activeCueIdx < 0 || !cueList) return;
+    clearPendingTimer();                                // its "…" must not land on top
+    setTranslation(failReason(resp), cueList[activeCueIdx].text, true);
+  }
+  // In the popup's words for the same failure. With an own key the worker
+  // names the sentence (failKey there knows the provider and where it lives) —
+  // except "not set up", which the popup's own-key panel says in two words and
+  // the settings page's sentence would say with a button this page lacks.
+  function failReason(resp) {
+    const code = resp.code || "";
+    if (code === "limited") {
+      return ct("backendStatusLimited", "翻译接口暂时限流，已自动放慢重试；已翻译的句子还在。");
+    }
+    if (settings.engine === "byo") {
+      if (code === "noKey" || code === "noProvider") {
+        return ct("startPicByo", "自带 Key") + " · " + ct("popupByoNotSet", "还没配置");
+      }
+      const named = resp.whyKey ? ct(String(resp.whyKey), "") : "";
+      if (named) return named;
+    }
+    return ct("byoErrFailed", "连接失败，稍后再试。");
   }
 
   // A new visit to a line starts its own attempts; leaving one ends them.

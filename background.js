@@ -2696,6 +2696,21 @@ async function uiTableFor() {
   return table;
 }
 
+// A line whose translation failed says why where the translation would be, in
+// the sentence the settings page uses for the same failure — named here as a
+// message key, because only the worker knows which provider answered and where
+// it lives: "cannot reach it" is a network problem for a public API and a
+// stopped (or not yet allowing us) server for one on this machine. The free
+// engine has no such sentence; the page words that one itself.
+function failKey(err) {
+  const code = err && err.code;
+  if (!code || cfg.engine !== "byo") return "";
+  const p = PROVIDERS.get(cfg.byoProvider);
+  if (!p) return "";
+  const typed = p.custom ? PROVIDERS.parseCustomBase(cfg.byoBaseUrl) : null;
+  return PROVIDERS.errorKey(code, p, typed ? typed.origin : undefined);
+}
+
 chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   if (msg && msg.type === "uiTable") {
     uiTableFor().then((t) => sendResponse(t || null)).catch(() => sendResponse(null));
@@ -2803,7 +2818,8 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
         stale: !!(err && err.stale),
         authFailed: !!(err && err.authFailed),
         noPerm: !!(err && err.noPerm),
-        noKey: !!(err && err.noKey)
+        noKey: !!(err && err.noKey),
+        whyKey: failKey(err)
       }));
     return true; // keep the message channel open for the async response
   }
@@ -2817,7 +2833,8 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
         code: (err && err.code) || "",
         netfail: !!(err && err.netfail),
         shed: !!(err && err.shed),
-        stale: !!(err && err.stale)
+        stale: !!(err && err.stale),
+        whyKey: failKey(err)
       }));
     return true;
   }

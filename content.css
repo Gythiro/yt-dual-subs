@@ -88,6 +88,15 @@ html.ytds-active .caption-window {
 
 .ytds-line:empty { display: none; }
 
+/* Why a line has no translation, said where the translation would be: smaller
+   and lighter than a translation, so it cannot be read as one. Relative to the
+   line's own size, which the viewer sets. */
+.ytds-note {
+  font-size: .8em;
+  font-weight: 400;
+  opacity: .85;
+}
+
 /* ---- draggable handle -------------------------------------------------- */
 /* The overlay itself stays pointer-events:none so the player keeps receiving
    clicks; only this small grip is interactive. It sits at the overlay's
