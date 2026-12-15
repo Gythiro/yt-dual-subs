@@ -35,8 +35,12 @@
       id: "deepseek", name: "DeepSeek", short: "DeepSeek", kind: "llm",
       baseUrl: "https://api.deepseek.com/v1",
       origin: "https://api.deepseek.com",
-      defaultModel: "deepseek-chat",
+      // V4 endpoints list deepseek-flash instead of deepseek-chat and enable
+      // thinking mode by default; turn thinking off so subtitle batches keep
+      // low latency and return content rather than reasoning only.
+      defaultModel: "deepseek-flash",
       models: [],
+      extraBody: { thinking: { type: "disabled" } },
       keyUrl: "https://platform.deepseek.com/api_keys",
       pricingUrl: "https://api-docs.deepseek.com/quick_start/pricing",
       tint: "#4D6BFE", initials: "DS"

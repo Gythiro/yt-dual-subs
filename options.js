@@ -3351,6 +3351,18 @@ function wire() {
   });
   window.addEventListener("hashchange", () => showSection(location.hash.slice(1)));
 
+  function saveModelChoice(p, val) {
+    modelsBy[p.id] = val;
+    const patch = { byoModelBy: Object.assign({}, modelsBy) };
+    // Only update the active translation model when editing the provider
+    // currently in use; browsing another provider's models must not move it.
+    if (p.id === state.byoProvider) {
+      state.byoModel = val;
+      patch.byoModel = val;
+    }
+    chrome.storage.sync.set(patch);
+  }
+
   $("modelSel").addEventListener("change", () => {
     const p = current();
     if (!p) return;
@@ -3362,13 +3374,13 @@ function wire() {
       return;
     }
     input.hidden = true;
-    state.byoModel = sel.value;
-    chrome.storage.sync.set({ byoModel: state.byoModel });
+    saveModelChoice(p, sel.value);
   });
 
   $("modelInput").addEventListener("change", (e) => {
-    state.byoModel = e.target.value.trim();
-    chrome.storage.sync.set({ byoModel: state.byoModel });
+    const p = current();
+    if (!p) return;
+    saveModelChoice(p, e.target.value.trim());
   });
 
   $("baseUrl").addEventListener("change", (e) => {
