@@ -1451,5 +1451,115 @@
   },
   "optPromptResetDone": {
     "message": "已還原預設提示詞。"
+  },
+  "tourBadge": {
+    "message": "新手導覽"
+  },
+  "tourStepNum": {
+    "message": "$CUR$ / $TOTAL$",
+    "placeholders": {
+      "cur": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "tourPrev": {
+    "message": "上一步"
+  },
+  "tourNext": {
+    "message": "下一步"
+  },
+  "tourFinish": {
+    "message": "開始使用"
+  },
+  "tourDone": {
+    "message": "完成"
+  },
+  "tourClose": {
+    "message": "關閉導覽"
+  },
+  "tourS1Title": {
+    "message": "開啟雙語字幕與自由拖曳"
+  },
+  "tourS1Body": {
+    "message": "開啟有字幕的 YouTube 影片會自動顯示雙語字幕；將滑鼠移到字幕上方拖曳手把，就能把字幕移到畫面任意位置，拖曳後也會記住位置。"
+  },
+  "tourS2Title": {
+    "message": "播放器右下角快速入口"
+  },
+  "tourS2Body": {
+    "message": "播放器右下角有擴充功能圖示與旁邊的 ▾ 小箭頭：點圖示直接開關雙語字幕，點 ▾ 小箭頭開啟選單，可快速切換「選取複製」、「重聽這一句」與「總結」。"
+  },
+  "tourS3Title": {
+    "message": "在彈窗調整「行樣式」與「版面配置」"
+  },
+  "tourS3Body": {
+    "message": "點瀏覽器工具列的擴充功能圖示開啟彈窗，在「行樣式」可分別調整「譯文」與「原文」的字型、字級、顏色與背景，在「版面配置」調整位置與行距。"
+  },
+  "tourS4Title": {
+    "message": "免費翻譯與「自備 Key」"
+  },
+  "tourS4Body": {
+    "message": "「翻譯引擎」預設即可免費使用；若需要更流暢的 AI 翻譯、影片「總結」或雲端「朗讀」，可點彈窗右上角齒輪進入「翻譯服務」設定「自備 Key」。"
+  },
+  "tourS5Title": {
+    "message": "「匯出字幕」、重看導覽與實用技巧"
+  },
+  "tourS5Body": {
+    "message": "彈窗底部可「匯出字幕」（SRT），設定頁「關於」可設定快速鍵或按住 → 鍵倍速播放。隨時可點彈窗頂列的 ? 按鈕重看這份導覽。"
+  },
+  "toggleMoreTitle": {
+    "message": "字幕快速選單（選取複製、重聽、總結）"
+  },
+  "openTour": {
+    "message": "新手導覽"
+  },
+  "lineStyleGuide": {
+    "message": "分別調整譯文與原文的字型、字級、顏色與背景，設定即時生效。"
+  },
+  "startTourBar": {
+    "message": "想在 YouTube 影片頁上一步步重看互動導覽嗎？"
+  },
+  "replayTourBtn": {
+    "message": "在影片頁重看導覽"
+  },
+  "replayTourOpened": {
+    "message": "已在開啟的 YouTube 影片分頁顯示新手導覽。"
+  },
+  "replayTourNoVideo": {
+    "message": "找不到已開啟的 YouTube 影片分頁。請先開啟任一部 YouTube 影片，或點彈窗頂列的 ? 按鈕。"
+  },
+  "startS5Title": {
+    "message": "匯出字幕、快速選單與更多技巧"
+  },
+  "startS5Body": {
+    "message": "彈窗底部可「匯出字幕」（SRT），快速鍵與按住 → 倍速在「關於」設定。"
+  },
+  "startS5Alt": {
+    "message": "播放器與彈窗示意圖：底部可匯出 SRT 字幕，播放器右下角小箭頭可展開快速選單"
+  },
+  "startGoAbout": {
+    "message": "前往「關於」查看 →"
+  },
+  "fontsStyleGuide": {
+    "message": "這裡只管理彈窗裡顯示的字型清單；要調整影片譯文或原文的字型、字級、顏色與背景，請打開擴充功能彈窗進入「行樣式」。"
+  },
+  "setupGuide": {
+    "message": "一般看影片使用預設免費引擎即可，不需設定 Key。若需更流暢的 AI 翻譯或影片「總結」，請先選左側服務商、貼上 Key，再按「儲存並測試」。"
+  },
+  "langsGuide": {
+    "message": "這裡決定擴充功能彈窗「譯文語言」下拉選單要列出哪些語言；左側保留常用項目，右側可隨時新增。"
+  },
+  "ttsSectionGuide": {
+    "message": "預設的「瀏覽器內建音色」免 Key 即可使用；想改用更自然的雲端語音，選左側雲端服務商填入 Key 並按「儲存並測試」，再於下方或彈窗開啟朗讀。"
+  },
+  "aboutTourLabel": {
+    "message": "新手導覽"
+  },
+  "aboutTourHint": {
+    "message": "切換到已開啟的 YouTube 影片分頁並重新顯示 5 步互動導覽。"
   }
 }

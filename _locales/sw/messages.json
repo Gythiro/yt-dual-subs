@@ -1461,5 +1461,115 @@
   },
   "optPromptResetDone": {
     "message": "Mipangilio chaguo-msingi ya maelekezo imerejeshwa."
+  },
+  "tourBadge": {
+    "message": "Mwongozo wa haraka"
+  },
+  "tourStepNum": {
+    "message": "$CUR$ / $TOTAL$",
+    "placeholders": {
+      "cur": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "tourPrev": {
+    "message": "Nyuma"
+  },
+  "tourNext": {
+    "message": "Mbele"
+  },
+  "tourFinish": {
+    "message": "Anza"
+  },
+  "tourDone": {
+    "message": "Tayari"
+  },
+  "tourClose": {
+    "message": "Funga"
+  },
+  "tourS1Title": {
+    "message": "Manukuu ya lugha mbili na kusogeza popote"
+  },
+  "tourS1Body": {
+    "message": "Video za YouTube zenye manukuu huonyesha mistari miwili moja kwa moja. Elekeza kipanya kisha buruta mpini popote kwenye skrini — nafasi itahifadhiwa."
+  },
+  "tourS2Title": {
+    "message": "Menyu ya haraka kwenye kichezaji"
+  },
+  "tourS2Body": {
+    "message": "Aikoni chini kulia huwasha au kuzima manukuu; mshale ▾ kando yake hufungua \"Chagua maandishi\", \"Sikiliza sentensi tena\" na \"Muhtasari\"."
+  },
+  "tourS3Title": {
+    "message": "Rekebisha \"Mtindo wa mstari\" na \"Muundo\" kwenye dirisha ibukizi"
+  },
+  "tourS3Body": {
+    "message": "Fungua dirisha ibukizi kutoka upau wa zana: weka fonti, ukubwa, rangi na usuli kando kwa \"Tafsiri\" na \"Asili\" chini ya \"Mtindo wa mstari\", na mpangilio chini ya \"Muundo\"."
+  },
+  "tourS4Title": {
+    "message": "Tafsiri ya bure na \"Ufunguo wako\""
+  },
+  "tourS4Body": {
+    "message": "\"Injini\" chaguomsingi hufanya kazi bure bila ufunguo. Kwa tafsiri bora ya AI, muhtasari au sauti ya wingu \"Soma kwa sauti\", bofya gia na usanidi \"Ufunguo wako\" chini ya \"Huduma ya tafsiri\"."
+  },
+  "tourS5Title": {
+    "message": "\"Hamisha\", mikato na kurudia mwongozo"
+  },
+  "tourS5Body": {
+    "message": "Pakua faili za SRT chini ya \"Hamisha\" chini ya dirisha, au weka mikato ya kibodi na kushikilia → kwenye \"Kuhusu\". Bofya ? juu ya dirisha muda wowote."
+  },
+  "toggleMoreTitle": {
+    "message": "Menyu ya haraka ya manukuu"
+  },
+  "openTour": {
+    "message": "Mwongozo wa haraka"
+  },
+  "lineStyleGuide": {
+    "message": "Rekebisha fonti, ukubwa, rangi na usuli kando kwa tafsiri na mstari halisi — mabadiliko huonekana mara moja."
+  },
+  "startTourBar": {
+    "message": "Je, ungependa kuona tena mwongozo wa hatua kwa hatua kwenye ukurasa wa video ya YouTube?"
+  },
+  "replayTourBtn": {
+    "message": "Rudia mwongozo kwenye video"
+  },
+  "replayTourOpened": {
+    "message": "Mwongozo wa haraka umeonyeshwa kwenye kichupo cha video ya YouTube kilicho wazi."
+  },
+  "replayTourNoVideo": {
+    "message": "Hakuna kichupo cha video ya YouTube kilicho wazi. Fungua video kwanza au bofya ? juu ya dirisha ibukizi."
+  },
+  "startS5Title": {
+    "message": "Hamisha manukuu, menyu ya haraka na vidokezo"
+  },
+  "startS5Body": {
+    "message": "Tumia \"Hamisha\" (SRT) chini ya dirisha, badilisha \"Chagua maandishi\" au \"Muhtasari\" kwenye menyu ya ▾ ya kichezaji na weka mikato katika \"Kuhusu\"."
+  },
+  "startS5Alt": {
+    "message": "Mchoro wa dirisha ibukizi na kichezaji: kitufe cha kuhamisha SRT chini na mshale wa menyu ya haraka chini kulia"
+  },
+  "startGoAbout": {
+    "message": "Fungua \"Kuhusu\" →"
+  },
+  "fontsStyleGuide": {
+    "message": "Hapa unasimamia orodha ya fonti zinazoonekana kwenye dirisha ibukizi pekee. Ili kubadili fonti, ukubwa, rangi au usuli wa manukuu, fungua dirisha ibukizi chini ya \"Mtindo wa mstari\"."
+  },
+  "setupGuide": {
+    "message": "Kwa matumizi ya kawaida injini ya bure inatosha bila ufunguo. Kwa tafsiri ya AI au \"Muhtasari\" ya video, chagua mtoa huduma kushoto, bandika ufunguo na bofya \"Hifadhi na ujaribu\"."
+  },
+  "langsGuide": {
+    "message": "Chagua lugha zinazoonekana kwenye menyu ya \"Lugha ya tafsiri\" — hifadhi unazopenda kushoto na ongeza kutoka kulia."
+  },
+  "ttsSectionGuide": {
+    "message": "\"Sauti za kivinjari chako\" hufanya kazi bila ufunguo. Kwa sauti za wingu, chagua mtoa huduma kushoto, weka ufunguo, bofya \"Hifadhi na ujaribu\" kisha washa chini au kwenye dirisha ibukizi."
+  },
+  "aboutTourLabel": {
+    "message": "Mwongozo wa haraka"
+  },
+  "aboutTourHint": {
+    "message": "Huhamia kwenye kichupo cha YouTube kilicho wazi na kuonyesha tena mwongozo wa hatua 5."
   }
 }

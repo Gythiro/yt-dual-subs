@@ -1461,5 +1461,115 @@
   },
   "optPromptResetDone": {
     "message": "Standardinställningar för prompt återställdes."
+  },
+  "tourBadge": {
+    "message": "Snabbguide"
+  },
+  "tourStepNum": {
+    "message": "$CUR$ / $TOTAL$",
+    "placeholders": {
+      "cur": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "tourPrev": {
+    "message": "Tillbaka"
+  },
+  "tourNext": {
+    "message": "Nästa"
+  },
+  "tourFinish": {
+    "message": "Kom igång"
+  },
+  "tourDone": {
+    "message": "Klar"
+  },
+  "tourClose": {
+    "message": "Stäng"
+  },
+  "tourS1Title": {
+    "message": "Tvåspråkig textning & fri placering"
+  },
+  "tourS1Body": {
+    "message": "YouTube-videor med textning visar två rader automatiskt. Håll muspekaren över rutan och dra handtaget vart du vill på skärmen — positionen sparas."
+  },
+  "tourS2Title": {
+    "message": "Snabbmeny i spelaren"
+  },
+  "tourS2Body": {
+    "message": "Ikonen längst ned till höger slår av och på textningen; pilen ▾ bredvid öppnar snabbmenyn med «Markera text», «Spela upp meningen igen» och «Sammanfattning»."
+  },
+  "tourS3Title": {
+    "message": "Anpassa «Radstil» och «Utformning» i popupen"
+  },
+  "tourS3Body": {
+    "message": "Öppna popupen från verktygsfältet: ändra teckensnitt, storlek, färg och bakgrund separat för «Översättning» och «Original» under «Radstil», och ordning under «Utformning»."
+  },
+  "tourS4Title": {
+    "message": "Gratis översättning och «Egen nyckel»"
+  },
+  "tourS4Body": {
+    "message": "Standard-«Motor» fungerar gratis utan nyckel. För smidigare AI-översättning, sammanfattningar eller molnröster «Läs upp» klickar du på kugghjulet och ställer in «Egen nyckel» under «Översättningstjänst»."
+  },
+  "tourS5Title": {
+    "message": "«Export», kortkommandon och se guiden igen"
+  },
+  "tourS5Body": {
+    "message": "Hämta SRT-filer under «Export» längst ned i popupen, eller ställ in kortkommandon och håll-→-fart under «Om». Klicka på ? högst upp i popupen när som helst."
+  },
+  "toggleMoreTitle": {
+    "message": "Snabbmeny för textning"
+  },
+  "openTour": {
+    "message": "Snabbguide"
+  },
+  "lineStyleGuide": {
+    "message": "Justera teckensnitt, storlek, färg och bakgrund separat för översättning och original i realtid."
+  },
+  "startTourBar": {
+    "message": "Vill du se den interaktiva guiden steg för steg på en YouTube-videosida igen?"
+  },
+  "replayTourBtn": {
+    "message": "Visa guide på video"
+  },
+  "replayTourOpened": {
+    "message": "Snabbguiden öppnades på den aktiva YouTube-videofliken."
+  },
+  "replayTourNoVideo": {
+    "message": "Ingen öppen YouTube-videoflik hittades. Öppna en video först eller klicka på ? längst upp i popupen."
+  },
+  "startS5Title": {
+    "message": "Exportera textning, snabbmeny & fler tips"
+  },
+  "startS5Body": {
+    "message": "Använd «Export» (SRT) längst ned i popupen, växla «Markera text» eller «Sammanfattning» i spelarens ▾-meny och ställ in genvägar under «Om»."
+  },
+  "startS5Alt": {
+    "message": "Skiss över popup och spelare: SRT-exportknapp längst ned och snabbmenypil nere till höger i spelaren"
+  },
+  "startGoAbout": {
+    "message": "Öppna «Om» →"
+  },
+  "fontsStyleGuide": {
+    "message": "Här hanterar du bara listan med teckensnitt i popupen. För att ändra teckensnitt, storlek, färg eller bakgrund på undertexter öppnar du popupen under «Radstil»."
+  },
+  "setupGuide": {
+    "message": "För vardagstittande räcker gratismotorn utan nyckel. För AI-översättning eller «Sammanfattning» väljer du leverantör till vänster, klistrar in nyckeln och klickar på «Spara och testa»."
+  },
+  "langsGuide": {
+    "message": "Välj vilka språk som visas i popupens «Översättningsspråk»-lista — behåll favoriter till vänster och lägg till från höger."
+  },
+  "ttsSectionGuide": {
+    "message": "«Webbläsarens egna röster» fungerar utan nyckel. För molnröster väljer du leverantör till vänster, anger nyckeln, klickar på «Spara och testa» och slår på nedan eller i popupen."
+  },
+  "aboutTourLabel": {
+    "message": "Snabbguide"
+  },
+  "aboutTourHint": {
+    "message": "Växlar till en öppen YouTube-flik och visar 5-stegsguiden igen."
   }
 }

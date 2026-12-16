@@ -1461,5 +1461,115 @@
   },
   "optPromptResetDone": {
     "message": "Restored default prompt settings."
+  },
+  "tourBadge": {
+    "message": "Quick guide"
+  },
+  "tourStepNum": {
+    "message": "$CUR$ / $TOTAL$",
+    "placeholders": {
+      "cur": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "tourPrev": {
+    "message": "Back"
+  },
+  "tourNext": {
+    "message": "Next"
+  },
+  "tourFinish": {
+    "message": "Start watching"
+  },
+  "tourDone": {
+    "message": "Done"
+  },
+  "tourClose": {
+    "message": "Close guide"
+  },
+  "tourS1Title": {
+    "message": "Automatic bilingual subtitles & drag placement"
+  },
+  "tourS1Body": {
+    "message": "Subtitled YouTube videos show two lines automatically. Hover the box and drag the handle anywhere on screen — your custom position is saved."
+  },
+  "tourS2Title": {
+    "message": "Quick controls in the player bar"
+  },
+  "tourS2Body": {
+    "message": "Use the subtitle icon in the bottom-right player bar to toggle subtitles on/off, or click the ▾ arrow beside it for \"Select text\", \"Replay this sentence\", and \"Summary\"."
+  },
+  "tourS3Title": {
+    "message": "Customize \"Line style\" & \"Layout\" in the popup"
+  },
+  "tourS3Body": {
+    "message": "Click the extension icon in your toolbar: tune font, size, color, and background separately for \"Translation\" and \"Original\" under \"Line style\", and spacing or order under \"Layout\"."
+  },
+  "tourS4Title": {
+    "message": "Free translation & \"Your own key\""
+  },
+  "tourS4Body": {
+    "message": "\"Engine\" works free out of the box. For more natural AI translation, summaries, or cloud \"Read aloud\", click the gear icon to configure \"Your own key\" under \"Translation service\"."
+  },
+  "tourS5Title": {
+    "message": "\"Export\", shortcuts & replaying this guide"
+  },
+  "tourS5Body": {
+    "message": "Download SRT files under \"Export\" at the bottom of the popup, or bind keyboard shortcuts and hold-to-speed under \"About\". Click ? in the popup header anytime to replay this guide."
+  },
+  "toggleMoreTitle": {
+    "message": "Subtitle quick menu (Select text, Replay, Summary)"
+  },
+  "openTour": {
+    "message": "Quick guide"
+  },
+  "lineStyleGuide": {
+    "message": "Adjust font, size, color, and background separately for translation and original lines — changes apply live."
+  },
+  "startTourBar": {
+    "message": "Want to walk through the interactive guide on a YouTube video page?"
+  },
+  "replayTourBtn": {
+    "message": "Replay guide on video"
+  },
+  "replayTourOpened": {
+    "message": "Opened the quick guide on your active YouTube video tab."
+  },
+  "replayTourNoVideo": {
+    "message": "No open YouTube video tab found. Open any YouTube video first, or click ? in the popup header."
+  },
+  "startS5Title": {
+    "message": "Export subtitles, quick menu & extra controls"
+  },
+  "startS5Body": {
+    "message": "Download SRT under \"Export\" in the popup; set shortcuts and hold-→ speed in \"About\"."
+  },
+  "startS5Alt": {
+    "message": "Diagram of popup and player: SRT export button at the bottom and quick menu chevron in the bottom-right player bar"
+  },
+  "startGoAbout": {
+    "message": "Open \"About\" →"
+  },
+  "fontsStyleGuide": {
+    "message": "This page only manages which fonts appear in the popup picker. To change subtitle font, size, color, or background, open the extension popup under \"Line style\"."
+  },
+  "setupGuide": {
+    "message": "The default free engine works without any API key. If you want smoother AI translation or video \"Summary\", pick a provider on the left, paste your key, and click \"Save and test\"."
+  },
+  "langsGuide": {
+    "message": "Choose which languages appear in the popup's \"Translation language\" dropdown — keep favorites on the left and add more from the right."
+  },
+  "ttsSectionGuide": {
+    "message": "\"Your browser's own voices\" works with no key needed. For cloud voices, pick a provider on the left, enter a key, click \"Save and test\", then enable Read aloud below or in the popup."
+  },
+  "aboutTourLabel": {
+    "message": "Quick guide"
+  },
+  "aboutTourHint": {
+    "message": "Jump to an open YouTube video tab and show the 5-step interactive guide again."
   }
 }

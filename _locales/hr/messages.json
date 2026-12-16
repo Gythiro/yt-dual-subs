@@ -1461,5 +1461,115 @@
   },
   "optPromptResetDone": {
     "message": "Zadane postavke upita su vraćene."
+  },
+  "tourBadge": {
+    "message": "Brzi vodič"
+  },
+  "tourStepNum": {
+    "message": "$CUR$ / $TOTAL$",
+    "placeholders": {
+      "cur": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "tourPrev": {
+    "message": "Natrag"
+  },
+  "tourNext": {
+    "message": "Dalje"
+  },
+  "tourFinish": {
+    "message": "Započni"
+  },
+  "tourDone": {
+    "message": "Gotovo"
+  },
+  "tourClose": {
+    "message": "Zatvori"
+  },
+  "tourS1Title": {
+    "message": "Dvojezični titlovi i slobodno premještanje"
+  },
+  "tourS1Body": {
+    "message": "YouTube videozapisi s titlovima automatski prikazuju dva retka. Prijeđite mišem preko okvira i povucite ručku bilo kamo na zaslonu — položaj se pamti."
+  },
+  "tourS2Title": {
+    "message": "Brzi izbornik u playeru"
+  },
+  "tourS2Body": {
+    "message": "Ikona dolje desno uključuje i isključuje titlove, a strelica ▾ pokraj nje otvara izbornik za «Odaberi tekst», «Ponovno pusti rečenicu» i «Sažetak»."
+  },
+  "tourS3Title": {
+    "message": "Prilagodba «Stil retka» i «Raspored» u skočnom prozoru"
+  },
+  "tourS3Body": {
+    "message": "Otvorite skočni prozor na alatnoj traci: podesite font, veličinu, boju i pozadinu zasebno za «Prijevod» i «Izvornik» u «Stil retka» te raspored u «Raspored»."
+  },
+  "tourS4Title": {
+    "message": "Besplatan prijevod i «Vlastiti ključ»"
+  },
+  "tourS4Body": {
+    "message": "Zadani «Mehanizam» radi besplatno bez ključa. Za prirodniji AI prijevod, sažetke ili oblačno «Čitaj naglas» kliknite zupčanik i postavite «Vlastiti ključ» u «Usluga prijevoda»."
+  },
+  "tourS5Title": {
+    "message": "«Izvoz», prečaci i ponavljanje vodiča"
+  },
+  "tourS5Body": {
+    "message": "Preuzmite SRT datoteke pod «Izvoz» na dnu prozora ili postavite prečace i ubrzanje držanjem → pod «O». Kliknite ? pri vrhu prozora za ponovni prikaz."
+  },
+  "toggleMoreTitle": {
+    "message": "Brzi izbornik titlova"
+  },
+  "openTour": {
+    "message": "Brzi vodič"
+  },
+  "lineStyleGuide": {
+    "message": "Prilagodite font, veličinu, boju i pozadinu zasebno za prijevod i izvornik u stvarnom vremenu."
+  },
+  "startTourBar": {
+    "message": "Želite li ponovno pogledati interaktivni vodič na stranici YouTube videozapisa?"
+  },
+  "replayTourBtn": {
+    "message": "Ponovi vodič na videu"
+  },
+  "replayTourOpened": {
+    "message": "Brzi vodič prikazan je na otvorenoj kartici YouTube videozapisa."
+  },
+  "replayTourNoVideo": {
+    "message": "Nije pronađena otvorena kartica s YouTube videozapisom. Prvo otvorite video ili kliknite ? pri vrhu skočnog prozora."
+  },
+  "startS5Title": {
+    "message": "Izvoz titlova, brzi izbornik i savjeti"
+  },
+  "startS5Body": {
+    "message": "Koristite «Izvoz» (SRT) na dnu prozora, prebacujte «Odaberi tekst» ili «Sažetak» u ▾ izborniku playera te podesite prečace u «O»."
+  },
+  "startS5Alt": {
+    "message": "Shema skočnog prozora i playera: gumb za izvoz SRT-a dolje i strelica brzog izbornika dolje desno u playeru"
+  },
+  "startGoAbout": {
+    "message": "Otvori «O» →"
+  },
+  "fontsStyleGuide": {
+    "message": "Ovdje uređujete samo popis fontova u izborniku. Za promjenu fonta, veličine, boje ili pozadine titlova otvorite prozor proširenja pod «Stil retka»."
+  },
+  "setupGuide": {
+    "message": "Za svakodnevno gledanje dovoljan je besplatni engine bez ključa. Za AI prijevod ili «Sažetak» odaberite pružatelja lijevo, zalijepite ključ i kliknite «Spremi i testiraj»."
+  },
+  "langsGuide": {
+    "message": "Odredite koji se jezici prikazuju u padajućem izborniku «Jezik prijevoda» — zadržite omiljene lijevo, a ostale dodajte s desne strane."
+  },
+  "ttsSectionGuide": {
+    "message": "«Vlastiti glasovi preglednika» radi bez ključa. Za glasove u oblaku odaberite pružatelja lijevo, upišite ključ, kliknite «Spremi i testiraj» i uključite čitanje ispod ili u skočnom prozoru."
+  },
+  "aboutTourLabel": {
+    "message": "Brzi vodič"
+  },
+  "aboutTourHint": {
+    "message": "Prebacuje na otvorenu karticu YouTubea i ponovno prikazuje vodič u 5 koraka."
   }
 }

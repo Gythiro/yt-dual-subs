@@ -1461,5 +1461,115 @@
   },
   "optPromptResetDone": {
     "message": "Alapértelmezett promptbeállítások visszaállítva."
+  },
+  "tourBadge": {
+    "message": "Gyors útmutató"
+  },
+  "tourStepNum": {
+    "message": "$CUR$ / $TOTAL$",
+    "placeholders": {
+      "cur": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "tourPrev": {
+    "message": "Vissza"
+  },
+  "tourNext": {
+    "message": "Tovább"
+  },
+  "tourFinish": {
+    "message": "Kezdés"
+  },
+  "tourDone": {
+    "message": "Kész"
+  },
+  "tourClose": {
+    "message": "Bezárás"
+  },
+  "tourS1Title": {
+    "message": "Kétnyelvű felirat és szabad áthelyezés"
+  },
+  "tourS1Body": {
+    "message": "A feliratos YouTube-videókon automatikusan két sor jelenik meg. Vidd az egeret a felirat fölé, és húzd a fogantyút bárhová a képernyőn — a rendszer megjegyzi a helyét."
+  },
+  "tourS2Title": {
+    "message": "Gyorsmenü a lejátszóban"
+  },
+  "tourS2Body": {
+    "message": "A jobb alsó ikonnal ki- és bekapcsolhatod a feliratot; a mellette lévő ▾ nyíl megnyitja a «Szövegkijelölés», «Mondat újrajátszása» és «Összefoglaló» menüt."
+  },
+  "tourS3Title": {
+    "message": "«Sorstílus» és «Elrendezés» a felugró ablakban"
+  },
+  "tourS3Body": {
+    "message": "Nyisd meg a felugró ablakot az eszköztárról: állítsd külön a betűtípust, méretet, színt és hátteret a «Fordítás» és «Eredeti» soroknál a «Sorstílus» alatt, a sorrendet pedig a «Elrendezés» alatt."
+  },
+  "tourS4Title": {
+    "message": "Ingyenes fordítás és «Saját kulcs»"
+  },
+  "tourS4Body": {
+    "message": "Az alapértelmezett «Motor» kulcs nélkül is ingyen működik. Gördülékenyebb AI-fordításhoz, összefoglalóhoz vagy felhős «Felolvasás» hanghoz kattints a fogaskerékre a «Fordítószolgáltatás» részhez."
+  },
+  "tourS5Title": {
+    "message": "«Export», gyorsbillentyűk és útmutató ismétlése"
+  },
+  "tourS5Body": {
+    "message": "Az ablak alján töltheted le az SRT fájlt («Export»), a «Névjegy» alatt állíthatsz gyorsbillentyűket vagy → nyomva tartásos gyorsítást. Az ablak tetején a ? gombbal bármikor újranézheted."
+  },
+  "toggleMoreTitle": {
+    "message": "Felirat gyorsmenü"
+  },
+  "openTour": {
+    "message": "Gyors útmutató"
+  },
+  "lineStyleGuide": {
+    "message": "Állítsd külön a fordítás és az eredeti sor betűtípusát, méretét, színét és hátterét — azonnal látható a változás."
+  },
+  "startTourBar": {
+    "message": "Szeretnéd lépésről lépésre újranézni az interaktív útmutatót egy YouTube-videón?"
+  },
+  "replayTourBtn": {
+    "message": "Útmutató megnyitása videón"
+  },
+  "replayTourOpened": {
+    "message": "Az útmutató megjelent a nyitott YouTube-videólapon."
+  },
+  "replayTourNoVideo": {
+    "message": "Nem található nyitott YouTube-videólap. Nyiss meg előbb egy YouTube-videót, vagy kattints a felugró ablak tetején a ? gombra."
+  },
+  "startS5Title": {
+    "message": "Felirat exportálása, gyorsmenü és tippek"
+  },
+  "startS5Body": {
+    "message": "Használd az «Export» (SRT) gombot alul, kapcsold a «Szövegkijelölés» és «Összefoglaló» funkciókat a lejátszó ▾ menüjében, a gyorsbillentyűket pedig a «Névjegy» alatt találod."
+  },
+  "startS5Alt": {
+    "message": "A felugró ablak és a lejátszó vázlata: SRT exportálás alul és gyorsmenü nyíl a lejátszó jobb alsó sarkában"
+  },
+  "startGoAbout": {
+    "message": "Ugrás ide: «Névjegy» →"
+  },
+  "fontsStyleGuide": {
+    "message": "Itt csak a felugró ablakban megjelenő betűtípus-listát kezeled. A videófeliratok betűtípusát, méretét, színét és hátterét a felugró ablak «Sorstílus» részében tudod módosítani."
+  },
+  "setupGuide": {
+    "message": "Napi használatra az ingyenes motor kulcs nélkül is elég. AI-fordításhoz vagy videó-«Összefoglaló» funkcióhoz válassz balról szolgáltatót, illeszd be a kulcsot, majd kattints a «Mentés és teszt» gombra."
+  },
+  "langsGuide": {
+    "message": "Itt döntheted el, mely nyelvek jelenjenek meg a felugró ablak «Fordítás nyelve» listájában — tartsd a kedvenceket bal oldalon, és adj hozzá újakat jobbról."
+  },
+  "ttsSectionGuide": {
+    "message": "Az alapértelmezett «A böngésződ saját hangjai» kulcs nélkül is működik. Felhős hangokhoz válassz balról szolgáltatót, adj meg kulcsot, kattints a «Mentés és teszt» gombra, majd kapcsold be alább vagy a felugró ablakban."
+  },
+  "aboutTourLabel": {
+    "message": "Gyors útmutató"
+  },
+  "aboutTourHint": {
+    "message": "Átvált egy nyitott YouTube-lapra, és újra megjeleníti az 5 lépéses útmutatót."
   }
 }

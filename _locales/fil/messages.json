@@ -1461,5 +1461,115 @@
   },
   "optPromptResetDone": {
     "message": "Naibalik ang mga default na setting ng prompt."
+  },
+  "tourBadge": {
+    "message": "Mabilisang gabay"
+  },
+  "tourStepNum": {
+    "message": "$CUR$ / $TOTAL$",
+    "placeholders": {
+      "cur": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "tourPrev": {
+    "message": "Nakaraan"
+  },
+  "tourNext": {
+    "message": "Susunod"
+  },
+  "tourFinish": {
+    "message": "Magsimula"
+  },
+  "tourDone": {
+    "message": "Tapos na"
+  },
+  "tourClose": {
+    "message": "Isara"
+  },
+  "tourS1Title": {
+    "message": "Dalawang wika sa subtitle at malayang paglipat"
+  },
+  "tourS1Body": {
+    "message": "Kusang lumalabas ang dalawang linya sa mga video sa YouTube na may subtitle. Itutok ang cursor at hilahin ang hawakan kahit saan sa screen — tatandaan ang posisyon."
+  },
+  "tourS2Title": {
+    "message": "Mabilisang menu sa player"
+  },
+  "tourS2Body": {
+    "message": "Pinapatay o binubuhay ng icon sa ibaba-kanan ang subtitle; ang ▾ arrow sa tabi nito ay nagbubukas ng \"Pumili ng teksto\", \"Ulitin ang pangungusap\" at \"Buod\"."
+  },
+  "tourS3Title": {
+    "message": "Ayusin ang \"Istilo ng linya\" at \"Pagkakaayos\" sa popup"
+  },
+  "tourS3Body": {
+    "message": "Buksan ang popup mula sa toolbar: itakda ang font, laki, kulay at background nang hiwalay para sa \"Pagsasalin\" at \"Orihinal\" sa \"Istilo ng linya\", at ang ayos sa \"Pagkakaayos\"."
+  },
+  "tourS4Title": {
+    "message": "Libreng salin at \"Sarili mong key\""
+  },
+  "tourS4Body": {
+    "message": "Gumagana nang libre ang default na \"Engine\" kahit walang key. Para sa mas natural na salin ng AI, buod o cloud \"Basahin nang malakas\", i-click ang gear at i-setup ang \"Sarili mong key\" sa \"Serbisyo ng pagsasalin\"."
+  },
+  "tourS5Title": {
+    "message": "\"I-export\", mga shortcut at ulitin ang gabay"
+  },
+  "tourS5Body": {
+    "message": "Mag-download ng SRT sa \"I-export\" sa ibaba ng popup, o magtakda ng mga shortcut at pabilis kapag hawak ang → sa \"Tungkol\". I-click ang ? sa itaas ng popup anumang oras para ulitin ito."
+  },
+  "toggleMoreTitle": {
+    "message": "Mabilisang menu ng subtitle"
+  },
+  "openTour": {
+    "message": "Mabilisang gabay"
+  },
+  "lineStyleGuide": {
+    "message": "Baguhin nang hiwalay at live ang font, laki, kulay at background ng salin at orihinal na linya."
+  },
+  "startTourBar": {
+    "message": "Gusto mo bang balikan nang hakbang-hakbang ang gabay sa isang pahina ng video sa YouTube?"
+  },
+  "replayTourBtn": {
+    "message": "Ipakita ulit sa video"
+  },
+  "replayTourOpened": {
+    "message": "Ipinakita na ang gabay sa nakabukas na tab ng video sa YouTube."
+  },
+  "replayTourNoVideo": {
+    "message": "Walang nakitang nakabukas na tab ng video sa YouTube. Magbukas muna ng video o pindutin ang ? sa itaas ng popup."
+  },
+  "startS5Title": {
+    "message": "Pag-export ng subtitle, mabilisang menu at iba pa"
+  },
+  "startS5Body": {
+    "message": "Gamitin ang \"I-export\" (SRT) sa ibaba ng popup, baguhin ang \"Pumili ng teksto\" o \"Buod\" sa ▾ menu ng player, at itakda ang mga shortcut sa \"Tungkol\"."
+  },
+  "startS5Alt": {
+    "message": "Diagram ng popup at player: button ng SRT export sa ibaba at ▾ arrow ng mabilisang menu sa ibaba-kanan ng player"
+  },
+  "startGoAbout": {
+    "message": "Buksan ang \"Tungkol\" →"
+  },
+  "fontsStyleGuide": {
+    "message": "Dito lang pinamamahalaan ang listahan ng mga font na lalabas sa popup. Para baguhin ang font, laki, kulay o background ng subtitle sa video, buksan ang popup sa \"Istilo ng linya\"."
+  },
+  "setupGuide": {
+    "message": "Sapat na ang libreng default engine sa araw-araw nang walang key. Kung gusto ng AI translation o \"Buod\", pumili ng provider sa kaliwa, i-paste ang key at pindutin ang \"I-save at i-test\"."
+  },
+  "langsGuide": {
+    "message": "Piliin kung aling mga wika ang lalabas sa \"Wika ng pagsasalin\" ng popup — itabi ang madalas gamitin sa kaliwa at magdagdag mula sa kanan."
+  },
+  "ttsSectionGuide": {
+    "message": "Gumagana ang default na \"Sariling boses ng browser mo\" kahit walang key. Para sa mga boses sa cloud, pumili ng provider sa kaliwa, ilagay ang key, pindutin ang \"I-save at i-test\", at buksan sa ibaba o sa popup."
+  },
+  "aboutTourLabel": {
+    "message": "Mabilisang gabay"
+  },
+  "aboutTourHint": {
+    "message": "Lilipat sa nakabukas na tab ng YouTube at ipapakita ulit ang 5-hakbang na gabay."
   }
 }

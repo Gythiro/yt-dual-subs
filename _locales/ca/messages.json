@@ -1461,5 +1461,115 @@
   },
   "optPromptResetDone": {
     "message": "S'han restaurat els paràmetres per defecte del prompt."
+  },
+  "tourBadge": {
+    "message": "Guia ràpida"
+  },
+  "tourStepNum": {
+    "message": "$CUR$ / $TOTAL$",
+    "placeholders": {
+      "cur": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "tourPrev": {
+    "message": "Enrere"
+  },
+  "tourNext": {
+    "message": "Següent"
+  },
+  "tourFinish": {
+    "message": "Comença"
+  },
+  "tourDone": {
+    "message": "Fet"
+  },
+  "tourClose": {
+    "message": "Tanca la guia"
+  },
+  "tourS1Title": {
+    "message": "Subtítols bilingües i posició lliure"
+  },
+  "tourS1Body": {
+    "message": "Els vídeos de YouTube amb subtítols mostren dues línies automàticament. Passa el cursor per sobre i arrossega la nansa on vulguis: la posició es desa."
+  },
+  "tourS2Title": {
+    "message": "Menú ràpid al reproductor"
+  },
+  "tourS2Body": {
+    "message": "La icona de sota a la dreta activa o desactiva els subtítols; la fletxa ▾ del costat obre \"Selecciona text\", \"Torna a escoltar la frase\" i \"Resum\"."
+  },
+  "tourS3Title": {
+    "message": "Ajusta \"Estil de línia\" i \"Disposició\" al menú emergent"
+  },
+  "tourS3Body": {
+    "message": "Obre la finestra des de la barra del navegador: ajusta tipus de lletra, mida, color i fons per a \"Traducció\" i \"Original\" a \"Estil de línia\" i l'ordre a \"Disposició\"."
+  },
+  "tourS4Title": {
+    "message": "Traducció gratuïta i \"Clau pròpia\""
+  },
+  "tourS4Body": {
+    "message": "El motor predeterminat funciona debades sense clau. Per a traducció amb IA, resums o lectura al núvol \"Lectura en veu alta\", obre l'engranatge i configura \"Clau pròpia\" a \"Servei de traducció\"."
+  },
+  "tourS5Title": {
+    "message": "\"Exportació\", dreceres i repetir la guia"
+  },
+  "tourS5Body": {
+    "message": "Baixa fitxers SRT a \"Exportació\" al peu de la finestra o configura dreceres i mantenir → a \"Quant a\". Prem ? a la capçalera per tornar a veure aquesta guia."
+  },
+  "toggleMoreTitle": {
+    "message": "Menú ràpid de subtítols"
+  },
+  "openTour": {
+    "message": "Guia ràpida"
+  },
+  "lineStyleGuide": {
+    "message": "Ajusta lletra, mida, color i fons per separat per a la traducció i l'original en temps real."
+  },
+  "startTourBar": {
+    "message": "Vols tornar a veure la guia interactiva pas a pas en un vídeo de YouTube?"
+  },
+  "replayTourBtn": {
+    "message": "Repeteix la guia al vídeo"
+  },
+  "replayTourOpened": {
+    "message": "S'ha obert la guia ràpida a la pestanya de vídeo de YouTube activa."
+  },
+  "replayTourNoVideo": {
+    "message": "No s'ha trobat cap pestanya de vídeo de YouTube oberta. Obre primer un vídeo o prem ? a la capçalera del popup."
+  },
+  "startS5Title": {
+    "message": "Exporta subtítols, menú ràpid i trucs"
+  },
+  "startS5Body": {
+    "message": "Fes servir \"Exportació\" (SRT) al peu del popup, commuta \"Selecciona text\" o \"Resum\" al menú ▾ del reproductor i ajusta dreceres a \"Quant a\"."
+  },
+  "startS5Alt": {
+    "message": "Esquema del popup i reproductor: botó d'exportació SRT a baix i fletxa del menú ràpid a baix a la dreta"
+  },
+  "startGoAbout": {
+    "message": "Obre \"Quant a\" →"
+  },
+  "fontsStyleGuide": {
+    "message": "Aquí només gestiones les fonts que apareixen al selector del popup. Per canviar lletra, mida, color o fons dels subtítols, obre el popup i ves a \"Estil de línia\"."
+  },
+  "setupGuide": {
+    "message": "Per mirar vídeos diàriament n'hi ha prou amb el motor gratuït sense clau. Per a traducció amb IA o \"Resum\", tria un proveïdor a l'esquerra, enganxa la clau i prem \"Desa i prova\"."
+  },
+  "langsGuide": {
+    "message": "Tria quins idiomes surten al menú \"Llengua de traducció\" del popup: deixa els habituals a l'esquerra i afegeix-ne des de la dreta."
+  },
+  "ttsSectionGuide": {
+    "message": "\"Les veus del teu navegador\" funciona sense clau. Per a veus al núvol, tria un proveïdor a l'esquerra, introdueix la clau, prem \"Desa i prova\" i activa la lectura a sota o al popup."
+  },
+  "aboutTourLabel": {
+    "message": "Guia ràpida"
+  },
+  "aboutTourHint": {
+    "message": "Salta a una pestanya de YouTube oberta i torna a mostrar la guia interactiva de 5 passos."
   }
 }

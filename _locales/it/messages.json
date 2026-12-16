@@ -1457,5 +1457,115 @@
   },
   "optPromptResetDone": {
     "message": "Impostazioni predefinite del prompt ripristinate."
+  },
+  "tourBadge": {
+    "message": "Guida rapida"
+  },
+  "tourStepNum": {
+    "message": "$CUR$ / $TOTAL$",
+    "placeholders": {
+      "cur": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "tourPrev": {
+    "message": "Indietro"
+  },
+  "tourNext": {
+    "message": "Avanti"
+  },
+  "tourFinish": {
+    "message": "Inizia"
+  },
+  "tourDone": {
+    "message": "Fine"
+  },
+  "tourClose": {
+    "message": "Chiudi"
+  },
+  "tourS1Title": {
+    "message": "Sottotitoli bilingue e trascinamento libero"
+  },
+  "tourS1Body": {
+    "message": "I video YouTube con sottotitoli mostrano due righe in automatico. Passa sopra con il mouse e trascina la maniglia ovunque sullo schermo: la posizione resta salvata."
+  },
+  "tourS2Title": {
+    "message": "Menu rapido nel player"
+  },
+  "tourS2Body": {
+    "message": "L'icona in basso a destra attiva o disattiva i sottotitoli; la freccia ▾ accanto apre il menu rapido per \"Selezione testo\", \"Riascolta la frase\" e \"Riassunto\"."
+  },
+  "tourS3Title": {
+    "message": "Personalizza \"Stile riga\" e \"Disposizione\" dal popup"
+  },
+  "tourS3Body": {
+    "message": "Apri il popup dalla barra degli strumenti: regola font, dimensione, colore e sfondo separatamente per \"Traduzione\" e \"Originale\" in \"Stile riga\", e ordine in \"Disposizione\"."
+  },
+  "tourS4Title": {
+    "message": "Traduzione gratuita e \"Chiave personale\""
+  },
+  "tourS4Body": {
+    "message": "Il motore predefinito funziona gratis senza chiave. Per traduzioni AI più fluide, riassunti o voce cloud \"Leggi ad alta voce\", clicca l'ingranaggio e configura \"Chiave personale\" in \"Servizio di traduzione\"."
+  },
+  "tourS5Title": {
+    "message": "\"Esporta\", scorciatoie e rivedere questa guida"
+  },
+  "tourS5Body": {
+    "message": "Scarica file SRT da \"Esporta\" in fondo al popup, oppure imposta scorciatoie e avanzamento tenendo → in \"Informazioni\". Clicca ? in cima al popup per rivedere la guida."
+  },
+  "toggleMoreTitle": {
+    "message": "Menu rapido sottotitoli"
+  },
+  "openTour": {
+    "message": "Guida rapida"
+  },
+  "lineStyleGuide": {
+    "message": "Regola font, dimensione, colore e sfondo separatamente per traduzione e originale in tempo reale."
+  },
+  "startTourBar": {
+    "message": "Vuoi rivedere passo dopo passo la guida interattiva su una pagina video di YouTube?"
+  },
+  "replayTourBtn": {
+    "message": "Rivedi guida sul video"
+  },
+  "replayTourOpened": {
+    "message": "Guida rapida aperta sulla scheda video YouTube attiva."
+  },
+  "replayTourNoVideo": {
+    "message": "Nessuna scheda video YouTube aperta trovata. Apri prima un video YouTube o clicca ? in alto nel popup."
+  },
+  "startS5Title": {
+    "message": "Esporta sottotitoli, menu rapido e altri trucchi"
+  },
+  "startS5Body": {
+    "message": "Usa \"Esporta\" (SRT) in fondo al popup, attiva \"Selezione testo\" o \"Riassunto\" dal menu ▾ del player e configura le scorciatoie in \"Informazioni\"."
+  },
+  "startS5Alt": {
+    "message": "Schema di popup e player: pulsante esporta SRT in basso e freccia menu rapido in basso a destra"
+  },
+  "startGoAbout": {
+    "message": "Apri \"Informazioni\" →"
+  },
+  "fontsStyleGuide": {
+    "message": "Qui gestisci solo l'elenco dei font disponibili nel popup. Per cambiare font, dimensione, colore o sfondo dei sottotitoli sul video, apri il popup in \"Stile riga\"."
+  },
+  "setupGuide": {
+    "message": "Per guardare i video ogni giorno basta il motore gratuito senza chiave. Se vuoi traduzione AI o \"Riassunto\", scegli un provider a sinistra, incolla la chiave e clicca \"Salva e prova\"."
+  },
+  "langsGuide": {
+    "message": "Scegli quali lingue mostrare nel menu \"Lingua di traduzione\" del popup: tieni le preferite a sinistra e aggiungi da destra."
+  },
+  "ttsSectionGuide": {
+    "message": "\"Voci del tuo browser\" funziona subito senza chiave. Per voci cloud scegli un provider a sinistra, inserisci la chiave, clicca \"Salva e prova\" e attiva la lettura sotto o nel popup."
+  },
+  "aboutTourLabel": {
+    "message": "Guida rapida"
+  },
+  "aboutTourHint": {
+    "message": "Passa a una scheda YouTube aperta e mostra di nuovo la guida interattiva in 5 passaggi."
   }
 }

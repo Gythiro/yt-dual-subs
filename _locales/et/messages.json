@@ -1457,5 +1457,115 @@
   },
   "optPromptResetDone": {
     "message": "Vaikimisi viibaseaded taastati."
+  },
+  "tourBadge": {
+    "message": "Kiirjuhend"
+  },
+  "tourStepNum": {
+    "message": "$CUR$ / $TOTAL$",
+    "placeholders": {
+      "cur": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "tourPrev": {
+    "message": "Tagasi"
+  },
+  "tourNext": {
+    "message": "Edasi"
+  },
+  "tourFinish": {
+    "message": "Alusta"
+  },
+  "tourDone": {
+    "message": "Valmis"
+  },
+  "tourClose": {
+    "message": "Sulge"
+  },
+  "tourS1Title": {
+    "message": "Kakskeelsed subtiitrid ja vaba lohistamine"
+  },
+  "tourS1Body": {
+    "message": "Subtiitritega YouTube'i videod näitavad automaatselt kahte rida. Liiguta kursor kasti kohale ja lohista sang ükskõik kuhu ekraanil — asukoht jääb meelde."
+  },
+  "tourS2Title": {
+    "message": "Kiirmenüü videopleieris"
+  },
+  "tourS2Body": {
+    "message": "All paremal olev ikoon lülitab subtiitrid sisse ja välja; selle kõrval olev nool ▾ avab valikud «Teksti valimine», «Kuula lause uuesti» ja «Kokkuvõte»."
+  },
+  "tourS3Title": {
+    "message": "«Rea stiil» ja «Paigutus» hüpikaknas"
+  },
+  "tourS3Body": {
+    "message": "Ava tööriistaribalt hüpikaken: muuda fonti, suurust, värvi ja tausta eraldi ridade «Tõlge» ja «Originaal» jaoks jaotises «Rea stiil» ning järjestust jaotises «Paigutus»."
+  },
+  "tourS4Title": {
+    "message": "Tasuta tõlge ja «Oma võti»"
+  },
+  "tourS4Body": {
+    "message": "Vaikimisi «Mootor» töötab tasuta ilma võtmeta. Sujuvama AI-tõlke, kokkuvõtete või pilvehääle «Loe ette» jaoks klõpsa hammasrattal ja seadista «Oma võti» jaotises «Tõlketeenus»."
+  },
+  "tourS5Title": {
+    "message": "«Eksport», kiirklahvid ja juhendi kordamine"
+  },
+  "tourS5Body": {
+    "message": "Laadi SRT-failid alla alt jaotisest «Eksport» ning määra kiirklahvid või → hoidmise kiirus jaotises «Teave». Klõpsa hüpikakna ülaosas ?, et juhendit uuesti näha."
+  },
+  "toggleMoreTitle": {
+    "message": "Subtiitrite kiirmenüü"
+  },
+  "openTour": {
+    "message": "Kiirjuhend"
+  },
+  "lineStyleGuide": {
+    "message": "Kohanda tõlke ja originaalrea fonti, suurust, värvi ja tausta eraldi reaalajas."
+  },
+  "startTourBar": {
+    "message": "Kas soovid interaktiivset juhendit YouTube'i videolehel samm-sammult uuesti vaadata?"
+  },
+  "replayTourBtn": {
+    "message": "Vaata juhendit videol"
+  },
+  "replayTourOpened": {
+    "message": "Kiirjuhend avati aktiivsel YouTube'i video vahelehel."
+  },
+  "replayTourNoVideo": {
+    "message": "Ühtegi avatud YouTube'i video vahelehte ei leitud. Ava esmalt video või klõpsa hüpikakna ülaosas ?."
+  },
+  "startS5Title": {
+    "message": "Subtiitrite eksport, kiirmenüü ja lisavõtted"
+  },
+  "startS5Body": {
+    "message": "Kasuta hüpikakna all «Eksport» (SRT), lülita pleieri ▾ menüüs «Teksti valimine» või «Kokkuvõte» ja sea kiirklahvid jaotises «Teave»."
+  },
+  "startS5Alt": {
+    "message": "Hüpikakna ja pleieri skeem: SRT ekspordinupp all ning kiirmenüü nool pleieri paremas alanurgas"
+  },
+  "startGoAbout": {
+    "message": "Ava «Teave» →"
+  },
+  "fontsStyleGuide": {
+    "message": "Siin haldad ainult hüpikaknas pakutavate fontide nimekirja. Videotiitrite fondi, suuruse, värvi või tausta muutmiseks ava hüpikaken ja vali «Rea stiil»."
+  },
+  "setupGuide": {
+    "message": "Igapäevaseks vaatamiseks piisab tasuta mootorist ilma võtmeta. AI-tõlke või video «Kokkuvõte» jaoks vali vasakult pakkuja, kleebi võti ja klõpsa «Salvesta ja testi»."
+  },
+  "langsGuide": {
+    "message": "Vali keeled, mis kuvatakse hüpikakna rippmenüüs «Tõlkekeel» — jäta lemmikud vasakule ja lisa paremalt."
+  },
+  "ttsSectionGuide": {
+    "message": "«Brauseri enda hääled» töötab ilma võtmeta. Pilvehäälte jaoks vali vasakult pakkuja, sisesta võti, klõpsa «Salvesta ja testi» ja lülita lugemine sisse all või hüpikaknas."
+  },
+  "aboutTourLabel": {
+    "message": "Kiirjuhend"
+  },
+  "aboutTourHint": {
+    "message": "Lülitub avatud YouTube'i vahelehele ja kuvab uuesti 5-sammulise juhendi."
   }
 }

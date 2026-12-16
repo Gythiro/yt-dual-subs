@@ -2971,6 +2971,62 @@ function failKey(err) {
   return PROVIDERS.errorKey(code, p, typed ? typed.origin : undefined);
 }
 
+// Find an open YouTube video tab via content-script status probes (works without
+// the "tabs" permission) and trigger replay of the 5-step onboarding tour there.
+async function replayTourOnAnyTab() {
+  const tabs = await new Promise((res) => {
+    try {
+      chrome.tabs.query({}, (list) => {
+        void chrome.runtime.lastError;
+        res(Array.isArray(list) ? list : []);
+      });
+    } catch (_e) { res([]); }
+  });
+  const ordered = tabs.filter((t) => t && t.id != null)
+    .sort((a, b) => (b.active ? 1 : 0) - (a.active ? 1 : 0));
+  if (!ordered.length) return { ok: false, reason: "noVideo" };
+
+  const probe = (tab) => new Promise((res) => {
+    let done = false;
+    const fin = (v) => { if (!done) { done = true; res(v); } };
+    setTimeout(() => fin(null), 500);
+    try {
+      chrome.tabs.sendMessage(tab.id, { type: "engineStatus" }, (r) => {
+        void chrome.runtime.lastError;
+        fin(r || null);
+      });
+    } catch (_e) { fin(null); }
+  });
+
+  const statuses = await Promise.all(ordered.map(probe));
+  const idx = statuses.findIndex((r) => r && r.ok && r.video === true);
+  if (idx < 0) return { ok: false, reason: "noVideo" };
+  const target = ordered[idx];
+
+  const opened = await new Promise((res) => {
+    let done = false;
+    const fin = (v) => { if (!done) { done = true; res(v); } };
+    setTimeout(() => fin(null), 500);
+    try {
+      chrome.tabs.sendMessage(target.id, { type: "openTour" }, (r) => {
+        void chrome.runtime.lastError;
+        fin(r || null);
+      });
+    } catch (_e) { fin(null); }
+  });
+  if (!opened || !opened.ok) return { ok: false, reason: "noVideo" };
+
+  try {
+    chrome.tabs.update(target.id, { active: true }, () => { void chrome.runtime.lastError; });
+  } catch (_e) { /* ignore */ }
+  if (target.windowId != null && chrome.windows && chrome.windows.update) {
+    try {
+      chrome.windows.update(target.windowId, { focused: true }, () => { void chrome.runtime.lastError; });
+    } catch (_e) { /* ignore */ }
+  }
+  return { ok: true, tabId: target.id };
+}
+
 chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   if (msg && msg.type === "uiTable") {
     uiTableFor().then((t) => sendResponse(t || null)).catch(() => sendResponse(null));
@@ -3007,6 +3063,12 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     try { chrome.runtime.openOptionsPage(); } catch (_e) { /* ignore */ }
     sendResponse({ ok: true });
     return false;
+  }
+  if (msg && msg.type === "replayTour") {
+    replayTourOnAnyTab()
+      .then(sendResponse)
+      .catch(() => sendResponse({ ok: false, reason: "noVideo" }));
+    return true;
   }
   // The tlang rate-limit gate: content.js reports what inject saw, and asks
   // on every new video whether to even try. Every handler waits for hydration

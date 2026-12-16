@@ -1461,5 +1461,115 @@
   },
   "optPromptResetDone": {
     "message": "Tetapan prompt lalai telah dipulihkan."
+  },
+  "tourBadge": {
+    "message": "Panduan pantas"
+  },
+  "tourStepNum": {
+    "message": "$CUR$ / $TOTAL$",
+    "placeholders": {
+      "cur": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "tourPrev": {
+    "message": "Kembali"
+  },
+  "tourNext": {
+    "message": "Seterusnya"
+  },
+  "tourFinish": {
+    "message": "Mula"
+  },
+  "tourDone": {
+    "message": "Selesai"
+  },
+  "tourClose": {
+    "message": "Tutup"
+  },
+  "tourS1Title": {
+    "message": "Sari kata dwibahasa & seret secara bebas"
+  },
+  "tourS1Body": {
+    "message": "Video YouTube bersari kata memaparkan dua baris secara automatik. Tuding pada kotak dan seret pemegang ke mana-mana pada skrin — kedudukan akan disimpan."
+  },
+  "tourS2Title": {
+    "message": "Menu pantas dalam pemain"
+  },
+  "tourS2Body": {
+    "message": "Ikon di kanan bawah pemain menghidup/mematikan sari kata; anak panah ▾ di sebelahnya membuka \"Pilih teks\", \"Main semula ayat ini\" dan \"Rumusan\"."
+  },
+  "tourS3Title": {
+    "message": "Laraskan \"Gaya baris\" & \"Susun atur\" dalam pop timbul"
+  },
+  "tourS3Body": {
+    "message": "Buka pop timbul dari bar alat pelayar: ubah fon, saiz, warna dan latar secara berasingan untuk \"Terjemahan\" dan \"Asal\" di \"Gaya baris\" serta susunan di \"Susun atur\"."
+  },
+  "tourS4Title": {
+    "message": "Terjemahan percuma & \"Kunci sendiri\""
+  },
+  "tourS4Body": {
+    "message": "\"Enjin\" lalai percuma tanpa kunci. Untuk terjemahan AI lebih lancar, ringkasan atau suara awan \"Baca kuat\", klik gear dan tetapkan \"Kunci sendiri\" di \"Perkhidmatan terjemahan\"."
+  },
+  "tourS5Title": {
+    "message": "\"Eksport\", pintasan & ulang panduan"
+  },
+  "tourS5Body": {
+    "message": "Muat turun fail SRT di \"Eksport\" bahagian bawah pop timbul, atau tetapkan pintasan dan tahan → untuk laju di \"Perihal\". Klik ? di atas pop timbul bila-bila masa."
+  },
+  "toggleMoreTitle": {
+    "message": "Menu pantas sari kata"
+  },
+  "openTour": {
+    "message": "Panduan pantas"
+  },
+  "lineStyleGuide": {
+    "message": "Laraskan fon, saiz, warna dan latar belakang secara berasingan untuk terjemahan dan teks asal secara langsung."
+  },
+  "startTourBar": {
+    "message": "Ingin menonton semula panduan interaktif langkah demi langkah di halaman video YouTube?"
+  },
+  "replayTourBtn": {
+    "message": "Ulang panduan di video"
+  },
+  "replayTourOpened": {
+    "message": "Panduan pantas dibuka pada tab video YouTube yang aktif."
+  },
+  "replayTourNoVideo": {
+    "message": "Tiada tab video YouTube yang terbuka ditemui. Buka mana-mana video dahulu atau klik ? di bahagian atas pop timbul."
+  },
+  "startS5Title": {
+    "message": "Eksport sari kata, menu pantas & petua lain"
+  },
+  "startS5Body": {
+    "message": "Gunakan \"Eksport\" (SRT) di bawah pop timbul, tukar \"Pilih teks\" atau \"Rumusan\" dalam menu ▾ pemain dan tetapkan pintasan di \"Perihal\"."
+  },
+  "startS5Alt": {
+    "message": "Rajah pop timbul dan pemain: butang eksport SRT di bawah dan anak panah menu pantas di kanan bawah pemain"
+  },
+  "startGoAbout": {
+    "message": "Buka \"Perihal\" →"
+  },
+  "fontsStyleGuide": {
+    "message": "Halaman ini hanya mengurus senarai fon dalam pemilih pop timbul. Untuk menukar fon, saiz, warna atau latar sari kata video, buka pop timbul sambungan di \"Gaya baris\"."
+  },
+  "setupGuide": {
+    "message": "Enjin percuma lalai mencukupi untuk tontonan harian tanpa kunci. Untuk terjemahan AI atau \"Rumusan\" video, pilih penyedia di kiri, tampal kunci dan klik \"Simpan dan uji\"."
+  },
+  "langsGuide": {
+    "message": "Tentukan bahasa yang muncul dalam menu \"Bahasa terjemahan\" pop timbul — simpan pilihan di kiri dan tambah dari kanan."
+  },
+  "ttsSectionGuide": {
+    "message": "\"Suara sendiri pelayar kamu\" berfungsi tanpa kunci. Untuk suara awan, pilih penyedia di kiri, masukkan kunci, klik \"Simpan dan uji\" dan aktifkan di bawah atau dalam pop timbul."
+  },
+  "aboutTourLabel": {
+    "message": "Panduan pantas"
+  },
+  "aboutTourHint": {
+    "message": "Bertukar ke tab video YouTube yang terbuka dan memaparkan semula panduan 5 langkah."
   }
 }

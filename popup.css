@@ -67,7 +67,7 @@ a:focus-visible,
 .hd {
   display: flex;
   align-items: center;
-  gap: 11px;
+  gap: 8px;
   padding: 13px 15px;
   border-bottom: 1px solid var(--line);
   position: sticky;
@@ -93,8 +93,11 @@ a:focus-visible,
 
 /* switch */
 /* Sits left of the master switch: always present, whatever the engine is. */
+.hd-actions {
+  display: flex; align-items: center; gap: 6px; flex: none; margin-right: 2px;
+}
 .hd-gear {
-  flex: none; width: 34px; height: 34px; margin-right: 2px;
+  flex: none; width: 30px; height: 30px;
   display: inline-flex; align-items: center; justify-content: center;
   background: transparent; color: var(--muted);
   border: 1px solid var(--line); border-radius: 9px; cursor: pointer;
@@ -333,18 +336,21 @@ select:focus { border-color: var(--accent); }
    export card 17px further down, which is the thing the fold is here to fix. */
 .fold-hint {
   margin-left: auto; margin-right: 8px;
-  font-size: 12px; color: var(--muted); white-space: nowrap;
+  padding: 2px 8px; border-radius: 999px;
+  background: var(--accent-dim); color: var(--accent);
+  font-size: 11.5px; font-weight: 600; white-space: nowrap;
   overflow: hidden; text-overflow: ellipsis; min-width: 0;
 }
 .card-fold.open .fold-hint { visibility: hidden; }   /* the controls now say it */
 /* the hit area reaches the card edge, so the ring must sit inward to stay on it */
 .fold-head:focus-visible { outline-offset: -3px; border-radius: var(--radius); }
 .fold-chev {
-  width: 15px; height: 15px; color: var(--muted); flex: none;
+  width: 15px; height: 15px; color: var(--txt); flex: none;
   transition: transform .15s ease, color .12s;
 }
-.fold-head:hover .fold-chev { color: var(--txt); }
+.fold-head:hover .fold-chev { color: var(--accent); }
 .card-fold.open .fold-chev { transform: rotate(90deg); }
+.line-guide { margin: 0; line-height: 1.45; }
 #lineBody { display: flex; flex-direction: column; gap: 12px; }
 #lineBody[hidden] { display: none; }
 

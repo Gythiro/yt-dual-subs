@@ -1457,5 +1457,115 @@
   },
   "optPromptResetDone": {
     "message": "Oletuskehoteasetukset palautettu."
+  },
+  "tourBadge": {
+    "message": "Pikaopas"
+  },
+  "tourStepNum": {
+    "message": "$CUR$ / $TOTAL$",
+    "placeholders": {
+      "cur": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "tourPrev": {
+    "message": "Takaisin"
+  },
+  "tourNext": {
+    "message": "Seuraava"
+  },
+  "tourFinish": {
+    "message": "Aloita"
+  },
+  "tourDone": {
+    "message": "Valmis"
+  },
+  "tourClose": {
+    "message": "Sulje opas"
+  },
+  "tourS1Title": {
+    "message": "Kaksikieliset tekstitykset ja vapaa siirtely"
+  },
+  "tourS1Body": {
+    "message": "Tekstitetty YouTube-video näyttää kaksi riviä automaattisesti. Vie osoitin tekstityksen päälle ja vedä kahvasta mihin tahansa — sijainti tallentuu."
+  },
+  "tourS2Title": {
+    "message": "Pikavalikko soittimessa"
+  },
+  "tourS2Body": {
+    "message": "Oikean alakulman kuvake kytkee tekstitykset päälle tai pois; sen vieressä oleva nuoli ▾ avaa pikavalikon toiminnoille «Tekstin valinta», «Toista lause uudelleen» ja «Tiivistelmä»."
+  },
+  "tourS3Title": {
+    "message": "Säädä «Rivityyli» ja «Asettelu» ponnahdusikkunassa"
+  },
+  "tourS3Body": {
+    "message": "Avaa ponnahdusikkuna työkalupalkista: muokkaa fonttia, kokoa, väriä ja taustaa erikseen riveille «Käännös» ja «Alkuperäinen» kohdassa «Rivityyli» ja järjestystä kohdassa «Asettelu»."
+  },
+  "tourS4Title": {
+    "message": "Ilmainen käännös ja «Oma avain»"
+  },
+  "tourS4Body": {
+    "message": "Oletus-«Moottori» toimii ilmaiseksi ilman avainta. Luontevampaa tekoälykäännöstä, yhteenvetoja tai pilvipuhetta «Lue ääneen» varten klikkaa ratasta ja määritä «Oma avain» kohdassa «Käännöspalvelu»."
+  },
+  "tourS5Title": {
+    "message": "«Vie», pikanäppäimet ja oppaan toisto"
+  },
+  "tourS5Body": {
+    "message": "Lataa SRT-tiedostoja ponnahdusikkunan alaosan kohdasta «Vie», tai määritä pikanäppäimet ja →-pikaheitto kohdassa «Tietoja». Klikkaa ? ponnahdusikkunan yläkulmassa katsoaksesi oppaan uudelleen."
+  },
+  "toggleMoreTitle": {
+    "message": "Tekstityksen pikavalikko"
+  },
+  "openTour": {
+    "message": "Pikaopas"
+  },
+  "lineStyleGuide": {
+    "message": "Säädä käännöksen ja alkuperäisen tekstin fontti, koko, väri ja tausta erikseen reaaliajassa."
+  },
+  "startTourBar": {
+    "message": "Haluatko käydä vuorovaikutteisen oppaan uudelleen läpi YouTube-videosivulla?"
+  },
+  "replayTourBtn": {
+    "message": "Katso opas videossa"
+  },
+  "replayTourOpened": {
+    "message": "Pikaopas näytettiin avoimessa YouTube-videovälilehdessä."
+  },
+  "replayTourNoVideo": {
+    "message": "Avointa YouTube-videovälilehteä ei löytynyt. Avaa ensin video tai klikkaa ? ponnahdusikkunan yläreunassa."
+  },
+  "startS5Title": {
+    "message": "Tekstitysten vienti, pikavalikko ja lisävinkit"
+  },
+  "startS5Body": {
+    "message": "Käytä «Vie» (SRT) ponnahdusikkunan alaosassa, vaihda «Tekstin valinta» tai «Tiivistelmä» soittimen ▾-valikosta ja säädä pikanäppäimet kohdassa «Tietoja»."
+  },
+  "startS5Alt": {
+    "message": "Kaavio ponnahdusikkunasta ja soittimesta: SRT-vientipainike alhaalla ja pikavalikon nuoli soittimen oikeassa alakulmassa"
+  },
+  "startGoAbout": {
+    "message": "Avaa «Tietoja» →"
+  },
+  "fontsStyleGuide": {
+    "message": "Täällä hallitset vain ponnahdusikkunan fonttivalikoimaa. Jos haluat muuttaa videon tekstitysten fonttia, kokoa, väriä tai taustaa, avaa laajennuksen ponnahdusikkuna ja siirry kohtaan «Rivityyli»."
+  },
+  "setupGuide": {
+    "message": "Päivittäiseen katseluun riittää maksuton oletusmoottori ilman avainta. Jos haluat tekoälykäännöksen tai videon «Tiivistelmä», valitse vasemmalta palvelu, liitä avain ja paina «Tallenna ja testaa»."
+  },
+  "langsGuide": {
+    "message": "Valitse mitkä kielet näkyvät ponnahdusikkunan «Käännöskieli»-valikossa — pidä suosikit vasemmalla ja lisää oikealta."
+  },
+  "ttsSectionGuide": {
+    "message": "«Selaimesi omat äänet» toimii ilman avainta. Pilviääniä varten valitse vasemmalta palvelu, syötä avain, paina «Tallenna ja testaa» ja kytke ääneenluku päälle alta tai ponnahdusikkunasta."
+  },
+  "aboutTourLabel": {
+    "message": "Pikaopas"
+  },
+  "aboutTourHint": {
+    "message": "Siirtyy avoimeen YouTube-välilehteen ja näyttää 5-vaiheisen oppaan uudelleen."
   }
 }

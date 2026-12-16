@@ -1457,5 +1457,115 @@
   },
   "optPromptResetDone": {
     "message": "Đã khôi phục cài đặt prompt mặc định."
+  },
+  "tourBadge": {
+    "message": "Hướng dẫn nhanh"
+  },
+  "tourStepNum": {
+    "message": "$CUR$ / $TOTAL$",
+    "placeholders": {
+      "cur": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "tourPrev": {
+    "message": "Trước"
+  },
+  "tourNext": {
+    "message": "Tiếp"
+  },
+  "tourFinish": {
+    "message": "Bắt đầu"
+  },
+  "tourDone": {
+    "message": "Xong"
+  },
+  "tourClose": {
+    "message": "Đóng hướng dẫn"
+  },
+  "tourS1Title": {
+    "message": "Tự hiện phụ đề song ngữ & kéo thả tự do"
+  },
+  "tourS1Body": {
+    "message": "Mở video YouTube có phụ đề là phụ đề song ngữ tự hiện. Rê chuột vào khung phụ đề rồi kéo tay nắm đến bất kỳ đâu trên màn hình — vị trí sẽ được lưu lại."
+  },
+  "tourS2Title": {
+    "message": "Lối tắt ở góc dưới bên phải trình phát"
+  },
+  "tourS2Body": {
+    "message": "Nhấn biểu tượng ở góc dưới bên phải trình phát để bật/tắt phụ đề, hoặc nhấn mũi tên ▾ bên cạnh để mở menu nhanh gồm \"Chọn văn bản\", \"Nghe lại câu này\" và \"Tóm tắt\"."
+  },
+  "tourS3Title": {
+    "message": "Chỉnh \"Kiểu dòng\" & \"Bố cục\" trong cửa sổ bật lên"
+  },
+  "tourS3Body": {
+    "message": "Nhấn biểu tượng tiện ích trên thanh công cụ: chỉnh phông, cỡ chữ, màu và nền riêng cho \"Bản dịch\" và \"Bản gốc\" trong \"Kiểu dòng\", và chỉnh thứ tự trong \"Bố cục\"."
+  },
+  "tourS4Title": {
+    "message": "Dịch miễn phí & \"Khóa của bạn\""
+  },
+  "tourS4Body": {
+    "message": "\"Công cụ\" mặc định dùng miễn phí không cần khóa. Để dịch AI mượt hơn, tóm tắt video hay \"Đọc to\" trên đám mây, bấm bánh răng để cấu hình \"Khóa của bạn\" tại \"Dịch vụ dịch\"."
+  },
+  "tourS5Title": {
+    "message": "\"Xuất\", phím tắt & xem lại hướng dẫn"
+  },
+  "tourS5Body": {
+    "message": "Tải tệp SRT ở mục \"Xuất\" cuối cửa sổ, hoặc cài phím tắt và giữ → để tua nhanh trong \"Giới thiệu\". Bấm nút ? trên đầu cửa sổ bất cứ lúc nào để xem lại hướng dẫn."
+  },
+  "toggleMoreTitle": {
+    "message": "Menu nhanh phụ đề (Chọn văn bản, Nghe lại, Tóm tắt)"
+  },
+  "openTour": {
+    "message": "Hướng dẫn nhanh"
+  },
+  "lineStyleGuide": {
+    "message": "Điều chỉnh phông chữ, cỡ chữ, màu và nền riêng cho dòng dịch và dòng gốc — thay đổi áp dụng ngay."
+  },
+  "startTourBar": {
+    "message": "Muốn xem lại hướng dẫn từng bước trực tiếp trên trang video YouTube?"
+  },
+  "replayTourBtn": {
+    "message": "Xem lại hướng dẫn trên video"
+  },
+  "replayTourOpened": {
+    "message": "Đã mở hướng dẫn nhanh trên tab video YouTube đang mở."
+  },
+  "replayTourNoVideo": {
+    "message": "Không tìm thấy tab video YouTube nào đang mở. Hãy mở một video YouTube trước hoặc bấm nút ? ở thanh trên của cửa sổ."
+  },
+  "startS5Title": {
+    "message": "Xuất phụ đề, menu nhanh & mẹo thêm"
+  },
+  "startS5Body": {
+    "message": "Tải SRT ở mục \"Xuất\" cuối cửa sổ bật lên; cài phím tắt và giữ → tua nhanh trong \"Giới thiệu\"."
+  },
+  "startS5Alt": {
+    "message": "Minh họa cửa sổ và trình phát: nút xuất SRT ở dưới và mũi tên menu nhanh góc dưới phải trình phát"
+  },
+  "startGoAbout": {
+    "message": "Mở \"Giới thiệu\" →"
+  },
+  "fontsStyleGuide": {
+    "message": "Trang này chỉ quản lý danh sách phông chữ hiện trong cửa sổ. Để đổi phông, cỡ chữ, màu hoặc nền phụ đề trên video, hãy mở cửa sổ tiện ích và vào \"Kiểu dòng\"."
+  },
+  "setupGuide": {
+    "message": "Xem thường ngày chỉ cần công cụ miễn phí mặc định, không cần khóa. Khi cần dịch AI mượt hơn hoặc \"Tóm tắt\" video, chọn nhà cung cấp bên trái, dán khóa rồi bấm \"Lưu và kiểm tra\"."
+  },
+  "langsGuide": {
+    "message": "Chọn các ngôn ngữ hiển thị trong mục \"Ngôn ngữ dịch\" của cửa sổ bật lên — giữ ngôn ngữ hay dùng bên trái và thêm từ bên phải."
+  },
+  "ttsSectionGuide": {
+    "message": "Mặc định \"Giọng nói có sẵn trên trình duyệt\" dùng ngay không cần khóa. Muốn dùng giọng đọc đám mây, chọn nhà cung cấp bên trái, nhập khóa, bấm \"Lưu và kiểm tra\" rồi bật bên dưới hoặc trong cửa sổ."
+  },
+  "aboutTourLabel": {
+    "message": "Hướng dẫn nhanh"
+  },
+  "aboutTourHint": {
+    "message": "Chuyển sang tab video YouTube đang mở và hiển thị lại hướng dẫn tương tác 5 bước."
   }
 }

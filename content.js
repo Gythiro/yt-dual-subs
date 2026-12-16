@@ -30,6 +30,7 @@
   // a content script cannot fetch its own extension's files — and until it
   // arrives, or on "auto", lookups fall through to chrome.i18n as before.
   let uiTable = null;
+  let uiTablePromise = null;
   function uiSubst(entry, subs) {
     let msg = String(entry.message || "");
     const ph = entry.placeholders || {};
@@ -41,12 +42,19 @@
     return msg;
   }
   function loadUiTable() {
-    try {
-      chrome.runtime.sendMessage({ type: "uiTable" }, (table) => {
-        void chrome.runtime.lastError;
-        uiTable = (table && typeof table === "object") ? table : null;
-      });
-    } catch (_e) { /* orphaned or not yet ready: keep chrome.i18n */ }
+    uiTablePromise = new Promise((resolve) => {
+      let done = false;
+      const fin = () => { if (!done) { done = true; resolve(); } };
+      setTimeout(fin, 600);
+      try {
+        chrome.runtime.sendMessage({ type: "uiTable" }, (table) => {
+          void chrome.runtime.lastError;
+          uiTable = (table && typeof table === "object") ? table : null;
+          fin();
+        });
+      } catch (_e) { fin(); /* orphaned or not yet ready: keep chrome.i18n */ }
+    });
+    return uiTablePromise;
   }
   const t = (k, fb) => {
     if (uiTable && uiTable[k] && uiTable[k].message) return uiSubst(uiTable[k]);
@@ -441,6 +449,7 @@
     moreEl = null;
     try { hideMenuBubble(); } catch (_e) { /* ignore */ }
     try { closeMenu(); } catch (_e) { /* ignore */ }
+    try { closeTour(); } catch (_e) { /* ignore */ }
     try { sumClose(); } catch (_e) { /* ignore */ }
     try { document.removeEventListener("mousedown", onDocMouseDownForMenu, true); } catch (_e) { /* ignore */ }
     try { document.removeEventListener("keydown", onKeyDownForMenu, true); } catch (_e) { /* ignore */ }
@@ -532,9 +541,17 @@
   // there — the one listener goOrphan did not remove.
   const onStorageChanged = (changes, area) => {
     if (orphaned) return;
+    // Cross-tab tour lock: finishing step 5 in one tab destroys any open
+    // first-run tour in sibling tabs via either local or sync storage events.
+    if ((area === "local" || area === "sync") && changes.tourDoneVer &&
+        Number(changes.tourDoneVer.newValue || 0) >= TOUR_VER) {
+      tourCompleted = true;
+      tourDismissedInSession = true;
+      if (tourEl && !tourReplay) closeTour();
+    }
     if (area === "sync" && changes.uiLocale) {
       const v = changes.uiLocale.newValue;
-      if (v && v !== "auto") loadUiTable(); else uiTable = null;
+      if (v && v !== "auto") loadUiTable(); else { uiTable = null; uiTablePromise = null; }
     }
     if (area !== "sync") return;
     let needRecue = false;
@@ -2082,6 +2099,314 @@
   }
   document.addEventListener("keydown", onKeyDownForMenu, true);
 
+  // ---- first-run 5-step onboarding tour & replay modal ---------------------
+  // Version-gated so existing users get one guided walk-through on v4.0.0;
+  // bumping TOUR_VER only re-triggers when a future release needs a new tour.
+  const TOUR_VER = 4;
+  let tourEl = null;
+  let tourStep = 0;
+  let tourReplay = false;
+  let tourCompleted = false;
+  let tourDismissedInSession = false;
+  let tourCheckInFlight = false;
+  let tourKeyHandler = null;
+
+  const TOUR_STEPS = [
+    {
+      title: () => ct("tourS1Title", "开启双语字幕与自由拖放"),
+      body: () => ct("tourS1Body", "打开带字幕的 YouTube 视频会自动显示双语字幕；把鼠标移到字幕上方拖动手柄，就能把字幕拖到画面任意位置，拖动后也会记住位置。")
+    },
+    {
+      title: () => ct("tourS2Title", "播放器右下角快捷入口"),
+      body: () => ct("tourS2Body", "播放器右下角有扩展图标和旁边的 ▾ 小箭头：点图标直接开关双语字幕，点 ▾ 小箭头打开快捷菜单，可一键切换「选中复制」、「重听这一句」和「总结」。")
+    },
+    {
+      title: () => ct("tourS3Title", "弹窗里调「行样式」与「布局」"),
+      body: () => ct("tourS3Body", "点浏览器工具栏里的扩展图标打开弹窗，在「行样式」里可分别调「译文」和「原文」的字体、字号、颜色与底色，在「布局」里调位置和间距。")
+    },
+    {
+      title: () => ct("tourS4Title", "免费翻译与「自带 Key」"),
+      body: () => ct("tourS4Body", "「翻译引擎」默认免费可用；想获得更连贯的 AI 翻译、AI 总结或云端「朗读」，可点弹窗右上角齿轮进入「翻译服务」配置「自带 Key」。")
+    },
+    {
+      title: () => ct("tourS5Title", "「导出字幕」、重看引导与小技巧"),
+      body: () => ct("tourS5Body", "弹窗底部可「导出字幕」（SRT），设置页「关于」里可绑定键盘快捷键或按住 → 键倍速。想再看这份引导，点弹窗顶栏的 ? 按钮即可随时重看。")
+    }
+  ];
+
+  function isTourVideoPage() {
+    if (!videoIdFromLocation()) return false;
+    try {
+      if (/^\/embed\//.test(location.pathname)) return false;
+    } catch (_e) { /* ignore */ }
+    return !!getPlayer();
+  }
+
+  function closeTour() {
+    if (tourKeyHandler) {
+      try { window.removeEventListener("keydown", tourKeyHandler, true); } catch (_e) { /* ignore */ }
+      tourKeyHandler = null;
+    }
+    if (tourEl) {
+      try { tourEl.remove(); } catch (_e) { /* ignore */ }
+      tourEl = null;
+    }
+    const stray = document.getElementById("ytds-tour");
+    if (stray) {
+      try { stray.remove(); } catch (_e) { /* ignore */ }
+    }
+  }
+
+  function completeTour() {
+    tourCompleted = true;
+    tourDismissedInSession = true;
+    closeTour();
+    extCall(() => chrome.storage.local.set({
+      tourDoneVer: TOUR_VER,
+      handleHintsLeft: 0,
+      menuHintsLeft: 0
+    }));
+    extCall(() => chrome.storage.sync.set({ tourDoneVer: TOUR_VER }));
+  }
+
+  function renderTourCard() {
+    if (!tourEl) return;
+    const total = TOUR_STEPS.length;
+    const cur = TOUR_STEPS[tourStep];
+    const badge = tourEl.querySelector(".ytds-tour-badge");
+    const stepEl = tourEl.querySelector(".ytds-tour-step");
+    const closeBtn = tourEl.querySelector(".ytds-tour-close");
+    const titleEl = tourEl.querySelector(".ytds-tour-title");
+    const bodyEl = tourEl.querySelector(".ytds-tour-body");
+    const dotsEl = tourEl.querySelector(".ytds-tour-dots");
+    const prevBtn = tourEl.querySelector("#ytds-tour-prev");
+    const nextBtn = tourEl.querySelector("#ytds-tour-next");
+
+    if (badge) badge.textContent = ct("tourBadge", "新手引导");
+    if (stepEl) stepEl.textContent = tsub("tourStepNum", [String(tourStep + 1), String(total)], "$1$ / $2$");
+    if (closeBtn) closeBtn.hidden = !tourReplay;
+    if (titleEl) titleEl.textContent = cur.title();
+    if (bodyEl) bodyEl.textContent = cur.body();
+    if (dotsEl) {
+      dotsEl.textContent = "";
+      for (let i = 0; i < total; i++) {
+        const d = document.createElement("span");
+        d.className = "ytds-tour-dot" + (i === tourStep ? " active" : "");
+        dotsEl.appendChild(d);
+      }
+    }
+    if (prevBtn) {
+      prevBtn.textContent = ct("tourPrev", "上一步");
+      prevBtn.disabled = tourStep <= 0;
+    }
+    if (nextBtn) {
+      const isLast = tourStep >= total - 1;
+      nextBtn.textContent = isLast
+        ? (tourReplay && tourCompleted ? ct("tourDone", "完成") : ct("tourFinish", "开始使用"))
+        : ct("tourNext", "下一步");
+    }
+  }
+
+  function openTour(replay) {
+    if (orphaned) return;
+    const isReplay = !!replay;
+    const existing = document.getElementById("ytds-tour");
+    if (tourEl && existing === tourEl && tourReplay === isReplay) {
+      if (isReplay) tourStep = 0;
+      renderTourCard();
+      return;
+    }
+    closeTour();
+    tourReplay = isReplay;
+    tourStep = 0;
+
+    const host = getPlayer() || document.body;
+    if (!host) return;
+
+    const root = document.createElement("div");
+    root.id = "ytds-tour";
+    if (host === document.body) root.className = "ytds-tour-fixed";
+
+    const backdrop = document.createElement("div");
+    backdrop.className = "ytds-tour-backdrop";
+    backdrop.addEventListener("mousedown", (e) => e.stopPropagation());
+    backdrop.addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      if (tourReplay) closeTour();
+    });
+
+    const card = document.createElement("div");
+    card.className = "ytds-tour-card";
+    card.setAttribute("role", "dialog");
+    card.setAttribute("aria-modal", "true");
+    card.setAttribute("aria-labelledby", "ytds-tour-title");
+    card.tabIndex = -1;
+    card.addEventListener("mousedown", (e) => e.stopPropagation());
+    card.addEventListener("click", (e) => e.stopPropagation());
+
+    const head = document.createElement("div");
+    head.className = "ytds-tour-head";
+    const badge = document.createElement("span");
+    badge.className = "ytds-tour-badge";
+    const stepEl = document.createElement("span");
+    stepEl.className = "ytds-tour-step";
+    head.appendChild(badge);
+    head.appendChild(stepEl);
+
+    if (isReplay) {
+      const closeBtn = document.createElement("button");
+      closeBtn.type = "button";
+      closeBtn.className = "ytds-tour-close";
+      closeBtn.setAttribute("aria-label", ct("tourClose", "关闭引导"));
+      closeBtn.title = ct("tourClose", "关闭引导");
+      closeBtn.textContent = "×";
+      closeBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        closeTour();
+      });
+      head.appendChild(closeBtn);
+    }
+
+    const titleEl = document.createElement("h2");
+    titleEl.className = "ytds-tour-title";
+    titleEl.id = "ytds-tour-title";
+
+    const bodyEl = document.createElement("p");
+    bodyEl.className = "ytds-tour-body";
+
+    const foot = document.createElement("div");
+    foot.className = "ytds-tour-foot";
+    const dotsEl = document.createElement("div");
+    dotsEl.className = "ytds-tour-dots";
+    dotsEl.setAttribute("aria-hidden", "true");
+
+    const btns = document.createElement("div");
+    btns.className = "ytds-tour-btns";
+    const prevBtn = document.createElement("button");
+    prevBtn.type = "button";
+    prevBtn.id = "ytds-tour-prev";
+    prevBtn.className = "ytds-tour-btn";
+    prevBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      if (tourStep > 0) { tourStep--; renderTourCard(); }
+    });
+
+    const nextBtn = document.createElement("button");
+    nextBtn.type = "button";
+    nextBtn.id = "ytds-tour-next";
+    nextBtn.className = "ytds-tour-btn ytds-tour-primary";
+    nextBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      if (tourStep < TOUR_STEPS.length - 1) {
+        tourStep++;
+        renderTourCard();
+        return;
+      }
+      if (tourReplay && tourCompleted) closeTour();
+      else completeTour();
+    });
+
+    btns.appendChild(prevBtn);
+    btns.appendChild(nextBtn);
+    foot.appendChild(dotsEl);
+    foot.appendChild(btns);
+
+    card.appendChild(head);
+    card.appendChild(titleEl);
+    card.appendChild(bodyEl);
+    card.appendChild(foot);
+    root.appendChild(backdrop);
+    root.appendChild(card);
+
+    tourEl = root;
+    renderTourCard();
+    host.appendChild(root);
+
+    tourKeyHandler = (e) => {
+      if (orphaned || !tourEl) return;
+      if (e.key === "Escape" || e.key === "Esc") {
+        e.preventDefault();
+        e.stopPropagation();
+        e.stopImmediatePropagation();
+        if (tourReplay) closeTour();
+        return;
+      }
+      if (e.key === "Tab") {
+        const focusables = [...tourEl.querySelectorAll("button:not(:disabled)")];
+        if (focusables.length) {
+          const first = focusables[0], last = focusables[focusables.length - 1];
+          if (e.shiftKey && document.activeElement === first) {
+            e.preventDefault();
+            last.focus();
+          } else if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
+        e.stopPropagation();
+        return;
+      }
+      if (e.key === "Enter" && tourEl.contains(document.activeElement)) {
+        e.stopPropagation();
+        return;
+      }
+      e.preventDefault();
+      e.stopPropagation();
+      e.stopImmediatePropagation();
+    };
+    window.addEventListener("keydown", tourKeyHandler, true);
+    try { nextBtn.focus({ preventScroll: true }); } catch (_e) { /* ignore */ }
+  }
+
+  function maybeStartTour() {
+    if (orphaned || tourDismissedInSession || tourEl || tourCheckInFlight) return;
+    if (!isTourVideoPage()) return;
+    tourCheckInFlight = true;
+    Promise.all([
+      new Promise((res) => {
+        const sent = extCall(() => chrome.storage.local.get({ tourDoneVer: 0 }, (g) => {
+          void chrome.runtime.lastError;
+          res(Number((g && g.tourDoneVer) || 0));
+        }));
+        if (!sent) res(TOUR_VER);
+      }),
+      new Promise((res) => {
+        const sent = extCall(() => chrome.storage.sync.get({ tourDoneVer: 0 }, (g) => {
+          void chrome.runtime.lastError;
+          res(Number((g && g.tourDoneVer) || 0));
+        }));
+        if (!sent) res(TOUR_VER);
+      })
+    ]).then(async ([localVer, syncVer]) => {
+      try {
+        if (orphaned || tourDismissedInSession || tourEl || !isTourVideoPage()) return;
+        const doneVer = Math.max(localVer, syncVer);
+        if (doneVer >= TOUR_VER) {
+          tourCompleted = true;
+          tourDismissedInSession = true;
+          if (localVer < TOUR_VER) {
+            extCall(() => chrome.storage.local.set({ tourDoneVer: TOUR_VER }));
+          }
+          if (syncVer < TOUR_VER) {
+            extCall(() => chrome.storage.sync.set({ tourDoneVer: TOUR_VER }));
+          }
+          return;
+        }
+        if (uiTablePromise) {
+          try { await uiTablePromise; } catch (_e) { /* ignore */ }
+        }
+        if (orphaned || tourDismissedInSession || tourEl || !isTourVideoPage()) return;
+        openTour(false);
+      } finally {
+        tourCheckInFlight = false;
+      }
+    });
+  }
+
   // ---- → held: play faster while the key is down --------------------------
   // YouTube answers → with a 5s jump on keydown and another on every
   // auto-repeat, so holding it skips ahead in 5s leaps. With holdSpeed set, →
@@ -2100,6 +2425,7 @@
   let holdMark = null;          // the speed shown on the picture while held
 
   function holdEligible(e) {
+    if (tourEl) return false;
     const speed = Number(settings.holdSpeed);
     if (speed !== 2 && speed !== 3) return false;
     if (e.key !== "ArrowRight" || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return false;
@@ -2330,6 +2656,11 @@
       " (Dual Subtitles for YouTube)";
     toggleBtn.setAttribute("aria-label", label);
     toggleBtn.title = label;
+    if (moreEl) {
+      const moreLabel = ct("toggleMoreTitle", "字幕快捷菜单（选中复制、重听、总结）");
+      moreEl.title = moreLabel;
+      moreEl.setAttribute("aria-label", moreLabel);
+    }
   }
 
   // Re-inject the button if YouTube ever rebuilds/clears its right-controls.
@@ -5217,6 +5548,12 @@
       sendResponse({ ok: true });
       return;                                               // sync reply
     }
+    if (msg.type === "openTour") {
+      if (!isTourVideoPage()) { sendResponse({ ok: false, reason: "noPlayer" }); return false; }
+      openTour(true);
+      sendResponse({ ok: true });
+      return false;                                         // sync reply
+    }
     // A sentence-at-a-time shortcut, forwarded by the worker (see sentenceNav).
     if (msg.type === "sentenceNav") {
       const to = msg.to === "prev" || msg.to === "next" ? msg.to : "again";
@@ -6077,6 +6414,7 @@
     cueTlangStatus = 0;         // the status describes the departed track
     refreshTlangGate();         // has the rate-limit window expired? ask, don't knock
     weEnabledCC = false;        // fresh video — re-evaluate caption state
+    if (tourEl && !isTourVideoPage()) closeTour();
     teardownAll();
     ensureToggleButton(10);     // control-bar toggle persists across videos
     if (settings.enabled) {
@@ -6084,6 +6422,7 @@
       sendConfig();             // ask inject.js for cues on the new video
       syncCaptions();           // auto-turn on YouTube CC so subs actually show
     }
+    maybeStartTour();
   }
 
   // single listener instances (added once; never accumulate)
@@ -6219,5 +6558,6 @@
   loadSettings().then(() => {
     applyStateToDom();
     syncCaptions();            // auto-enable YouTube CC so subtitles show on load
+    maybeStartTour();
   });
 })();

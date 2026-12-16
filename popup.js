@@ -1537,10 +1537,11 @@ function setLineFold(open, persist) {
 }
 function initLineFold() {
   try {
-    chrome.storage.local.get({ uiLineOpen: false }, (got) => {
-      setLineFold(!!(got && got.uiLineOpen), false);
+    chrome.storage.local.get({ uiLineOpen: true }, (got) => {
+      const open = got && ("uiLineOpen" in got) ? !!got.uiLineOpen : true;
+      setLineFold(open, false);
     });
-  } catch (_e) { /* stays folded */ }
+  } catch (_e) { /* stays open */ }
 }
 
 // ---- diagnostics ------------------------------------------------------------
@@ -2588,6 +2589,20 @@ function wire() {
   // assertions checked that those buttons EXISTED. Call the real name.
   // Bare handlers: a click event as the first argument must not be mistaken
   // for a hash.
+  const openTourBtn = $("openTour");
+  if (openTourBtn) {
+    openTourBtn.addEventListener("click", async () => {
+      const tab = await getActiveTab();
+      const resp = (tab && tab.id != null)
+        ? await sendToTab(tab.id, { type: "openTour" }, 500)
+        : null;
+      if (resp && resp.ok) {
+        window.close();
+        return;
+      }
+      openOptionsAt("#start");
+    });
+  }
   $("openOptions").addEventListener("click", () => openOptionsAt());
   // …and this one names its pane. Without the hash it calls openOptionsPage(),
   // which FOCUSES a settings tab that is already open — leaving the reader on

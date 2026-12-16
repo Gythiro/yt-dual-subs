@@ -1461,5 +1461,115 @@
   },
   "optPromptResetDone": {
     "message": "Noklusējuma uzvednes iestatījumi atjaunoti."
+  },
+  "tourBadge": {
+    "message": "Ātrais ceļvedis"
+  },
+  "tourStepNum": {
+    "message": "$CUR$ / $TOTAL$",
+    "placeholders": {
+      "cur": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "tourPrev": {
+    "message": "Atpakaļ"
+  },
+  "tourNext": {
+    "message": "Tālāk"
+  },
+  "tourFinish": {
+    "message": "Sākt"
+  },
+  "tourDone": {
+    "message": "Gatavs"
+  },
+  "tourClose": {
+    "message": "Aizvērt"
+  },
+  "tourS1Title": {
+    "message": "Divvalodu subtitri un brīva pārvietošana"
+  },
+  "tourS1Body": {
+    "message": "YouTube videoklipos ar subtitriem automātiski parādās divas rindas. Virziet kursoru virs rāmja un velciet rokturi jebkur uz ekrāna — pozīcija tiek saglabāta."
+  },
+  "tourS2Title": {
+    "message": "Ātrā izvēlne atskaņotājā"
+  },
+  "tourS2Body": {
+    "message": "Ikona apakšā pa labi ieslēdz/izslēdz subtitrus, bet bultiņa ▾ blakus tai atver izvēlni ar «Atlasīt tekstu», «Atskaņot teikumu vēlreiz» un «Kopsavilkums»."
+  },
+  "tourS3Title": {
+    "message": "«Rindas stils» un «Izkārtojums» uznirstošajā logā"
+  },
+  "tourS3Body": {
+    "message": "Atveriet uznirstošo logu no rīkjoslas: atsevišķi pielāgojiet fontu, izmēru, krāsu un fonu rindām «Tulkojums» un «Oriģināls» sadaļā «Rindas stils» un izkārtojumu sadaļā «Izkārtojums»."
+  },
+  "tourS4Title": {
+    "message": "Bezmaksas tulkošana un «Sava atslēga»"
+  },
+  "tourS4Body": {
+    "message": "Noklusējuma «Engine» darbojas bez maksas bez atslēgas. Plūstošākam MI tulkojumam, kopsavilkumiem vai mākoņa «Lasīt skaļi» noklikšķiniet uz zobrata un iestatiet «Sava atslēga» sadaļā «Tulkošanas pakalpojums»."
+  },
+  "tourS5Title": {
+    "message": "«Eksports», īsinājumtaustiņi un atkārtošana"
+  },
+  "tourS5Body": {
+    "message": "Lejupielādējiet SRT failus sadaļā «Eksports» apakšā vai iestatiet taustiņus un paātrinājumu turot → sadaļā «Par». Noklikšķiniet uz ? loga augšdaļā, lai atkārtotu ceļvedi."
+  },
+  "toggleMoreTitle": {
+    "message": "Subtitru ātrā izvēlne"
+  },
+  "openTour": {
+    "message": "Ātrais ceļvedis"
+  },
+  "lineStyleGuide": {
+    "message": "Pielāgojiet tulkojuma un oriģināla fontu, izmēru, krāsu un fonu atsevišķi reāllaikā."
+  },
+  "startTourBar": {
+    "message": "Vai vēlaties soli pa solim atkārtot interaktīvo ceļvedi YouTube video lapā?"
+  },
+  "replayTourBtn": {
+    "message": "Atkārtot ceļvedi video"
+  },
+  "replayTourOpened": {
+    "message": "Ātrais ceļvedis ir atvērts aktīvajā YouTube video cilnē."
+  },
+  "replayTourNoVideo": {
+    "message": "Nav atrasta neviena atvērta YouTube video cilne. Vispirms atveriet video vai noklikšķiniet uz ? uznirstošā loga augšdaļā."
+  },
+  "startS5Title": {
+    "message": "Subtitru eksports, ātrā izvēlne un padomi"
+  },
+  "startS5Body": {
+    "message": "Izmantojiet «Eksports» (SRT) loga apakšā, pārslēdziet «Atlasīt tekstu» vai «Kopsavilkums» atskaņotāja ▾ izvēlnē un iestatiet taustiņus sadaļā «Par»."
+  },
+  "startS5Alt": {
+    "message": "Uznirstošā loga un atskaņotāja shēma: SRT eksporta poga apakšā un ātrās izvēlnes bultiņa apakšā pa labi"
+  },
+  "startGoAbout": {
+    "message": "Atvērt «Par» →"
+  },
+  "fontsStyleGuide": {
+    "message": "Šeit pārvaldāt tikai fontu sarakstu uznirstošajam logam. Lai mainītu subtitru fontu, izmēru, krāsu vai fonu, atveriet paplašinājuma logu sadaļā «Rindas stils»."
+  },
+  "setupGuide": {
+    "message": "Ikdienas skatīšanai pietiek ar bezmaksas dzinēju bez atslēgas. MI tulkojumam vai video «Kopsavilkums» kreisajā pusē izvēlieties pakalpojumu, ielīmējiet atslēgu un spiediet «Saglabāt un pārbaudīt»."
+  },
+  "langsGuide": {
+    "message": "Izvēlieties, kuras valodas rādīt izvēlnē «Tulkojuma valoda» — saglabājiet biežākās kreisajā pusē un pievienojiet no labās."
+  },
+  "ttsSectionGuide": {
+    "message": "«Paša pārlūka balsis» darbojas bez atslēgas. Mākoņa balsīm kreisajā pusē izvēlieties pakalpojumu, ievadiet atslēgu, spiediet «Saglabāt un pārbaudīt» un ieslēdziet zemāk vai logā."
+  },
+  "aboutTourLabel": {
+    "message": "Ātrais ceļvedis"
+  },
+  "aboutTourHint": {
+    "message": "Pārslēdzas uz atvērtu YouTube cilni un atkārtoti parāda 5 soļu ceļvedi."
   }
 }

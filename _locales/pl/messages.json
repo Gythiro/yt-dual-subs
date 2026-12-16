@@ -1457,5 +1457,115 @@
   },
   "optPromptResetDone": {
     "message": "Przywrócono domyślne ustawienia promptu."
+  },
+  "tourBadge": {
+    "message": "Szybki przewodnik"
+  },
+  "tourStepNum": {
+    "message": "$CUR$ / $TOTAL$",
+    "placeholders": {
+      "cur": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "tourPrev": {
+    "message": "Wstecz"
+  },
+  "tourNext": {
+    "message": "Dalej"
+  },
+  "tourFinish": {
+    "message": "Zacznij"
+  },
+  "tourDone": {
+    "message": "Gotowe"
+  },
+  "tourClose": {
+    "message": "Zamknij"
+  },
+  "tourS1Title": {
+    "message": "Dwujęzyczne napisy i dowolne przenoszenie"
+  },
+  "tourS1Body": {
+    "message": "Filmy YouTube z napisami automatycznie pokazują dwa wiersze. Najedź na napisy i przeciągnij uchwyt w dowolne miejsce na ekranie — pozycja zostanie zapisana."
+  },
+  "tourS2Title": {
+    "message": "Szybkie menu w odtwarzaczu"
+  },
+  "tourS2Body": {
+    "message": "Ikona w prawym dolnym rogu włącza i wyłącza napisy, a strzałka ▾ obok niej otwiera menu z opcjami „Zaznaczanie tekstu”, „Odtwórz zdanie ponownie” i „Podsumowanie”."
+  },
+  "tourS3Title": {
+    "message": "Dopasuj „Styl wiersza” i „Układ” w oknie"
+  },
+  "tourS3Body": {
+    "message": "Otwórz okno rozszerzenia na pasku narzędzi: ustaw czcionkę, rozmiar, kolor i tło osobno dla „Tłumaczenie” i „Oryginał” w „Styl wiersza”, a kolejność w „Układ”."
+  },
+  "tourS4Title": {
+    "message": "Darmowe tłumaczenie i „Własny klucz”"
+  },
+  "tourS4Body": {
+    "message": "Domyślny „Silnik” działa za darmo bez klucza. Aby włączyć płynniejsze tłumaczenie AI, streszczenia lub głosy w chmurze „Czytaj na głos”, kliknij koło zębate i skonfiguruj „Własny klucz” w „Usługa tłumaczeń”."
+  },
+  "tourS5Title": {
+    "message": "„Eksport”, skróty i powtórzenie przewodnika"
+  },
+  "tourS5Body": {
+    "message": "Pobierzesz pliki SRT w „Eksport” na dole okna, a skróty i przyspieszanie przytrzymaniem → ustawisz w „Informacje”. Kliknij ? u góry okna, aby otworzyć przewodnik ponownie."
+  },
+  "toggleMoreTitle": {
+    "message": "Szybkie menu napisów"
+  },
+  "openTour": {
+    "message": "Szybki przewodnik"
+  },
+  "lineStyleGuide": {
+    "message": "Dostosuj czcionkę, rozmiar, kolor i tło osobno dla tłumaczenia i oryginału — zmiany działają na żywo."
+  },
+  "startTourBar": {
+    "message": "Chcesz ponownie przejść interaktywny przewodnik krok po kroku na stronie wideo YouTube?"
+  },
+  "replayTourBtn": {
+    "message": "Pokaż przewodnik na wideo"
+  },
+  "replayTourOpened": {
+    "message": "Otwarto szybki przewodnik na aktywnej karcie z filmem YouTube."
+  },
+  "replayTourNoVideo": {
+    "message": "Nie znaleziono otwartej karty z filmem YouTube. Najpierw otwórz dowolny film lub kliknij ? na górze okna."
+  },
+  "startS5Title": {
+    "message": "Eksport napisów, szybkie menu i wskazówki"
+  },
+  "startS5Body": {
+    "message": "Użyj „Eksport” (SRT) na dole okna, przełączaj „Zaznaczanie tekstu” i „Podsumowanie” w menu ▾ odtwarzacza oraz skonfiguruj skróty w „Informacje”."
+  },
+  "startS5Alt": {
+    "message": "Schemat okna i odtwarzacza: przycisk eksportu SRT na dole i strzałka szybkiego menu w prawym dolnym rogu odtwarzacza"
+  },
+  "startGoAbout": {
+    "message": "Przejdź do „Informacje” →"
+  },
+  "fontsStyleGuide": {
+    "message": "Tutaj zarządzasz tylko listą czcionek widoczną w oknie. Aby zmienić czcionkę, rozmiar, kolor lub tło napisów na filmie, otwórz okno rozszerzenia i wejdź w „Styl wiersza”."
+  },
+  "setupGuide": {
+    "message": "Do zwykłego oglądania wystarczy bezpłatny silnik bez klucza. Jeśli potrzebujesz tłumaczenia AI lub „Podsumowanie”, wybierz dostawcę po lewej, wklej klucz i kliknij „Zapisz i przetestuj”."
+  },
+  "langsGuide": {
+    "message": "Wybierz języki wyświetlane na liście „Język tłumaczenia” w oknie — ulubione zostaw po lewej, a kolejne dodaj z prawej."
+  },
+  "ttsSectionGuide": {
+    "message": "„Głosy Twojej przeglądarki” działa bez klucza. Dla głosów z chmury wybierz dostawcę po lewej, wpisz klucz, kliknij „Zapisz i przetestuj” i włącz czytanie poniżej lub w oknie."
+  },
+  "aboutTourLabel": {
+    "message": "Szybki przewodnik"
+  },
+  "aboutTourHint": {
+    "message": "Przełącza na otwartą kartę YouTube i ponownie wyświetla 5-etapowy przewodnik."
   }
 }

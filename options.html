@@ -72,6 +72,7 @@
         <a id="pPricingLink" target="_blank" rel="noopener" data-i18n="optPricingLink" hidden>资费与免费额度</a>
         <a id="pGuideLink" target="_blank" rel="noopener" data-i18n="byoGuide">还不会配？看教程</a>
       </p>
+      <p class="onote" id="setupGuide" data-i18n="setupGuide">日常看片用默认免费引擎即可，不必配 Key。需要更连贯的 AI 翻译或视频「总结」时，先选左侧服务商、粘贴 Key，再点「保存并测通」。</p>
 
       <!-- A few providers run two independent platforms — a China site and a
            global one — with separate accounts whose keys are not
@@ -182,6 +183,11 @@
         <p class="ohint" data-i18n="startTargetHint">
           装好时按你浏览器的语言偏好猜了一个。不对就在这里换，之后也随时能在弹窗里改。
         </p>
+      </div>
+      <div class="otour-bar">
+        <span class="otour-txt" data-i18n="startTourBar">想在 YouTube 播放页里一步步重看交互引导？</span>
+        <button type="button" class="obtn ghost" id="startReplayTour" data-i18n="replayTourBtn">在视频页重看引导</button>
+        <p class="omsg" id="startReplayMsg" role="status" aria-live="polite" hidden></p>
       </div>
       <ol class="osteps">
         <li class="ostep">
@@ -351,6 +357,39 @@
             </div>
           </div>
         </li>
+
+        <li class="ostep">
+          <div class="ostep-txt">
+            <span class="ostep-n" aria-hidden="true">5</span>
+            <h2 data-i18n="startS5Title">导出字幕、快捷菜单与更多技巧</h2>
+            <p data-i18n="startS5Body">弹窗底部可「导出字幕」（SRT），快捷键与按住 → 倍速在「关于」里设。</p>
+            <button type="button" class="obtn ghost ostart-cta" id="startToAbout"
+                    data-i18n="startGoAbout">去「关于」里看看 →</button>
+          </div>
+          <div class="ostep-art">
+            <div class="odemo" role="img" data-i18n-aria="startS5Alt"
+                 aria-label="播放器与弹窗示意图：底部可导出 SRT 字幕，播放器右下角小箭头可展开快捷菜单">
+              <svg viewBox="0 0 300 170" aria-hidden="true">
+                <rect x="1" y="1" width="298" height="168" rx="9" fill="#000" stroke="var(--line)"/>
+                <rect x="18" y="18" width="128" height="134" rx="8" fill="#17181b" stroke="var(--line)"/>
+                <rect x="30" y="34" width="64" height="6" rx="3" fill="#4a4e53"/>
+                <rect x="30" y="48" width="104" height="20" rx="5" fill="#1f2124" stroke="#27292c"/>
+                <rect x="30" y="76" width="104" height="20" rx="5" fill="#1f2124" stroke="#27292c"/>
+                <rect x="30" y="110" width="104" height="26" rx="6" fill="var(--accent)"/>
+                <path d="M82 117 v9 m-4 -4 l4 4 l4 -4" stroke="#06121f" stroke-width="1.8"
+                      fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="164" y="18" width="118" height="134" rx="8" fill="#141414" stroke="var(--line)"/>
+                <rect x="178" y="34" width="90" height="58" rx="6" fill="#1f2124" stroke="#33363a"/>
+                <rect x="188" y="46" width="52" height="5" rx="2.5" fill="#f1f1f1" opacity=".85"/>
+                <rect x="188" y="59" width="66" height="5" rx="2.5" fill="var(--accent)"/>
+                <rect x="188" y="72" width="44" height="5" rx="2.5" fill="#b6b9be" opacity=".75"/>
+                <rect x="178" y="114" width="90" height="20" rx="5" fill="#1f2124"/>
+                <circle cx="192" cy="124" r="4" fill="var(--accent)"/>
+                <rect x="202" y="121" width="54" height="6" rx="3" fill="#8c9095"/>
+              </svg>
+            </div>
+          </div>
+        </li>
       </ol>
 
     </section>
@@ -360,6 +399,7 @@
          remove button — the same wall that moved provider setup here. So the
          list is arranged here and the popup just shows the result. -->
     <section class="odetail" id="secLangs" hidden>
+      <p class="onote" id="langsGuide" data-i18n="langsGuide">这里决定扩展弹窗「译文语言」下拉菜单里列出哪些语言；左侧保留常用项，右侧可随时添加。</p>
       <div class="olangs">
         <div class="olang-col">
           <h2 class="olabel" id="langsKeptHd" data-i18n="langsKept">弹窗里显示的</h2>
@@ -386,6 +426,7 @@
          computer (chrome.fontSettings via fonts.js); the popup offers the kept
          ones. The strip on top previews a font on both subtitle lines. -->
     <section class="odetail" id="secFonts" hidden>
+      <p class="onote" id="fontsGuide" data-i18n="fontsStyleGuide">这里只管理弹窗里可选的字体名单；想改视频里译文或原文的字体、字号、颜色与底色，打开扩展弹窗进入「行样式」。</p>
       <!-- The same shape as the language list above: two columns, + and ×.
            On top, a fitting mirror — the two subtitle lines at subtitle size
            in the font being tried — with, right under it, the one control
@@ -453,6 +494,7 @@
         <a id="ttsPricingLink" target="_blank" rel="noopener" data-i18n="optPricingLink" hidden>资费与免费额度</a>
         <a id="ttsGuideLink" target="_blank" rel="noopener" data-i18n="byoGuide">还不会配？看教程</a>
       </p>
+      <p class="onote" id="readaloudGuide" data-i18n="ttsSectionGuide">默认的「浏览器内置音色」免 Key 即用；想换更自然的云端语音，选左侧云服务商填 Key 并点「保存并测通」，再在下方或弹窗开启朗读。</p>
       <!-- Same field language as the translation pane (.ofield: label line on
            top, control full-width below). The first cut used .orow with the
            setup pane's composite key label inside — the label column collapsed
@@ -663,6 +705,12 @@
         </select>
       </div>
       <p class="ohint" data-i18n="optHoldSpeedHint">播放视频时按住右方向键临时加速，松开恢复原倍速；短按仍是前进 5 秒，← 键不变。</p>
+      <div class="orow">
+        <label for="aboutReplayTour" data-i18n="aboutTourLabel">新手指引</label>
+        <button type="button" class="obtn ghost" id="aboutReplayTour" data-i18n="replayTourBtn">在视频页重看引导</button>
+      </div>
+      <p class="ohint" id="aboutReplayHint" data-i18n="aboutTourHint">跳转到已打开的 YouTube 视频页并重新显示 5 步交互引导。</p>
+      <p class="omsg" id="aboutReplayMsg" role="status" aria-live="polite" hidden></p>
       </div>
 
       <div class="odetail">

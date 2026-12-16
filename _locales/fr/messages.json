@@ -1457,5 +1457,115 @@
   },
   "optPromptResetDone": {
     "message": "Paramètres du prompt par défaut rétablis."
+  },
+  "tourBadge": {
+    "message": "Guide rapide"
+  },
+  "tourStepNum": {
+    "message": "$CUR$ / $TOTAL$",
+    "placeholders": {
+      "cur": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "tourPrev": {
+    "message": "Précédent"
+  },
+  "tourNext": {
+    "message": "Suivant"
+  },
+  "tourFinish": {
+    "message": "Commencer"
+  },
+  "tourDone": {
+    "message": "Terminer"
+  },
+  "tourClose": {
+    "message": "Fermer le guide"
+  },
+  "tourS1Title": {
+    "message": "Sous-titres bilingues et déplacement libre"
+  },
+  "tourS1Body": {
+    "message": "Les vidéos YouTube sous-titrées affichent deux lignes automatiquement. Survolez le cadre et glissez la poignée où vous voulez : la position est mémorisée."
+  },
+  "tourS2Title": {
+    "message": "Accès rapide dans le lecteur"
+  },
+  "tourS2Body": {
+    "message": "L’icône en bas à droite active ou coupe les sous-titres ; la flèche ▾ à côté ouvre le menu rapide pour « Sélection du texte », « Réécouter la phrase » et « Résumé »."
+  },
+  "tourS3Title": {
+    "message": "Régler « Style de ligne » et « Disposition » dans le popup"
+  },
+  "tourS3Body": {
+    "message": "Ouvrez le popup depuis la barre d’outils : ajustez police, taille, couleur et fond pour « Traduction » et « Original » dans « Style de ligne », et l’ordre dans « Disposition »."
+  },
+  "tourS4Title": {
+    "message": "Traduction gratuite et « Votre propre clé »"
+  },
+  "tourS4Body": {
+    "message": "Le moteur par défaut fonctionne gratuitement. Pour une traduction IA plus fluide, les résumés ou la lecture cloud « Lire à voix haute », cliquez sur l’engrenage puis configurez « Votre propre clé » dans « Service de traduction »."
+  },
+  "tourS5Title": {
+    "message": "« Exporter », raccourcis et revoir ce guide"
+  },
+  "tourS5Body": {
+    "message": "Téléchargez des fichiers SRT via « Exporter » en bas du popup, ou réglez raccourcis et avance rapide dans « À propos ». Cliquez sur ? en haut du popup pour revoir ce guide."
+  },
+  "toggleMoreTitle": {
+    "message": "Menu rapide des sous-titres (Sélection, Rejouer, Résumé)"
+  },
+  "openTour": {
+    "message": "Guide rapide"
+  },
+  "lineStyleGuide": {
+    "message": "Ajustez police, taille, couleur et fond séparément pour la traduction et l’original en temps réel."
+  },
+  "startTourBar": {
+    "message": "Revoir le guide interactif étape par étape sur une page vidéo YouTube ?"
+  },
+  "replayTourBtn": {
+    "message": "Revoir sur la vidéo"
+  },
+  "replayTourOpened": {
+    "message": "Guide affiché dans l’onglet vidéo YouTube ouvert."
+  },
+  "replayTourNoVideo": {
+    "message": "Aucun onglet vidéo YouTube ouvert trouvé. Ouvrez d’abord une vidéo ou cliquez sur ? en haut du popup."
+  },
+  "startS5Title": {
+    "message": "Exporter, menu rapide et astuces"
+  },
+  "startS5Body": {
+    "message": "Téléchargez les SRT sous « Exporter » dans le popup ; réglez raccourcis et maintien → sous « À propos »."
+  },
+  "startS5Alt": {
+    "message": "Schéma du popup et du lecteur : bouton d’export SRT en bas et flèche du menu rapide en bas à droite"
+  },
+  "startGoAbout": {
+    "message": "Ouvrir « À propos » →"
+  },
+  "fontsStyleGuide": {
+    "message": "Cette page gère uniquement la liste des polices du popup. Pour modifier la police, taille, couleur ou le fond des sous-titres, ouvrez le popup dans « Style de ligne »."
+  },
+  "setupGuide": {
+    "message": "Le moteur gratuit par défaut suffit au quotidien sans clé. Pour une traduction IA ou un « Résumé » vidéo, choisissez un fournisseur à gauche, collez votre clé et cliquez sur « Enregistrer et tester »."
+  },
+  "langsGuide": {
+    "message": "Choisissez les langues affichées dans le menu « Langue de traduction » du popup : gardez vos favoris à gauche et ajoutez-en à droite."
+  },
+  "ttsSectionGuide": {
+    "message": "« Voix de votre navigateur » fonctionne sans clé. Pour les voix cloud, choisissez un fournisseur à gauche, saisissez votre clé, cliquez sur « Enregistrer et tester » puis activez la lecture ci-dessous ou dans le popup."
+  },
+  "aboutTourLabel": {
+    "message": "Guide rapide"
+  },
+  "aboutTourHint": {
+    "message": "Bascule vers un onglet vidéo YouTube ouvert et réaffiche le guide en 5 étapes."
   }
 }

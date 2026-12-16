@@ -1457,5 +1457,115 @@
   },
   "optPromptResetDone": {
     "message": "Varsayılan istem ayarları geri yüklendi."
+  },
+  "tourBadge": {
+    "message": "Hızlı rehber"
+  },
+  "tourStepNum": {
+    "message": "$CUR$ / $TOTAL$",
+    "placeholders": {
+      "cur": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "tourPrev": {
+    "message": "Geri"
+  },
+  "tourNext": {
+    "message": "İleri"
+  },
+  "tourFinish": {
+    "message": "Başla"
+  },
+  "tourDone": {
+    "message": "Bitti"
+  },
+  "tourClose": {
+    "message": "Kapat"
+  },
+  "tourS1Title": {
+    "message": "Çift dilli altyazı ve serbest sürükleme"
+  },
+  "tourS1Body": {
+    "message": "Altyazılı YouTube videolarında iki satır otomatik açılır. İmleci kutunun üzerine getirip tutamacı ekranda istediğiniz yere sürükleyin — konumu kaydedilir."
+  },
+  "tourS2Title": {
+    "message": "Oynatıcıda hızlı menü"
+  },
+  "tourS2Body": {
+    "message": "Sağ alttaki simge altyazıyı açıp kapatır; yanındaki ▾ oku ise \"Metin seçimi\", \"Bu cümleyi yeniden oynat\" ve \"Özet\" menüsünü açar."
+  },
+  "tourS3Title": {
+    "message": "Açılır pencerede \"Satır stili\" ve \"Düzen\""
+  },
+  "tourS3Body": {
+    "message": "Araç çubuğundan açılır pencereyi açın: \"Satır stili\" altında \"Çeviri\" ve \"Orijinal\" için yazı tipi, boyut, renk ve arka planı ayrı ayrı, \"Düzen\" altında sıralamayı ayarlayın."
+  },
+  "tourS4Title": {
+    "message": "Ücretsiz çeviri ve \"Kendi anahtarınız\""
+  },
+  "tourS4Body": {
+    "message": "Varsayılan \"Motor\" anahtar olmadan ücretsiz çalışır. Daha akıcı yapay zeka çevirisi, özetler veya bulut \"Sesli oku\" için dişliye tıklayıp \"Çeviri hizmeti\" altından \"Kendi anahtarınız\" kurun."
+  },
+  "tourS5Title": {
+    "message": "\"Dışa aktarma\", kısayollar ve rehberi tekrarlama"
+  },
+  "tourS5Body": {
+    "message": "Pencere altındaki \"Dışa aktarma\" ile SRT indirin, \"Hakkında\" içinden kısayolları ve → basılı tutarak hızlandırmayı ayarlayın. Üstteki ? simgesine basarak rehberi istediğiniz zaman izleyin."
+  },
+  "toggleMoreTitle": {
+    "message": "Altyazı hızlı menüsü"
+  },
+  "openTour": {
+    "message": "Hızlı rehber"
+  },
+  "lineStyleGuide": {
+    "message": "Çeviri ve orijinal satırın yazı tipini, boyutunu, rengini ve arka planını ayrı ayrı anlık olarak ayarlayın."
+  },
+  "startTourBar": {
+    "message": "Etkileşimli rehberi bir YouTube video sayfasında adım adım yeniden görmek ister misiniz?"
+  },
+  "replayTourBtn": {
+    "message": "Rehberi videoda göster"
+  },
+  "replayTourOpened": {
+    "message": "Hızlı rehber açık YouTube video sekmesinde gösterildi."
+  },
+  "replayTourNoVideo": {
+    "message": "Açık bir YouTube video sekmesi bulunamadı. Önce bir YouTube videosu açın veya açılır pencerenin üstündeki ? düğmesine basın."
+  },
+  "startS5Title": {
+    "message": "Altyazı dışa aktarma, hızlı menü ve ipuçları"
+  },
+  "startS5Body": {
+    "message": "Açılır pencere altında \"Dışa aktarma\" (SRT) kullanın, oynatıcı ▾ menüsünden \"Metin seçimi\" ve \"Özet\" değiştirin, kısayolları \"Hakkında\" bölümünden ayarlayın."
+  },
+  "startS5Alt": {
+    "message": "Açılır pencere ve oynatıcı şeması: altta SRT dışa aktarma düğmesi ve oynatıcının sağ altında hızlı menü oku"
+  },
+  "startGoAbout": {
+    "message": "\"Hakkında\" bölümünü aç →"
+  },
+  "fontsStyleGuide": {
+    "message": "Burada yalnızca açılır pencerede listelenecek yazı tiplerini yönetirsiniz. Video altyazılarının yazı tipini, boyutunu, rengini veya arka planını değiştirmek için uzantı penceresinden \"Satır stili\" açın."
+  },
+  "setupGuide": {
+    "message": "Günlük izleme için anahtarsız ücretsiz motor yeterlidir. Yapay zeka çevirisi veya video \"Özet\" için soldan sağlayıcı seçin, anahtarı yapıştırın ve \"Kaydet ve dene\" düğmesine basın."
+  },
+  "langsGuide": {
+    "message": "Açılır pencerenin \"Çeviri dili\" menüsünde hangi dillerin listeleneceğini seçin — sık kullanılanları solda tutup sağdan yenilerini ekleyin."
+  },
+  "ttsSectionGuide": {
+    "message": "Varsayılan \"Tarayıcınızın kendi sesleri\" anahtar gerektirmeden çalışır. Bulut sesleri için soldan sağlayıcı seçin, anahtarı girin, \"Kaydet ve dene\" basın ve aşağıdan veya pencereden etkinleştirin."
+  },
+  "aboutTourLabel": {
+    "message": "Hızlı rehber"
+  },
+  "aboutTourHint": {
+    "message": "Açık bir YouTube sekmesine geçer ve 5 adımlı rehberi yeniden gösterir."
   }
 }

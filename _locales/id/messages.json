@@ -1461,5 +1461,115 @@
   },
   "optPromptResetDone": {
     "message": "Pengaturan prompt bawaan telah dipulihkan."
+  },
+  "tourBadge": {
+    "message": "Panduan cepat"
+  },
+  "tourStepNum": {
+    "message": "$CUR$ / $TOTAL$",
+    "placeholders": {
+      "cur": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "tourPrev": {
+    "message": "Kembali"
+  },
+  "tourNext": {
+    "message": "Lanjut"
+  },
+  "tourFinish": {
+    "message": "Mulai"
+  },
+  "tourDone": {
+    "message": "Selesai"
+  },
+  "tourClose": {
+    "message": "Tutup"
+  },
+  "tourS1Title": {
+    "message": "Subtitle dwibahasa otomatis & bebas digeser"
+  },
+  "tourS1Body": {
+    "message": "Video YouTube bersubtitle otomatis menampilkan dua baris. Arahkan kursor lalu seret pegangan ke posisi mana saja di layar — posisinya akan tersimpan."
+  },
+  "tourS2Title": {
+    "message": "Menu cepat di pemutar video"
+  },
+  "tourS2Body": {
+    "message": "Ikon di kanan bawah pemutar menghidupkan/mematikan subtitle; panah ▾ di sampingnya membuka \"Pilih teks\", \"Putar ulang kalimat ini\", dan \"Ringkasan\"."
+  },
+  "tourS3Title": {
+    "message": "Atur \"Gaya baris\" & \"Tata letak\" di popup"
+  },
+  "tourS3Body": {
+    "message": "Buka popup dari bilah alat browser: atur font, ukuran, warna, dan latar secara terpisah untuk \"Terjemahan\" dan \"Asli\" di \"Gaya baris\", serta tata letak di \"Tata letak\"."
+  },
+  "tourS4Title": {
+    "message": "Terjemahan gratis & \"Kunci kamu\""
+  },
+  "tourS4Body": {
+    "message": "\"Engine\" bawaan gratis tanpa kunci. Untuk terjemahan AI lebih alami, ringkasan, atau suara cloud \"Baca nyaring\", klik ikon roda gigi dan atur \"Kunci kamu\" di \"Layanan terjemahan\"."
+  },
+  "tourS5Title": {
+    "message": "\"Ekspor\", pintasan & ulangi panduan"
+  },
+  "tourS5Body": {
+    "message": "Unduh file SRT di \"Ekspor\" bagian bawah popup, atau atur pintasan dan tahan → untuk mempercepat di \"Tentang\". Klik ? di bagian atas popup kapan saja untuk melihat panduan lagi."
+  },
+  "toggleMoreTitle": {
+    "message": "Menu cepat subtitle"
+  },
+  "openTour": {
+    "message": "Panduan cepat"
+  },
+  "lineStyleGuide": {
+    "message": "Atur font, ukuran, warna, dan latar terjemahan serta teks asli secara terpisah dan langsung terlihat."
+  },
+  "startTourBar": {
+    "message": "Ingin melihat kembali panduan interaktif langkah demi langkah di halaman video YouTube?"
+  },
+  "replayTourBtn": {
+    "message": "Putar ulang panduan di video"
+  },
+  "replayTourOpened": {
+    "message": "Panduan cepat telah dibuka di tab video YouTube yang aktif."
+  },
+  "replayTourNoVideo": {
+    "message": "Tidak ada tab video YouTube yang terbuka. Buka satu video YouTube dulu atau klik ? di bagian atas popup."
+  },
+  "startS5Title": {
+    "message": "Ekspor subtitle, menu cepat & kiat lainnya"
+  },
+  "startS5Body": {
+    "message": "Gunakan \"Ekspor\" (SRT) di bagian bawah popup, ubah \"Pilih teks\" atau \"Ringkasan\" dari menu ▾ pemutar, dan atur pintasan di \"Tentang\"."
+  },
+  "startS5Alt": {
+    "message": "Diagram popup dan pemutar: tombol ekspor SRT di bawah dan panah menu cepat di kanan bawah pemutar"
+  },
+  "startGoAbout": {
+    "message": "Buka \"Tentang\" →"
+  },
+  "fontsStyleGuide": {
+    "message": "Halaman ini hanya mengatur daftar font yang tampil di popup. Untuk mengubah font, ukuran, warna, atau latar subtitle video, buka popup ekstensi lalu masuk ke \"Gaya baris\"."
+  },
+  "setupGuide": {
+    "message": "Untuk tontonan harian cukup mesin gratis tanpa kunci. Jika ingin terjemahan AI atau \"Ringkasan\" video, pilih penyedia di kiri, tempel kunci, lalu klik \"Simpan dan tes\"."
+  },
+  "langsGuide": {
+    "message": "Tentukan bahasa mana saja yang muncul di menu \"Bahasa terjemahan\" pada popup — simpan favorit di kiri dan tambahkan dari kanan."
+  },
+  "ttsSectionGuide": {
+    "message": "\"Suara milik browser kamu\" langsung bisa dipakai tanpa kunci. Untuk suara cloud, pilih penyedia di kiri, isi kunci, klik \"Simpan dan tes\", lalu aktifkan di bawah atau di popup."
+  },
+  "aboutTourLabel": {
+    "message": "Panduan cepat"
+  },
+  "aboutTourHint": {
+    "message": "Berpindah ke tab video YouTube yang terbuka dan menampilkan kembali panduan 5 langkah."
   }
 }

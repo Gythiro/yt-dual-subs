@@ -1457,5 +1457,115 @@
   },
   "optPromptResetDone": {
     "message": "Standard-Prompt-Einstellungen wiederhergestellt."
+  },
+  "tourBadge": {
+    "message": "Kurzanleitung"
+  },
+  "tourStepNum": {
+    "message": "$CUR$ / $TOTAL$",
+    "placeholders": {
+      "cur": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "tourPrev": {
+    "message": "Zurück"
+  },
+  "tourNext": {
+    "message": "Weiter"
+  },
+  "tourFinish": {
+    "message": "Los geht’s"
+  },
+  "tourDone": {
+    "message": "Fertig"
+  },
+  "tourClose": {
+    "message": "Anleitung schließen"
+  },
+  "tourS1Title": {
+    "message": "Zweisprachige Untertitel & frei verschieben"
+  },
+  "tourS1Body": {
+    "message": "YouTube-Videos mit Untertiteln zeigen automatisch zwei Zeilen an. Fahre über die Box und ziehe den Griff an jede beliebige Stelle – deine Position wird gespeichert."
+  },
+  "tourS2Title": {
+    "message": "Schnellzugriff direkt im Player"
+  },
+  "tourS2Body": {
+    "message": "Über das Untertitel-Symbol unten rechts schaltest du Untertitel ein/aus; der kleine Pfeil ▾ daneben öffnet \"Textauswahl\", \"Satz noch einmal abspielen\" und \"Zusammenfassung\"."
+  },
+  "tourS3Title": {
+    "message": "\"Zeilenstil\" & \"Layout\" im Popup anpassen"
+  },
+  "tourS3Body": {
+    "message": "Öffne das Popup über das Erweiterungssymbol: Passe Schrift, Größe, Farbe und Hintergrund für \"Übersetzung\" und \"Original\" getrennt unter \"Zeilenstil\" an und ordne alles unter \"Layout\"."
+  },
+  "tourS4Title": {
+    "message": "Kostenlose Übersetzung & \"Eigener Schlüssel\""
+  },
+  "tourS4Body": {
+    "message": "Die Standard-\"Engine\" funktioniert kostenlos ohne Schlüssel. Für flüssigere KI-Übersetzungen, Zusammenfassungen oder Cloud-\"Vorlesen\" konfiguriere \"Eigener Schlüssel\" über das Zahnrad unter \"Übersetzungsdienst\"."
+  },
+  "tourS5Title": {
+    "message": "\"Export\", Tastenkürzel & Anleitung wiederholen"
+  },
+  "tourS5Body": {
+    "message": "Unter \"Export\" lädst du SRT-Dateien herunter; unter \"Über\" richtest du Tastenkürzel und Halten-für-Tempo ein. Über das ? oben im Popup startest du diese Anleitung jederzeit neu."
+  },
+  "toggleMoreTitle": {
+    "message": "Untertitel-Schnellmenü (Textauswahl, Wiederholen, Zusammenfassung)"
+  },
+  "openTour": {
+    "message": "Kurzanleitung"
+  },
+  "lineStyleGuide": {
+    "message": "Schrift, Größe, Farbe und Hintergrund getrennt für Übersetzung und Original anpassen – Änderungen wirken sofort."
+  },
+  "startTourBar": {
+    "message": "Möchtest du die interaktive Anleitung auf einer YouTube-Videoseite noch einmal ansehen?"
+  },
+  "replayTourBtn": {
+    "message": "Anleitung im Video öffnen"
+  },
+  "replayTourOpened": {
+    "message": "Die Kurzanleitung wurde auf deinem geöffneten YouTube-Video-Tab angezeigt."
+  },
+  "replayTourNoVideo": {
+    "message": "Kein geöffneter YouTube-Video-Tab gefunden. Öffne zuerst ein Video oder klicke im Popup oben auf ?."
+  },
+  "startS5Title": {
+    "message": "Export, Schnellmenü & weitere Tipps"
+  },
+  "startS5Body": {
+    "message": "Lade SRT-Dateien unter \"Export\" im Popup herunter; Tastenkürzel und →-Tempo findest du unter \"Über\"."
+  },
+  "startS5Alt": {
+    "message": "Schema von Popup und Player: SRT-Export unten und Pfeil für das Schnellmenü unten rechts im Player"
+  },
+  "startGoAbout": {
+    "message": "Zu \"Über\" →"
+  },
+  "fontsStyleGuide": {
+    "message": "Hier verwaltest du nur die Schriftartenauswahl für das Popup. Schriftart, Größe, Farbe und Hintergrund der Videountertitel änderst du im Popup unter \"Zeilenstil\"."
+  },
+  "setupGuide": {
+    "message": "Für den Alltag reicht die kostenlose Standard-Engine ohne Key. Für flüssigere KI-Übersetzung oder Video-\"Zusammenfassung\" wähle links einen Anbieter, füge deinen Key ein und klicke auf \"Speichern und testen\"."
+  },
+  "langsGuide": {
+    "message": "Hier legst du fest, welche Sprachen im Popup-Menü \"Übersetzungssprache\" erscheinen – Favoriten links behalten, weitere rechts hinzufügen."
+  },
+  "ttsSectionGuide": {
+    "message": "\"Eigene Browser-Stimmen\" funktioniert sofort ohne Schlüssel. Für Cloud-Stimmen wähle links einen Anbieter, trage den Schlüssel ein, klicke \"Speichern und testen\" und aktiviere \"Vorlesen\" unten oder im Popup."
+  },
+  "aboutTourLabel": {
+    "message": "Kurzanleitung"
+  },
+  "aboutTourHint": {
+    "message": "Wechselt zu einem geöffneten YouTube-Video-Tab und zeigt die 5-Schritte-Anleitung erneut an."
   }
 }

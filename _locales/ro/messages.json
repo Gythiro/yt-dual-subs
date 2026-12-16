@@ -1457,5 +1457,115 @@
   },
   "optPromptResetDone": {
     "message": "Setările implicite ale promptului au fost restaurate."
+  },
+  "tourBadge": {
+    "message": "Ghid rapid"
+  },
+  "tourStepNum": {
+    "message": "$CUR$ / $TOTAL$",
+    "placeholders": {
+      "cur": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "tourPrev": {
+    "message": "Înapoi"
+  },
+  "tourNext": {
+    "message": "Înainte"
+  },
+  "tourFinish": {
+    "message": "Începe"
+  },
+  "tourDone": {
+    "message": "Gata"
+  },
+  "tourClose": {
+    "message": "Închide"
+  },
+  "tourS1Title": {
+    "message": "Subtitrări bilingve și mutare liberă"
+  },
+  "tourS1Body": {
+    "message": "Videoclipurile YouTube cu subtitrare afișează automat două rânduri. Treceți cu mouse-ul peste casetă și trageți mânerul oriunde pe ecran — poziția rămâne salvată."
+  },
+  "tourS2Title": {
+    "message": "Meniu rapid în player"
+  },
+  "tourS2Body": {
+    "message": "Pictograma din dreapta jos activează/dezactivează subtitrările, iar săgeata ▾ de lângă ea deschide «Selectare text», «Redă din nou propoziția» și «Rezumat»."
+  },
+  "tourS3Title": {
+    "message": "Reglați «Stil linie» și «Aspect» din popup"
+  },
+  "tourS3Body": {
+    "message": "Deschideți fereastra popup din bara de instrumente: reglați fontul, dimensiunea, culoarea și fundalul separat pentru «Traducere» și «Original» în «Stil linie» și ordinea în «Aspect»."
+  },
+  "tourS4Title": {
+    "message": "Traducere gratuită și «Cheia ta»"
+  },
+  "tourS4Body": {
+    "message": "Motorul implicit funcționează gratuit fără cheie. Pentru traducere AI mai fluentă, rezumate sau citire în cloud «Citire cu voce», apăsați rotița și configurați «Cheia ta» în «Serviciu de traducere»."
+  },
+  "tourS5Title": {
+    "message": "«Exportare», scurtături și reluarea ghidului"
+  },
+  "tourS5Body": {
+    "message": "Descărcați fișiere SRT din «Exportare» jos în popup, sau setați taste rapide și accelerare ținând → în «Despre». Apăsați ? în antetul popup-ului oricând doriți."
+  },
+  "toggleMoreTitle": {
+    "message": "Meniu rapid subtitrări"
+  },
+  "openTour": {
+    "message": "Ghid rapid"
+  },
+  "lineStyleGuide": {
+    "message": "Ajustați fontul, dimensiunea, culoarea și fundalul separat pentru traducere și original în timp real."
+  },
+  "startTourBar": {
+    "message": "Doriți să revedeți pas cu pas ghidul interactiv pe o pagină video YouTube?"
+  },
+  "replayTourBtn": {
+    "message": "Reia ghidul pe video"
+  },
+  "replayTourOpened": {
+    "message": "Ghidul rapid a fost afișat în fila YouTube activă."
+  },
+  "replayTourNoVideo": {
+    "message": "Nu s-a găsit nicio filă deschisă cu un videoclip YouTube. Deschideți mai întâi un videoclip sau apăsați ? sus în popup."
+  },
+  "startS5Title": {
+    "message": "Export subtitrări, meniu rapid și sfaturi"
+  },
+  "startS5Body": {
+    "message": "Folosiți «Exportare» (SRT) jos în popup, comutați «Selectare text» sau «Rezumat» din meniul ▾ și setați scurtături în «Despre»."
+  },
+  "startS5Alt": {
+    "message": "Diagramă popup și player: buton export SRT jos și săgeata meniului rapid jos în dreapta playerului"
+  },
+  "startGoAbout": {
+    "message": "Deschide «Despre» →"
+  },
+  "fontsStyleGuide": {
+    "message": "Aici gestionați doar lista de fonturi afișată în popup. Pentru a schimba fontul, dimensiunea, culoarea sau fundalul subtitrărilor din video, deschideți popup-ul la «Stil linie»."
+  },
+  "setupGuide": {
+    "message": "Pentru vizionarea zilnică este suficient motorul gratuit fără cheie. Pentru traducere AI sau «Rezumat» video, alegeți un furnizor în stânga, lipiți cheia și apăsați «Salvează și testează»."
+  },
+  "langsGuide": {
+    "message": "Stabiliți ce limbi apar în lista «Limba de traducere» din popup — păstrați preferatele în stânga și adăugați din dreapta."
+  },
+  "ttsSectionGuide": {
+    "message": "«Vocile proprii ale browserului» funcționează fără cheie. Pentru voci în cloud alegeți furnizorul în stânga, introduceți cheia, apăsați «Salvează și testează» și activați mai jos sau în popup."
+  },
+  "aboutTourLabel": {
+    "message": "Ghid rapid"
+  },
+  "aboutTourHint": {
+    "message": "Comută la o filă YouTube deschisă și afișează din nou ghidul în 5 pași."
   }
 }

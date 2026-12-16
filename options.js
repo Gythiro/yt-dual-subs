@@ -3708,10 +3708,45 @@ function initUiLocale() {
   });
 }
 
+function wireReplayTour(btnId, msgId) {
+  const btn = $(btnId);
+  const msg = $(msgId);
+  if (!btn) return;
+  btn.addEventListener("click", () => {
+    if (msg) { msg.hidden = true; msg.classList.remove("ok", "warn", "err"); }
+    sendToBackground({ type: "replayTour" })
+      .then((resp) => {
+        if (!msg) return;
+        msg.classList.remove("ok", "warn", "err");
+        if (resp && resp.ok) {
+          msg.textContent = t("replayTourOpened", "已在打开的 YouTube 视频页显示新手指引。");
+          msg.classList.add("ok");
+        } else {
+          msg.textContent = t("replayTourNoVideo",
+            "未找到已打开的 YouTube 视频标签页。请先打开任意一条 YouTube 视频，或点弹窗顶栏的 ? 按钮。");
+          msg.classList.add("warn");
+        }
+        msg.hidden = false;
+      })
+      .catch(() => {
+        if (!msg) return;
+        msg.textContent = t("replayTourNoVideo",
+          "未找到已打开的 YouTube 视频标签页。请先打开任意一条 YouTube 视频，或点弹窗顶栏的 ? 按钮。");
+        msg.classList.remove("ok", "err");
+        msg.classList.add("warn");
+        msg.hidden = false;
+      });
+  });
+}
+
 function wire() {
   document.querySelectorAll(".onav-item").forEach((b) =>
     b.addEventListener("click", () => showSection(b.dataset.sec)));
   $("startToSetup").addEventListener("click", () => showSection("setup"));
+  const startToAbout = $("startToAbout");
+  if (startToAbout) startToAbout.addEventListener("click", () => showSection("about"));
+  wireReplayTour("startReplayTour", "startReplayMsg");
+  wireReplayTour("aboutReplayTour", "aboutReplayMsg");
   $("fontSearch").addEventListener("input", () => renderFonts());
   $("fontOnly").addEventListener("change", () => { fontProbeTries[checkLang()] = 0; renderFonts(); });   // a press is a fresh ask
   $("fontLang").addEventListener("change", onFontLangChange);

@@ -1461,5 +1461,115 @@
   },
   "optPromptResetDone": {
     "message": "Standaard promptinstellingen hersteld."
+  },
+  "tourBadge": {
+    "message": "Snelgids"
+  },
+  "tourStepNum": {
+    "message": "$CUR$ / $TOTAL$",
+    "placeholders": {
+      "cur": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "tourPrev": {
+    "message": "Vorige"
+  },
+  "tourNext": {
+    "message": "Volgende"
+  },
+  "tourFinish": {
+    "message": "Aan de slag"
+  },
+  "tourDone": {
+    "message": "Klaar"
+  },
+  "tourClose": {
+    "message": "Sluiten"
+  },
+  "tourS1Title": {
+    "message": "Tweetalige ondertitels & vrij slepen"
+  },
+  "tourS1Body": {
+    "message": "YouTube-video's met ondertiteling tonen automatisch twee regels. Beweeg over het vak en sleep het handvat naar elke plek op het scherm — de positie wordt onthouden."
+  },
+  "tourS2Title": {
+    "message": "Snelmenu in de videospeler"
+  },
+  "tourS2Body": {
+    "message": "Het pictogram rechtsonder zet ondertitels aan of uit; de pijl ▾ ernaast opent het snelmenu voor \"Tekst selecteren\", \"Zin opnieuw afspelen\" en \"Samenvatting\"."
+  },
+  "tourS3Title": {
+    "message": "\"Regelstijl\" & \"Layout\" in de pop-up"
+  },
+  "tourS3Body": {
+    "message": "Open de pop-up via de werkbalk: stel lettertype, grootte, kleur en achtergrond apart in voor \"Vertaling\" en \"Origineel\" onder \"Regelstijl\", en de volgorde onder \"Layout\"."
+  },
+  "tourS4Title": {
+    "message": "Gratis vertaling & \"Je eigen sleutel\""
+  },
+  "tourS4Body": {
+    "message": "De standaard \"Engine\" werkt gratis zonder sleutel. Voor vloeiendere AI-vertaling, samenvattingen of cloud-\"Voorlezen\" klik je op het tandwiel en stel je \"Je eigen sleutel\" in bij \"Vertaaldienst\"."
+  },
+  "tourS5Title": {
+    "message": "\"Export\", sneltoetsen & gids opnieuw bekijken"
+  },
+  "tourS5Body": {
+    "message": "Download SRT-bestanden onder \"Export\" onderaan de pop-up, of stel sneltoetsen en vasthouden-→ in bij \"Over\". Klik bovenaan de pop-up op ? om de gids te herhalen."
+  },
+  "toggleMoreTitle": {
+    "message": "Ondertitel-snelmenu"
+  },
+  "openTour": {
+    "message": "Snelgids"
+  },
+  "lineStyleGuide": {
+    "message": "Pas lettertype, grootte, kleur en achtergrond apart aan voor vertaling en origineel — wijzigingen werken direct."
+  },
+  "startTourBar": {
+    "message": "Wil je de interactieve gids stap voor stap opnieuw bekijken op een YouTube-videopagina?"
+  },
+  "replayTourBtn": {
+    "message": "Gids op video bekijken"
+  },
+  "replayTourOpened": {
+    "message": "De snelgids is geopend op het actieve YouTube-videotabblad."
+  },
+  "replayTourNoVideo": {
+    "message": "Geen geopend YouTube-videotabblad gevonden. Open eerst een YouTube-video of klik op ? bovenaan de pop-up."
+  },
+  "startS5Title": {
+    "message": "Ondertitels exporteren, snelmenu & extra tips"
+  },
+  "startS5Body": {
+    "message": "Gebruik \"Export\" (SRT) onderaan de pop-up, schakel \"Tekst selecteren\" of \"Samenvatting\" in het ▾-menu van de speler en stel sneltoetsen in bij \"Over\"."
+  },
+  "startS5Alt": {
+    "message": "Schema van pop-up en speler: SRT-exportknop onderaan en snelmenupijl rechtsonder in de speler"
+  },
+  "startGoAbout": {
+    "message": "Naar \"Over\" →"
+  },
+  "fontsStyleGuide": {
+    "message": "Hier beheer je alleen de lijst met lettertypen in de pop-up. Om lettertype, grootte, kleur of achtergrond van ondertitels aan te passen, open je de pop-up onder \"Regelstijl\"."
+  },
+  "setupGuide": {
+    "message": "Voor dagelijks gebruik volstaat de gratis standaardengine zonder sleutel. Wil je AI-vertaling of video-\"Samenvatting\", kies dan links een aanbieder, plak je sleutel en klik op \"Opslaan en testen\"."
+  },
+  "langsGuide": {
+    "message": "Bepaal welke talen in het menu \"Vertaaltaal\" van de pop-up staan — houd favorieten links en voeg talen rechts toe."
+  },
+  "ttsSectionGuide": {
+    "message": "\"De eigen stemmen van je browser\" werkt zonder sleutel. Kies voor cloudstemmen links een aanbieder, vul je sleutel in, klik op \"Opslaan en testen\" en schakel voorlezen hieronder of in de pop-up in."
+  },
+  "aboutTourLabel": {
+    "message": "Snelgids"
+  },
+  "aboutTourHint": {
+    "message": "Gaat naar een geopend YouTube-tabblad en toont de interactieve gids van 5 stappen opnieuw."
   }
 }

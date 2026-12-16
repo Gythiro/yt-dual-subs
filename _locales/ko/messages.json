@@ -1457,5 +1457,115 @@
   },
   "optPromptResetDone": {
     "message": "기본 프롬프트 설정으로 복원했습니다."
+  },
+  "tourBadge": {
+    "message": "시작 가이드"
+  },
+  "tourStepNum": {
+    "message": "$CUR$ / $TOTAL$",
+    "placeholders": {
+      "cur": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "tourPrev": {
+    "message": "이전"
+  },
+  "tourNext": {
+    "message": "다음"
+  },
+  "tourFinish": {
+    "message": "시작하기"
+  },
+  "tourDone": {
+    "message": "완료"
+  },
+  "tourClose": {
+    "message": "가이드 닫기"
+  },
+  "tourS1Title": {
+    "message": "이중 자막 자동 표시 및 자유 드래그"
+  },
+  "tourS1Body": {
+    "message": "자막이 있는 YouTube 동영상을 열면 이중 자막이 자동으로 나타납니다. 자막 위로 마우스를 올려 손잡이를 끌면 원하는 위치에 놓을 수 있고 위치도 저장됩니다."
+  },
+  "tourS2Title": {
+    "message": "플레이어 오른쪽 하단 빠른 메뉴"
+  },
+  "tourS2Body": {
+    "message": "플레이어 오른쪽 하단의 아이콘으로 자막을 켜고 끄며, 옆의 ▾ 화살표를 누르면 \"텍스트 선택\", \"이 문장 다시 듣기\", \"요약\" 빠른 메뉴가 열립니다."
+  },
+  "tourS3Title": {
+    "message": "팝업에서 \"줄 스타일\" 및 \"레이아웃\" 조절"
+  },
+  "tourS3Body": {
+    "message": "도구 모음 아이콘으로 팝업을 열어 \"줄 스타일\"에서 \"번역\"과 \"원문\"의 글꼴·크기·색상·배경을 따로 바꾸고, \"레이아웃\"에서 순서와 간격을 맞추세요."
+  },
+  "tourS4Title": {
+    "message": "무료 번역과 \"내 키 사용\""
+  },
+  "tourS4Body": {
+    "message": "\"엔진\"은 별도 설정 없이 무료로 작동합니다. 더 자연스러운 AI 번역, 요약, 클라우드 \"읽어주기\" 기능을 쓰려면 톱니바퀴를 눌러 \"번역 서비스\"에서 \"내 키 사용\"를 설정하세요."
+  },
+  "tourS5Title": {
+    "message": "\"내보내기\", 단축키 및 가이드 다시 보기"
+  },
+  "tourS5Body": {
+    "message": "팝업 아래의 \"내보내기\"에서 SRT 파일을 저장하고, \"정보\"에서 단축키나 → 길게 누르기 배속을 설정할 수 있습니다. 팝업 상단의 ? 버튼으로 언제든 가이드를 다시 볼 수 있습니다."
+  },
+  "toggleMoreTitle": {
+    "message": "자막 빠른 메뉴 (텍스트 선택, 다시 듣기, 요약)"
+  },
+  "openTour": {
+    "message": "시작 가이드"
+  },
+  "lineStyleGuide": {
+    "message": "번역과 원문 줄의 글꼴, 크기, 색상, 배경을 각각 조절하면 바로 반영됩니다."
+  },
+  "startTourBar": {
+    "message": "YouTube 동영상 페이지에서 대화형 가이드를 다시 보시겠어요?"
+  },
+  "replayTourBtn": {
+    "message": "동영상에서 가이드 다시 보기"
+  },
+  "replayTourOpened": {
+    "message": "열려 있는 YouTube 동영상 탭에 시작 가이드를 표시했습니다."
+  },
+  "replayTourNoVideo": {
+    "message": "열려 있는 YouTube 동영상 탭을 찾지 못했습니다. 먼저 동영상을 열거나 팝업 상단의 ? 버튼을 눌러 주세요."
+  },
+  "startS5Title": {
+    "message": "자막 내보내기, 빠른 메뉴 및 추가 팁"
+  },
+  "startS5Body": {
+    "message": "팝업 하단의 \"내보내기\"에서 SRT를 저장하고, \"정보\"에서 단축키와 → 길게 누르기 배속을 설정하세요."
+  },
+  "startS5Alt": {
+    "message": "팝업과 플레이어 도식: 하단 SRT 내보내기 버튼과 플레이어 오른쪽 아래 빠른 메뉴 화살표"
+  },
+  "startGoAbout": {
+    "message": "\"정보\" 보기 →"
+  },
+  "fontsStyleGuide": {
+    "message": "이곳에서는 팝업 목록에 표시할 글꼴만 관리합니다. 영상 자막의 글꼴, 크기, 색상, 배경을 바꾸려면 확장 프로그램 팝업의 \"줄 스타일\"을 여세요."
+  },
+  "setupGuide": {
+    "message": "일반 시청에는 기본 무료 엔진으로 충분합니다. 더 매끄러운 AI 번역이나 동영상 \"요약\" 기능이 필요할 때만 왼쪽에서 공급자를 고르고 키를 붙여넣은 뒤 \"저장 후 테스트\"를 누르세요."
+  },
+  "langsGuide": {
+    "message": "팝업의 \"번역 언어\" 드롭다운에 표시할 언어를 정합니다. 왼쪽에 자주 쓰는 언어를 두고 오른쪽에서 언제든 추가하세요."
+  },
+  "ttsSectionGuide": {
+    "message": "기본 \"브라우저 자체 음성\"은 키 없이 바로 쓸 수 있습니다. 클라우드 음성을 쓰려면 왼쪽 공급자에 키를 입력하고 \"저장 후 테스트\"를 누른 뒤 아래나 팝업에서 켜세요."
+  },
+  "aboutTourLabel": {
+    "message": "시작 가이드"
+  },
+  "aboutTourHint": {
+    "message": "열려 있는 YouTube 동영상 탭으로 이동해 5단계 대화형 가이드를 다시 표시합니다."
   }
 }

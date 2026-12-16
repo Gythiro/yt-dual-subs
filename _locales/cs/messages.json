@@ -1457,5 +1457,115 @@
   },
   "optPromptResetDone": {
     "message": "Výchozí nastavení promptu obnoveno."
+  },
+  "tourBadge": {
+    "message": "Rychlý průvodce"
+  },
+  "tourStepNum": {
+    "message": "$CUR$ / $TOTAL$",
+    "placeholders": {
+      "cur": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "tourPrev": {
+    "message": "Zpět"
+  },
+  "tourNext": {
+    "message": "Další"
+  },
+  "tourFinish": {
+    "message": "Začít"
+  },
+  "tourDone": {
+    "message": "Hotovo"
+  },
+  "tourClose": {
+    "message": "Zavřít"
+  },
+  "tourS1Title": {
+    "message": "Dvojjazyčné titulky a volné přesouvání"
+  },
+  "tourS1Body": {
+    "message": "U videí na YouTube s titulky se oba řádky zobrazí automaticky. Najeďte na ně a přetáhněte úchyt kamkoli na obrazovku — poloha se uloží."
+  },
+  "tourS2Title": {
+    "message": "Rychlá nabídka v přehrávači"
+  },
+  "tourS2Body": {
+    "message": "Ikona vpravo dole titulky zapíná a vypíná; šipka ▾ vedle ní otevírá nabídku pro «Výběr textu», «Přehrát větu znovu» a «Shrnutí»."
+  },
+  "tourS3Title": {
+    "message": "Úprava «Styl řádku» a «Rozložení» ve vyskakovacím okně"
+  },
+  "tourS3Body": {
+    "message": "Klikněte na ikonu rozšíření na liště: v «Styl řádku» zvlášť upravte písmo, velikost, barvu a pozadí pro «Překlad» i «Originál» a v «Rozložení» pořadí či rozestup."
+  },
+  "tourS4Title": {
+    "message": "Bezplatný překlad a «Vlastní klíč»"
+  },
+  "tourS4Body": {
+    "message": "Výchozí «Překladač» funguje zdarma bez klíče. Pro plynulejší AI překlad, shrnutí nebo cloudové «Číst nahlas» klikněte na ozubené kolečko a nastavte «Vlastní klíč» v «Překladová služba»."
+  },
+  "tourS5Title": {
+    "message": "«Exportovat», zkratky a opakování průvodce"
+  },
+  "tourS5Body": {
+    "message": "V dolní části okna najdete «Exportovat» (SRT), v «O rozšíření» nastavíte klávesové zkratky nebo zrychlení podržením →. Tlačítko ? v záhlaví okna průvodce kdykoli znovu otevře."
+  },
+  "toggleMoreTitle": {
+    "message": "Rychlá nabídka titulků"
+  },
+  "openTour": {
+    "message": "Rychlý průvodce"
+  },
+  "lineStyleGuide": {
+    "message": "Upravte písmo, velikost, barvu a pozadí zvlášť pro překlad i originál — změny se projeví ihned."
+  },
+  "startTourBar": {
+    "message": "Chcete si interaktivního průvodce znovu projít přímo na stránce videa YouTube?"
+  },
+  "replayTourBtn": {
+    "message": "Znovu zobrazit ve videu"
+  },
+  "replayTourOpened": {
+    "message": "Průvodce byl otevřen v aktivním panelu s videem YouTube."
+  },
+  "replayTourNoVideo": {
+    "message": "Nebyl nalezen žádný otevřený panel s videem YouTube. Nejprve otevřete video nebo klikněte na ? v záhlaví okna."
+  },
+  "startS5Title": {
+    "message": "Export titulků, rychlá nabídka a tipy"
+  },
+  "startS5Body": {
+    "message": "Použijte «Exportovat» (SRT) dole v okně, v nabídce ▾ přehrávače přepínejte «Výběr textu» či «Shrnutí» a v «O rozšíření» nastavte zkratky."
+  },
+  "startS5Alt": {
+    "message": "Schéma okna a přehrávače: tlačítko exportu SRT dole a šipka rychlé nabídky vpravo dole v přehrávači"
+  },
+  "startGoAbout": {
+    "message": "Otevřít «O rozšíření» →"
+  },
+  "fontsStyleGuide": {
+    "message": "Zde spravujete jen seznam písem pro nabídku v okně. Písmo, velikost, barvu a pozadí titulků ve videu změníte v okně rozšíření pod «Styl řádku»."
+  },
+  "setupGuide": {
+    "message": "Pro běžné sledování stačí bezplatný engine bez klíče. Pro AI překlad nebo «Shrnutí» vyberte vlevo poskytovatele, vložte klíč a klikněte na «Uložit a otestovat»."
+  },
+  "langsGuide": {
+    "message": "Zvolte jazyky pro rozbalovací nabídku «Jazyk překladu» — oblíbené ponechte vlevo a další přidejte zprava."
+  },
+  "ttsSectionGuide": {
+    "message": "Výchozí «Vlastní hlasy prohlížeče» funguje bez klíče. Pro cloudové hlasy vyberte vlevo poskytovatele, zadejte klíč, klikněte na «Uložit a otestovat» a předčítání zapněte níže nebo v okně."
+  },
+  "aboutTourLabel": {
+    "message": "Rychlý průvodce"
+  },
+  "aboutTourHint": {
+    "message": "Přepne na otevřený panel YouTube a znovu zobrazí 5krokového průvodce."
   }
 }

@@ -1461,5 +1461,115 @@
   },
   "optPromptResetDone": {
     "message": "Predvolené nastavenia promptu obnovené."
+  },
+  "tourBadge": {
+    "message": "Rýchly sprievodca"
+  },
+  "tourStepNum": {
+    "message": "$CUR$ / $TOTAL$",
+    "placeholders": {
+      "cur": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "tourPrev": {
+    "message": "Späť"
+  },
+  "tourNext": {
+    "message": "Ďalej"
+  },
+  "tourFinish": {
+    "message": "Začať"
+  },
+  "tourDone": {
+    "message": "Hotovo"
+  },
+  "tourClose": {
+    "message": "Zavrieť"
+  },
+  "tourS1Title": {
+    "message": "Dvojjazyčné titulky a voľné presúvanie"
+  },
+  "tourS1Body": {
+    "message": "Videá na YouTube s titulkami zobrazia dva riadky automaticky. Prejdite kurzorom na rámček a potiahnite úchyt kamkoľvek na obrazovke — poloha sa uloží."
+  },
+  "tourS2Title": {
+    "message": "Rýchle menu v prehrávači"
+  },
+  "tourS2Body": {
+    "message": "Ikona vpravo dole titulky zapína a vypína; šípka ▾ vedľa nej otvára ponuku pre «Výber textu», «Prehrať vetu znova» a «Zhrnutie»."
+  },
+  "tourS3Title": {
+    "message": "Úprava «Štýl riadka» a «Rozloženie» vo vyskakovacom okne"
+  },
+  "tourS3Body": {
+    "message": "Otvorte okno z panela nástrojov: nastavte písmo, veľkosť, farbu a pozadie osobitne pre «Preklad» a «Originál» v «Štýl riadka» a poradie v «Rozloženie»."
+  },
+  "tourS4Title": {
+    "message": "Bezplatný preklad a «Vlastný kľúč»"
+  },
+  "tourS4Body": {
+    "message": "Predvolený «Prekladač» funguje zadarmo bez kľúča. Pre plynulejší AI preklad, zhrnutia alebo cloudové «Čítať nahlas» kliknite na ozubené koliesko a nastavte «Vlastný kľúč» v «Prekladová služba»."
+  },
+  "tourS5Title": {
+    "message": "«Export», skratky a zopakovanie sprievodcu"
+  },
+  "tourS5Body": {
+    "message": "Stiahnite si súbory SRT v «Export» dole v okne alebo nastavte skratky a zrýchlenie podržaním → v «O». Tlačidlo ? v hlavičke okna sprievodcu kedykoľvek znova otvorí."
+  },
+  "toggleMoreTitle": {
+    "message": "Rýchle menu titulkov"
+  },
+  "openTour": {
+    "message": "Rýchly sprievodca"
+  },
+  "lineStyleGuide": {
+    "message": "Upravte písmo, veľkosť, farbu a pozadie zvlášť pre preklad a originál — zmeny platia hneď."
+  },
+  "startTourBar": {
+    "message": "Chcete si interaktívneho sprievodcu znova prejsť na stránke videa YouTube?"
+  },
+  "replayTourBtn": {
+    "message": "Zobraziť znova na videu"
+  },
+  "replayTourOpened": {
+    "message": "Sprievodca sa otvoril na aktívnej karte videa YouTube."
+  },
+  "replayTourNoVideo": {
+    "message": "Nenašla sa žiadna otvorená karta videa YouTube. Najprv otvorte video alebo kliknite na ? v hlavičke okna."
+  },
+  "startS5Title": {
+    "message": "Export titulkov, rýchle menu a ďalšie tipy"
+  },
+  "startS5Body": {
+    "message": "Použite «Export» (SRT) dole v okne, prepínajte «Výber textu» či «Zhrnutie» v ▾ ponuke prehrávača a nastavte skratky v «O»."
+  },
+  "startS5Alt": {
+    "message": "Schéma okna a prehrávača: tlačidlo exportu SRT dole a šípka rýchleho menu vpravo dole v prehrávači"
+  },
+  "startGoAbout": {
+    "message": "Otvoriť «O» →"
+  },
+  "fontsStyleGuide": {
+    "message": "Tu spravujete iba zoznam písiem pre vyskakovacie okno. Písmo, veľkosť, farbu alebo pozadie titulkov vo videu zmeníte v okne rozšírenia pod «Štýl riadka»."
+  },
+  "setupGuide": {
+    "message": "Na bežné sledovanie stačí bezplatný engine bez kľúča. Ak chcete AI preklad alebo «Zhrnutie», vyberte vľavo poskytovateľa, vložte kľúč a kliknite na «Uložiť a otestovať»."
+  },
+  "langsGuide": {
+    "message": "Zvoľte jazyky, ktoré sa zobrazia v ponuke «Jazyk prekladu» — obľúbené nechajte vľavo a ďalšie pridajte sprava."
+  },
+  "ttsSectionGuide": {
+    "message": "«Vlastné hlasy prehliadača» funguje bez kľúča. Pre cloudové hlasy vyberte vľavo poskytovateľa, zadajte kľúč, kliknite na «Uložiť a otestovať» a čítanie zapnite nižšie alebo v okne."
+  },
+  "aboutTourLabel": {
+    "message": "Rýchly sprievodca"
+  },
+  "aboutTourHint": {
+    "message": "Prepne na otvorenú kartu YouTube a znova zobrazí 5-krokového sprievodcu."
   }
 }

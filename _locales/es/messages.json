@@ -1457,5 +1457,115 @@
   },
   "optPromptResetDone": {
     "message": "Se restablecieron los ajustes predeterminados del prompt."
+  },
+  "tourBadge": {
+    "message": "Guía rápida"
+  },
+  "tourStepNum": {
+    "message": "$CUR$ / $TOTAL$",
+    "placeholders": {
+      "cur": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "tourPrev": {
+    "message": "Atrás"
+  },
+  "tourNext": {
+    "message": "Siguiente"
+  },
+  "tourFinish": {
+    "message": "Empezar"
+  },
+  "tourDone": {
+    "message": "Listo"
+  },
+  "tourClose": {
+    "message": "Cerrar guía"
+  },
+  "tourS1Title": {
+    "message": "Subtítulos bilingües y posición libre"
+  },
+  "tourS1Body": {
+    "message": "Los vídeos de YouTube con subtítulos muestran dos líneas automáticamente. Pasa el cursor sobre el cuadro y arrastra el asa a cualquier lugar: su posición se guardará."
+  },
+  "tourS2Title": {
+    "message": "Menú rápido en el reproductor"
+  },
+  "tourS2Body": {
+    "message": "El icono abajo a la derecha activa o desactiva los subtítulos; la flecha ▾ junto a él abre el menú rápido con \"Selección de texto\", \"Volver a oír la frase\" y \"Resumen\"."
+  },
+  "tourS3Title": {
+    "message": "Ajusta \"Estilo de línea\" y \"Diseño\" en la ventana"
+  },
+  "tourS3Body": {
+    "message": "Abre la extensión desde la barra del navegador: cambia fuente, tamaño, color y fondo por separado para \"Traducción\" y \"Original\" en \"Estilo de línea\", y el orden en \"Diseño\"."
+  },
+  "tourS4Title": {
+    "message": "Traducción gratuita y \"Tu propia clave\""
+  },
+  "tourS4Body": {
+    "message": "El motor gratuito funciona sin claves. Para traducción con IA, resúmenes o voz en la nube \"Leer en voz alta\", pulsa el engranaje y configura \"Tu propia clave\" en \"Servicio de traducción\"."
+  },
+  "tourS5Title": {
+    "message": "\"Exportar\", atajos y repetir la guía"
+  },
+  "tourS5Body": {
+    "message": "Descarga archivos SRT en \"Exportar\" al final del popup, o configura atajos y avance manteniendo → en \"Acerca de\". Pulsa ? arriba en el popup cuando quieras repetir esta guía."
+  },
+  "toggleMoreTitle": {
+    "message": "Menú rápido de subtítulos (Seleccionar, Repetir, Resumen)"
+  },
+  "openTour": {
+    "message": "Guía rápida"
+  },
+  "lineStyleGuide": {
+    "message": "Ajusta fuente, tamaño, color y fondo por separado para la traducción y el original en tiempo real."
+  },
+  "startTourBar": {
+    "message": "¿Quieres volver a ver la guía interactiva paso a paso en un vídeo de YouTube?"
+  },
+  "replayTourBtn": {
+    "message": "Ver guía en el vídeo"
+  },
+  "replayTourOpened": {
+    "message": "Se mostró la guía rápida en la pestaña de vídeo de YouTube abierta."
+  },
+  "replayTourNoVideo": {
+    "message": "No se encontró ninguna pestaña de vídeo de YouTube abierta. Abre primero un vídeo o pulsa ? arriba en el popup."
+  },
+  "startS5Title": {
+    "message": "Exportar subtítulos, menú rápido y más trucos"
+  },
+  "startS5Body": {
+    "message": "Descarga archivos SRT en \"Exportar\" abajo del popup; ajusta atajos y mantener → en \"Acerca de\"."
+  },
+  "startS5Alt": {
+    "message": "Esquema del popup y reproductor: botón de exportar SRT abajo y flecha del menú rápido abajo a la derecha"
+  },
+  "startGoAbout": {
+    "message": "Ir a \"Acerca de\" →"
+  },
+  "fontsStyleGuide": {
+    "message": "Aquí solo gestionas las fuentes disponibles en el popup. Para cambiar la fuente, tamaño, color o fondo de los subtítulos, abre el popup y ve a \"Estilo de línea\"."
+  },
+  "setupGuide": {
+    "message": "Para ver vídeos a diario basta el motor gratuito sin clave. Si quieres traducción con IA o \"Resumen\", elige un proveedor a la izquierda, pega tu clave y pulsa \"Guardar y probar\"."
+  },
+  "langsGuide": {
+    "message": "Define qué idiomas aparecen en el menú \"Idioma de traducción\" del popup: deja los habituales a la izquierda y añade otros desde la derecha."
+  },
+  "ttsSectionGuide": {
+    "message": "\"Voces de tu navegador\" funciona sin clave. Para voces en la nube, elige un proveedor a la izquierda, introduce tu clave, pulsa \"Guardar y probar\" y activa la lectura abajo o en el popup."
+  },
+  "aboutTourLabel": {
+    "message": "Guía rápida"
+  },
+  "aboutTourHint": {
+    "message": "Salta a una pestaña de YouTube abierta y muestra de nuevo la guía interactiva de 5 pasos."
   }
 }

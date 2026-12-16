@@ -1457,5 +1457,115 @@
   },
   "optPromptResetDone": {
     "message": "Definições predefinidas do prompt repostas."
+  },
+  "tourBadge": {
+    "message": "Guia rápido"
+  },
+  "tourStepNum": {
+    "message": "$CUR$ / $TOTAL$",
+    "placeholders": {
+      "cur": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "tourPrev": {
+    "message": "Anterior"
+  },
+  "tourNext": {
+    "message": "Seguinte"
+  },
+  "tourFinish": {
+    "message": "Começar"
+  },
+  "tourDone": {
+    "message": "Concluir"
+  },
+  "tourClose": {
+    "message": "Fechar"
+  },
+  "tourS1Title": {
+    "message": "Legendas bilingues e arraste livre"
+  },
+  "tourS1Body": {
+    "message": "Vídeos do YouTube com legendas mostram duas linhas automaticamente. Passe o rato sobre a caixa e arraste a pega para qualquer local do ecrã — a posição é guardada."
+  },
+  "tourS2Title": {
+    "message": "Menu rápido no leitor"
+  },
+  "tourS2Body": {
+    "message": "O ícone no canto inferior direito ativa/desativa as legendas; a seta ▾ ao lado abre \"Seleção de texto\", \"Ouvir a frase outra vez\" e \"Resumo\"."
+  },
+  "tourS3Title": {
+    "message": "Ajuste \"Estilo da linha\" e \"Disposição\" no popup"
+  },
+  "tourS3Body": {
+    "message": "Abra o popup na barra de ferramentas: defina tipo de letra, tamanho, cor e fundo em separado para \"Tradução\" e \"Original\" em \"Estilo da linha\" e a ordem em \"Disposição\"."
+  },
+  "tourS4Title": {
+    "message": "Tradução gratuita e \"A sua chave\""
+  },
+  "tourS4Body": {
+    "message": "O \"Motor\" predefinido funciona gratuitamente sem chave. Para tradução por IA mais fluida, resumos ou voz na nuvem \"Ler em voz alta\", clique na engrenagem e configure \"A sua chave\" em \"Serviço de tradução\"."
+  },
+  "tourS5Title": {
+    "message": "\"Exportar\", atalhos e rever este guia"
+  },
+  "tourS5Body": {
+    "message": "Descarregue ficheiros SRT em \"Exportar\" no fundo do popup, ou configure atalhos e avanço ao premir → em \"Acerca de\". Clique em ? no topo do popup para rever o guia."
+  },
+  "toggleMoreTitle": {
+    "message": "Menu rápido de legendas"
+  },
+  "openTour": {
+    "message": "Guia rápido"
+  },
+  "lineStyleGuide": {
+    "message": "Ajuste tipo de letra, tamanho, cor e fundo em separado para tradução e original em tempo real."
+  },
+  "startTourBar": {
+    "message": "Quer rever o guia interativo passo a passo numa página de vídeo do YouTube?"
+  },
+  "replayTourBtn": {
+    "message": "Rever guia no vídeo"
+  },
+  "replayTourOpened": {
+    "message": "Guia rápido apresentado no separador de vídeo do YouTube aberto."
+  },
+  "replayTourNoVideo": {
+    "message": "Nenhum separador aberto com vídeo do YouTube encontrado. Abra primeiro um vídeo ou clique em ? no topo do popup."
+  },
+  "startS5Title": {
+    "message": "Exportar legendas, menu rápido e dicas"
+  },
+  "startS5Body": {
+    "message": "Use \"Exportar\" (SRT) na base do popup, alterne \"Seleção de texto\" ou \"Resumo\" no menu ▾ do leitor e ajuste atalhos em \"Acerca de\"."
+  },
+  "startS5Alt": {
+    "message": "Esquema do popup e leitor: botão de exportar SRT em baixo e seta do menu rápido no canto inferior direito do leitor"
+  },
+  "startGoAbout": {
+    "message": "Abrir \"Acerca de\" →"
+  },
+  "fontsStyleGuide": {
+    "message": "Aqui gere apenas a lista de tipos de letra do popup. Para mudar letra, tamanho, cor ou fundo das legendas no vídeo, abra o popup em \"Estilo da linha\"."
+  },
+  "setupGuide": {
+    "message": "Para utilização diária basta o motor gratuito predefinido sem chave. Se quiser tradução IA ou \"Resumo\", escolha um fornecedor à esquerda, cole a chave e clique em \"Guardar e testar\"."
+  },
+  "langsGuide": {
+    "message": "Defina que idiomas aparecem na lista \"Idioma da tradução\" do popup — mantenha os principais à esquerda e adicione à direita."
+  },
+  "ttsSectionGuide": {
+    "message": "\"As vozes do próprio browser\" funciona sem chave. Para vozes na nuvem, escolha um fornecedor à esquerda, introduza a chave, clique em \"Guardar e testar\" e ative abaixo ou no popup."
+  },
+  "aboutTourLabel": {
+    "message": "Guia rápido"
+  },
+  "aboutTourHint": {
+    "message": "Muda para um separador do YouTube aberto e volta a mostrar o guia interativo de 5 passos."
   }
 }

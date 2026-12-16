@@ -1461,5 +1461,115 @@
   },
   "optPromptResetDone": {
     "message": "Standardinnstillinger for ledetekst gjenopprettet."
+  },
+  "tourBadge": {
+    "message": "Hurtigguide"
+  },
+  "tourStepNum": {
+    "message": "$CUR$ / $TOTAL$",
+    "placeholders": {
+      "cur": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "tourPrev": {
+    "message": "Tilbake"
+  },
+  "tourNext": {
+    "message": "Neste"
+  },
+  "tourFinish": {
+    "message": "Kom i gang"
+  },
+  "tourDone": {
+    "message": "Ferdig"
+  },
+  "tourClose": {
+    "message": "Lukk"
+  },
+  "tourS1Title": {
+    "message": "Tospråklig teksting og fri plassering"
+  },
+  "tourS1Body": {
+    "message": "YouTube-videoer med teksting viser to linjer automatisk. Hold pekeren over boksen og dra håndtaket dit du vil på skjermen — posisjonen lagres."
+  },
+  "tourS2Title": {
+    "message": "Hurtigmeny i avspilleren"
+  },
+  "tourS2Body": {
+    "message": "Ikonet nede til høyre slår teksting av og på; pilen ▾ ved siden av åpner hurtigmenyen for «Merk tekst», «Spill av setningen igjen» og «Sammendrag»."
+  },
+  "tourS3Title": {
+    "message": "Juster «Linjestil» og «Oppsett» i popupen"
+  },
+  "tourS3Body": {
+    "message": "Åpne popupen fra verktøylinjen: still inn skrift, størrelse, farge og bakgrunn separat for «Oversettelse» og «Original» under «Linjestil», og rekkefølge under «Oppsett»."
+  },
+  "tourS4Title": {
+    "message": "Gratis oversettelse og «Din egen nøkkel»"
+  },
+  "tourS4Body": {
+    "message": "Standard-«Motor» fungerer gratis uten nøkkel. For bedre AI-oversettelse, sammendrag eller sky-«Les høyt» klikker du tannhjulet og setter opp «Din egen nøkkel» under «Oversettelsestjeneste»."
+  },
+  "tourS5Title": {
+    "message": "«Eksport», snarveier og vis guiden på nytt"
+  },
+  "tourS5Body": {
+    "message": "Last ned SRT-filer under «Eksport» nederst i popupen, eller angi snarveier og hold-→-fart under «Om». Klikk ? øverst i popupen når som helst for å se guiden igjen."
+  },
+  "toggleMoreTitle": {
+    "message": "Hurtigmeny for teksting"
+  },
+  "openTour": {
+    "message": "Hurtigguide"
+  },
+  "lineStyleGuide": {
+    "message": "Juster skrift, størrelse, farge og bakgrunn separat for oversettelse og originaltekst i sanntid."
+  },
+  "startTourBar": {
+    "message": "Vil du se den interaktive guiden trinn for trinn på en YouTube-videoside igjen?"
+  },
+  "replayTourBtn": {
+    "message": "Vis guide i videoen"
+  },
+  "replayTourOpened": {
+    "message": "Hurtigguiden ble åpnet i den aktive YouTube-videofanen."
+  },
+  "replayTourNoVideo": {
+    "message": "Fant ingen åpen YouTube-videofane. Åpne en YouTube-video først, eller klikk ? øverst i popupen."
+  },
+  "startS5Title": {
+    "message": "Eksporter teksting, hurtigmeny og flere tips"
+  },
+  "startS5Body": {
+    "message": "Bruk «Eksport» (SRT) nederst i popupen, veksle «Merk tekst» eller «Sammendrag» i avspillerens ▾-meny, og still inn snarveier under «Om»."
+  },
+  "startS5Alt": {
+    "message": "Skisse av popup og avspiller: SRT-eksportknapp nederst og hurtigmenypil nede til høyre i avspilleren"
+  },
+  "startGoAbout": {
+    "message": "Åpne «Om» →"
+  },
+  "fontsStyleGuide": {
+    "message": "Her styrer du bare listen over skrifttyper i popupen. For å endre skrift, størrelse, farge eller bakgrunn på undertekster åpner du popupen under «Linjestil»."
+  },
+  "setupGuide": {
+    "message": "Til vanlig bruk holder den gratis standardmotoren uten nøkkel. Ønsker du AI-oversettelse eller «Sammendrag», velger du leverandør til venstre, limer inn nøkkelen og klikker «Lagre og test»."
+  },
+  "langsGuide": {
+    "message": "Velg hvilke språk som skal vises i «Oversettelsesspråk»-menyen i popupen — behold favoritter til venstre og legg til fra høyre."
+  },
+  "ttsSectionGuide": {
+    "message": "«Nettleserens egne stemmer» fungerer uten nøkkel. For skystemmer velger du leverandør til venstre, skriver inn nøkkelen, klikker «Lagre og test» og aktiverer under eller i popupen."
+  },
+  "aboutTourLabel": {
+    "message": "Hurtigguide"
+  },
+  "aboutTourHint": {
+    "message": "Bytter til en åpen YouTube-fane og viser den interaktive 5-trinnsguiden på nytt."
   }
 }

@@ -1461,5 +1461,115 @@
   },
   "optPromptResetDone": {
     "message": "Numatytieji raginimo nustatymai atkurti."
+  },
+  "tourBadge": {
+    "message": "Trumpas gidas"
+  },
+  "tourStepNum": {
+    "message": "$CUR$ / $TOTAL$",
+    "placeholders": {
+      "cur": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "tourPrev": {
+    "message": "Atgal"
+  },
+  "tourNext": {
+    "message": "Toliau"
+  },
+  "tourFinish": {
+    "message": "Pradėti"
+  },
+  "tourDone": {
+    "message": "Atlikta"
+  },
+  "tourClose": {
+    "message": "Uždaryti"
+  },
+  "tourS1Title": {
+    "message": "Dvikalbiai subtitrai ir laisvas perkėlimas"
+  },
+  "tourS1Body": {
+    "message": "YouTube vaizdo įrašuose su subtitrais automatiškai rodomos dvi eilutės. Užveskite pelę ir vilkite rankenėlę bet kur ekrane — vieta bus išsaugota."
+  },
+  "tourS2Title": {
+    "message": "Greitasis meniu grotuve"
+  },
+  "tourS2Body": {
+    "message": "Piktograma apačioje dešinėje įjungia/išjungia subtitrus, o rodyklė ▾ šalia jos atidaro «Žymėti tekstą», «Pakartoti sakinį» ir «Santrauka»."
+  },
+  "tourS3Title": {
+    "message": "«Eilutės stilius» ir «Išdėstymas» iššokančiame lange"
+  },
+  "tourS3Body": {
+    "message": "Atverkite iššokantį langą iš įrankių juostos: atskirai keiskite šriftą, dydį, spalvą ir foną eilutėms «Vertimas» ir «Originalas» skiltyje «Eilutės stilius» bei išdėstymą skiltyje «Išdėstymas»."
+  },
+  "tourS4Title": {
+    "message": "Nemokamas vertimas ir «Savas raktas»"
+  },
+  "tourS4Body": {
+    "message": "Numatytasis «Engine» veikia nemokamai be rakto. Sklandesniam DI vertimui, santraukoms ar debesijos «Skaityti garsiai» spustelėkite krumpliaratį ir nustatykite «Savas raktas» skiltyje «Vertimo paslauga»."
+  },
+  "tourS5Title": {
+    "message": "«Eksportas», spartieji klavišai ir gido kartojimas"
+  },
+  "tourS5Body": {
+    "message": "Atsisiųskite SRT failus skiltyje «Eksportas» apačioje arba nustatykite klavišus bei greitinimą laikant → skiltyje «Apie». Spustelėkite ? lango viršuje, kad peržiūrėtumėte gidą dar kartą."
+  },
+  "toggleMoreTitle": {
+    "message": "Greitasis subtitrų meniu"
+  },
+  "openTour": {
+    "message": "Trumpas gidas"
+  },
+  "lineStyleGuide": {
+    "message": "Atskirai reguliuokite vertimo ir originalo šriftą, dydį, spalvą bei foną — pokyčiai matomi iškart."
+  },
+  "startTourBar": {
+    "message": "Norite žingsnis po žingsnio dar kartą peržiūrėti interaktyvų gidą YouTube vaizdo įrašo puslapyje?"
+  },
+  "replayTourBtn": {
+    "message": "Rodyti gidą vaizdo įraše"
+  },
+  "replayTourOpened": {
+    "message": "Trumpas gidas atidarytas aktyviame YouTube vaizdo įrašo skirtuke."
+  },
+  "replayTourNoVideo": {
+    "message": "Nerastas nė vienas atidarytas YouTube vaizdo įrašo skirtukas. Pirmiausia atidarykite įrašą arba spustelėkite ? iššokančio lango viršuje."
+  },
+  "startS5Title": {
+    "message": "Subtitrų eksportas, greitasis meniu ir patarimai"
+  },
+  "startS5Body": {
+    "message": "Naudokite «Eksportas» (SRT) lango apačioje, perjunkite «Žymėti tekstą» ar «Santrauka» grotuvo ▾ meniu ir nustatykite klavišus skiltyje «Apie»."
+  },
+  "startS5Alt": {
+    "message": "Iššokančio lango ir grotuvo schema: SRT eksporto mygtukas apačioje ir greitojo meniu rodyklė apačioje dešinėje"
+  },
+  "startGoAbout": {
+    "message": "Atidaryti «Apie» →"
+  },
+  "fontsStyleGuide": {
+    "message": "Čia tvarkote tik iššokančiame lange siūlomų šriftų sąrašą. Norėdami pakeisti subtitrų šriftą, dydį, spalvą ar foną, atidarykite plėtinio langą skiltyje «Eilutės stilius»."
+  },
+  "setupGuide": {
+    "message": "Kasdieniam žiūrėjimui pakanka nemokamo variklio be rakto. Jei norite DI vertimo ar vaizdo įrašo «Santrauka», kairėje pasirinkite tiekėją, įklijuokite raktą ir spustelėkite «Išsaugoti ir išbandyti»."
+  },
+  "langsGuide": {
+    "message": "Pasirinkite, kurios kalbos bus rodomos lango meniu «Vertimo kalba» — mėgstamas laikykite kairėje, kitas pridėkite iš dešinės."
+  },
+  "ttsSectionGuide": {
+    "message": "«Pačios naršyklės balsai» veikia be rakto. Debesijos balsams kairėje pasirinkite tiekėją, įveskite raktą, spustelėkite «Išsaugoti ir išbandyti» ir įjunkite žemiau arba lange."
+  },
+  "aboutTourLabel": {
+    "message": "Trumpas gidas"
+  },
+  "aboutTourHint": {
+    "message": "Perjungia į atidarytą YouTube skirtuką ir vėl parodo 5 žingsnių gidą."
   }
 }
