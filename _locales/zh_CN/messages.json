@@ -1363,5 +1363,32 @@
         "content": "$1"
       }
     }
+  },
+  "scaleWithPlayerLabel": {
+    "message": "字号与行间距随播放器窗口缩放"
+  },
+  "lockCenterXLabel": {
+    "message": "拖动时水平锁定居中"
+  },
+  "hideHandleLabel": {
+    "message": "隐藏视频上的拖动手柄"
+  },
+  "posHintHidden": {
+    "message": "拖动手柄已隐藏，可在此切换或重置位置"
+  },
+  "optHoldSpeedLabel": {
+    "message": "按住 → 键倍速"
+  },
+  "optHoldSpeedOff": {
+    "message": "关闭（保持 YouTube 原样）"
+  },
+  "optHoldSpeed2x": {
+    "message": "2 倍速"
+  },
+  "optHoldSpeed3x": {
+    "message": "3 倍速"
+  },
+  "optHoldSpeedHint": {
+    "message": "播放视频时按住右方向键临时加速，松开恢复原倍速；短按仍是前进 5 秒，← 键不变。"
   }
 }

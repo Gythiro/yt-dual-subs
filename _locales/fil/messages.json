@@ -1372,5 +1372,32 @@
         "content": "$1"
       }
     }
+  },
+  "scaleWithPlayerLabel": {
+    "message": "I-scale ang laki ng font at agwat sa player"
+  },
+  "lockCenterXLabel": {
+    "message": "Panatilihing nakagitna nang pahalang kapag hinihila"
+  },
+  "hideHandleLabel": {
+    "message": "Itago ang hawakan ng paghila sa video"
+  },
+  "posHintHidden": {
+    "message": "Nakatago ang hawakan — magpalit o mag-reset dito"
+  },
+  "optHoldSpeedLabel": {
+    "message": "Pindutin nang matagal ang → para bumilis"
+  },
+  "optHoldSpeedOff": {
+    "message": "Naka-off (default ng YouTube)"
+  },
+  "optHoldSpeed2x": {
+    "message": "2× bilis"
+  },
+  "optHoldSpeed3x": {
+    "message": "3× bilis"
+  },
+  "optHoldSpeedHint": {
+    "message": "Pindutin nang matagal ang kanang arrow key habang nanonood upang pabilisin, at bitawan upang bumalik sa dating bilis. Ang maikling pindot ay uusad pa rin nang 5 segundo; hindi magbabago ang ←."
   }
 }

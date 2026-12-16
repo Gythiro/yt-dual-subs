@@ -1368,5 +1368,32 @@
   "popupSummarize": {
     "message": "この動画を要約",
     "description": "Popup, under the provider row: opens the summary panel in the player. The panel says which provider it will use and what it will cost before anything is sent."
+  },
+  "scaleWithPlayerLabel": {
+    "message": "プレーヤーサイズに合わせて文字と行間を拡大縮小"
+  },
+  "lockCenterXLabel": {
+    "message": "ドラッグ時に左右中央を固定"
+  },
+  "hideHandleLabel": {
+    "message": "動画上のドラッグハンドルを隠す"
+  },
+  "posHintHidden": {
+    "message": "ハンドルは非表示です — ここで位置を変更またはリセット"
+  },
+  "optHoldSpeedLabel": {
+    "message": "→ キー長押しで倍速"
+  },
+  "optHoldSpeedOff": {
+    "message": "オフ（YouTube 標準のまま）"
+  },
+  "optHoldSpeed2x": {
+    "message": "2 倍速"
+  },
+  "optHoldSpeed3x": {
+    "message": "3 倍速"
+  },
+  "optHoldSpeedHint": {
+    "message": "再生中に右矢印キーを長押しすると一時的に加速し、離すと元の再生速度に戻ります。短押しは従来どおり 5 秒早送りし、← キーは変わりません。"
   }
 }

@@ -257,7 +257,7 @@
                the page is a hint nobody follows. -->
           <span class="pos-hint">
             <span id="posHintText" data-i18n="posHint">也可直接在视频上拖动字幕框</span>
-            <span aria-hidden="true"> · </span>
+            <span id="posHintSep" aria-hidden="true"> · </span>
             <button type="button" class="link pos-try" id="tryDrag"
                     data-i18n="posTryDrag">试一下</button>
           </span>
@@ -269,6 +269,21 @@
         <label for="rowGap"><span data-i18n="rowGap">行间距</span> <b id="rowGapV">4px</b></label>
         <input type="range" id="rowGap" min="0" max="160" step="1" />
       </div>
+
+      <label class="chk">
+        <input type="checkbox" id="scaleWithPlayer" />
+        <span data-i18n="scaleWithPlayerLabel">字号与行间距随播放器窗口缩放</span>
+      </label>
+
+      <label class="chk">
+        <input type="checkbox" id="lockCenterX" />
+        <span data-i18n="lockCenterXLabel">拖动时水平锁定居中</span>
+      </label>
+
+      <label class="chk">
+        <input type="checkbox" id="hideHandle" />
+        <span data-i18n="hideHandleLabel">隐藏视频上的拖动手柄</span>
+      </label>
 
       <label class="chk">
         <input type="checkbox" id="selectText" />

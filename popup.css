@@ -505,6 +505,7 @@ select:focus { border-color: var(--accent); }
   font-size: 13px; cursor: pointer; padding: 0; flex: none;
 }
 .link:hover { text-decoration: underline; }
+.link[hidden] { display: none; }
 
 /* "Summarize this video" — a secondary action under the provider row, not a
    primary: the card's job is still choosing who translates. Accent on a dim

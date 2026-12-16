@@ -624,7 +624,7 @@
          statement. The card titles reuse the keys the nav and the popup
          already carry, so no locale changes hands. -->
     <section class="oplain" id="secAbout" hidden>
-      <div class="odetail">
+      <div class="odetail osettings">
       <h2 class="olabel" data-i18n="openOptions">设置</h2>
       <div class="orow">
         <label for="uiLocaleSel" data-i18n="uiLocaleLabel">界面语言</label>
@@ -654,6 +654,15 @@
       </div>
       <p class="ohint" data-i18n="optShortcutsHint">快捷键由 Chrome 管，不在这个扩展里。默认一个都没绑；能绑的有六件：开关字幕、开关朗读、开关译文行，以及重听这一句、上一句、下一句。</p>
       <p class="ohint warn" id="optShortcutsFail" hidden data-i18n="optShortcutsFallback">这一页从这里打不开。把 chrome://extensions/shortcuts 粘到地址栏。</p>
+      <div class="orow">
+        <label for="holdSpeedSel" data-i18n="optHoldSpeedLabel">按住 → 键倍速</label>
+        <select id="holdSpeedSel">
+          <option value="0" data-i18n="optHoldSpeedOff">关闭（保持 YouTube 原样）</option>
+          <option value="2" data-i18n="optHoldSpeed2x">2 倍速</option>
+          <option value="3" data-i18n="optHoldSpeed3x">3 倍速</option>
+        </select>
+      </div>
+      <p class="ohint" data-i18n="optHoldSpeedHint">播放视频时按住右方向键临时加速，松开恢复原倍速；短按仍是前进 5 秒，← 键不变。</p>
       </div>
 
       <div class="odetail">

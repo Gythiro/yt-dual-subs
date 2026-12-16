@@ -1368,5 +1368,32 @@
   "popupSummarize": {
     "message": "Tóm tắt video này",
     "description": "Popup, under the provider row: opens the summary panel in the player. The panel says which provider it will use and what it will cost before anything is sent."
+  },
+  "scaleWithPlayerLabel": {
+    "message": "Co giãn cỡ chữ và giãn dòng theo trình phát"
+  },
+  "lockCenterXLabel": {
+    "message": "Giữ căn giữa theo chiều ngang khi kéo"
+  },
+  "hideHandleLabel": {
+    "message": "Ẩn tay cầm kéo trên video"
+  },
+  "posHintHidden": {
+    "message": "Đã ẩn tay cầm — đổi vị trí hoặc đặt lại tại đây"
+  },
+  "optHoldSpeedLabel": {
+    "message": "Giữ phím → để tua nhanh"
+  },
+  "optHoldSpeedOff": {
+    "message": "Tắt (giữ mặc định YouTube)"
+  },
+  "optHoldSpeed2x": {
+    "message": "Tốc độ 2×"
+  },
+  "optHoldSpeed3x": {
+    "message": "Tốc độ 3×"
+  },
+  "optHoldSpeedHint": {
+    "message": "Giữ phím mũi tên phải khi đang xem để tăng tốc, thả ra để quay lại tốc độ trước đó. Nhấn nhanh vẫn tua tới 5 giây; phím ← giữ nguyên."
   }
 }

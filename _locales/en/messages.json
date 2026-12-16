@@ -1372,5 +1372,32 @@
         "content": "$1"
       }
     }
+  },
+  "scaleWithPlayerLabel": {
+    "message": "Scale font size and spacing with player size"
+  },
+  "lockCenterXLabel": {
+    "message": "Keep subtitles horizontally centered when dragging"
+  },
+  "hideHandleLabel": {
+    "message": "Hide the drag grip on the video"
+  },
+  "posHintHidden": {
+    "message": "Drag grip is hidden — switch presets or reset here"
+  },
+  "optHoldSpeedLabel": {
+    "message": "Hold → key for speed"
+  },
+  "optHoldSpeedOff": {
+    "message": "Off (keep YouTube default)"
+  },
+  "optHoldSpeed2x": {
+    "message": "2× speed"
+  },
+  "optHoldSpeed3x": {
+    "message": "3× speed"
+  },
+  "optHoldSpeedHint": {
+    "message": "Hold the right arrow key while watching to speed up, then release to return to your previous speed. A short tap still jumps forward 5 seconds; ← is unchanged."
   }
 }

@@ -1372,5 +1372,32 @@
         "content": "$1"
       }
     }
+  },
+  "scaleWithPlayerLabel": {
+    "message": "Betűméret és sorköz méretezése a lejátszóval"
+  },
+  "lockCenterXLabel": {
+    "message": "Vízszintesen középen tartás húzáskor"
+  },
+  "hideHandleLabel": {
+    "message": "Húzófogantyú elrejtése a videón"
+  },
+  "posHintHidden": {
+    "message": "Fogantyú rejtve — válasszon pozíciót vagy állítsa vissza itt"
+  },
+  "optHoldSpeedLabel": {
+    "message": "→ nyomva tartása gyorsításhoz"
+  },
+  "optHoldSpeedOff": {
+    "message": "Ki (YouTube alapértelmezett)"
+  },
+  "optHoldSpeed2x": {
+    "message": "2× sebesség"
+  },
+  "optHoldSpeed3x": {
+    "message": "3× sebesség"
+  },
+  "optHoldSpeedHint": {
+    "message": "Tartsa lenyomva a jobbra nyilat lejátszás közben a gyorsításhoz, majd engedje fel az előző sebességhez való visszatéréshez. A rövid nyomás továbbra is 5 másodpercet ugrik előre; a ← változatlan."
   }
 }

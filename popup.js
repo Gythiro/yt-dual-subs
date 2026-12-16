@@ -52,6 +52,9 @@ const DEFAULTS = {
   rowGap: 4,
   position: "bottom",          // "top" | "center" | "bottom"
   posMode: "preset",           // "preset" | "custom"
+  lockCenterX: false,          // keep horizontal center locked when dragging
+  hideHandle: false,           // hide the drag grip on the video
+  scaleWithPlayer: false,      // scale font size, outline, and gap with player size
   selectText: false,           // lines take the pointer for select-and-copy
   posXpct: 50,
   posYpct: 90,
@@ -2460,10 +2463,26 @@ function bindLineControls() {
 }
 
 // ---- bind whole UI from state -------------------------------------------
+function paintHandleHint() {
+  const hint = $("posHintText"), sep = $("posHintSep"), tryBtn = $("tryDrag");
+  if (!hint) return;
+  const hidden = !!state.hideHandle;
+  if (hidden) clearTimeout(posHintTimer);
+  if (sep) sep.hidden = hidden;
+  if (tryBtn) tryBtn.hidden = hidden;
+  hint.textContent = hidden
+    ? t("posHintHidden", "拖动手柄已隐藏，可在此切换或重置位置")
+    : t("posHint", "也可直接在视频上拖动字幕框");
+}
+
 function bindUI() {
   $("enabled").checked = state.enabled;
   $("updateNotes").checked = !!state.updateNotes;
+  $("scaleWithPlayer").checked = !!state.scaleWithPlayer;
+  $("lockCenterX").checked = !!state.lockCenterX;
+  $("hideHandle").checked = !!state.hideHandle;
   $("selectText").checked = !!state.selectText;
+  paintHandleHint();
   paintLangs();
   $("backend").value = state.engine;
   $("backendGtxHint").hidden = state.engine !== "gtx";
@@ -2487,6 +2506,12 @@ function wire() {
   $("enabled").addEventListener("change", (e) => setKey("enabled", e.target.checked));
   $("diagCopy").addEventListener("click", onDiagCopy);
   $("updateNotes").addEventListener("change", (e) => setKey("updateNotes", e.target.checked));
+  $("scaleWithPlayer").addEventListener("change", (e) => setKey("scaleWithPlayer", e.target.checked));
+  $("lockCenterX").addEventListener("change", (e) => setKey("lockCenterX", e.target.checked));
+  $("hideHandle").addEventListener("change", (e) => {
+    setKey("hideHandle", e.target.checked);
+    paintHandleHint();
+  });
   $("selectText").addEventListener("change", (e) => setKey("selectText", e.target.checked));
   $("targetLang").addEventListener("change", (e) => {
     if (e.target.value === MANAGE) {
@@ -2705,7 +2730,7 @@ function wire() {
     clearTimeout(posHintTimer);
     hint.textContent = t("posTryNoVideo", "请先打开 YouTube 视频页");
     posHintTimer = setTimeout(() => {
-      hint.textContent = t("posHint", "也可直接在视频上拖动字幕框");
+      paintHandleHint();
     }, 2600);
   });
 

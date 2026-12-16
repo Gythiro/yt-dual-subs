@@ -1368,5 +1368,32 @@
   "popupSummarize": {
     "message": "Podsumuj ten film",
     "description": "Popup, under the provider row: opens the summary panel in the player. The panel says which provider it will use and what it will cost before anything is sent."
+  },
+  "scaleWithPlayerLabel": {
+    "message": "Skaluj rozmiar czcionki i odstęp z odtwarzaczem"
+  },
+  "lockCenterXLabel": {
+    "message": "Utrzymuj wyśrodkowanie w poziomie przy przeciąganiu"
+  },
+  "hideHandleLabel": {
+    "message": "Ukryj uchwyt przeciągania na wideo"
+  },
+  "posHintHidden": {
+    "message": "Uchwyt jest ukryty — zmień położenie lub zresetuj tutaj"
+  },
+  "optHoldSpeedLabel": {
+    "message": "Przytrzymaj → dla przyspieszenia"
+  },
+  "optHoldSpeedOff": {
+    "message": "Wyłączone (domyślne zachowanie YouTube)"
+  },
+  "optHoldSpeed2x": {
+    "message": "Prędkość 2×"
+  },
+  "optHoldSpeed3x": {
+    "message": "Prędkość 3×"
+  },
+  "optHoldSpeedHint": {
+    "message": "Przytrzymaj strzałkę w prawo podczas oglądania, aby przyspieszyć, a puść, aby wrócić do poprzedniej prędkości. Krótkie naciśnięcie nadal przewija o 5 sekund; ← bez zmian."
   }
 }

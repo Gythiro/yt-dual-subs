@@ -1368,5 +1368,32 @@
   "popupSummarize": {
     "message": "Краткое содержание видео",
     "description": "Popup, under the provider row: opens the summary panel in the player. The panel says which provider it will use and what it will cost before anything is sent."
+  },
+  "scaleWithPlayerLabel": {
+    "message": "Масштабировать шрифт и интервал с плеером"
+  },
+  "lockCenterXLabel": {
+    "message": "Держать по центру по горизонтали при перетаскивании"
+  },
+  "hideHandleLabel": {
+    "message": "Скрыть маркер перетаскивания на видео"
+  },
+  "posHintHidden": {
+    "message": "Маркер скрыт — выберите позицию или сбросьте здесь"
+  },
+  "optHoldSpeedLabel": {
+    "message": "Удерживать → для ускорения"
+  },
+  "optHoldSpeedOff": {
+    "message": "Выкл (как в YouTube)"
+  },
+  "optHoldSpeed2x": {
+    "message": "Скорость 2×"
+  },
+  "optHoldSpeed3x": {
+    "message": "Скорость 3×"
+  },
+  "optHoldSpeedHint": {
+    "message": "Удерживайте стрелку вправо во время просмотра для ускорения и отпустите, чтобы вернуться к прежней скорости. Короткое нажатие по-прежнему перематывает на 5 секунд; ← без изменений."
   }
 }

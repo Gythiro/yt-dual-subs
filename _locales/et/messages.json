@@ -1368,5 +1368,32 @@
   "popupSummarize": {
     "message": "Tee videost kokkuvõte",
     "description": "Popup, under the provider row: opens the summary panel in the player. The panel says which provider it will use and what it will cost before anything is sent."
+  },
+  "scaleWithPlayerLabel": {
+    "message": "Skaleeri fondi suurus ja reavahe pleieriga"
+  },
+  "lockCenterXLabel": {
+    "message": "Hoia lohistamisel rõhtsalt keskel"
+  },
+  "hideHandleLabel": {
+    "message": "Peida videol lohistamispide"
+  },
+  "posHintHidden": {
+    "message": "Lohistamispide on peidetud — vali asukoht või lähtesta siin"
+  },
+  "optHoldSpeedLabel": {
+    "message": "Hoia → all kiirendamiseks"
+  },
+  "optHoldSpeedOff": {
+    "message": "Väljas (YouTube'i vaikimisi)"
+  },
+  "optHoldSpeed2x": {
+    "message": "2× kiirus"
+  },
+  "optHoldSpeed3x": {
+    "message": "3× kiirus"
+  },
+  "optHoldSpeedHint": {
+    "message": "Hoia vaatamise ajal paremnoolt all kiirendamiseks ja lase lahti, et naasta eelmisele kiirusele. Lühike vajutus hüppab endiselt 5 sekundit edasi; ← ei muutu."
   }
 }

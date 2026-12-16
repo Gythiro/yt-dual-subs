@@ -1372,5 +1372,32 @@
         "content": "$1"
       }
     }
+  },
+  "scaleWithPlayerLabel": {
+    "message": "প্লেয়ারের আকার অনুযায়ী ফন্ট ও লাইনের ফাঁক স্কেল করুন"
+  },
+  "lockCenterXLabel": {
+    "message": "টেনে নেওয়ার সময় অনুভূমিকভাবে মাঝখানে লক রাখুন"
+  },
+  "hideHandleLabel": {
+    "message": "ভিডিওতে টেনে নেওয়ার গ্রিপ লুকান"
+  },
+  "posHintHidden": {
+    "message": "গ্রিপ লুকানো আছে — এখান থেকে অবস্থান বদলান বা রিসেট করুন"
+  },
+  "optHoldSpeedLabel": {
+    "message": "গতির জন্য → বোতাম চেপে ধরুন"
+  },
+  "optHoldSpeedOff": {
+    "message": "বন্ধ (YouTube-এর ডিফল্ট)"
+  },
+  "optHoldSpeed2x": {
+    "message": "2× গতি"
+  },
+  "optHoldSpeed3x": {
+    "message": "3× গতি"
+  },
+  "optHoldSpeedHint": {
+    "message": "দেখার সময় ডান তীর কী চেপে ধরে গতি বাড়ান এবং ছেড়ে দিলে আগের গতিতে ফিরে যান। হালকা চাপে আগের মতোই 5 সেকেন্ড এগোবে; ← অপরিবর্তিত থাকবে।"
   }
 }

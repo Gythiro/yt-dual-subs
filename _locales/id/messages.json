@@ -1372,5 +1372,32 @@
         "content": "$1"
       }
     }
+  },
+  "scaleWithPlayerLabel": {
+    "message": "Skalakan ukuran font dan jarak sesuai pemutar"
+  },
+  "lockCenterXLabel": {
+    "message": "Kunci posisi tengah horizontal saat diseret"
+  },
+  "hideHandleLabel": {
+    "message": "Sembunyikan pegangan seret di video"
+  },
+  "posHintHidden": {
+    "message": "Pegangan disembunyikan — ubah posisi atau atur ulang di sini"
+  },
+  "optHoldSpeedLabel": {
+    "message": "Tahan tombol → untuk mempercepat"
+  },
+  "optHoldSpeedOff": {
+    "message": "Mati (ikuti bawaan YouTube)"
+  },
+  "optHoldSpeed2x": {
+    "message": "Kecepatan 2×"
+  },
+  "optHoldSpeed3x": {
+    "message": "Kecepatan 3×"
+  },
+  "optHoldSpeedHint": {
+    "message": "Tahan tombol panah kanan saat menonton untuk mempercepat, lalu lepas untuk kembali ke kecepatan semula. Ketukan singkat tetap melompat 5 detik; ← tidak berubah."
   }
 }

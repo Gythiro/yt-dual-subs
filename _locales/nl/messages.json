@@ -1372,5 +1372,32 @@
         "content": "$1"
       }
     }
+  },
+  "scaleWithPlayerLabel": {
+    "message": "Lettergrootte en regelafstand meeschalen met speler"
+  },
+  "lockCenterXLabel": {
+    "message": "Horizontaal gecentreerd houden bij slepen"
+  },
+  "hideHandleLabel": {
+    "message": "Sleepgreep op de video verbergen"
+  },
+  "posHintHidden": {
+    "message": "Sleepgreep verborgen — kies een positie of zet hier terug"
+  },
+  "optHoldSpeedLabel": {
+    "message": "→ ingedrukt houden voor snelheid"
+  },
+  "optHoldSpeedOff": {
+    "message": "Uit (YouTube-standaard behouden)"
+  },
+  "optHoldSpeed2x": {
+    "message": "2× snelheid"
+  },
+  "optHoldSpeed3x": {
+    "message": "3× snelheid"
+  },
+  "optHoldSpeedHint": {
+    "message": "Houd de pijl naar rechts ingedrukt tijdens het kijken om te versnellen en laat los om terug te keren naar je vorige snelheid. Kort indrukken springt nog steeds 5 seconden vooruit; ← blijft ongewijzigd."
   }
 }

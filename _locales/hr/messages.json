@@ -1372,5 +1372,32 @@
         "content": "$1"
       }
     }
+  },
+  "scaleWithPlayerLabel": {
+    "message": "Prilagodi veličinu fonta i razmak veličini playera"
+  },
+  "lockCenterXLabel": {
+    "message": "Drži vodoravno centrirano pri povlačenju"
+  },
+  "hideHandleLabel": {
+    "message": "Sakrij ručicu za povlačenje na videu"
+  },
+  "posHintHidden": {
+    "message": "Ručica je skrivena — promijenite položaj ili vratite ovdje"
+  },
+  "optHoldSpeedLabel": {
+    "message": "Drži → za ubrzanje"
+  },
+  "optHoldSpeedOff": {
+    "message": "Isključeno (zadano za YouTube)"
+  },
+  "optHoldSpeed2x": {
+    "message": "Brzina 2×"
+  },
+  "optHoldSpeed3x": {
+    "message": "Brzina 3×"
+  },
+  "optHoldSpeedHint": {
+    "message": "Držite strelicu udesno tijekom gledanja za ubrzanje, a pustite za povratak na prethodnu brzinu. Kratki pritisak i dalje preskače 5 sekundi; ← ostaje nepromijenjeno."
   }
 }

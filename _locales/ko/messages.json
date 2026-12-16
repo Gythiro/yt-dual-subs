@@ -1368,5 +1368,32 @@
   "popupSummarize": {
     "message": "이 동영상 요약하기",
     "description": "Popup, under the provider row: opens the summary panel in the player. The panel says which provider it will use and what it will cost before anything is sent."
+  },
+  "scaleWithPlayerLabel": {
+    "message": "플레이어 크기에 맞춰 글자 크기와 줄 간격 조절"
+  },
+  "lockCenterXLabel": {
+    "message": "드래그할 때 가로 중앙 고정"
+  },
+  "hideHandleLabel": {
+    "message": "동영상의 드래그 핸들 숨기기"
+  },
+  "posHintHidden": {
+    "message": "핸들이 숨겨졌습니다 — 여기서 위치를 바꾸거나 초기화하세요"
+  },
+  "optHoldSpeedLabel": {
+    "message": "→ 키 길게 눌러 배속"
+  },
+  "optHoldSpeedOff": {
+    "message": "끔 (YouTube 기본 동작)"
+  },
+  "optHoldSpeed2x": {
+    "message": "2배속"
+  },
+  "optHoldSpeed3x": {
+    "message": "3배속"
+  },
+  "optHoldSpeedHint": {
+    "message": "시청 중에 오른쪽 화살표 키를 길게 누르면 빨라지고, 떼면 이전 속도로 돌아갑니다. 짧게 누르면 그대로 5초 앞으로 이동하며 ← 키는 변하지 않습니다."
   }
 }

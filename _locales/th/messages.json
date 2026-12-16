@@ -1368,5 +1368,32 @@
   "popupSummarize": {
     "message": "สรุปวิดีโอนี้",
     "description": "Popup, under the provider row: opens the summary panel in the player. The panel says which provider it will use and what it will cost before anything is sent."
+  },
+  "scaleWithPlayerLabel": {
+    "message": "ปรับขนาดตัวอักษรและระยะบรรทัดตามขนาดตัวเล่น"
+  },
+  "lockCenterXLabel": {
+    "message": "ล็อกให้อยู่กึ่งกลางแนวนอนขณะลาก"
+  },
+  "hideHandleLabel": {
+    "message": "ซ่อนจุดจับสำหรับลากบนวิดีโอ"
+  },
+  "posHintHidden": {
+    "message": "ซ่อนจุดจับแล้ว — เปลี่ยนตำแหน่งหรือรีเซ็ตได้ที่นี่"
+  },
+  "optHoldSpeedLabel": {
+    "message": "กดปุ่ม → ค้างเพื่อเร่งความเร็ว"
+  },
+  "optHoldSpeedOff": {
+    "message": "ปิด (ใช้ค่าเริ่มต้นของ YouTube)"
+  },
+  "optHoldSpeed2x": {
+    "message": "ความเร็ว 2×"
+  },
+  "optHoldSpeed3x": {
+    "message": "ความเร็ว 3×"
+  },
+  "optHoldSpeedHint": {
+    "message": "กดปุ่มลูกศรขวาค้างไว้ขณะรับชมเพื่อเร่งความเร็ว และปล่อยเพื่อกลับไปความเร็วเดิม การกดสั้น ๆ ยังคงเลื่อนไปข้างหน้า 5 วินาที; ปุ่ม ← ไม่เปลี่ยนแปลง"
   }
 }

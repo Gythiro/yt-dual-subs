@@ -1372,5 +1372,32 @@
         "content": "$1"
       }
     }
+  },
+  "scaleWithPlayerLabel": {
+    "message": "Prispôsobiť písmo a riadkovanie veľkosti prehrávača"
+  },
+  "lockCenterXLabel": {
+    "message": "Pri ťahaní držať titulky vodorovne na strede"
+  },
+  "hideHandleLabel": {
+    "message": "Skryť úchyt na ťahanie na videu"
+  },
+  "posHintHidden": {
+    "message": "Úchyt je skrytý — prepnite polohu alebo obnovte tu"
+  },
+  "optHoldSpeedLabel": {
+    "message": "Podržať → pre zrýchlenie"
+  },
+  "optHoldSpeedOff": {
+    "message": "Vypnuté (predvolené YouTube)"
+  },
+  "optHoldSpeed2x": {
+    "message": "Rýchlosť 2×"
+  },
+  "optHoldSpeed3x": {
+    "message": "Rýchlosť 3×"
+  },
+  "optHoldSpeedHint": {
+    "message": "Podržaním šípky doprava počas sledovania video zrýchlite a pustením sa vrátite na pôvodnú rýchlosť. Krátke stlačenie naďalej posunie o 5 sekúnd; ← zostáva bez zmeny."
   }
 }

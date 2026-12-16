@@ -1372,5 +1372,32 @@
         "content": "$1"
       }
     }
+  },
+  "scaleWithPlayerLabel": {
+    "message": "Skala teckenstorlek och radavstånd med spelaren"
+  },
+  "lockCenterXLabel": {
+    "message": "Håll vågrätt centrerad vid dragning"
+  },
+  "hideHandleLabel": {
+    "message": "Dölj draghandtaget på videon"
+  },
+  "posHintHidden": {
+    "message": "Draghandtaget är dolt — byt läge eller återställ här"
+  },
+  "optHoldSpeedLabel": {
+    "message": "Håll → nere för hastighet"
+  },
+  "optHoldSpeedOff": {
+    "message": "Av (behåll YouTube-standard)"
+  },
+  "optHoldSpeed2x": {
+    "message": "2× hastighet"
+  },
+  "optHoldSpeed3x": {
+    "message": "3× hastighet"
+  },
+  "optHoldSpeedHint": {
+    "message": "Håll högerpilen nere medan du tittar för att öka hastigheten och släpp för att återgå till din tidigare hastighet. Ett kort tryck hoppar fortfarande 5 sekunder framåt; ← är oförändrad."
   }
 }

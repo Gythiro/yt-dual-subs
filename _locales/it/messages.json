@@ -1368,5 +1368,32 @@
   "popupSummarize": {
     "message": "Riassumi questo video",
     "description": "Popup, under the provider row: opens the summary panel in the player. The panel says which provider it will use and what it will cost before anything is sent."
+  },
+  "scaleWithPlayerLabel": {
+    "message": "Adatta dimensione e spaziatura al lettore"
+  },
+  "lockCenterXLabel": {
+    "message": "Mantieni centrato in orizzontale durante il trascinamento"
+  },
+  "hideHandleLabel": {
+    "message": "Nascondi la maniglia di trascinamento sul video"
+  },
+  "posHintHidden": {
+    "message": "Maniglia nascosta — cambia posizione o reimposta qui"
+  },
+  "optHoldSpeedLabel": {
+    "message": "Tieni premuto → per accelerare"
+  },
+  "optHoldSpeedOff": {
+    "message": "Disattivato (predefinito di YouTube)"
+  },
+  "optHoldSpeed2x": {
+    "message": "Velocità 2×"
+  },
+  "optHoldSpeed3x": {
+    "message": "Velocità 3×"
+  },
+  "optHoldSpeedHint": {
+    "message": "Tieni premuta la freccia destra durante la riproduzione per accelerare e rilasciala per tornare alla velocità precedente. Un tocco breve continua ad avanzare di 5 secondi; ← resta invariato."
   }
 }

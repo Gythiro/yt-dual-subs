@@ -1372,5 +1372,32 @@
         "content": "$1"
       }
     }
+  },
+  "scaleWithPlayerLabel": {
+    "message": "Mērogot fontu un rindstarpa atstarpi pēc atskaņotāja"
+  },
+  "lockCenterXLabel": {
+    "message": "Velkot turēt horizontāli centrētu"
+  },
+  "hideHandleLabel": {
+    "message": "Paslēpt vilkšanas rokturi uz video"
+  },
+  "posHintHidden": {
+    "message": "Rokturis ir paslēpts — mainiet pozīciju vai atiestatiet šeit"
+  },
+  "optHoldSpeedLabel": {
+    "message": "Turēt → ātruma palielināšanai"
+  },
+  "optHoldSpeedOff": {
+    "message": "Izslēgts (YouTube noklusējums)"
+  },
+  "optHoldSpeed2x": {
+    "message": "2× ātrums"
+  },
+  "optHoldSpeed3x": {
+    "message": "3× ātrums"
+  },
+  "optHoldSpeedHint": {
+    "message": "Skatīšanās laikā turiet nospiestu labās bulttaustiņu, lai paātrinātu, un atlaidiet, lai atgrieztos iepriekšējā ātrumā. Īss piesitiens joprojām pārlec 5 sekundes uz priekšu; ← paliek nemainīgs."
   }
 }

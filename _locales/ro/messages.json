@@ -1368,5 +1368,32 @@
   "popupSummarize": {
     "message": "Rezumă acest videoclip",
     "description": "Popup, under the provider row: opens the summary panel in the player. The panel says which provider it will use and what it will cost before anything is sent."
+  },
+  "scaleWithPlayerLabel": {
+    "message": "Scalează fontul și spațierea după player"
+  },
+  "lockCenterXLabel": {
+    "message": "Păstrează centrat pe orizontală la tragere"
+  },
+  "hideHandleLabel": {
+    "message": "Ascunde mânerul de tragere de pe video"
+  },
+  "posHintHidden": {
+    "message": "Mânerul este ascuns — alegeți poziția sau resetați aici"
+  },
+  "optHoldSpeedLabel": {
+    "message": "Ține apăsat → pentru viteză"
+  },
+  "optHoldSpeedOff": {
+    "message": "Oprit (implicit YouTube)"
+  },
+  "optHoldSpeed2x": {
+    "message": "Viteză 2×"
+  },
+  "optHoldSpeed3x": {
+    "message": "Viteză 3×"
+  },
+  "optHoldSpeedHint": {
+    "message": "Țineți apăsată săgeata dreapta în timpul vizionării pentru a accelera și eliberați pentru a reveni la viteza anterioară. O apăsare scurtă sare în continuare cu 5 secunde; ← rămâne neschimbat."
   }
 }

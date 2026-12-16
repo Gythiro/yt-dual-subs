@@ -1854,6 +1854,7 @@ function initAbout() {
   $("aboutVer").textContent = ver || "—";
   initUiLocale();
   initPrefetch();
+  initHoldSpeed();
   initUiSkin();
   wireTablistKeys($("plist"), ".pitem");
   nameSkipLinks();
@@ -3300,6 +3301,29 @@ function initPrefetch() {
   sel.addEventListener("change", () => {
     chrome.storage.sync.set({ byoPrefetch: sel.value === "lean" ? "lean" : "standard" });
   });
+}
+
+function normalizeHoldSpeed(v) {
+  const n = Number(v);
+  return (n === 2 || n === 3) ? n : 0;
+}
+
+function initHoldSpeed() {
+  const sel = $("holdSpeedSel");
+  if (!sel) return;
+  chrome.storage.sync.get({ holdSpeed: 0 }, (got) => {
+    sel.value = String(normalizeHoldSpeed(got && got.holdSpeed));
+  });
+  sel.addEventListener("change", () => {
+    chrome.storage.sync.set({ holdSpeed: normalizeHoldSpeed(sel.value) });
+  });
+  try {
+    chrome.storage.onChanged.addListener((ch, area) => {
+      if (area !== "sync" || !ch.holdSpeed) return;
+      const v = String(normalizeHoldSpeed(ch.holdSpeed.newValue));
+      if (sel.value !== v) sel.value = v;
+    });
+  } catch (_e) { /* ignore */ }
 }
 
 function initUiLocale() {

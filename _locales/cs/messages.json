@@ -1368,5 +1368,32 @@
   "popupSummarize": {
     "message": "Shrň toto video",
     "description": "Popup, under the provider row: opens the summary panel in the player. The panel says which provider it will use and what it will cost before anything is sent."
+  },
+  "scaleWithPlayerLabel": {
+    "message": "Měřítko písma a řádkování podle přehrávače"
+  },
+  "lockCenterXLabel": {
+    "message": "Při tažení držet titulky vodorovně na středu"
+  },
+  "hideHandleLabel": {
+    "message": "Skrýt úchyt pro tažení na videu"
+  },
+  "posHintHidden": {
+    "message": "Úchyt je skrytý — přepněte předvolbu nebo resetujte zde"
+  },
+  "optHoldSpeedLabel": {
+    "message": "Podržet → pro zrychlení"
+  },
+  "optHoldSpeedOff": {
+    "message": "Vypnuto (výchozí chování YouTube)"
+  },
+  "optHoldSpeed2x": {
+    "message": "Rychlost 2×"
+  },
+  "optHoldSpeed3x": {
+    "message": "Rychlost 3×"
+  },
+  "optHoldSpeedHint": {
+    "message": "Podržením šipky doprava při sledování video zrychlíte a puštěním se vrátíte na původní rychlost. Krátké stisknutí dál posune o 5 sekund; ← zůstává beze změny."
   }
 }

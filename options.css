@@ -407,6 +407,14 @@ a { text-underline-offset: 3px; }
 .oabout-privacy { color: var(--muted); }
 /* the hint sits right under its control, not a full card-gap away */
 #secAbout .orow + .ohint { margin-top: -8px; }
+/* Align the control column across all rows in the Settings card so both
+   selects share one left edge in every locale and skin. */
+.osettings > .orow > label,
+.osettings > .orow > span {
+  flex: 0 0 175px;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
 
 /* ---------------------------- provider list ----------------------------- */
 .plist {

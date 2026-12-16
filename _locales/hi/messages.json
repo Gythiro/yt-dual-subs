@@ -1372,5 +1372,32 @@
         "content": "$1"
       }
     }
+  },
+  "scaleWithPlayerLabel": {
+    "message": "प्लेयर के आकार के साथ फ़ॉन्ट और दूरी स्केल करें"
+  },
+  "lockCenterXLabel": {
+    "message": "खींचते समय क्षैतिज रूप से बीच में लॉक रखें"
+  },
+  "hideHandleLabel": {
+    "message": "वीडियो पर ड्रैग हैंडल छिपाएँ"
+  },
+  "posHintHidden": {
+    "message": "हैंडल छिपा है — यहाँ से स्थान बदलें या रीसेट करें"
+  },
+  "optHoldSpeedLabel": {
+    "message": "गति के लिए → दबाए रखें"
+  },
+  "optHoldSpeedOff": {
+    "message": "बंद (YouTube डिफ़ॉल्ट रखें)"
+  },
+  "optHoldSpeed2x": {
+    "message": "2× गति"
+  },
+  "optHoldSpeed3x": {
+    "message": "3× गति"
+  },
+  "optHoldSpeedHint": {
+    "message": "देखते समय तेज़ चलाने के लिए दायाँ तीर दबाए रखें और पुरानी गति पर लौटने के लिए छोड़ दें। हल्के दबाव से पहले की तरह 5 सेकंड आगे बढ़ेगा; ← अपरिवर्तित रहेगा।"
   }
 }

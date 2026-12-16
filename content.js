@@ -109,6 +109,9 @@
     rowGap: 4,                   // px between the two lines
     position: "bottom",          // preset anchor: "top" | "center" | "bottom"
     posMode: "preset",           // "preset" | "custom" (custom set by dragging)
+    lockCenterX: false,          // keep horizontal center locked when dragging
+    hideHandle: false,           // hide the drag grip on the video
+    scaleWithPlayer: false,      // scale font size, outline, and gap with player size
     // Let the pointer reach the two subtitle lines so their text can be
     // selected and copied (asked for by a reader collecting vocabulary,
     // 2026-08-24). OFF by default and that is deliberate: the overlay sits in
@@ -207,11 +210,17 @@
   }
   // Build a multi-direction text-shadow "ring" to fake an outline. Falls back
   // to the soft drop-shadow when opacity is 0 (matches content.css default).
-  function outlineShadow(strokeHex, strokeOpacity) {
+  function outlineShadow(strokeHex, strokeOpacity, scale) {
+    const s = (typeof scale === "number" && isFinite(scale) && scale > 0) ? scale : 1;
     const a = Number(strokeOpacity);
-    if (!isFinite(a) || a <= 0) return "0 1px 2px rgba(0,0,0,0.9)";
+    if (!isFinite(a) || a <= 0) {
+      if (s === 1) return "0 1px 2px rgba(0,0,0,0.9)";
+      const y = Math.round(1 * s * 100) / 100;
+      const b = Math.round(2 * s * 100) / 100;
+      return `0 ${y}px ${b}px rgba(0,0,0,0.9)`;
+    }
     const c = rgba(strokeHex, a);
-    const o = 1.2; // px
+    const o = Math.round(1.2 * s * 100) / 100; // px
     return [
       `-${o}px -${o}px 0 ${c}`,
       `0 -${o}px 0 ${c}`,
@@ -761,6 +770,7 @@
     overlay.classList.toggle("ytds-shorts", isShorts());
     player.appendChild(overlay);
     observePlayerControls(player);  // lift the overlay off the control bar
+    observePlayerSize(player);      // scale subtitles when the player resizes
     styleOverlay();
     return overlay;
   }
@@ -802,7 +812,7 @@
   let hintedThisVideo = false;
 
   function flashHandle(ms) {
-    if (!overlay || !handleEl) return false;
+    if (!overlay || !handleEl || settings.hideHandle) return false;
     overlay.classList.add("ytds-hint");
     setTimeout(() => {
       if (overlay) overlay.classList.remove("ytds-hint");
@@ -811,7 +821,7 @@
   }
 
   function maybeHintHandle() {
-    if (hintedThisVideo || !overlay || !handleEl) return;
+    if (hintedThisVideo || !overlay || !handleEl || settings.hideHandle) return;
     hintedThisVideo = true;                    // one shot per video either way
     extCall(() => chrome.storage.local.get({ handleHintsLeft: 0 }, (got) => {
       const left = Number(got && got.handleHintsLeft) || 0;
@@ -929,8 +939,9 @@
     if (!player) return;
     // Ignore sub-threshold jitter so a plain click never flips to custom mode.
     if (!dragMoved) {
-      if (Math.abs(e.clientX - dragStartX) < DRAG_THRESHOLD &&
-          Math.abs(e.clientY - dragStartY) < DRAG_THRESHOLD) {
+      const dx = settings.lockCenterX ? 0 : Math.abs(e.clientX - dragStartX);
+      const dy = Math.abs(e.clientY - dragStartY);
+      if (dx < DRAG_THRESHOLD && dy < DRAG_THRESHOLD) {
         return;
       }
       dragMoved = true;
@@ -949,11 +960,13 @@
     const orect = overlay.getBoundingClientRect();
     const halfW = orect.width ? (orect.width / 2 / rect.width) * 100 : 0;
     const halfH = orect.height ? (orect.height / 2 / rect.height) * 100 : 0;
-    const gripPct = (HANDLE_ROOM_PX / rect.height) * 100;
+    const gripPct = settings.hideHandle ? 0 : (HANDLE_ROOM_PX / rect.height) * 100;
     // cy is where the box is DRAWN; the stored centre sits the gap offset
     // below it (see gapShiftPx), and so do its bounds.
     const shiftPct = (gapShiftPx() / rect.height) * 100;
-    const xpct = clampRange(((cx - rect.left) / rect.width) * 100, halfW, 100 - halfW);
+    const xpct = settings.lockCenterX
+      ? 50
+      : clampRange(((cx - rect.left) / rect.width) * 100, halfW, 100 - halfW);
     const ypct = clampRange(((cy - rect.top) / rect.height) * 100 + shiftPct,
                             halfH + gripPct + shiftPct, 100 - halfH + shiftPct);
     settings.posMode = "custom";
@@ -1058,14 +1071,15 @@
     if (!rect.width || !rect.height || !orect.height) return;
     const halfW = (orect.width / 2 / rect.width) * 100;
     const halfH = (orect.height / 2 / rect.height) * 100;
-    const gripPct = (HANDLE_ROOM_PX / rect.height) * 100;
+    const gripPct = settings.hideHandle ? 0 : (HANDLE_ROOM_PX / rect.height) * 100;
     const shiftPct = (gapShiftPx() / rect.height) * 100;   // drawn above the stored centre
-    const x = clampRange(settings.posXpct, halfW, 100 - halfW);
+    const effX = settings.lockCenterX ? 50 : settings.posXpct;
+    const x = settings.lockCenterX ? 50 : clampRange(effX, halfW, 100 - halfW);
     const y = clampRange(settings.posYpct, halfH + gripPct + shiftPct, 100 - halfH + shiftPct);
-    if (Math.abs(x - settings.posXpct) < 0.3 && Math.abs(y - settings.posYpct) < 0.3) {
+    if (Math.abs(x - effX) < 0.3 && Math.abs(y - settings.posYpct) < 0.3) {
       return;                                   // already inside: no reflow
     }
-    settings.posXpct = x;
+    if (!settings.lockCenterX) settings.posXpct = x;
     settings.posYpct = y;
     // Instantly, not over the 0.18s `top` transition that content.css uses for
     // the control-bar lift: this is a hard constraint, and animating it left the
@@ -1125,6 +1139,52 @@
   // toggle mid-hover) — re-check on resize too.
   window.addEventListener("resize", scheduleLift);
 
+  // ---- proportional scaling with player size -------------------------------
+  const SCALE_REF_W = 1280;
+  const SCALE_REF_H = 720;
+  const SCALE_MIN = 0.55;
+  const SCALE_MAX = 1.8;
+  let sizeObserver = null;
+  let sizeRaf = 0;
+  let lastScale = 1;
+
+  function playerScale() {
+    if (!settings.scaleWithPlayer) return 1;
+    const player = getPlayer();
+    if (!player) return 1;
+    const rect = player.getBoundingClientRect();
+    if (!(rect.width > 0 && rect.height > 0)) return 1;
+    const ratio = Math.min(rect.width / SCALE_REF_W, rect.height / SCALE_REF_H);
+    return Math.max(SCALE_MIN, Math.min(SCALE_MAX, ratio));
+  }
+
+  function scaledRowGap() {
+    const g = Number(settings.rowGap);
+    const base = isFinite(g) ? Math.max(0, g) : 0;
+    const s = playerScale();
+    if (s === 1) return base;
+    return Math.round(base * s * 10) / 10;
+  }
+
+  function observePlayerSize(player) {
+    if (sizeObserver) { sizeObserver.disconnect(); sizeObserver = null; }
+    if (sizeRaf) { cancelAnimationFrame(sizeRaf); sizeRaf = 0; }
+    if (typeof ResizeObserver !== "function" || !player) return;
+    sizeObserver = new ResizeObserver(() => {
+      if (orphaned || !overlay) return;
+      if (!settings.scaleWithPlayer) { scheduleLift(); return; }
+      if (sizeRaf) return;
+      sizeRaf = requestAnimationFrame(() => {
+        sizeRaf = 0;
+        if (orphaned || !overlay) return;
+        const next = playerScale();
+        if (Math.abs(next - lastScale) >= 0.005) styleOverlay();
+        else scheduleLift();
+      });
+    });
+    sizeObserver.observe(player);
+  }
+
   // The gap between the two lines opens upward: past its default the lower
   // line stays where it was put and only the upper one moves. The bottom
   // preset does that by itself, being anchored at its bottom edge; a dragged
@@ -1132,8 +1192,8 @@
   // higher than stored — and the drag, the clamp and the control-bar lift all
   // read the stored centre back through the same offset.
   function gapShiftPx() {
-    const g = Number(settings.rowGap);
-    return isFinite(g) ? (Math.max(0, g) - DEFAULTS.rowGap) / 2 : 0;
+    const s = playerScale();
+    return (scaledRowGap() - DEFAULTS.rowGap * s) / 2;
   }
 
   // Apply ONLY positioning (shared by styleOverlay + live drag feedback).
@@ -1141,7 +1201,7 @@
     if (!overlay) return;
     if (settings.posMode === "custom") {
       overlay.classList.remove("ytds-pos-bottom", "ytds-pos-center", "ytds-pos-top");
-      const x = clampPct(settings.posXpct);
+      const x = settings.lockCenterX ? 50 : clampPct(settings.posXpct);
       const y = clampPct(settings.posYpct);
       overlay.style.left = x + "%";
       const up = controlsLift + gapShiftPx();
@@ -1240,9 +1300,24 @@
   function styleOverlay() {
     if (!overlay) return;
     applySelectText();
+    const hideGrip = !!settings.hideHandle;
+    overlay.classList.toggle("ytds-no-handle", hideGrip);
+    if (hideGrip) {
+      overlay.classList.remove("ytds-hint");
+      if (dragging) {
+        dragging = false;
+        dragMoved = false;
+        if (handleEl) handleEl.classList.remove("ytds-dragging");
+        overlay.classList.remove("ytds-drag", "ytds-notrans");
+      }
+    }
+
+    const scale = playerScale();
+    lastScale = scale;
+    const fmtPx = (v) => (Math.round(v * 10) / 10) + "px";
 
     // spacing + order
-    overlay.style.gap = (Number(settings.rowGap) || 0) + "px";
+    overlay.style.gap = scaledRowGap() + "px";
     if (settings.order === "trans-top") {
       overlay.style.flexDirection = "column";         // trans first (on top)
     } else {
@@ -1253,17 +1328,17 @@
     ensureImportFont(settings.origFont);
     ensureImportFont(settings.transFont);
     origEl.style.fontFamily = fontStack(settings.origFont);
-    origEl.style.fontSize = settings.origSize + "px";
+    origEl.style.fontSize = fmtPx((Number(settings.origSize) || DEFAULTS.origSize) * scale);
     origEl.style.color = settings.origColor;
     origEl.style.background = rgba(settings.origBg, settings.origBgOpacity);
-    origEl.style.textShadow = outlineShadow(settings.origStroke, settings.origStrokeOpacity);
+    origEl.style.textShadow = outlineShadow(settings.origStroke, settings.origStrokeOpacity, scale);
 
     // translation line
     transEl.style.fontFamily = fontStack(settings.transFont);
-    transEl.style.fontSize = settings.transSize + "px";
+    transEl.style.fontSize = fmtPx((Number(settings.transSize) || DEFAULTS.transSize) * scale);
     transEl.style.color = settings.transColor;
     transEl.style.background = rgba(settings.transBg, settings.transBgOpacity);
-    transEl.style.textShadow = outlineShadow(settings.transStroke, settings.transStrokeOpacity);
+    transEl.style.textShadow = outlineShadow(settings.transStroke, settings.transStrokeOpacity, scale);
 
     paintLineLangs();
 
@@ -1294,6 +1369,9 @@
     dragging = false;
     if (liftObserver) { liftObserver.disconnect(); liftObserver = null; }
     if (liftRaf) { cancelAnimationFrame(liftRaf); liftRaf = 0; }
+    if (sizeObserver) { sizeObserver.disconnect(); sizeObserver = null; }
+    if (sizeRaf) { cancelAnimationFrame(sizeRaf); sizeRaf = 0; }
+    lastScale = 1;
     controlsLift = 0;
     if (overlay) { overlay.remove(); overlay = null; } // removes handle + its listeners
     origEl = null;

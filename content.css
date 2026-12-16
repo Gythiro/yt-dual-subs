@@ -133,6 +133,10 @@ html.ytds-active .caption-window {
 }
 .ytds-handle.ytds-dragging { cursor: grabbing; }
 .ytds-handle svg { width: 21px; height: 15px; display: block; pointer-events: none; }
+/* Permanent opt-out of the drag grip; overrides hover, hint, and drag rules. */
+#ytds-overlay.ytds-no-handle .ytds-handle {
+  display: none !important;
+}
 
 /* Selecting subtitle text (opt-in). Only the LINES take the pointer — the
    overlay box itself stays pointer-events:none, so the gaps between and

@@ -1372,5 +1372,32 @@
         "content": "$1"
       }
     }
+  },
+  "scaleWithPlayerLabel": {
+    "message": "Badili ukubwa wa herufi na nafasi kulingana na kichezaji"
+  },
+  "lockCenterXLabel": {
+    "message": "Weka katikati kwa mlalo unapoburuta"
+  },
+  "hideHandleLabel": {
+    "message": "Ficha kishikio cha kuburuta kwenye video"
+  },
+  "posHintHidden": {
+    "message": "Kishikio kimefichwa — badili nafasi au weka upya hapa"
+  },
+  "optHoldSpeedLabel": {
+    "message": "Shikilia → kwa kasi"
+  },
+  "optHoldSpeedOff": {
+    "message": "Imezimwa (chaguo-msingi la YouTube)"
+  },
+  "optHoldSpeed2x": {
+    "message": "Kasi ya 2×"
+  },
+  "optHoldSpeed3x": {
+    "message": "Kasi ya 3×"
+  },
+  "optHoldSpeedHint": {
+    "message": "Shikilia kitufe cha mshale wa kulia unapotazama ili kuharakisha, kisha achilia urudi kwenye kasi yako ya awali. Kubonyeza kwa ufupi bado kunaruka sekunde 5 mbele; ← haibadiliki."
   }
 }

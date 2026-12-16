@@ -1372,5 +1372,32 @@
         "content": "$1"
       }
     }
+  },
+  "scaleWithPlayerLabel": {
+    "message": "Skalakan saiz fon dan jarak ikut saiz pemain"
+  },
+  "lockCenterXLabel": {
+    "message": "Kekalkan tengah mendatar semasa menyeret"
+  },
+  "hideHandleLabel": {
+    "message": "Sembunyikan pemegang seret pada video"
+  },
+  "posHintHidden": {
+    "message": "Pemegang disembunyikan — tukar kedudukan atau set semula di sini"
+  },
+  "optHoldSpeedLabel": {
+    "message": "Tahan kekunci → untuk lajukan"
+  },
+  "optHoldSpeedOff": {
+    "message": "Mati (ikut lalai YouTube)"
+  },
+  "optHoldSpeed2x": {
+    "message": "Kelajuan 2×"
+  },
+  "optHoldSpeed3x": {
+    "message": "Kelajuan 3×"
+  },
+  "optHoldSpeedHint": {
+    "message": "Tahan kekunci anak panah kanan semasa menonton untuk melajukan, kemudian lepaskan untuk kembali ke kelajuan asal. Tekanan ringkas masih melompat 5 saat ke hadapan; ← tidak berubah."
   }
 }

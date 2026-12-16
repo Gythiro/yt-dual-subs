@@ -1368,5 +1368,32 @@
   "popupSummarize": {
     "message": "Bu videoyu özetle",
     "description": "Popup, under the provider row: opens the summary panel in the player. The panel says which provider it will use and what it will cost before anything is sent."
+  },
+  "scaleWithPlayerLabel": {
+    "message": "Yazı boyutunu ve aralığı oynatıcıyla ölçekle"
+  },
+  "lockCenterXLabel": {
+    "message": "Sürüklerken yatayda ortalı tut"
+  },
+  "hideHandleLabel": {
+    "message": "Video üzerindeki sürükleme tutamacını gizle"
+  },
+  "posHintHidden": {
+    "message": "Tutamak gizli — konumu buradan değiştirin veya sıfırlayın"
+  },
+  "optHoldSpeedLabel": {
+    "message": "Hız için → tuşunu basılı tut"
+  },
+  "optHoldSpeedOff": {
+    "message": "Kapalı (YouTube varsayılanı)"
+  },
+  "optHoldSpeed2x": {
+    "message": "2× hız"
+  },
+  "optHoldSpeed3x": {
+    "message": "3× hız"
+  },
+  "optHoldSpeedHint": {
+    "message": "İzlerken hızlandırmak için sağ ok tuşunu basılı tutun, önceki hızınıza dönmek için bırakın. Kısa basış yine 5 saniye ileri atlar; ← değişmez."
   }
 }
