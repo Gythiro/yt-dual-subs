@@ -1395,5 +1395,67 @@
   },
   "optHoldSpeedHint": {
     "message": "Mantén pulsada la flecha derecha al ver el vídeo para acelerar y suéltala para volver a tu velocidad anterior. Un toque corto sigue avanzando 5 segundos; ← no cambia."
+  },
+  "optAdvTitle": {
+    "message": "Opciones avanzadas"
+  },
+  "optAdvSub": {
+    "message": "Copia de seguridad · Prompt personalizado"
+  },
+  "optCfgBackupTitle": {
+    "message": "Copia de seguridad y restauración"
+  },
+  "optCfgBackupHint": {
+    "message": "Exporta o importa tu configuración actual (archivo JSON). Las claves API se excluyen de forma predeterminada para no guardar secretos en texto plano."
+  },
+  "optCfgExport": {
+    "message": "Exportar configuración (JSON)"
+  },
+  "optCfgImport": {
+    "message": "Importar configuración (JSON)"
+  },
+  "optCfgExported": {
+    "message": "Copia de seguridad exportada (sin claves API)."
+  },
+  "optCfgImported": {
+    "message": "Se importaron $COUNT$ ajustes (sin claves API).",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "optCfgImportBad": {
+    "message": "Archivo de configuración no válido o incompatible. No se aplicaron cambios."
+  },
+  "optPromptTitle": {
+    "message": "Prompt de traducción personalizado"
+  },
+  "optPromptExtraLabel": {
+    "message": "Instrucciones adicionales (anexado seguro)"
+  },
+  "optPromptExtraPh": {
+    "message": "Ej.: mantener términos técnicos y código en inglés; usar un registro coloquial natural."
+  },
+  "optPromptExtraHint": {
+    "message": "Se añade al final de las reglas de alineación integradas sin alterar la numeración. Se aplica a modelos de chat con clave propia (DeepL y motores gratuitos no usan prompts)."
+  },
+  "optPromptRiskWarn": {
+    "message": "Reemplazar todo el prompt del sistema puede romper la alineación por líneas, provocar reintentos divididos y gastar más cuota de API. Exporta antes una copia arriba."
+  },
+  "optPromptUnlockLabel": {
+    "message": "Entiendo el riesgo y respaldé mis ajustes; desbloquear sustitución completa del prompt"
+  },
+  "optPromptSystemLabel": {
+    "message": "Prompt del sistema completo (reemplaza reglas integradas)"
+  },
+  "optPromptSystemHint": {
+    "message": "Si queda vacío, se seguirá usando el prompt integrado. Admite {{lang}} (idioma destino) y {{count}} (líneas); conserva el formato N|translation o G.K|translation."
+  },
+  "optPromptReset": {
+    "message": "Restablecer prompt predeterminado"
+  },
+  "optPromptResetDone": {
+    "message": "Se restablecieron los ajustes predeterminados del prompt."
   }
 }

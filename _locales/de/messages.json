@@ -1395,5 +1395,67 @@
   },
   "optHoldSpeedHint": {
     "message": "Pfeiltaste rechts beim Schauen gedrückt halten, um vorzuspulen; beim Loslassen kehrt das vorherige Tempo zurück. Kurzes Antippen springt weiter 5 Sekunden vor; ← bleibt unverändert."
+  },
+  "optAdvTitle": {
+    "message": "Erweiterte Optionen"
+  },
+  "optAdvSub": {
+    "message": "Konfigurationssicherung · Eigener Prompt"
+  },
+  "optCfgBackupTitle": {
+    "message": "Konfiguration sichern & wiederherstellen"
+  },
+  "optCfgBackupHint": {
+    "message": "Aktuelle Einstellungen als JSON-Datei exportieren oder importieren. API-Schlüssel werden standardmäßig ausgeschlossen, damit keine Geheimnisse im Klartext gespeichert werden."
+  },
+  "optCfgExport": {
+    "message": "Konfiguration exportieren (JSON)"
+  },
+  "optCfgImport": {
+    "message": "Konfiguration importieren (JSON)"
+  },
+  "optCfgExported": {
+    "message": "Konfigurationssicherung exportiert (ohne API-Schlüssel)."
+  },
+  "optCfgImported": {
+    "message": "$COUNT$ Einstellungen importiert (ohne API-Schlüssel).",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "optCfgImportBad": {
+    "message": "Ungültige oder nicht unterstützte Konfigurationsdatei. Es wurde nichts geändert."
+  },
+  "optPromptTitle": {
+    "message": "Eigener Übersetzungs-Prompt"
+  },
+  "optPromptExtraLabel": {
+    "message": "Zusätzliche Übersetzungshinweise (sicher anhängen)"
+  },
+  "optPromptExtraPh": {
+    "message": "z. B. Fachbegriffe und Code auf Englisch belassen; lockere Umgangssprache verwenden."
+  },
+  "optPromptExtraHint": {
+    "message": "Wird an die integrierten Ausrichtungsregeln angehängt, ohne die Zeilennummerierung zu verändern. Gilt für eigene Chat-Modelle (DeepL und kostenlose Engines nutzen keine Prompts)."
+  },
+  "optPromptRiskWarn": {
+    "message": "Das Überschreiben des gesamten System-Prompts kann die Zeilennummerierung zerstören, geteilte Wiederholungen auslösen und mehr API-Kontingent verbrauchen. Bitte oben zuerst ein Backup exportieren."
+  },
+  "optPromptUnlockLabel": {
+    "message": "Ich kenne das Risiko und habe meine Einstellungen gesichert; vollständiges Überschreiben freischalten"
+  },
+  "optPromptSystemLabel": {
+    "message": "Vollständiger System-Prompt (überschreibt Standardregeln)"
+  },
+  "optPromptSystemHint": {
+    "message": "Bleibt das Feld leer, gilt weiterhin der Standard-Prompt. Unterstützt {{lang}} (Zielsprache) und {{count}} (Zeilenanzahl); Format N|translation oder G.K|translation beibehalten."
+  },
+  "optPromptReset": {
+    "message": "Prompt auf Standard zurücksetzen"
+  },
+  "optPromptResetDone": {
+    "message": "Standard-Prompt-Einstellungen wiederhergestellt."
   }
 }

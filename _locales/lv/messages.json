@@ -1399,5 +1399,67 @@
   },
   "optHoldSpeedHint": {
     "message": "Skatīšanās laikā turiet nospiestu labās bulttaustiņu, lai paātrinātu, un atlaidiet, lai atgrieztos iepriekšējā ātrumā. Īss piesitiens joprojām pārlec 5 sekundes uz priekšu; ← paliek nemainīgs."
+  },
+  "optAdvTitle": {
+    "message": "Papildu opcijas"
+  },
+  "optAdvSub": {
+    "message": "Dublējumkopija · Pielāgota uzvedne"
+  },
+  "optCfgBackupTitle": {
+    "message": "Konfigurācijas dublēšana un atjaunošana"
+  },
+  "optCfgBackupHint": {
+    "message": "Eksportējiet vai importējiet pašreizējos iestatījumus (JSON fails). API atslēgas pēc noklusējuma netiek iekļautas, lai slepenie dati netiktu saglabāti vienkāršā tekstā."
+  },
+  "optCfgExport": {
+    "message": "Eksportēt konfigurāciju (JSON)"
+  },
+  "optCfgImport": {
+    "message": "Importēt konfigurāciju (JSON)"
+  },
+  "optCfgExported": {
+    "message": "Konfigurācijas dublējumkopija eksportēta (bez API atslēgām)."
+  },
+  "optCfgImported": {
+    "message": "Importēti $COUNT$ iestatījumi (bez API atslēgām).",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "optCfgImportBad": {
+    "message": "Nederīgs vai neatbalstīts konfigurācijas fails. Nekas netika mainīts."
+  },
+  "optPromptTitle": {
+    "message": "Pielāgota tulkošanas uzvedne"
+  },
+  "optPromptExtraLabel": {
+    "message": "Papildu tulkošanas norādījumi (droša pievienošana)"
+  },
+  "optPromptExtraPh": {
+    "message": "Piem., atstāt tehniskos terminus un kodu angļu valodā; lietot dabisku sarunvalodu."
+  },
+  "optPromptExtraHint": {
+    "message": "Tiek pievienots aiz iebūvētajiem izlīdzināšanas noteikumiem, nemainot rindu numerāciju. Attiecas uz tērzēšanas modeļiem ar savu atslēgu (DeepL un bezmaksas dzinēji uzvednes nelieto)."
+  },
+  "optPromptRiskWarn": {
+    "message": "Visas sistēmas uzvednes pārrakstīšana var sabojāt rindu izlīdzināšanu, izraisīt dalītus atkārtojumus un patērēt vairāk API kvotas. Vispirms augstāk eksportējiet dublējumkopiju."
+  },
+  "optPromptUnlockLabel": {
+    "message": "Es saprotu risku un esmu saglabājis dublējumkopiju; atbloķēt pilnu sistēmas uzvednes pārrakstīšanu"
+  },
+  "optPromptSystemLabel": {
+    "message": "Pilna sistēmas uzvedne (aizstāj iebūvētos noteikumus)"
+  },
+  "optPromptSystemHint": {
+    "message": "Ja atstāts tukšs, joprojām darbojas iebūvētā uzvedne. Atbalsta {{lang}} (mērķa valoda) un {{count}} (rindu skaits); saglabājiet N|translation vai G.K|translation formātu."
+  },
+  "optPromptReset": {
+    "message": "Atiestatīt noklusējuma uzvedni"
+  },
+  "optPromptResetDone": {
+    "message": "Noklusējuma uzvednes iestatījumi atjaunoti."
   }
 }

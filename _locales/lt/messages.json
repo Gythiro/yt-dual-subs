@@ -1399,5 +1399,67 @@
   },
   "optHoldSpeedHint": {
     "message": "Žiūrėdami laikykite dešinės rodyklės klavišą, kad pagreitintumėte, ir atleiskite, kad grįžtumėte į ankstesnį greitį. Trumpas paspaudimas vis tiek peršoka 5 sekundėmis; ← nesikeičia."
+  },
+  "optAdvTitle": {
+    "message": "Išplėstinės parinktys"
+  },
+  "optAdvSub": {
+    "message": "Atsarginė kopija · Savas raginimas"
+  },
+  "optCfgBackupTitle": {
+    "message": "Konfigūracijos atsarginė kopija ir atkūrimas"
+  },
+  "optCfgBackupHint": {
+    "message": "Eksportuokite arba importuokite dabartinius nustatymus (JSON failas). API raktai pagal numatytuosius nustatymus neįtraukiami, kad paslaptys nebūtų saugomos paprastu tekstu."
+  },
+  "optCfgExport": {
+    "message": "Eksportuoti nustatymus (JSON)"
+  },
+  "optCfgImport": {
+    "message": "Importuoti nustatymus (JSON)"
+  },
+  "optCfgExported": {
+    "message": "Konfigūracijos atsarginė kopija eksportuota (be API raktų)."
+  },
+  "optCfgImported": {
+    "message": "Importuota $COUNT$ nustatymų (be API raktų).",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "optCfgImportBad": {
+    "message": "Netinkamas arba nepalaikomas konfigūracijos failas. Nieko nepakeista."
+  },
+  "optPromptTitle": {
+    "message": "Pasirinktinis vertimo raginimas"
+  },
+  "optPromptExtraLabel": {
+    "message": "Papildomos vertimo instrukcijos (saugus pridėjimas)"
+  },
+  "optPromptExtraPh": {
+    "message": "Pvz.: techninius terminus ir kodą palikti anglų kalba; naudoti natūralią šnekamąją kalbą."
+  },
+  "optPromptExtraHint": {
+    "message": "Pridedama po integruotų lygiavimo taisyklių nekeičiant eilučių numeravimo. Taikoma pokalbių modeliams su savo raktu (DeepL ir nemokami varikliai raginimų nenaudoja)."
+  },
+  "optPromptRiskWarn": {
+    "message": "Viso sistemos raginimo pakeitimas gali sugadinti eilučių lygiavimą, sukelti suskaidytus pakartojimus ir išnaudoti daugiau API kvotos. Pirmiausia aukščiau eksportuokite kopiją."
+  },
+  "optPromptUnlockLabel": {
+    "message": "Suprantu riziką ir sukūriau nustatymų kopiją; atrakinti visišką sistemos raginimo keitimą"
+  },
+  "optPromptSystemLabel": {
+    "message": "Visas sistemos raginimas (pakeičia integruotas taisykles)"
+  },
+  "optPromptSystemHint": {
+    "message": "Palikus tuščią, toliau naudojamas integruotas raginimas. Palaikomi {{lang}} (tikslinė kalba) ir {{count}} (eilučių skaičius); išlaikykite N|translation arba G.K|translation taisykles."
+  },
+  "optPromptReset": {
+    "message": "Atkurti numatytąjį raginimą"
+  },
+  "optPromptResetDone": {
+    "message": "Numatytieji raginimo nustatymai atkurti."
   }
 }

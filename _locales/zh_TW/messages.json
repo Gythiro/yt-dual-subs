@@ -1389,5 +1389,67 @@
   },
   "optHoldSpeedHint": {
     "message": "播放影片時按住右方向鍵暫時加速，放開即恢復原倍速；短按仍是前進 5 秒，← 鍵不變。"
+  },
+  "optAdvTitle": {
+    "message": "進階選項"
+  },
+  "optAdvSub": {
+    "message": "設定備份 · 自訂提示詞"
+  },
+  "optCfgBackupTitle": {
+    "message": "設定備份與還原"
+  },
+  "optCfgBackupHint": {
+    "message": "匯出或匯入目前設定（JSON 檔案）。預設不包含 API 金鑰，避免金鑰以明文儲存。"
+  },
+  "optCfgExport": {
+    "message": "匯出設定 (JSON)"
+  },
+  "optCfgImport": {
+    "message": "匯入設定 (JSON)"
+  },
+  "optCfgExported": {
+    "message": "已匯出設定備份（不含 API 金鑰）。"
+  },
+  "optCfgImported": {
+    "message": "已匯入 $COUNT$ 項設定（不含 API 金鑰）。",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "optCfgImportBad": {
+    "message": "設定檔格式無效或內容不受支援，未做任何變更。"
+  },
+  "optPromptTitle": {
+    "message": "自訂翻譯提示詞"
+  },
+  "optPromptExtraLabel": {
+    "message": "補充翻譯指令（安全附加）"
+  },
+  "optPromptExtraPh": {
+    "message": "例如：保留專業術語與程式碼英文；譯文更貼近口語。"
+  },
+  "optPromptExtraHint": {
+    "message": "附加在內建對齊規則末尾，不破壞字幕行號格式；適用於自備金鑰的聊天模型（DeepL 與免費引擎不使用提示詞）。"
+  },
+  "optPromptRiskWarn": {
+    "message": "改寫整段系統提示詞可能破壞字幕行號對齊、觸發拆分重試並消耗更多 API 額度。建議先點選上方「匯出設定」備份目前設定。"
+  },
+  "optPromptUnlockLabel": {
+    "message": "我已了解風險並已備份設定，解鎖整段系統提示詞覆寫"
+  },
+  "optPromptSystemLabel": {
+    "message": "完整系統提示詞（覆寫內建規則）"
+  },
+  "optPromptSystemHint": {
+    "message": "留空時仍使用內建提示詞。支援 {{lang}}（目標語言）與 {{count}}（行數）預留位置；請自行保留 N|譯文 或 G.K|譯文 輸出規則。"
+  },
+  "optPromptReset": {
+    "message": "還原預設提示詞"
+  },
+  "optPromptResetDone": {
+    "message": "已還原預設提示詞。"
   }
 }

@@ -197,6 +197,7 @@ html[data-skin="neon"] label b {
 html[data-skin="neon"] button:focus-visible,
 html[data-skin="neon"] select:focus-visible,
 html[data-skin="neon"] input:focus-visible,
+html[data-skin="neon"] textarea:focus-visible,
 html[data-skin="neon"] a:focus-visible {
   outline: 1px solid var(--accent);
   outline-offset: 3px;

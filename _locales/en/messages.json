@@ -1399,5 +1399,67 @@
   },
   "optHoldSpeedHint": {
     "message": "Hold the right arrow key while watching to speed up, then release to return to your previous speed. A short tap still jumps forward 5 seconds; ← is unchanged."
+  },
+  "optAdvTitle": {
+    "message": "Advanced options"
+  },
+  "optAdvSub": {
+    "message": "Config backup · Custom prompt"
+  },
+  "optCfgBackupTitle": {
+    "message": "Configuration backup & restore"
+  },
+  "optCfgBackupHint": {
+    "message": "Export or import your current settings (JSON file). API keys are excluded by default so secrets are not saved in plain text."
+  },
+  "optCfgExport": {
+    "message": "Export config (JSON)"
+  },
+  "optCfgImport": {
+    "message": "Import config (JSON)"
+  },
+  "optCfgExported": {
+    "message": "Exported configuration backup (API keys excluded)."
+  },
+  "optCfgImported": {
+    "message": "Imported $COUNT$ settings (API keys excluded).",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "optCfgImportBad": {
+    "message": "Invalid or unsupported config file. Nothing was changed."
+  },
+  "optPromptTitle": {
+    "message": "Custom translation prompt"
+  },
+  "optPromptExtraLabel": {
+    "message": "Additional translation instructions (safe append)"
+  },
+  "optPromptExtraPh": {
+    "message": "e.g. Keep technical terms and code in English; prefer casual spoken phrasing."
+  },
+  "optPromptExtraHint": {
+    "message": "Appended after the built-in alignment rules without altering line-numbering rules. Applies to own-key chat models (DeepL and free engines do not use prompts)."
+  },
+  "optPromptRiskWarn": {
+    "message": "Replacing the entire system prompt can break line-number alignment, trigger split retries, and spend extra API quota. Export a backup above first."
+  },
+  "optPromptUnlockLabel": {
+    "message": "I understand the risk and backed up my settings; unlock full system prompt override"
+  },
+  "optPromptSystemLabel": {
+    "message": "Full system prompt (overrides built-in rules)"
+  },
+  "optPromptSystemHint": {
+    "message": "If left blank, the built-in prompt still applies. Supports {{lang}} (target language) and {{count}} (line count) placeholders; keep N|translation or G.K|translation output rules."
+  },
+  "optPromptReset": {
+    "message": "Reset prompt to default"
+  },
+  "optPromptResetDone": {
+    "message": "Restored default prompt settings."
   }
 }

@@ -1395,5 +1395,67 @@
   },
   "optHoldSpeedHint": {
     "message": "Podržením šipky doprava při sledování video zrychlíte a puštěním se vrátíte na původní rychlost. Krátké stisknutí dál posune o 5 sekund; ← zůstává beze změny."
+  },
+  "optAdvTitle": {
+    "message": "Pokročilé možnosti"
+  },
+  "optAdvSub": {
+    "message": "Záloha nastavení · Vlastní prompt"
+  },
+  "optCfgBackupTitle": {
+    "message": "Záloha a obnovení konfigurace"
+  },
+  "optCfgBackupHint": {
+    "message": "Exportujte nebo importujte aktuální nastavení (soubor JSON). Klíče API jsou ve výchozím nastavení vynechány, aby se neukládaly v prostém textu."
+  },
+  "optCfgExport": {
+    "message": "Exportovat konfiguraci (JSON)"
+  },
+  "optCfgImport": {
+    "message": "Importovat konfiguraci (JSON)"
+  },
+  "optCfgExported": {
+    "message": "Záloha konfigurace exportována (bez klíčů API)."
+  },
+  "optCfgImported": {
+    "message": "Importováno $COUNT$ nastavení (bez klíčů API).",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "optCfgImportBad": {
+    "message": "Neplatný nebo nepodporovaný konfigurační soubor. Nic nebylo změněno."
+  },
+  "optPromptTitle": {
+    "message": "Vlastní překladový prompt"
+  },
+  "optPromptExtraLabel": {
+    "message": "Doplňující pokyny pro překlad (bezpečné připojení)"
+  },
+  "optPromptExtraPh": {
+    "message": "Např.: odborné výrazy a kód ponechat v angličtině; preferovat přirozenou hovorovou mluvu."
+  },
+  "optPromptExtraHint": {
+    "message": "Připojí se za vestavěná pravidla zarovnání bez narušení číslování řádků. Platí pro chatovací modely s vlastním klíčem (DeepL a bezplatné nástroje prompty nepoužívají)."
+  },
+  "optPromptRiskWarn": {
+    "message": "Přepsání celého systémového promptu může rozbít zarovnání řádků, vyvolat dělené opakování a spotřebovat více kvóty API. Nejprve si nahoře exportujte zálohu."
+  },
+  "optPromptUnlockLabel": {
+    "message": "Rozumím riziku a zazálohoval(a) jsem nastavení; odemknout úplné přepsání systémového promptu"
+  },
+  "optPromptSystemLabel": {
+    "message": "Úplný systémový prompt (přepíše vestavěná pravidla)"
+  },
+  "optPromptSystemHint": {
+    "message": "Pokud zůstane prázdný, použije se vestavěný prompt. Podporuje zástupné symboly {{lang}} (cílový jazyk) a {{count}} (počet řádků); zachovejte formát N|translation nebo G.K|translation."
+  },
+  "optPromptReset": {
+    "message": "Obnovit výchozí prompt"
+  },
+  "optPromptResetDone": {
+    "message": "Výchozí nastavení promptu obnoveno."
   }
 }

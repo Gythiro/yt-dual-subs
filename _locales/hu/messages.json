@@ -1399,5 +1399,67 @@
   },
   "optHoldSpeedHint": {
     "message": "Tartsa lenyomva a jobbra nyilat lejátszás közben a gyorsításhoz, majd engedje fel az előző sebességhez való visszatéréshez. A rövid nyomás továbbra is 5 másodpercet ugrik előre; a ← változatlan."
+  },
+  "optAdvTitle": {
+    "message": "Haladó beállítások"
+  },
+  "optAdvSub": {
+    "message": "Beállítások mentése · Egyéni prompt"
+  },
+  "optCfgBackupTitle": {
+    "message": "Beállítások mentése és visszaállítása"
+  },
+  "optCfgBackupHint": {
+    "message": "Exportálja vagy importálja a jelenlegi beállításokat (JSON-fájl). Az API-kulcsok alapértelmezésben kimaradnak, hogy ne tárolódjanak nyílt szövegként."
+  },
+  "optCfgExport": {
+    "message": "Beállítások exportálása (JSON)"
+  },
+  "optCfgImport": {
+    "message": "Beállítások importálása (JSON)"
+  },
+  "optCfgExported": {
+    "message": "Beállítások biztonsági mentése exportálva (API-kulcsok nélkül)."
+  },
+  "optCfgImported": {
+    "message": "$COUNT$ beállítás importálva (API-kulcsok nélkül).",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "optCfgImportBad": {
+    "message": "Érvénytelen vagy nem támogatott konfigurációs fájl. Nem történt módosítás."
+  },
+  "optPromptTitle": {
+    "message": "Egyéni fordítási prompt"
+  },
+  "optPromptExtraLabel": {
+    "message": "További fordítási utasítások (biztonságos hozzáfűzés)"
+  },
+  "optPromptExtraPh": {
+    "message": "Pl.: a szakkifejezések és a kód maradjanak angolul; használj természetes beszélt nyelvet."
+  },
+  "optPromptExtraHint": {
+    "message": "A beépített igazítási szabályok végére fűződik a sorszámozás módosítása nélkül. Saját kulcsos csevegőmodellekre érvényes (a DeepL és az ingyenes motorok nem használnak promptot)."
+  },
+  "optPromptRiskWarn": {
+    "message": "A teljes rendszerprompt felülírása elronthatja a sorok igazítását, darabolt újrapróbálkozásokat okozhat, és több API-kvótát fogyaszthat. Előbb készítsen fent biztonsági mentést."
+  },
+  "optPromptUnlockLabel": {
+    "message": "Megértettem a kockázatot és mentettem a beállításokat; teljes rendszerprompt-felülírás feloldása"
+  },
+  "optPromptSystemLabel": {
+    "message": "Teljes rendszerprompt (felülírja a beépített szabályokat)"
+  },
+  "optPromptSystemHint": {
+    "message": "Üresen hagyva a beépített prompt marad érvényben. Támogatja a {{lang}} (célnyelv) és {{count}} (sorok száma) helyőrzőket; tartsa meg az N|translation vagy G.K|translation formátumot."
+  },
+  "optPromptReset": {
+    "message": "Alapértelmezett prompt visszaállítása"
+  },
+  "optPromptResetDone": {
+    "message": "Alapértelmezett promptbeállítások visszaállítva."
   }
 }

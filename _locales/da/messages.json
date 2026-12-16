@@ -1399,5 +1399,67 @@
   },
   "optHoldSpeedHint": {
     "message": "Hold højre piletast nede under afspilning for at sætte farten op, og slip for at vende tilbage til din tidligere hastighed. Et kort tryk springer stadig 5 sekunder frem; ← er uændret."
+  },
+  "optAdvTitle": {
+    "message": "Avancerede indstillinger"
+  },
+  "optAdvSub": {
+    "message": "Sikkerhedskopi · Brugerdefineret prompt"
+  },
+  "optCfgBackupTitle": {
+    "message": "Sikkerhedskopiering og gendannelse"
+  },
+  "optCfgBackupHint": {
+    "message": "Eksportér eller importér dine aktuelle indstillinger (JSON-fil). API-nøgler udelades som standard, så hemmeligheder ikke gemmes i klartekst."
+  },
+  "optCfgExport": {
+    "message": "Eksportér konfiguration (JSON)"
+  },
+  "optCfgImport": {
+    "message": "Importér konfiguration (JSON)"
+  },
+  "optCfgExported": {
+    "message": "Sikkerhedskopi af konfiguration eksporteret (uden API-nøgler)."
+  },
+  "optCfgImported": {
+    "message": "Importerede $COUNT$ indstillinger (uden API-nøgler).",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "optCfgImportBad": {
+    "message": "Ugyldig eller ikke-understøttet konfigurationsfil. Intet blev ændret."
+  },
+  "optPromptTitle": {
+    "message": "Brugerdefineret oversættelsesprompt"
+  },
+  "optPromptExtraLabel": {
+    "message": "Yderligere oversættelsesinstruktioner (sikker tilføjelse)"
+  },
+  "optPromptExtraPh": {
+    "message": "F.eks.: Behold fagudtryk og kode på engelsk; brug naturligt talesprog."
+  },
+  "optPromptExtraHint": {
+    "message": "Tilføjes efter de indbyggede justeringsregler uden at ændre linjenummereringen. Gælder chatmodeller med egen nøgle (DeepL og gratis motorer bruger ikke prompts)."
+  },
+  "optPromptRiskWarn": {
+    "message": "Udskiftning af hele systemprompten kan ødelægge linjejusteringen, udløse opdelte genforsøg og bruge ekstra API-kvote. Eksportér en sikkerhedskopi ovenfor først."
+  },
+  "optPromptUnlockLabel": {
+    "message": "Jeg forstår risikoen og har sikkerhedskopieret mine indstillinger; lås op for fuld tilsidesættelse"
+  },
+  "optPromptSystemLabel": {
+    "message": "Fuld systemprompt (tilsidesætter indbyggede regler)"
+  },
+  "optPromptSystemHint": {
+    "message": "Hvis feltet er tomt, bruges den indbyggede prompt fortsat. Understøtter {{lang}} (målsprog) og {{count}} (linjeantal); behold formatet N|translation eller G.K|translation."
+  },
+  "optPromptReset": {
+    "message": "Nulstil prompt til standard"
+  },
+  "optPromptResetDone": {
+    "message": "Standardindstillinger for prompt gendannet."
   }
 }

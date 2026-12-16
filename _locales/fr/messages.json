@@ -1395,5 +1395,67 @@
   },
   "optHoldSpeedHint": {
     "message": "Maintenez la flèche droite enfoncée pendant la lecture pour accélérer, puis relâchez pour retrouver votre vitesse précédente. Un appui court avance toujours de 5 secondes ; ← reste inchangé."
+  },
+  "optAdvTitle": {
+    "message": "Options avancées"
+  },
+  "optAdvSub": {
+    "message": "Sauvegarde · Prompt personnalisé"
+  },
+  "optCfgBackupTitle": {
+    "message": "Sauvegarde et restauration de la configuration"
+  },
+  "optCfgBackupHint": {
+    "message": "Exportez ou importez vos paramètres actuels (fichier JSON). Les clés API sont exclues par défaut pour éviter de les enregistrer en clair."
+  },
+  "optCfgExport": {
+    "message": "Exporter la configuration (JSON)"
+  },
+  "optCfgImport": {
+    "message": "Importer une configuration (JSON)"
+  },
+  "optCfgExported": {
+    "message": "Sauvegarde de configuration exportée (clés API exclues)."
+  },
+  "optCfgImported": {
+    "message": "$COUNT$ paramètres importés (clés API exclues).",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "optCfgImportBad": {
+    "message": "Fichier de configuration invalide ou non pris en charge. Aucun changement appliqué."
+  },
+  "optPromptTitle": {
+    "message": "Prompt de traduction personnalisé"
+  },
+  "optPromptExtraLabel": {
+    "message": "Instructions supplémentaires (ajout sûr)"
+  },
+  "optPromptExtraPh": {
+    "message": "Ex. : conserver les termes techniques et le code en anglais ; privilégier un ton oral naturel."
+  },
+  "optPromptExtraHint": {
+    "message": "Ajouté après les règles d’alignement intégrées sans modifier le format de numérotation. S’applique aux modèles chat avec clé personnelle (DeepL et moteurs gratuits exclus)."
+  },
+  "optPromptRiskWarn": {
+    "message": "Remplacer tout le prompt système peut casser l’alignement des lignes, déclencher des relances fractionnées et consommer davantage de quota API. Exportez d’abord une sauvegarde ci-dessus."
+  },
+  "optPromptUnlockLabel": {
+    "message": "Je comprends le risque et j’ai sauvegardé mes réglages ; déverrouiller le remplacement complet"
+  },
+  "optPromptSystemLabel": {
+    "message": "Prompt système complet (remplace les règles intégrées)"
+  },
+  "optPromptSystemHint": {
+    "message": "S’il reste vide, le prompt intégré continue de s’appliquer. Prend en charge {{lang}} (langue cible) et {{count}} (nombre de lignes) ; conservez le format N|translation ou G.K|translation."
+  },
+  "optPromptReset": {
+    "message": "Rétablir le prompt par défaut"
+  },
+  "optPromptResetDone": {
+    "message": "Paramètres du prompt par défaut rétablis."
   }
 }

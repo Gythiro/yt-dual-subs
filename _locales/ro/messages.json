@@ -1395,5 +1395,67 @@
   },
   "optHoldSpeedHint": {
     "message": "Țineți apăsată săgeata dreapta în timpul vizionării pentru a accelera și eliberați pentru a reveni la viteza anterioară. O apăsare scurtă sare în continuare cu 5 secunde; ← rămâne neschimbat."
+  },
+  "optAdvTitle": {
+    "message": "Opțiuni avansate"
+  },
+  "optAdvSub": {
+    "message": "Copie de rezervă · Prompt personalizat"
+  },
+  "optCfgBackupTitle": {
+    "message": "Copiere de rezervă și restaurare"
+  },
+  "optCfgBackupHint": {
+    "message": "Exportați sau importați setările curente (fișier JSON). Cheile API sunt excluse implicit pentru a nu salva date sensibile în text simplu."
+  },
+  "optCfgExport": {
+    "message": "Exportă configurația (JSON)"
+  },
+  "optCfgImport": {
+    "message": "Importă configurația (JSON)"
+  },
+  "optCfgExported": {
+    "message": "Copia de rezervă a fost exportată (fără chei API)."
+  },
+  "optCfgImported": {
+    "message": "Au fost importate $COUNT$ setări (fără chei API).",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "optCfgImportBad": {
+    "message": "Fișier de configurare nevalid sau neacceptat. Nu s-a modificat nimic."
+  },
+  "optPromptTitle": {
+    "message": "Prompt personalizat de traducere"
+  },
+  "optPromptExtraLabel": {
+    "message": "Instrucțiuni suplimentare (adăugare sigură)"
+  },
+  "optPromptExtraPh": {
+    "message": "De ex.: păstrează termenii tehnici și codul în engleză; folosește un stil colocvial natural."
+  },
+  "optPromptExtraHint": {
+    "message": "Adăugat după regulile integrate de aliniere fără a afecta numerotarea rândurilor. Se aplică modelelor de chat cu cheie proprie (DeepL și motoarele gratuite nu folosesc prompturi)."
+  },
+  "optPromptRiskWarn": {
+    "message": "Înlocuirea întregului prompt de sistem poate strica alinierea rândurilor, poate declanșa reîncercări împărțite și poate consuma mai multă cotă API. Exportați mai întâi o copie mai sus."
+  },
+  "optPromptUnlockLabel": {
+    "message": "Înțeleg riscul și am făcut o copie de rezervă; deblochează înlocuirea completă a promptului"
+  },
+  "optPromptSystemLabel": {
+    "message": "Prompt de sistem complet (înlocuiește regulile integrate)"
+  },
+  "optPromptSystemHint": {
+    "message": "Dacă rămâne gol, se aplică promptul integrat. Acceptă {{lang}} (limba țintă) și {{count}} (numărul de rânduri); păstrați formatul N|translation sau G.K|translation."
+  },
+  "optPromptReset": {
+    "message": "Resetează promptul la valorile implicite"
+  },
+  "optPromptResetDone": {
+    "message": "Setările implicite ale promptului au fost restaurate."
   }
 }

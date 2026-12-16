@@ -1399,5 +1399,67 @@
   },
   "optHoldSpeedHint": {
     "message": "Tahan kekunci anak panah kanan semasa menonton untuk melajukan, kemudian lepaskan untuk kembali ke kelajuan asal. Tekanan ringkas masih melompat 5 saat ke hadapan; ← tidak berubah."
+  },
+  "optAdvTitle": {
+    "message": "Pilihan lanjutan"
+  },
+  "optAdvSub": {
+    "message": "Sandaran konfigurasi · Prompt tersuai"
+  },
+  "optCfgBackupTitle": {
+    "message": "Sandaran & pulihkan konfigurasi"
+  },
+  "optCfgBackupHint": {
+    "message": "Eksport atau import tetapan semasa anda (fail JSON). Kunci API dikecualikan secara lalai supaya rahsia tidak disimpan dalam teks biasa."
+  },
+  "optCfgExport": {
+    "message": "Eksport konfigurasi (JSON)"
+  },
+  "optCfgImport": {
+    "message": "Import konfigurasi (JSON)"
+  },
+  "optCfgExported": {
+    "message": "Sandaran konfigurasi dieksport (tanpa kunci API)."
+  },
+  "optCfgImported": {
+    "message": "Berjaya mengimport $COUNT$ tetapan (tanpa kunci API).",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "optCfgImportBad": {
+    "message": "Fail konfigurasi tidak sah atau tidak disokong. Tiada perubahan dibuat."
+  },
+  "optPromptTitle": {
+    "message": "Prompt terjemahan tersuai"
+  },
+  "optPromptExtraLabel": {
+    "message": "Arahan terjemahan tambahan (tambahan selamat)"
+  },
+  "optPromptExtraPh": {
+    "message": "Cth.: kekalkan istilah teknikal dan kod dalam bahasa Inggeris; gunakan gaya bahasa pertuturan semula jadi."
+  },
+  "optPromptExtraHint": {
+    "message": "Ditambah selepas peraturan penjajaran terbina dalam tanpa mengubah penomboran baris. Terpakai untuk model sembang kunci sendiri (DeepL dan enjin percuma tidak menggunakan prompt)."
+  },
+  "optPromptRiskWarn": {
+    "message": "Menggantikan keseluruhan prompt sistem boleh merosakkan penjajaran nombor baris, mencetuskan cubaan semula berpecah dan menggunakan lebih kuota API. Eksport sandaran di atas dahulu."
+  },
+  "optPromptUnlockLabel": {
+    "message": "Saya faham risikonya dan telah menyandarkan tetapan; buka kunci penggantian penuh prompt sistem"
+  },
+  "optPromptSystemLabel": {
+    "message": "Prompt sistem penuh (menggantikan peraturan terbina dalam)"
+  },
+  "optPromptSystemHint": {
+    "message": "Jika dibiarkan kosong, prompt terbina dalam masih digunakan. Menyokong pemegang tempat {{lang}} (bahasa sasaran) dan {{count}} (bilangan baris); kekalkan format N|translation atau G.K|translation."
+  },
+  "optPromptReset": {
+    "message": "Tetapkan semula prompt lalai"
+  },
+  "optPromptResetDone": {
+    "message": "Tetapan prompt lalai telah dipulihkan."
   }
 }

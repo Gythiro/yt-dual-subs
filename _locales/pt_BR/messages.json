@@ -1395,5 +1395,67 @@
   },
   "optHoldSpeedHint": {
     "message": "Segure a seta para a direita ao assistir para acelerar e solte para voltar à velocidade anterior. Um toque curto continua avançando 5 segundos; ← não muda."
+  },
+  "optAdvTitle": {
+    "message": "Opções avançadas"
+  },
+  "optAdvSub": {
+    "message": "Backup de config. · Prompt personalizado"
+  },
+  "optCfgBackupTitle": {
+    "message": "Backup e restauração de configurações"
+  },
+  "optCfgBackupHint": {
+    "message": "Exporte ou importe suas configurações atuais (arquivo JSON). Chaves de API ficam de fora por padrão para não salvar segredos em texto simples."
+  },
+  "optCfgExport": {
+    "message": "Exportar config. (JSON)"
+  },
+  "optCfgImport": {
+    "message": "Importar config. (JSON)"
+  },
+  "optCfgExported": {
+    "message": "Backup de configurações exportado (sem chaves de API)."
+  },
+  "optCfgImported": {
+    "message": "$COUNT$ configurações importadas (sem chaves de API).",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "optCfgImportBad": {
+    "message": "Arquivo de configuração inválido ou incompatível. Nada foi alterado."
+  },
+  "optPromptTitle": {
+    "message": "Prompt de tradução personalizado"
+  },
+  "optPromptExtraLabel": {
+    "message": "Instruções adicionais de tradução (adição segura)"
+  },
+  "optPromptExtraPh": {
+    "message": "Ex.: manter termos técnicos e código em inglês; preferir tom falado natural."
+  },
+  "optPromptExtraHint": {
+    "message": "Adicionado após as regras integradas de alinhamento sem alterar a numeração das linhas. Vale para modelos de chat com chave própria (DeepL e motores gratuitos não usam prompts)."
+  },
+  "optPromptRiskWarn": {
+    "message": "Substituir todo o prompt do sistema pode quebrar o alinhamento por linha, gerar novas tentativas divididas e consumir mais cota da API. Exporte um backup acima antes."
+  },
+  "optPromptUnlockLabel": {
+    "message": "Entendo o risco e fiz backup das configurações; liberar substituição total do prompt"
+  },
+  "optPromptSystemLabel": {
+    "message": "Prompt do sistema completo (substitui regras integradas)"
+  },
+  "optPromptSystemHint": {
+    "message": "Se ficar em branco, o prompt integrado continua valendo. Aceita {{lang}} (idioma de destino) e {{count}} (número de linhas); mantenha o formato N|translation ou G.K|translation."
+  },
+  "optPromptReset": {
+    "message": "Restaurar prompt padrão"
+  },
+  "optPromptResetDone": {
+    "message": "Configurações padrão do prompt restauradas."
   }
 }

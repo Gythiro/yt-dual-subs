@@ -1847,6 +1847,354 @@ function openShortcutsPage() {
   }
 }
 
+const MAX_PROMPT_EXTRA = 1500;
+const MAX_PROMPT_SYSTEM = 2000;
+const MAX_BACKUP_BYTES = 262144;
+const CONFIG_FORMAT = "yt-dual-subs-config";
+const DEFAULT_SYSTEM_PROMPT =
+  "You translate video subtitles. Translate each numbered input line into {{lang}}.\n" +
+  "Rules:\n" +
+  "- Output exactly {{count}} line(s), one per input line, nothing else.\n" +
+  '- Keep the numbering and the "|" separator: N|translation\n' +
+  "- Never merge, split, reorder or drop lines. Never add notes or markdown.\n" +
+  "- Keep names, numbers and code as-is. Natural spoken register, no honorific padding.";
+
+const CFG_EXPORT_KEYS = [
+  "enabled", "targetLang", "uiLocale", "uiSkin",
+  "ttsEnabled", "ttsVolume", "ttsDuckPct", "ttsProvider", "ttsVoice",
+  "ttsRegion", "ttsBaseUrl", "ttsComplete", "ttsModelBy",
+  "langShown", "engine", "byoProvider", "byoModel", "byoBaseUrl",
+  "byoModelBy", "byoSiteBy", "byoPrefetch",
+  "byoPromptExtra", "byoPromptOverride", "byoPromptSystem",
+  "updateNotes", "holdSpeed",
+  "order", "rowGap", "position", "posMode",
+  "lockCenterX", "hideHandle", "scaleWithPlayer", "selectText",
+  "posXpct", "posYpct",
+  "showOriginal", "origFont", "origSize", "origColor", "origBg", "origBgOpacity", "origStroke", "origStrokeOpacity",
+  "showTranslation", "transFont", "transSize", "transColor", "transBg", "transBgOpacity", "transStroke", "transStrokeOpacity"
+];
+
+function showAdvMsg(id, text, kind) {
+  const el = $(id);
+  if (!el) return;
+  el.textContent = text || "";
+  el.classList.remove("ok", "err", "warn");
+  if (kind) el.classList.add(kind);
+  el.hidden = !text;
+}
+
+function isPlainObj(v) {
+  return !!v && typeof v === "object" && !Array.isArray(v);
+}
+
+function sanitizeConfigObject(raw) {
+  if (!isPlainObj(raw) || raw.format !== CONFIG_FORMAT || !isPlainObj(raw.settings)) {
+    return { ok: false };
+  }
+  const src = raw.settings;
+  const out = {};
+  const has = (k) => Object.prototype.hasOwnProperty.call(src, k);
+  const boolKeys = new Set([
+    "enabled", "ttsEnabled", "ttsComplete", "byoPromptOverride",
+    "updateNotes", "lockCenterX", "hideHandle", "scaleWithPlayer",
+    "selectText", "showOriginal", "showTranslation"
+  ]);
+  const numRanges = {
+    ttsVolume: [10, 100], ttsDuckPct: [0, 100], rowGap: [0, 160],
+    posXpct: [0, 100], posYpct: [0, 100], origSize: [12, 48], transSize: [12, 48],
+    origBgOpacity: [0, 1], origStrokeOpacity: [0, 1],
+    transBgOpacity: [0, 1], transStrokeOpacity: [0, 1]
+  };
+  const hexKeys = new Set([
+    "origColor", "origBg", "origStroke", "transColor", "transBg", "transStroke"
+  ]);
+  const HEX_RE = /^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/;
+
+  for (const k of CFG_EXPORT_KEYS) {
+    if (!has(k)) continue;
+    const v = src[k];
+    if (boolKeys.has(k)) {
+      if (typeof v === "boolean") out[k] = v;
+      continue;
+    }
+    if (k in numRanges) {
+      const [lo, hi] = numRanges[k];
+      if (typeof v === "number" && isFinite(v) && v >= lo && v <= hi) out[k] = v;
+      continue;
+    }
+    if (hexKeys.has(k)) {
+      if (typeof v === "string" && HEX_RE.test(v)) out[k] = v;
+      continue;
+    }
+    if (k === "holdSpeed") {
+      if (v === 0 || v === 2 || v === 3) out[k] = v;
+    } else if (k === "engine") {
+      if (v === "auto" || v === "tlang" || v === "gtx" || v === "byo") {
+        out.engine = v;
+        out.backend = (v === "gtx" || v === "byo") ? "gtx" : "tlang";
+      }
+    } else if (k === "order") {
+      if (v === "orig-top" || v === "trans-top") out[k] = v;
+    } else if (k === "position") {
+      if (v === "top" || v === "center" || v === "bottom") out[k] = v;
+    } else if (k === "posMode") {
+      if (v === "preset" || v === "custom") out[k] = v;
+    } else if (k === "byoPrefetch") {
+      if (v === "standard" || v === "lean") out[k] = v;
+    } else if (k === "uiLocale") {
+      const names = self.YTDS_I18N && self.YTDS_I18N.SELF_NAMES;
+      if (v === "auto" || (typeof v === "string" && names && Object.prototype.hasOwnProperty.call(names, v))) {
+        out[k] = v;
+      }
+    } else if (k === "uiSkin") {
+      const S = self.YTDS_SKINS;
+      if (typeof v === "string" && S && Array.isArray(S.list) && S.list.some((s) => s.id === v)) {
+        out[k] = v;
+      }
+    } else if (k === "targetLang") {
+      if (typeof v === "string" && LANGS && LANGS.get(v)) out[k] = v;
+    } else if (k === "langShown") {
+      if (v === null) {
+        out.langShown = null;
+      } else if (Array.isArray(v) && LANGS) {
+        const clean = [];
+        const seen = new Set();
+        for (const c of v) {
+          if (typeof c === "string" && !seen.has(c) && LANGS.get(c)) {
+            seen.add(c);
+            clean.push(c);
+          }
+        }
+        if (clean.length) out.langShown = clean;
+      }
+    } else if (k === "origFont" || k === "transFont") {
+      if (typeof v === "string" && v.length >= 1 && v.length <= 120 && !/[\r\n\0]/.test(v)) out[k] = v;
+    } else if (k === "byoProvider") {
+      if (v === "" || (typeof v === "string" && P.get(v))) out[k] = v;
+    } else if (k === "ttsProvider") {
+      if (typeof v === "string" && P.tts.get(v)) out[k] = v;
+    } else if (k === "byoModel" || k === "ttsVoice") {
+      if (typeof v === "string" && v.length <= 200 && !/[\r\n\0]/.test(v)) out[k] = v;
+    } else if (k === "ttsRegion") {
+      if (typeof v === "string") {
+        const r = v.trim().toLowerCase();
+        if (!r || TTS_REGION_OK.test(r)) out[k] = r;
+      }
+    } else if (k === "byoBaseUrl" || k === "ttsBaseUrl") {
+      if (v === "") {
+        out[k] = "";
+      } else if (typeof v === "string" && !P.urlCarriesSecret(v)) {
+        const parsed = P.parseCustomBase(v);
+        if (parsed) out[k] = parsed.baseUrl;
+      }
+    } else if (k === "byoModelBy" || k === "ttsModelBy") {
+      if (isPlainObj(v)) {
+        const map = {};
+        for (const pid of Object.keys(v)) {
+          if (pid === "__proto__" || pid === "constructor" || pid === "prototype") continue;
+          const okId = k === "byoModelBy" ? P.get(pid) : P.tts.get(pid);
+          const mv = v[pid];
+          if (okId && typeof mv === "string" && mv.length > 0 && mv.length <= 200 && !/[\r\n\0]/.test(mv)) {
+            map[pid] = mv;
+          }
+        }
+        out[k] = map;
+      }
+    } else if (k === "byoSiteBy") {
+      if (isPlainObj(v)) {
+        const map = {};
+        for (const pid of Object.keys(v)) {
+          if (pid === "__proto__" || pid === "constructor" || pid === "prototype") continue;
+          const prov = P.get(pid) || P.tts.get(pid);
+          const host = v[pid];
+          if (prov && Array.isArray(prov.sites) && typeof host === "string" &&
+              prov.sites.some((s) => s.host === host)) {
+            map[pid] = host;
+          }
+        }
+        out[k] = map;
+      }
+    } else if (k === "byoPromptExtra") {
+      if (typeof v === "string") out[k] = v.slice(0, MAX_PROMPT_EXTRA);
+    } else if (k === "byoPromptSystem") {
+      if (typeof v === "string") out[k] = v.slice(0, MAX_PROMPT_SYSTEM);
+    }
+  }
+
+  const count = Object.keys(out).filter((k) => k !== "backend").length;
+  return count > 0 ? { ok: true, settings: out, count } : { ok: false };
+}
+
+function exportConfigBackup() {
+  chrome.storage.sync.get(null, (got) => {
+    const src = got || {};
+    const settings = {};
+    for (const k of CFG_EXPORT_KEYS) {
+      if (!Object.prototype.hasOwnProperty.call(src, k)) continue;
+      if ((k === "byoBaseUrl" || k === "ttsBaseUrl") && P.urlCarriesSecret(src[k])) continue;
+      settings[k] = src[k];
+    }
+    let ver = "";
+    try { ver = chrome.runtime.getManifest().version || ""; } catch (_e) { /* ignore */ }
+    const payload = {
+      format: CONFIG_FORMAT,
+      schemaVersion: 1,
+      exportedAt: new Date().toISOString(),
+      version: ver,
+      settings
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "yt-dual-subs-config-" + new Date().toISOString().slice(0, 10) + ".json";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => { try { URL.revokeObjectURL(url); } catch (_e) { /* ignore */ } }, 1000);
+    showAdvMsg("cfgBackupMsg", t("optCfgExported", "已导出配置备份（不含 API Key）。"), "ok");
+  });
+}
+
+async function importConfigBackup(file) {
+  if (!file || file.size > MAX_BACKUP_BYTES) {
+    showAdvMsg("cfgBackupMsg", t("optCfgImportBad", "配置文件格式无效或内容不受支持，未做任何修改。"), "err");
+    return;
+  }
+  let parsed;
+  try {
+    parsed = JSON.parse(await file.text());
+  } catch (_e) {
+    showAdvMsg("cfgBackupMsg", t("optCfgImportBad", "配置文件格式无效或内容不受支持，未做任何修改。"), "err");
+    return;
+  }
+  const res = sanitizeConfigObject(parsed);
+  if (!res.ok) {
+    showAdvMsg("cfgBackupMsg", t("optCfgImportBad", "配置文件格式无效或内容不受支持，未做任何修改。"), "err");
+    return;
+  }
+  const next = res.settings;
+  await new Promise((resolve) => chrome.storage.sync.set(next, resolve));
+  if (next.uiSkin && self.YTDS_SKINS) self.YTDS_SKINS.set(next.uiSkin);
+  if ("byoProvider" in next) state.byoProvider = next.byoProvider;
+  if ("byoModel" in next) state.byoModel = next.byoModel;
+  if ("byoBaseUrl" in next) state.byoBaseUrl = next.byoBaseUrl;
+  if ("byoModelBy" in next) modelsBy = Object.assign(Object.create(null), next.byoModelBy);
+  if ("byoSiteBy" in next) siteBy = Object.assign(Object.create(null), next.byoSiteBy);
+  if ("holdSpeed" in next && $("holdSpeedSel")) $("holdSpeedSel").value = String(next.holdSpeed);
+  if ("byoPrefetch" in next && $("byoPrefetch")) $("byoPrefetch").value = next.byoPrefetch;
+  if ("uiLocale" in next && $("uiLocaleSel")) $("uiLocaleSel").value = next.uiLocale;
+  paintPromptFields(next);
+  renderList();
+  renderDetail();
+  showAdvMsg("cfgBackupMsg",
+    tsub("optCfgImported", [String(res.count)], "已导入 " + res.count + " 项设置（不含 API Key）。"), "ok");
+}
+
+function paintPromptFields(src) {
+  const extraEl = $("byoPromptExtra");
+  const overEl = $("byoPromptOverride");
+  const sysWrap = $("byoPromptSystemWrap");
+  const sysEl = $("byoPromptSystem");
+  if (!extraEl || !overEl || !sysWrap || !sysEl) return;
+  if ("byoPromptExtra" in src && document.activeElement !== extraEl) {
+    extraEl.value = String(src.byoPromptExtra || "").slice(0, MAX_PROMPT_EXTRA);
+  }
+  const on = "byoPromptOverride" in src ? !!src.byoPromptOverride : overEl.checked;
+  if ("byoPromptOverride" in src) overEl.checked = on;
+  sysWrap.hidden = !on;
+  if ("byoPromptSystem" in src && document.activeElement !== sysEl) {
+    const val = String(src.byoPromptSystem || "").slice(0, MAX_PROMPT_SYSTEM);
+    sysEl.value = (on && !val.trim()) ? DEFAULT_SYSTEM_PROMPT : val;
+  } else if (on && !sysEl.value.trim()) {
+    sysEl.value = DEFAULT_SYSTEM_PROMPT;
+  }
+}
+
+function initAdvanced() {
+  const toggle = $("advToggle");
+  const body = $("advBody");
+  if (toggle && body) {
+    toggle.addEventListener("click", () => {
+      const open = body.hidden;
+      body.hidden = !open;
+      toggle.setAttribute("aria-expanded", String(open));
+    });
+  }
+
+  const expBtn = $("cfgExportBtn");
+  if (expBtn) expBtn.addEventListener("click", exportConfigBackup);
+  const impBtn = $("cfgImportBtn");
+  const impFile = $("cfgImportFile");
+  if (impBtn && impFile) {
+    impBtn.addEventListener("click", () => impFile.click());
+    impFile.addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      e.target.value = "";
+      if (file) importConfigBackup(file);
+    });
+  }
+
+  const extraEl = $("byoPromptExtra");
+  const overEl = $("byoPromptOverride");
+  const sysWrap = $("byoPromptSystemWrap");
+  const sysEl = $("byoPromptSystem");
+  const resetBtn = $("byoPromptReset");
+  if (!extraEl || !overEl || !sysWrap || !sysEl || !resetBtn) return;
+
+  chrome.storage.sync.get(
+    { byoPromptExtra: "", byoPromptOverride: false, byoPromptSystem: "" },
+    (got) => paintPromptFields(got || {})
+  );
+
+  let extraTimer = 0;
+  let sysTimer = 0;
+  const saveExtra = () => {
+    clearTimeout(extraTimer);
+    chrome.storage.sync.set({ byoPromptExtra: extraEl.value.slice(0, MAX_PROMPT_EXTRA) });
+  };
+  const saveSys = () => {
+    clearTimeout(sysTimer);
+    chrome.storage.sync.set({ byoPromptSystem: sysEl.value.slice(0, MAX_PROMPT_SYSTEM) });
+  };
+
+  extraEl.addEventListener("input", () => {
+    clearTimeout(extraTimer);
+    extraTimer = setTimeout(saveExtra, 250);
+  });
+  extraEl.addEventListener("change", saveExtra);
+
+  sysEl.addEventListener("input", () => {
+    clearTimeout(sysTimer);
+    sysTimer = setTimeout(saveSys, 250);
+  });
+  sysEl.addEventListener("change", saveSys);
+
+  overEl.addEventListener("change", () => {
+    const on = !!overEl.checked;
+    sysWrap.hidden = !on;
+    if (on && !sysEl.value.trim()) {
+      sysEl.value = DEFAULT_SYSTEM_PROMPT;
+    }
+    chrome.storage.sync.set({ byoPromptOverride: on });
+  });
+
+  resetBtn.addEventListener("click", () => {
+    clearTimeout(extraTimer);
+    clearTimeout(sysTimer);
+    extraEl.value = "";
+    overEl.checked = false;
+    sysEl.value = "";
+    sysWrap.hidden = true;
+    chrome.storage.sync.set({
+      byoPromptExtra: "",
+      byoPromptOverride: false,
+      byoPromptSystem: ""
+    });
+    showAdvMsg("promptMsg", t("optPromptResetDone", "已恢复默认提示词。"), "ok");
+  });
+}
+
 function initAbout() {
   const lang = uiLang();
   let ver = "";
@@ -1856,6 +2204,7 @@ function initAbout() {
   initPrefetch();
   initHoldSpeed();
   initUiSkin();
+  initAdvanced();
   wireTablistKeys($("plist"), ".pitem");
   nameSkipLinks();
   const set = (id, href) => { const el = $(id); if (el) el.href = href; };
@@ -3124,6 +3473,16 @@ function initCrossPageSync() {
           langKept = next;
           renderLangs();
         }
+      }
+      if (c.byoPrefetch && $("byoPrefetch")) {
+        $("byoPrefetch").value = c.byoPrefetch.newValue === "lean" ? "lean" : "standard";
+      }
+      if (c.byoPromptExtra || c.byoPromptOverride || c.byoPromptSystem) {
+        const patch = {};
+        if (c.byoPromptExtra) patch.byoPromptExtra = c.byoPromptExtra.newValue || "";
+        if (c.byoPromptOverride) patch.byoPromptOverride = !!c.byoPromptOverride.newValue;
+        if (c.byoPromptSystem) patch.byoPromptSystem = c.byoPromptSystem.newValue || "";
+        paintPromptFields(patch);
       }
     });
   } catch (_e) { /* no listener = the page behaves as before */ }

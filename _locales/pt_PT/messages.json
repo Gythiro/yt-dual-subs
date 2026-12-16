@@ -1395,5 +1395,67 @@
   },
   "optHoldSpeedHint": {
     "message": "Mantenha a seta para a direita premida durante a reprodução para acelerar e solte para regressar à velocidade anterior. Um toque curto continua a avançar 5 segundos; ← mantém-se igual."
+  },
+  "optAdvTitle": {
+    "message": "Opções avançadas"
+  },
+  "optAdvSub": {
+    "message": "Cópia de segurança · Prompt personalizado"
+  },
+  "optCfgBackupTitle": {
+    "message": "Cópia de segurança e restauro da configuração"
+  },
+  "optCfgBackupHint": {
+    "message": "Exporte ou importe as definições atuais (ficheiro JSON). As chaves API são excluídas por predefinição para evitar guardar segredos em texto simples."
+  },
+  "optCfgExport": {
+    "message": "Exportar config. (JSON)"
+  },
+  "optCfgImport": {
+    "message": "Importar config. (JSON)"
+  },
+  "optCfgExported": {
+    "message": "Cópia de segurança exportada (sem chaves API)."
+  },
+  "optCfgImported": {
+    "message": "$COUNT$ definições importadas (sem chaves API).",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "optCfgImportBad": {
+    "message": "Ficheiro de configuração inválido ou não suportado. Nada foi alterado."
+  },
+  "optPromptTitle": {
+    "message": "Prompt de tradução personalizado"
+  },
+  "optPromptExtraLabel": {
+    "message": "Instruções adicionais de tradução (adição segura)"
+  },
+  "optPromptExtraPh": {
+    "message": "Ex.: manter termos técnicos e código em inglês; usar registo oral natural."
+  },
+  "optPromptExtraHint": {
+    "message": "Adicionado após as regras integradas de alinhamento sem alterar a numeração. Aplica-se a modelos de chat com chave própria (DeepL e motores gratuitos não usam prompts)."
+  },
+  "optPromptRiskWarn": {
+    "message": "Substituir todo o prompt de sistema pode quebrar o alinhamento das linhas, provocar novas tentativas divididas e gastar mais quota da API. Exporte primeiro uma cópia acima."
+  },
+  "optPromptUnlockLabel": {
+    "message": "Compreendo o risco e fiz cópia das definições; desbloquear substituição total do prompt"
+  },
+  "optPromptSystemLabel": {
+    "message": "Prompt de sistema completo (substitui regras integradas)"
+  },
+  "optPromptSystemHint": {
+    "message": "Se ficar vazio, o prompt integrado continua a ser usado. Suporta {{lang}} (idioma de destino) e {{count}} (linhas); mantenha o formato N|translation ou G.K|translation."
+  },
+  "optPromptReset": {
+    "message": "Repor prompt predefinido"
+  },
+  "optPromptResetDone": {
+    "message": "Definições predefinidas do prompt repostas."
   }
 }

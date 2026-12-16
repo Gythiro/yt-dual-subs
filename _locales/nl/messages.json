@@ -1399,5 +1399,67 @@
   },
   "optHoldSpeedHint": {
     "message": "Houd de pijl naar rechts ingedrukt tijdens het kijken om te versnellen en laat los om terug te keren naar je vorige snelheid. Kort indrukken springt nog steeds 5 seconden vooruit; ← blijft ongewijzigd."
+  },
+  "optAdvTitle": {
+    "message": "Geavanceerde opties"
+  },
+  "optAdvSub": {
+    "message": "Configuratieback-up · Aangepaste prompt"
+  },
+  "optCfgBackupTitle": {
+    "message": "Configuratie back-uppen en herstellen"
+  },
+  "optCfgBackupHint": {
+    "message": "Exporteer of importeer je huidige instellingen (JSON-bestand). API-sleutels worden standaard weggelaten zodat geheimen niet in platte tekst worden opgeslagen."
+  },
+  "optCfgExport": {
+    "message": "Configuratie exporteren (JSON)"
+  },
+  "optCfgImport": {
+    "message": "Configuratie importeren (JSON)"
+  },
+  "optCfgExported": {
+    "message": "Configuratieback-up geëxporteerd (zonder API-sleutels)."
+  },
+  "optCfgImported": {
+    "message": "$COUNT$ instellingen geïmporteerd (zonder API-sleutels).",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "optCfgImportBad": {
+    "message": "Ongeldig of niet-ondersteund configuratiebestand. Er is niets gewijzigd."
+  },
+  "optPromptTitle": {
+    "message": "Aangepaste vertaalprompt"
+  },
+  "optPromptExtraLabel": {
+    "message": "Aanvullende vertaalinstructies (veilig toevoegen)"
+  },
+  "optPromptExtraPh": {
+    "message": "Bijv.: laat vaktermen en code in het Engels; kies een natuurlijke spreektaal."
+  },
+  "optPromptExtraHint": {
+    "message": "Wordt toegevoegd na de ingebouwde uitlijnregels zonder de regelnummering aan te tasten. Geldt voor chatmodellen met eigen sleutel (DeepL en gratis engines gebruiken geen prompts)."
+  },
+  "optPromptRiskWarn": {
+    "message": "De volledige systeemprompt overschrijven kan de regeluitlijning breken, gesplitste herpogingen veroorzaken en extra API-tegoed verbruiken. Maak eerst hierboven een back-up."
+  },
+  "optPromptUnlockLabel": {
+    "message": "Ik begrijp het risico en heb een back-up gemaakt; volledige systeemprompt overschrijven ontgrendelen"
+  },
+  "optPromptSystemLabel": {
+    "message": "Volledige systeemprompt (overschrijft ingebouwde regels)"
+  },
+  "optPromptSystemHint": {
+    "message": "Indien leeg blijft de ingebouwde prompt actief. Ondersteunt {{lang}} (doeltaal) en {{count}} (aantal regels); behoud de opmaak N|translation of G.K|translation."
+  },
+  "optPromptReset": {
+    "message": "Standaardprompt herstellen"
+  },
+  "optPromptResetDone": {
+    "message": "Standaard promptinstellingen hersteld."
   }
 }

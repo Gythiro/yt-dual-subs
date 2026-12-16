@@ -1399,5 +1399,67 @@
   },
   "optHoldSpeedHint": {
     "message": "Hold høyrepilen nede mens du ser for å øke hastigheten, og slipp for å gå tilbake til forrige hastighet. Et kort trykk hopper fortsatt 5 sekunder frem; ← er uendret."
+  },
+  "optAdvTitle": {
+    "message": "Avanserte valg"
+  },
+  "optAdvSub": {
+    "message": "Sikkerhetskopi · Egendefinert ledetekst"
+  },
+  "optCfgBackupTitle": {
+    "message": "Sikkerhetskopi og gjenoppretting"
+  },
+  "optCfgBackupHint": {
+    "message": "Eksporter eller importer gjeldende innstillinger (JSON-fil). API-nøkler utelates som standard slik at hemmeligheter ikke lagres i klartekst."
+  },
+  "optCfgExport": {
+    "message": "Eksporter oppsett (JSON)"
+  },
+  "optCfgImport": {
+    "message": "Importer oppsett (JSON)"
+  },
+  "optCfgExported": {
+    "message": "Sikkerhetskopi av oppsettet eksportert (uten API-nøkler)."
+  },
+  "optCfgImported": {
+    "message": "Importerte $COUNT$ innstillinger (uten API-nøkler).",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "optCfgImportBad": {
+    "message": "Ugyldig eller ustøttet oppsettsfil. Ingen endringer ble gjort."
+  },
+  "optPromptTitle": {
+    "message": "Egendefinert oversettelsesledetekst"
+  },
+  "optPromptExtraLabel": {
+    "message": "Tilleggsinstrukser for oversettelse (trygg tilføyelse)"
+  },
+  "optPromptExtraPh": {
+    "message": "F.eks.: behold faguttrykk og kode på engelsk; bruk naturlig muntlig språk."
+  },
+  "optPromptExtraHint": {
+    "message": "Legges til etter de innebygde justeringsreglene uten å endre linjenummereringen. Gjelder chatmodeller med egen nøkkel (DeepL og gratismotorer bruker ikke ledetekster)."
+  },
+  "optPromptRiskWarn": {
+    "message": "Å erstatte hele systemledeteksten kan ødelegge linjejusteringen, utløse delte nye forsøk og bruke ekstra API-kvote. Eksporter en sikkerhetskopi ovenfor først."
+  },
+  "optPromptUnlockLabel": {
+    "message": "Jeg forstår risikoen og har sikkerhetskopiert innstillingene; lås opp full overstyring av systemledetekst"
+  },
+  "optPromptSystemLabel": {
+    "message": "Full systemledetekst (overstyrer innebygde regler)"
+  },
+  "optPromptSystemHint": {
+    "message": "Hvis feltet står tomt, brukes fortsatt den innebygde ledeteksten. Støtter {{lang}} (målspråk) og {{count}} (linjetall); behold reglene N|translation eller G.K|translation."
+  },
+  "optPromptReset": {
+    "message": "Tilbakestill ledetekst til standard"
+  },
+  "optPromptResetDone": {
+    "message": "Standardinnstillinger for ledetekst gjenopprettet."
   }
 }

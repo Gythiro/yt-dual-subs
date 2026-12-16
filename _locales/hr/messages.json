@@ -1399,5 +1399,67 @@
   },
   "optHoldSpeedHint": {
     "message": "Držite strelicu udesno tijekom gledanja za ubrzanje, a pustite za povratak na prethodnu brzinu. Kratki pritisak i dalje preskače 5 sekundi; ← ostaje nepromijenjeno."
+  },
+  "optAdvTitle": {
+    "message": "Napredne opcije"
+  },
+  "optAdvSub": {
+    "message": "Sigurnosna kopija · Prilagođeni upit"
+  },
+  "optCfgBackupTitle": {
+    "message": "Sigurnosna kopija i vraćanje postavki"
+  },
+  "optCfgBackupHint": {
+    "message": "Izvezite ili uvezite trenutne postavke (JSON datoteka). API ključevi su zadano isključeni kako se tajne ne bi spremale u običnom tekstu."
+  },
+  "optCfgExport": {
+    "message": "Izvezi postavke (JSON)"
+  },
+  "optCfgImport": {
+    "message": "Uvezi postavke (JSON)"
+  },
+  "optCfgExported": {
+    "message": "Sigurnosna kopija postavki izvezena (bez API ključeva)."
+  },
+  "optCfgImported": {
+    "message": "Uvezeno postavki: $COUNT$ (bez API ključeva).",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "optCfgImportBad": {
+    "message": "Neispravna ili nepodržana datoteka postavki. Ništa nije promijenjeno."
+  },
+  "optPromptTitle": {
+    "message": "Prilagođeni upit za prijevod"
+  },
+  "optPromptExtraLabel": {
+    "message": "Dodatne upute za prijevod (sigurno dodavanje)"
+  },
+  "optPromptExtraPh": {
+    "message": "Npr.: zadrži stručne pojmove i kôd na engleskom; koristi prirodan govorni stil."
+  },
+  "optPromptExtraHint": {
+    "message": "Dodaje se nakon ugrađenih pravila poravnanja bez promjene numeriranja redaka. Vrijedi za chat modele s vlastitim ključem (DeepL i besplatni alati ne koriste upite)."
+  },
+  "optPromptRiskWarn": {
+    "message": "Zamjena cijelog sistemskog upita može pokvariti poravnanje redaka, pokrenuti podijeljene ponovne pokušaje i potrošiti dodatnu API kvotu. Prvo gore izvezite kopiju."
+  },
+  "optPromptUnlockLabel": {
+    "message": "Razumijem rizik i izradio/la sam kopiju postavki; otključaj potpunu zamjenu sistemskog upita"
+  },
+  "optPromptSystemLabel": {
+    "message": "Puni sistemski upit (zamjenjuje ugrađena pravila)"
+  },
+  "optPromptSystemHint": {
+    "message": "Ako ostane prazno, i dalje vrijedi ugrađeni upit. Podržava {{lang}} (ciljni jezik) i {{count}} (broj redaka); zadržite format N|translation ili G.K|translation."
+  },
+  "optPromptReset": {
+    "message": "Vrati zadani upit"
+  },
+  "optPromptResetDone": {
+    "message": "Zadane postavke upita su vraćene."
   }
 }

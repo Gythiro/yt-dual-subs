@@ -34,11 +34,17 @@ const sessionStore = (chrome.storage && chrome.storage.session) || null;
 // The worker needs to know which engine is selected. Keys mirror the popup /
 // content DEFAULTS contract; the API key itself lives in storage.local and is
 // read per request so it is never held in a long-lived variable.
+const MAX_PROMPT_EXTRA = 1500;
+const MAX_PROMPT_SYSTEM = 2000;
+
 const cfg = {
   engine: "auto",        // "auto" | "tlang" | "gtx" | "byo"
   byoProvider: "",       // providers.js id
   byoModel: "",
   byoBaseUrl: "",        // custom provider only
+  byoPromptExtra: "",    // optional appended translation instruction
+  byoPromptOverride: false, // explicit risk opt-in for full system prompt override
+  byoPromptSystem: "",   // custom full system prompt when override is enabled
   // Read-aloud starts on the browser's own voices: they need no key, so the
   // feature can be tried by pressing one switch instead of opening an account
   // somewhere first. A stored choice always wins over this.
@@ -62,6 +68,7 @@ const cfg = {
 const cfgReady = new Promise((resolve) => {
   chrome.storage.sync.get(
     { engine: "auto", backend: "tlang", byoProvider: "", byoModel: "", byoBaseUrl: "",
+      byoPromptExtra: "", byoPromptOverride: false, byoPromptSystem: "",
       ttsProvider: "local-speech", ttsVoice: "", ttsRegion: "", ttsBaseUrl: "",
       ttsModelBy: {}, byoSiteBy: {} },
     (got) => {
@@ -76,6 +83,9 @@ const cfgReady = new Promise((resolve) => {
       cfg.byoProvider = String(got.byoProvider || "");
       cfg.byoModel = String(got.byoModel || "");
       cfg.byoBaseUrl = String(got.byoBaseUrl || "");
+      cfg.byoPromptExtra = String(got.byoPromptExtra || "").slice(0, MAX_PROMPT_EXTRA);
+      cfg.byoPromptOverride = !!got.byoPromptOverride;
+      cfg.byoPromptSystem = String(got.byoPromptSystem || "").slice(0, MAX_PROMPT_SYSTEM);
       cfg.ttsProvider = String(got.ttsProvider || "");
       cfg.ttsVoice = String(got.ttsVoice || "");
       cfg.ttsRegion = String(got.ttsRegion || "");
@@ -109,7 +119,9 @@ function cfgRefresh() {
   return new Promise((resolve) => {
     chrome.storage.sync.get(
       { byoProvider: cfg.byoProvider, byoModel: cfg.byoModel,
-        byoBaseUrl: cfg.byoBaseUrl, ttsProvider: cfg.ttsProvider,
+        byoBaseUrl: cfg.byoBaseUrl, byoPromptExtra: cfg.byoPromptExtra,
+        byoPromptOverride: cfg.byoPromptOverride, byoPromptSystem: cfg.byoPromptSystem,
+        ttsProvider: cfg.ttsProvider,
         ttsVoice: cfg.ttsVoice, ttsRegion: cfg.ttsRegion,
         ttsBaseUrl: cfg.ttsBaseUrl, ttsModelBy: cfg.ttsModelBy,
         byoSiteBy: cfg.byoSiteBy },
@@ -119,6 +131,9 @@ function cfgRefresh() {
           "ttsProvider", "ttsVoice", "ttsRegion", "ttsBaseUrl"]) {
           if (typeof got[k] === "string") cfg[k] = got[k];
         }
+        cfg.byoPromptExtra = String(got.byoPromptExtra || "").slice(0, MAX_PROMPT_EXTRA);
+        cfg.byoPromptOverride = !!got.byoPromptOverride;
+        cfg.byoPromptSystem = String(got.byoPromptSystem || "").slice(0, MAX_PROMPT_SYSTEM);
         if (got.ttsModelBy && typeof got.ttsModelBy === "object") {
           cfg.ttsModelBy = got.ttsModelBy;
         }
@@ -139,6 +154,20 @@ chrome.storage.onChanged.addListener((changes, area) => {
     const v = changes[k].newValue;
     cfg[k] = typeof v === "string" ? v : cfg[k];
     if (k !== "engine") byoChanged = true;
+  }
+  if ("byoPromptExtra" in changes) {
+    const v = changes.byoPromptExtra.newValue;
+    cfg.byoPromptExtra = (v === undefined || v === null) ? "" : String(v).slice(0, MAX_PROMPT_EXTRA);
+    byoChanged = true;
+  }
+  if ("byoPromptOverride" in changes) {
+    cfg.byoPromptOverride = !!changes.byoPromptOverride.newValue;
+    byoChanged = true;
+  }
+  if ("byoPromptSystem" in changes) {
+    const v = changes.byoPromptSystem.newValue;
+    cfg.byoPromptSystem = (v === undefined || v === null) ? "" : String(v).slice(0, MAX_PROMPT_SYSTEM);
+    byoChanged = true;
   }
   // Read-aloud settings ride the same listener but must NOT flush the
   // translation lane — a voice change has nothing to do with queued subtitles.
@@ -285,6 +314,19 @@ function tag(err, props) {
 // The namespace pins a cached string to the engine (and model) that produced
 // it: switching provider must not serve yesterday's Google output as if the
 // user's LLM had answered.
+function promptCacheTag() {
+  const sys = cfg.byoPromptOverride ? String(cfg.byoPromptSystem || "").trim() : "";
+  const ext = sys ? "" : String(cfg.byoPromptExtra || "").trim();
+  const raw = sys ? ("1|" + sys) : (ext ? ("0|" + ext) : "");
+  if (!raw) return "";
+  let h = 0x811c9dc5;
+  for (let i = 0; i < raw.length; i++) {
+    h ^= raw.charCodeAt(i);
+    h = Math.imul(h, 0x01000193);
+  }
+  return ":p=" + (h >>> 0).toString(16);
+}
+
 function cacheNs() {
   if (cfg.engine !== "byo") return "gtx";
   // The address and the platform belong in here for the same reason the model
@@ -297,7 +339,8 @@ function cacheNs() {
   // the other one had said.
   return "byo:" + (cfg.byoProvider || "-") + ":" + (cfg.byoModel || "-") +
     ":" + (cfg.byoBaseUrl || "-") +
-    ":" + (((cfg.byoSiteBy || {})[cfg.byoProvider]) || "-");
+    ":" + (((cfg.byoSiteBy || {})[cfg.byoProvider]) || "-") +
+    promptCacheTag();
 }
 
 function cacheGet(key) {
@@ -876,6 +919,23 @@ function byoSend(texts, targetLang) {
 // it — an LLM because we write the prompt, DeepL because its API takes a
 // `context` string. The key-free gtx endpoint has neither and keeps the group
 // behaviour.
+function applyCustomPrompt(defaultSystem, lang, count) {
+  if (cfg.byoPromptOverride) {
+    const custom = String(cfg.byoPromptSystem || "").trim();
+    if (custom) {
+      return custom
+        .replace(/\{\{lang\}\}/g, String(lang || ""))
+        .replace(/\{\{count\}\}/g, String(count));
+    }
+  }
+  const extra = String(cfg.byoPromptExtra || "").trim();
+  if (!extra) return defaultSystem;
+  return defaultSystem +
+    "\nAdditional user instructions (follow these for style/terminology, " +
+    "but NEVER change the required output line count or numbering format above):\n" +
+    extra;
+}
+
 function alignedMessages(texts, targetLang) {
   const lang = LANG_NAMES[targetLang] || targetLang;
   const n = texts.length;
@@ -890,7 +950,7 @@ function alignedMessages(texts, targetLang) {
     "- Every line must be non-empty. Never merge, split, reorder or drop lines.\n" +
     "- No notes, no markdown. Keep names and numbers as-is. Spoken register.";
   return [
-    { role: "system", content: system },
+    { role: "system", content: applyCustomPrompt(system, lang, n) },
     { role: "user", content: packNumbered(texts) }
   ];
 }
@@ -1020,7 +1080,7 @@ function unpackGrouped(raw, groups) {
   return out;
 }
 
-function llmMessages(texts, targetLang) {
+function llmMessages(texts, targetLang, opts) {
   const lang = LANG_NAMES[targetLang] || targetLang;
   const system =
     "You translate video subtitles. Translate each numbered input line into " + lang + ".\n" +
@@ -1029,8 +1089,11 @@ function llmMessages(texts, targetLang) {
     '- Keep the numbering and the "|" separator: N|translation\n' +
     "- Never merge, split, reorder or drop lines. Never add notes or markdown.\n" +
     "- Keep names, numbers and code as-is. Natural spoken register, no honorific padding.";
+  const finalSys = (opts && opts.ignoreCustomPrompt)
+    ? system
+    : applyCustomPrompt(system, lang, texts.length);
   return [
-    { role: "system", content: system },
+    { role: "system", content: finalSys },
     { role: "user", content: packNumbered(texts) }
   ];
 }
@@ -1133,7 +1196,7 @@ async function vertexOnce(texts, targetLang, target, opts) {
   const bareOk = !!(opts && opts.bareOk);
   const messages = (opts && opts.messages) ? opts.messages
     : (opts && opts.aligned) ? alignedMessages(texts, targetLang)
-    : llmMessages(texts, targetLang);
+    : llmMessages(texts, targetLang, opts);
   const body = vertexRequestBody(messages, target);
   const headers = Object.assign(
     { "Content-Type": "application/json" },
@@ -1203,7 +1266,7 @@ async function llmOnce(texts, targetLang, target, opts) {
     model: target.model,
     messages: (opts && opts.messages) ? opts.messages
       : (opts && opts.aligned) ? alignedMessages(texts, targetLang)
-      : llmMessages(texts, targetLang),
+      : llmMessages(texts, targetLang, opts),
     temperature: 0.2,
     stream: false
   }, target.provider.extraBody || {});
@@ -1274,17 +1337,21 @@ async function llmOnce(texts, targetLang, target, opts) {
 // Shape failure is not a transport failure: halve the batch and retry, down to
 // a single line, before giving up. A 200ms gap keeps the split from bursting
 // past the lane's pacing.
-async function llmTranslate(texts, targetLang, target) {
+async function llmTranslate(texts, targetLang, target, opts) {
   if (!texts.length) return [];
-  const out = await llmOnce(texts, targetLang, target, { bareOk: texts.length === 1 });
+  const ignoreCustomPrompt = !!(opts && opts.ignoreCustomPrompt);
+  const out = await llmOnce(texts, targetLang, target, {
+    bareOk: texts.length === 1,
+    ignoreCustomPrompt
+  });
   if (out) return out;
   if (texts.length === 1) {
     throw tag(new Error("llm line shape"), { badShape: true, code: "badShape" });
   }
   const mid = Math.ceil(texts.length / 2);
-  const a = await llmTranslate(texts.slice(0, mid), targetLang, target);
+  const a = await llmTranslate(texts.slice(0, mid), targetLang, target, opts);
   await sleep(200);
-  const b = await llmTranslate(texts.slice(mid), targetLang, target);
+  const b = await llmTranslate(texts.slice(mid), targetLang, target, opts);
   return a.concat(b);
 }
 
@@ -1314,7 +1381,7 @@ function exportMessages(groups, targetLang) {
     "- Every line must be non-empty. No notes, no markdown.\n" +
     "- Keep names, numbers and code as-is. Natural spoken register.";
   return [
-    { role: "system", content: system },
+    { role: "system", content: applyCustomPrompt(system, lang, n) },
     { role: "user", content: packGrouped(groups) }
   ];
 }
@@ -2426,7 +2493,7 @@ async function byoTest(targetLang) {
     const out = await deeplTranslate(["Hello."], targetLang, t);
     return { sample: out[0] };
   }
-  const out = await llmTranslate(["Hello."], targetLang, t);
+  const out = await llmTranslate(["Hello."], targetLang, t, { ignoreCustomPrompt: true });
   return { sample: out[0] };
 }
 

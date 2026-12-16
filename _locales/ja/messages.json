@@ -1395,5 +1395,67 @@
   },
   "optHoldSpeedHint": {
     "message": "再生中に右矢印キーを長押しすると一時的に加速し、離すと元の再生速度に戻ります。短押しは従来どおり 5 秒早送りし、← キーは変わりません。"
+  },
+  "optAdvTitle": {
+    "message": "詳細設定"
+  },
+  "optAdvSub": {
+    "message": "設定バックアップ · カスタムプロンプト"
+  },
+  "optCfgBackupTitle": {
+    "message": "設定のバックアップと復元"
+  },
+  "optCfgBackupHint": {
+    "message": "現在の設定を JSON ファイルとしてエクスポート・インポートします。API キーは平文保存を防ぐため既定で除外されます。"
+  },
+  "optCfgExport": {
+    "message": "設定をエクスポート (JSON)"
+  },
+  "optCfgImport": {
+    "message": "設定をインポート (JSON)"
+  },
+  "optCfgExported": {
+    "message": "設定のバックアップをエクスポートしました（API キー除外）。"
+  },
+  "optCfgImported": {
+    "message": "$COUNT$ 件の設定をインポートしました（API キー除外）。",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "optCfgImportBad": {
+    "message": "設定ファイルの形式が無効か未対応のため、変更は行われませんでした。"
+  },
+  "optPromptTitle": {
+    "message": "カスタム翻訳プロンプト"
+  },
+  "optPromptExtraLabel": {
+    "message": "追加の翻訳指示（安全追記）"
+  },
+  "optPromptExtraPh": {
+    "message": "例：専門用語やコードは英語のまま残し、自然な話し言葉で翻訳する。"
+  },
+  "optPromptExtraHint": {
+    "message": "内蔵の行番号揃えルールの末尾に追記され、出力形式を崩しません。独自キーのチャットモデルに適用されます（DeepL と無料エンジンでは未使用）。"
+  },
+  "optPromptRiskWarn": {
+    "message": "システムプロンプト全体を上書きすると行番号の対応が崩れ、分割再試行で API 使用量が増えるおそれがあります。先に上の「設定をエクスポート」でバックアップしてください。"
+  },
+  "optPromptUnlockLabel": {
+    "message": "リスクを理解し設定をバックアップしました。システムプロンプトの全面上書きを解除する"
+  },
+  "optPromptSystemLabel": {
+    "message": "システムプロンプト全文（内蔵ルールを上書き）"
+  },
+  "optPromptSystemHint": {
+    "message": "空欄の場合は内蔵プロンプトが使われます。{{lang}}（訳文言語）と {{count}}（行数）を使用でき、N|translation または G.K|translation 形式を維持してください。"
+  },
+  "optPromptReset": {
+    "message": "既定のプロンプトに戻す"
+  },
+  "optPromptResetDone": {
+    "message": "プロンプト設定を既定に戻しました。"
   }
 }

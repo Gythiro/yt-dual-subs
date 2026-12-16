@@ -1399,5 +1399,67 @@
   },
   "optHoldSpeedHint": {
     "message": "Pindutin nang matagal ang kanang arrow key habang nanonood upang pabilisin, at bitawan upang bumalik sa dating bilis. Ang maikling pindot ay uusad pa rin nang 5 segundo; hindi magbabago ang ←."
+  },
+  "optAdvTitle": {
+    "message": "Mga advanced na opsyon"
+  },
+  "optAdvSub": {
+    "message": "Backup ng config · Custom prompt"
+  },
+  "optCfgBackupTitle": {
+    "message": "Pag-backup at pag-restore ng configuration"
+  },
+  "optCfgBackupHint": {
+    "message": "I-export o i-import ang iyong kasalukuyang mga setting (JSON file). Hindi isinasama ang mga API key bilang default upang hindi ma-save bilang plain text."
+  },
+  "optCfgExport": {
+    "message": "I-export ang config (JSON)"
+  },
+  "optCfgImport": {
+    "message": "I-import ang config (JSON)"
+  },
+  "optCfgExported": {
+    "message": "Na-export ang backup ng configuration (walang API keys)."
+  },
+  "optCfgImported": {
+    "message": "Na-import ang $COUNT$ setting (walang API keys).",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "optCfgImportBad": {
+    "message": "Hindi wasto o hindi suportadong config file. Walang binago."
+  },
+  "optPromptTitle": {
+    "message": "Custom na prompt sa pagsasalin"
+  },
+  "optPromptExtraLabel": {
+    "message": "Mga dagdag na tagubilin sa pagsasalin (ligtas na pagdugtong)"
+  },
+  "optPromptExtraPh": {
+    "message": "Hal.: Panatilihin sa Ingles ang mga teknikal na termino at code; gumamit ng natural na pananalita."
+  },
+  "optPromptExtraHint": {
+    "message": "Idinurugtong pagkatapos ng built-in na mga panuntunan nang hindi sinisira ang bilang ng linya. Gumagana sa mga chat model na may sariling key (hindi gumagamit ng prompt ang DeepL at mga libreng engine)."
+  },
+  "optPromptRiskWarn": {
+    "message": "Ang pagpalit sa buong system prompt ay maaaring makasira sa alignment ng linya, magdulot ng split retry, at gumamit ng dagdag na API quota. Mag-export muna ng backup sa itaas."
+  },
+  "optPromptUnlockLabel": {
+    "message": "Nauunawaan ko ang panganib at na-backup ko ang mga setting; i-unlock ang buong pag-override ng system prompt"
+  },
+  "optPromptSystemLabel": {
+    "message": "Buong system prompt (pinapalitan ang built-in na panuntunan)"
+  },
+  "optPromptSystemHint": {
+    "message": "Kung walang laman, gagamitin pa rin ang built-in na prompt. Sinusuportahan ang {{lang}} (target na wika) at {{count}} (bilang ng linya); panatilihin ang format na N|translation o G.K|translation."
+  },
+  "optPromptReset": {
+    "message": "I-reset ang prompt sa default"
+  },
+  "optPromptResetDone": {
+    "message": "Naibalik ang mga default na setting ng prompt."
   }
 }

@@ -1395,5 +1395,67 @@
   },
   "optHoldSpeedHint": {
     "message": "Hoia vaatamise ajal paremnoolt all kiirendamiseks ja lase lahti, et naasta eelmisele kiirusele. Lühike vajutus hüppab endiselt 5 sekundit edasi; ← ei muutu."
+  },
+  "optAdvTitle": {
+    "message": "Täpsemad valikud"
+  },
+  "optAdvSub": {
+    "message": "Seadete varukoopia · Kohandatud viip"
+  },
+  "optCfgBackupTitle": {
+    "message": "Seadete varundamine ja taastamine"
+  },
+  "optCfgBackupHint": {
+    "message": "Ekspordi või impordi praegused seaded (JSON-fail). API-võtmed jäetakse vaikimisi välja, et saladusi ei salvestataks lihttekstina."
+  },
+  "optCfgExport": {
+    "message": "Ekspordi seaded (JSON)"
+  },
+  "optCfgImport": {
+    "message": "Impordi seaded (JSON)"
+  },
+  "optCfgExported": {
+    "message": "Seadete varukoopia eksporditud (ilma API-võtmeteta)."
+  },
+  "optCfgImported": {
+    "message": "Imporditi $COUNT$ seadet (ilma API-võtmeteta).",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "optCfgImportBad": {
+    "message": "Vigane või toetamata seadete fail. Midagi ei muudetud."
+  },
+  "optPromptTitle": {
+    "message": "Kohandatud tõlkeviip"
+  },
+  "optPromptExtraLabel": {
+    "message": "Täiendavad tõlkejuhised (turvaline lisamine)"
+  },
+  "optPromptExtraPh": {
+    "message": "Nt: jäta erialaterminid ja kood inglise keelde; eelista loomulikku kõnekeelt."
+  },
+  "optPromptExtraHint": {
+    "message": "Lisatakse sisseehitatud joondusreeglite lõppu ridade nummerdust rikkumata. Kehtib oma võtmega vestlusmudelitele (DeepL ja tasuta mootorid ei kasuta viipasid)."
+  },
+  "optPromptRiskWarn": {
+    "message": "Kogu süsteemiviiba ülekirjutamine võib rikkuda ridade joondamise, käivitada tükeldatud kordused ja kulutada rohkem API-kvooti. Ekspordi enne ülal varukoopia."
+  },
+  "optPromptUnlockLabel": {
+    "message": "Mõistan riski ja olen seaded varundanud; ava süsteemiviiba täielik ülekirjutamine"
+  },
+  "optPromptSystemLabel": {
+    "message": "Täielik süsteemiviip (asendab sisseehitatud reeglid)"
+  },
+  "optPromptSystemHint": {
+    "message": "Tühjaks jätmisel kasutatakse sisseehitatud viipa. Toetab kohatäiteid {{lang}} (sihtkeel) ja {{count}} (ridade arv); säilita vorming N|translation või G.K|translation."
+  },
+  "optPromptReset": {
+    "message": "Taasta vaikeviip"
+  },
+  "optPromptResetDone": {
+    "message": "Vaikimisi viibaseaded taastati."
   }
 }

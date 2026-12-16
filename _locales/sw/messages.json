@@ -1399,5 +1399,67 @@
   },
   "optHoldSpeedHint": {
     "message": "Shikilia kitufe cha mshale wa kulia unapotazama ili kuharakisha, kisha achilia urudi kwenye kasi yako ya awali. Kubonyeza kwa ufupi bado kunaruka sekunde 5 mbele; ← haibadiliki."
+  },
+  "optAdvTitle": {
+    "message": "Chaguo za kina"
+  },
+  "optAdvSub": {
+    "message": "Nakala rudufu · Maelekezo maalum"
+  },
+  "optCfgBackupTitle": {
+    "message": "Hifadhi nakala na rejesha mipangilio"
+  },
+  "optCfgBackupHint": {
+    "message": "Hamisha au leta mipangilio yako ya sasa (faili la JSON). Funguo za API hutengwa kwa chaguo-msingi ili siri zisihifadhiwe kama maandishi wazi."
+  },
+  "optCfgExport": {
+    "message": "Hamisha mipangilio (JSON)"
+  },
+  "optCfgImport": {
+    "message": "Leta mipangilio (JSON)"
+  },
+  "optCfgExported": {
+    "message": "Nakala rudufu ya mipangilio imehamishwa (bila funguo za API)."
+  },
+  "optCfgImported": {
+    "message": "Mipangilio $COUNT$ imeletwa (bila funguo za API).",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "optCfgImportBad": {
+    "message": "Faili la mipangilio si sahihi au halitumiki. Hakuna kilichobadilishwa."
+  },
+  "optPromptTitle": {
+    "message": "Maelekezo maalum ya tafsiri"
+  },
+  "optPromptExtraLabel": {
+    "message": "Maelekezo ya ziada ya tafsiri (nyongeza salama)"
+  },
+  "optPromptExtraPh": {
+    "message": "Mfano: acha istilahi za kiufundi na msimbo kwa Kiingereza; tumia mazungumzo ya asili."
+  },
+  "optPromptExtraHint": {
+    "message": "Huongezwa mwishoni mwa kanuni zilizojengwa ndani bila kuharibu mpangilio wa namba za mistari. Hutumika kwa mifumo ya gumzo yenye ufunguo wako (DeepL na injini za bure hazitumii maelekezo)."
+  },
+  "optPromptRiskWarn": {
+    "message": "Kubadilisha maelekezo yote ya mfumo kunaweza kuharibu mpangilio wa mistari, kusababisha majaribio ya kugawanya na kutumia mgao wa ziada wa API. Hamisha nakala rudufu hapo juu kwanza."
+  },
+  "optPromptUnlockLabel": {
+    "message": "Naelewa hatari na nimehifadhi nakala ya mipangilio; fungua kubadilisha maelekezo yote ya mfumo"
+  },
+  "optPromptSystemLabel": {
+    "message": "Maelekezo kamili ya mfumo (hubadilisha kanuni za ndani)"
+  },
+  "optPromptSystemHint": {
+    "message": "Ikiachwa wazi, maelekezo ya ndani bado hutumika. Inasaidia {{lang}} (lugha lengwa) na {{count}} (idadi ya mistari); hifadhi muundo wa N|translation au G.K|translation."
+  },
+  "optPromptReset": {
+    "message": "Rejesha maelekezo chaguo-msingi"
+  },
+  "optPromptResetDone": {
+    "message": "Mipangilio chaguo-msingi ya maelekezo imerejeshwa."
   }
 }

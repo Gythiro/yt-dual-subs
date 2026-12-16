@@ -1395,5 +1395,67 @@
   },
   "optHoldSpeedHint": {
     "message": "İzlerken hızlandırmak için sağ ok tuşunu basılı tutun, önceki hızınıza dönmek için bırakın. Kısa basış yine 5 saniye ileri atlar; ← değişmez."
+  },
+  "optAdvTitle": {
+    "message": "Gelişmiş seçenekler"
+  },
+  "optAdvSub": {
+    "message": "Ayar yedeği · Özel istem"
+  },
+  "optCfgBackupTitle": {
+    "message": "Yapılandırma yedekleme ve geri yükleme"
+  },
+  "optCfgBackupHint": {
+    "message": "Mevcut ayarlarınızı (JSON dosyası) dışa veya içe aktarın. Gizli bilgilerin düz metin olarak saklanmaması için API anahtarları varsayılan olarak hariç tutulur."
+  },
+  "optCfgExport": {
+    "message": "Ayarları dışa aktar (JSON)"
+  },
+  "optCfgImport": {
+    "message": "Ayarları içe aktar (JSON)"
+  },
+  "optCfgExported": {
+    "message": "Yapılandırma yedeği dışa aktarıldı (API anahtarları hariç)."
+  },
+  "optCfgImported": {
+    "message": "$COUNT$ ayar içe aktarıldı (API anahtarları hariç).",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "optCfgImportBad": {
+    "message": "Geçersiz veya desteklenmeyen yapılandırma dosyası. Hiçbir değişiklik yapılmadı."
+  },
+  "optPromptTitle": {
+    "message": "Özel çeviri istemi"
+  },
+  "optPromptExtraLabel": {
+    "message": "Ek çeviri talimatları (güvenli ekleme)"
+  },
+  "optPromptExtraPh": {
+    "message": "Örn. Teknik terimleri ve kodu İngilizce bırak; doğal konuşma dili kullan."
+  },
+  "optPromptExtraHint": {
+    "message": "Satır numaralandırma biçimini bozmadan yerleşik hizalama kurallarının sonuna eklenir. Kendi anahtarınızla kullanılan sohbet modelleri için geçerlidir (DeepL ve ücretsiz motorlar istem kullanmaz)."
+  },
+  "optPromptRiskWarn": {
+    "message": "Tüm sistem istemini değiştirmek satır numarası hizalamasını bozabilir, bölünmüş yeniden denemelere yol açabilir ve daha fazla API kotası harcayabilir. Önce yukarıdan yedek alın."
+  },
+  "optPromptUnlockLabel": {
+    "message": "Riski anladım ve ayarlarımı yedekledim; tam sistem istemi geçersiz kılmayı aç"
+  },
+  "optPromptSystemLabel": {
+    "message": "Tam sistem istemi (yerleşik kuralları geçersiz kılar)"
+  },
+  "optPromptSystemHint": {
+    "message": "Boş bırakılırsa yerleşik istem kullanılmaya devam eder. {{lang}} (hedef dil) ve {{count}} (satır sayısı) yer tutucularını destekler; N|translation veya G.K|translation kurallarını koruyun."
+  },
+  "optPromptReset": {
+    "message": "İstemi varsayılana sıfırla"
+  },
+  "optPromptResetDone": {
+    "message": "Varsayılan istem ayarları geri yüklendi."
   }
 }

@@ -1399,5 +1399,67 @@
   },
   "optHoldSpeedHint": {
     "message": "Med gledanjem pridržite desno puščico za pospešitev in jo spustite za vrnitev na prejšnjo hitrost. Kratek pritisk še vedno preskoči 5 sekund naprej; ← ostane nespremenjena."
+  },
+  "optAdvTitle": {
+    "message": "Napredne možnosti"
+  },
+  "optAdvSub": {
+    "message": "Varnostna kopija · Poziv po meri"
+  },
+  "optCfgBackupTitle": {
+    "message": "Varnostno kopiranje in obnovitev nastavitev"
+  },
+  "optCfgBackupHint": {
+    "message": "Izvozite ali uvozite trenutne nastavitve (datoteka JSON). Ključi API so privzeto izključeni, da se skrivnosti ne shranjujejo kot navadno besedilo."
+  },
+  "optCfgExport": {
+    "message": "Izvozi nastavitve (JSON)"
+  },
+  "optCfgImport": {
+    "message": "Uvozi nastavitve (JSON)"
+  },
+  "optCfgExported": {
+    "message": "Varnostna kopija nastavitev izvožena (brez ključev API)."
+  },
+  "optCfgImported": {
+    "message": "Uvoženih $COUNT$ nastavitev (brez ključev API).",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "optCfgImportBad": {
+    "message": "Neveljavna ali nepodprta konfiguracijska datoteka. Nič ni bilo spremenjeno."
+  },
+  "optPromptTitle": {
+    "message": "Poziv za prevajanje po meri"
+  },
+  "optPromptExtraLabel": {
+    "message": "Dodatna navodila za prevajanje (varno dodajanje)"
+  },
+  "optPromptExtraPh": {
+    "message": "Npr.: strokovne izraze in kodo ohrani v angleščini; uporabi naraven pogovorni slog."
+  },
+  "optPromptExtraHint": {
+    "message": "Doda se za vgrajenimi pravili poravnave, ne da bi spremenilo številčenje vrstic. Velja za klepetalne modele z lastnim ključem (DeepL in brezplačni mehanizmi ne uporabljajo pozivov)."
+  },
+  "optPromptRiskWarn": {
+    "message": "Zamenjava celotnega sistemskega poziva lahko pokvari poravnavo vrstic, sproži deljene ponovne poskuse in porabi več kvote API. Najprej zgoraj izvozite kopijo."
+  },
+  "optPromptUnlockLabel": {
+    "message": "Razumem tveganje in sem varnostno kopiral(a) nastavitve; odkleni popolno zamenjavo sistemskega poziva"
+  },
+  "optPromptSystemLabel": {
+    "message": "Celoten sistemski poziv (preglasi vgrajena pravila)"
+  },
+  "optPromptSystemHint": {
+    "message": "Če ostane prazno, še naprej velja vgrajeni poziv. Podpira {{lang}} (ciljni jezik) in {{count}} (število vrstic); ohranite obliko N|translation ali G.K|translation."
+  },
+  "optPromptReset": {
+    "message": "Ponastavi poziv na privzeto"
+  },
+  "optPromptResetDone": {
+    "message": "Privzete nastavitve poziva obnovljene."
   }
 }

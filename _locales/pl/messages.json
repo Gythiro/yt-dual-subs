@@ -1395,5 +1395,67 @@
   },
   "optHoldSpeedHint": {
     "message": "Przytrzymaj strzałkę w prawo podczas oglądania, aby przyspieszyć, a puść, aby wrócić do poprzedniej prędkości. Krótkie naciśnięcie nadal przewija o 5 sekund; ← bez zmian."
+  },
+  "optAdvTitle": {
+    "message": "Opcje zaawansowane"
+  },
+  "optAdvSub": {
+    "message": "Kopia konfiguracji · Własny prompt"
+  },
+  "optCfgBackupTitle": {
+    "message": "Kopia zapasowa i przywracanie konfiguracji"
+  },
+  "optCfgBackupHint": {
+    "message": "Eksportuj lub importuj bieżące ustawienia (plik JSON). Klucze API są domyślnie pomijane, aby nie zapisywać ich otwartym tekstem."
+  },
+  "optCfgExport": {
+    "message": "Eksportuj konfigurację (JSON)"
+  },
+  "optCfgImport": {
+    "message": "Importuj konfigurację (JSON)"
+  },
+  "optCfgExported": {
+    "message": "Wyeksportowano kopię konfiguracji (bez kluczy API)."
+  },
+  "optCfgImported": {
+    "message": "Zaimportowano $COUNT$ ustawień (bez kluczy API).",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "optCfgImportBad": {
+    "message": "Nieprawidłowy lub nieobsługiwany plik konfiguracji. Nic nie zmieniono."
+  },
+  "optPromptTitle": {
+    "message": "Własny prompt tłumaczenia"
+  },
+  "optPromptExtraLabel": {
+    "message": "Dodatkowe instrukcje tłumaczenia (bezpieczne dopisanie)"
+  },
+  "optPromptExtraPh": {
+    "message": "Np.: zostawiaj terminy techniczne i kod po angielsku; używaj naturalnego języka mówionego."
+  },
+  "optPromptExtraHint": {
+    "message": "Dopisywane na końcu wbudowanych reguł wyrównywania bez naruszania numeracji linii. Dotyczy modeli czatu z własnym kluczem (DeepL i darmowe silniki nie używają promptów)."
+  },
+  "optPromptRiskWarn": {
+    "message": "Zastąpienie całego promptu systemowego może zepsuć dopasowanie numerów linii, wymusić dzielone ponowienia i zużyć więcej limitu API. Najpierw wyeksportuj kopię powyżej."
+  },
+  "optPromptUnlockLabel": {
+    "message": "Rozumiem ryzyko i wykonałem kopię zapasową; odblokuj pełne zastąpienie promptu systemowego"
+  },
+  "optPromptSystemLabel": {
+    "message": "Pełny prompt systemowy (nadpisuje wbudowane reguły)"
+  },
+  "optPromptSystemHint": {
+    "message": "Puste pole nadal używa promptu wbudowanego. Obsługuje {{lang}} (język docelowy) oraz {{count}} (liczba linii); zachowaj format N|translation lub G.K|translation."
+  },
+  "optPromptReset": {
+    "message": "Przywróć domyślny prompt"
+  },
+  "optPromptResetDone": {
+    "message": "Przywrócono domyślne ustawienia promptu."
   }
 }

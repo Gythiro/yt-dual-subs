@@ -2867,7 +2867,8 @@ function wire() {
       // it resets everything: "finish every line" stayed on, and each provider
       // still remembered the model and voice last used with it.
       chrome.storage.sync.remove(["ttsProvider", "ttsVoice", "ttsRegion",
-        "ttsComplete", "byoModelBy", "ttsModelBy", "byoSiteBy"]);
+        "ttsComplete", "byoModelBy", "ttsModelBy", "byoSiteBy",
+        "byoPromptExtra", "byoPromptOverride", "byoPromptSystem"]);
       paintByoPanel();               // the summary must stop claiming a key
       paintTtsCard();                // …and so must the read-aloud card
     } catch (_e) { /* ignore */ }

@@ -41,8 +41,8 @@ body {
   line-height: 1.5;
 }
 
-button, input, select { font-family: inherit; }
-button:focus-visible, select:focus-visible, input:focus-visible, a:focus-visible {
+button, input, select, textarea { font-family: inherit; }
+button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-visible, a:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
@@ -50,10 +50,10 @@ button:focus-visible, select:focus-visible, input:focus-visible, a:focus-visible
 /* The browser-default surfaces come from OUR palette, not the UA's
    (selection, scrollbar, control accents, link underlines). */
 ::selection { background: var(--accent-dim); color: var(--txt); }
-body::-webkit-scrollbar, .olang-list::-webkit-scrollbar { width: 10px; }
-body::-webkit-scrollbar-thumb, .olang-list::-webkit-scrollbar-thumb { background: var(--scroll); border-radius: 8px; }
-body::-webkit-scrollbar-thumb:hover, .olang-list::-webkit-scrollbar-thumb:hover { background: var(--line-hi); }
-body::-webkit-scrollbar-track, .olang-list::-webkit-scrollbar-track { background: transparent; }
+body::-webkit-scrollbar, .olang-list::-webkit-scrollbar, textarea::-webkit-scrollbar { width: 10px; }
+body::-webkit-scrollbar-thumb, .olang-list::-webkit-scrollbar-thumb, textarea::-webkit-scrollbar-thumb { background: var(--scroll); border-radius: 8px; }
+body::-webkit-scrollbar-thumb:hover, .olang-list::-webkit-scrollbar-thumb:hover, textarea::-webkit-scrollbar-thumb:hover { background: var(--line-hi); }
+body::-webkit-scrollbar-track, .olang-list::-webkit-scrollbar-track, textarea::-webkit-scrollbar-track { background: transparent; }
 input[type="range"], input[type="checkbox"] { accent-color: var(--accent); }
 a { text-underline-offset: 3px; }
 
@@ -415,6 +415,26 @@ a { text-underline-offset: 3px; }
   min-width: 0;
   overflow-wrap: break-word;
 }
+.oadv { gap: 0; }
+.oadv-toggle {
+  display: flex; align-items: center; gap: 10px; width: 100%;
+  padding: 0; border: 0; background: transparent; color: var(--txt);
+  text-align: left; cursor: pointer; line-height: 1.3; min-height: 22px;
+}
+.oadv-toggle .olabel { margin: 0; flex: none; }
+.oadv-sub { flex: 1; min-width: 0; font-size: 12px; color: var(--muted); overflow-wrap: break-word; }
+.oadv-chev { flex: none; color: var(--muted); transition: transform .16s ease-out; }
+.oadv-toggle[aria-expanded="true"] .oadv-chev { transform: rotate(90deg); }
+.oadv-body { margin-top: 16px; display: flex; flex-direction: column; gap: 16px; }
+.oadv-body[hidden] { display: none; }
+.oadv-group { display: flex; flex-direction: column; gap: 12px; }
+.oadv-hd { margin: 0; font-size: 14px; font-weight: 600; color: var(--txt); }
+.oadv-sep { margin: 0; border: 0; border-top: 1px solid var(--line); }
+.oadv-actions { flex-wrap: wrap; }
+.oadv-chk { align-items: flex-start; gap: 8px; font-size: 13px; line-height: 1.45; }
+.oadv-chk input { margin-top: 2px; }
+#aboutAdvanced .oneed { max-width: none; margin: 0; font-size: 12.5px; }
+#aboutAdvanced .omsg { max-width: none; margin: 0; font-size: 12.5px; }
 
 /* ---------------------------- provider list ----------------------------- */
 .plist {
@@ -538,19 +558,20 @@ a { text-underline-offset: 3px; }
 }
 .ospacer { flex: 1; }
 
-input[type="text"], input[type="url"], input[type="password"], select {
+input[type="text"], input[type="url"], input[type="password"], select, textarea {
   width: 100%; padding: 9px 11px; font-size: 13px;
   background: var(--surface-2); color: var(--txt);
   border: 1px solid var(--line); border-radius: 8px;
 }
+textarea { resize: vertical; line-height: 1.5; min-height: 70px; max-width: 100%; }
 /* The same two lines the popup has (popup.css): a field that answers the
    pointer, and a focused one that says so in the accent rather than only
    through the focus ring. */
 input[type="text"]:hover, input[type="url"]:hover,
-input[type="password"]:hover, select:hover { border-color: var(--line-hi); }
+input[type="password"]:hover, select:hover, textarea:hover { border-color: var(--line-hi); }
 input[type="text"]:focus, input[type="url"]:focus,
-input[type="password"]:focus, select:focus { border-color: var(--accent); }
-input::placeholder { color: #8c9095; }   /* token-table grey, 5.0:1 on surface-2 */
+input[type="password"]:focus, select:focus, textarea:focus { border-color: var(--accent); }
+input::placeholder, textarea::placeholder { color: #8c9095; }   /* token-table grey, 5.0:1 on surface-2 */
 input[hidden] { display: none; }
 
 .orow { display: flex; gap: 9px; align-items: center; }

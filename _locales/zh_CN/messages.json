@@ -1390,5 +1390,67 @@
   },
   "optHoldSpeedHint": {
     "message": "播放视频时按住右方向键临时加速，松开恢复原倍速；短按仍是前进 5 秒，← 键不变。"
+  },
+  "optAdvTitle": {
+    "message": "高级选项"
+  },
+  "optAdvSub": {
+    "message": "配置备份 · 自定义提示词"
+  },
+  "optCfgBackupTitle": {
+    "message": "配置备份与还原"
+  },
+  "optCfgBackupHint": {
+    "message": "导出或导入当前设置（JSON 文件）。默认不包含 API Key，避免密钥以明文保存。"
+  },
+  "optCfgExport": {
+    "message": "导出配置 (JSON)"
+  },
+  "optCfgImport": {
+    "message": "导入配置 (JSON)"
+  },
+  "optCfgExported": {
+    "message": "已导出配置备份（不含 API Key）。"
+  },
+  "optCfgImported": {
+    "message": "已导入 $COUNT$ 项设置（不含 API Key）。",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "optCfgImportBad": {
+    "message": "配置文件格式无效或内容不受支持，未做任何修改。"
+  },
+  "optPromptTitle": {
+    "message": "自定义翻译提示词"
+  },
+  "optPromptExtraLabel": {
+    "message": "补充翻译指令（安全追加）"
+  },
+  "optPromptExtraPh": {
+    "message": "例如：保留专业术语与代码英文；译文更贴近口语。"
+  },
+  "optPromptExtraHint": {
+    "message": "追加在内置对齐规则末尾，不破坏字幕行号格式；对自带 Key 的聊天模型生效（DeepL 与免费引擎不使用提示词）。"
+  },
+  "optPromptRiskWarn": {
+    "message": "改写整段系统提示词可能破坏字幕行号对齐、触发拆分重试并消耗更多 API 额度。建议先点击上方「导出配置」备份当前设置。"
+  },
+  "optPromptUnlockLabel": {
+    "message": "我已了解风险并已备份配置，解锁整段系统提示词覆盖"
+  },
+  "optPromptSystemLabel": {
+    "message": "完整系统提示词（覆盖内置规则）"
+  },
+  "optPromptSystemHint": {
+    "message": "留空时仍使用内置提示词。支持 {{lang}}（目标语言）与 {{count}}（行数）占位符；请自行保留 N|译文 或 G.K|译文 输出规则。"
+  },
+  "optPromptReset": {
+    "message": "恢复默认提示词"
+  },
+  "optPromptResetDone": {
+    "message": "已恢复默认提示词。"
   }
 }

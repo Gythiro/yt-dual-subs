@@ -1399,5 +1399,67 @@
   },
   "optHoldSpeedHint": {
     "message": "Mantén premuda la fletxa dreta mentre mires per accelerar i deixa-la anar per tornar a la velocitat anterior. Un toc curt continua avançant 5 segons; ← no canvia."
+  },
+  "optAdvTitle": {
+    "message": "Opcions avançades"
+  },
+  "optAdvSub": {
+    "message": "Còpia de seguretat · Prompt personalitzat"
+  },
+  "optCfgBackupTitle": {
+    "message": "Còpia de seguretat i restauració"
+  },
+  "optCfgBackupHint": {
+    "message": "Exporta o importa la configuració actual (fitxer JSON). Les claus API s'exclouen per defecte per evitar desar secrets en text pla."
+  },
+  "optCfgExport": {
+    "message": "Exporta la config. (JSON)"
+  },
+  "optCfgImport": {
+    "message": "Importa la config. (JSON)"
+  },
+  "optCfgExported": {
+    "message": "Còpia de seguretat exportada (sense claus API)."
+  },
+  "optCfgImported": {
+    "message": "S'han importat $COUNT$ paràmetres (sense claus API).",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "optCfgImportBad": {
+    "message": "Fitxer de configuració no vàlid o incompatible. No s'ha canviat res."
+  },
+  "optPromptTitle": {
+    "message": "Prompt de traducció personalitzat"
+  },
+  "optPromptExtraLabel": {
+    "message": "Instruccions addicionals (afegit segur)"
+  },
+  "optPromptExtraPh": {
+    "message": "Ex.: mantén els termes tècnics i el codi en anglès; fes servir un registre col·loquial natural."
+  },
+  "optPromptExtraHint": {
+    "message": "S'afegeix al final de les regles d'alineació integrades sense alterar la numeració de línies. S'aplica als models de xat amb clau pròpia (DeepL i els motors gratuïts no fan servir prompts)."
+  },
+  "optPromptRiskWarn": {
+    "message": "Substituir tot el prompt del sistema pot trencar l'alineació per línies, provocar reintents dividits i gastar més quota d'API. Exporta abans una còpia a dalt."
+  },
+  "optPromptUnlockLabel": {
+    "message": "Entenc el risc i he fet una còpia dels paràmetres; desbloca la substitució completa del prompt"
+  },
+  "optPromptSystemLabel": {
+    "message": "Prompt del sistema complet (substitueix les regles integrades)"
+  },
+  "optPromptSystemHint": {
+    "message": "Si queda buit, es continua usant el prompt integrat. Admet {{lang}} (idioma de destinació) i {{count}} (nombre de línies); mantén el format N|translation o G.K|translation."
+  },
+  "optPromptReset": {
+    "message": "Restableix el prompt per defecte"
+  },
+  "optPromptResetDone": {
+    "message": "S'han restaurat els paràmetres per defecte del prompt."
   }
 }

@@ -1395,5 +1395,67 @@
   },
   "optHoldSpeedHint": {
     "message": "Giữ phím mũi tên phải khi đang xem để tăng tốc, thả ra để quay lại tốc độ trước đó. Nhấn nhanh vẫn tua tới 5 giây; phím ← giữ nguyên."
+  },
+  "optAdvTitle": {
+    "message": "Tùy chọn nâng cao"
+  },
+  "optAdvSub": {
+    "message": "Sao lưu cấu hình · Prompt tùy chỉnh"
+  },
+  "optCfgBackupTitle": {
+    "message": "Sao lưu & khôi phục cấu hình"
+  },
+  "optCfgBackupHint": {
+    "message": "Xuất hoặc nhập cài đặt hiện tại (tệp JSON). Mặc định không bao gồm API Key để tránh lưu khóa dạng văn bản thuần."
+  },
+  "optCfgExport": {
+    "message": "Xuất cấu hình (JSON)"
+  },
+  "optCfgImport": {
+    "message": "Nhập cấu hình (JSON)"
+  },
+  "optCfgExported": {
+    "message": "Đã xuất bản sao lưu cấu hình (không gồm API Key)."
+  },
+  "optCfgImported": {
+    "message": "Đã nhập $COUNT$ cài đặt (không gồm API Key).",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "optCfgImportBad": {
+    "message": "Tệp cấu hình không hợp lệ hoặc không được hỗ trợ. Chưa có thay đổi nào."
+  },
+  "optPromptTitle": {
+    "message": "Prompt dịch tùy chỉnh"
+  },
+  "optPromptExtraLabel": {
+    "message": "Hướng dẫn dịch bổ sung (nối an toàn)"
+  },
+  "optPromptExtraPh": {
+    "message": "Ví dụ: giữ nguyên thuật ngữ kỹ thuật và mã nguồn bằng tiếng Anh; dùng văn phong tự nhiên."
+  },
+  "optPromptExtraHint": {
+    "message": "Được nối sau quy tắc căn dòng có sẵn mà không phá vỡ định dạng số dòng. Áp dụng cho mô hình chat dùng khóa riêng (DeepL và công cụ miễn phí không dùng prompt)."
+  },
+  "optPromptRiskWarn": {
+    "message": "Ghi đè toàn bộ prompt hệ thống có thể làm hỏng căn chỉnh số dòng, kích hoạt chia nhỏ thử lại và tốn thêm hạn mức API. Hãy xuất bản sao lưu ở trên trước."
+  },
+  "optPromptUnlockLabel": {
+    "message": "Tôi hiểu rủi ro và đã sao lưu cài đặt; mở khóa ghi đè toàn bộ prompt hệ thống"
+  },
+  "optPromptSystemLabel": {
+    "message": "Prompt hệ thống đầy đủ (ghi đè quy tắc có sẵn)"
+  },
+  "optPromptSystemHint": {
+    "message": "Nếu để trống vẫn dùng prompt có sẵn. Hỗ trợ biến {{lang}} (ngôn ngữ đích) và {{count}} (số dòng); cần giữ quy tắc N|translation hoặc G.K|translation."
+  },
+  "optPromptReset": {
+    "message": "Khôi phục prompt mặc định"
+  },
+  "optPromptResetDone": {
+    "message": "Đã khôi phục cài đặt prompt mặc định."
   }
 }

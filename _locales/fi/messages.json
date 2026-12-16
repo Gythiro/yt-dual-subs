@@ -1395,5 +1395,67 @@
   },
   "optHoldSpeedHint": {
     "message": "Pidä oikeaa nuolinäppäintä pohjassa nopeuttaaksesi ja vapauta palataksesi aiempaan nopeuteen. Lyhyt painallus hyppää yhä 5 sekuntia eteenpäin; ← pysyy ennallaan."
+  },
+  "optAdvTitle": {
+    "message": "Lisäasetukset"
+  },
+  "optAdvSub": {
+    "message": "Asetusten varmuuskopio · Oma kehote"
+  },
+  "optCfgBackupTitle": {
+    "message": "Asetusten varmuuskopiointi ja palautus"
+  },
+  "optCfgBackupHint": {
+    "message": "Vie tai tuo nykyiset asetukset (JSON-tiedosto). API-avaimet jätetään oletuksena pois, jotta salaisuuksia ei tallenneta selkokielisenä."
+  },
+  "optCfgExport": {
+    "message": "Vie asetukset (JSON)"
+  },
+  "optCfgImport": {
+    "message": "Tuo asetukset (JSON)"
+  },
+  "optCfgExported": {
+    "message": "Asetusten varmuuskopio viety (ilman API-avaimia)."
+  },
+  "optCfgImported": {
+    "message": "Tuotiin $COUNT$ asetusta (ilman API-avaimia).",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "optCfgImportBad": {
+    "message": "Virheellinen tai tukematon asetustiedosto. Mitään ei muutettu."
+  },
+  "optPromptTitle": {
+    "message": "Mukautettu käännöskehote"
+  },
+  "optPromptExtraLabel": {
+    "message": "Lisäkäännösohjeet (turvallinen lisäys)"
+  },
+  "optPromptExtraPh": {
+    "message": "Esim. Säilytä tekniset termit ja koodi englanniksi; suosi luontevaa puhekieltä."
+  },
+  "optPromptExtraHint": {
+    "message": "Lisätään sisäänrakennettujen kohdistussääntöjen perään rikkomatta rivinumerointia. Koskee oman avaimen chat-malleja (DeepL ja ilmaiset moottorit eivät käytä kehotteita)."
+  },
+  "optPromptRiskWarn": {
+    "message": "Koko järjestelmäkehotteen korvaaminen voi rikkoa rivinumeroinnin, aiheuttaa pilkottuja uusintayrityksiä ja kuluttaa enemmän API-kiintiötä. Vie varmuuskopio ylhäältä ensin."
+  },
+  "optPromptUnlockLabel": {
+    "message": "Ymmärrän riskin ja olen varmuuskopioinut asetukset; avaa järjestelmäkehotteen täysi korvaus"
+  },
+  "optPromptSystemLabel": {
+    "message": "Täysi järjestelmäkehote (korvaa sisäänrakennetut säännöt)"
+  },
+  "optPromptSystemHint": {
+    "message": "Tyhjänä käytetään sisäänrakennettua kehotetta. Tukee paikkamerkkejä {{lang}} (kohdekieli) ja {{count}} (rivimäärä); säilytä muoto N|translation tai G.K|translation."
+  },
+  "optPromptReset": {
+    "message": "Palauta oletuskehote"
+  },
+  "optPromptResetDone": {
+    "message": "Oletuskehoteasetukset palautettu."
   }
 }

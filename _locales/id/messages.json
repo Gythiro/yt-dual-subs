@@ -1399,5 +1399,67 @@
   },
   "optHoldSpeedHint": {
     "message": "Tahan tombol panah kanan saat menonton untuk mempercepat, lalu lepas untuk kembali ke kecepatan semula. Ketukan singkat tetap melompat 5 detik; ← tidak berubah."
+  },
+  "optAdvTitle": {
+    "message": "Opsi lanjutan"
+  },
+  "optAdvSub": {
+    "message": "Cadangan konfigurasi · Prompt kustom"
+  },
+  "optCfgBackupTitle": {
+    "message": "Cadangkan & pulihkan konfigurasi"
+  },
+  "optCfgBackupHint": {
+    "message": "Ekspor atau impor pengaturan saat ini (berkas JSON). Kunci API dikecualikan secara bawaan agar rahasia tidak tersimpan sebagai teks biasa."
+  },
+  "optCfgExport": {
+    "message": "Ekspor konfigurasi (JSON)"
+  },
+  "optCfgImport": {
+    "message": "Impor konfigurasi (JSON)"
+  },
+  "optCfgExported": {
+    "message": "Cadangan konfigurasi diekspor (tanpa kunci API)."
+  },
+  "optCfgImported": {
+    "message": "Berhasil mengimpor $COUNT$ pengaturan (tanpa kunci API).",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "optCfgImportBad": {
+    "message": "Berkas konfigurasi tidak valid atau tidak didukung. Tidak ada perubahan."
+  },
+  "optPromptTitle": {
+    "message": "Prompt terjemahan kustom"
+  },
+  "optPromptExtraLabel": {
+    "message": "Instruksi terjemahan tambahan (penambahan aman)"
+  },
+  "optPromptExtraPh": {
+    "message": "Mis.: pertahankan istilah teknis dan kode dalam bahasa Inggris; gunakan gaya bahasa lisan yang alami."
+  },
+  "optPromptExtraHint": {
+    "message": "Ditambahkan setelah aturan perataan bawaan tanpa mengubah penomoran baris. Berlaku untuk model obrolan dengan kunci sendiri (DeepL dan mesin gratis tidak memakai prompt)."
+  },
+  "optPromptRiskWarn": {
+    "message": "Mengganti seluruh prompt sistem dapat merusak perataan nomor baris, memicu percobaan ulang terpecah, dan menghabiskan kuota API tambahan. Ekspor cadangan di atas terlebih dahulu."
+  },
+  "optPromptUnlockLabel": {
+    "message": "Saya memahami risikonya dan sudah mencadangkan pengaturan; buka penggantian penuh prompt sistem"
+  },
+  "optPromptSystemLabel": {
+    "message": "Prompt sistem lengkap (menggantikan aturan bawaan)"
+  },
+  "optPromptSystemHint": {
+    "message": "Jika dikosongkan, prompt bawaan tetap digunakan. Mendukung placeholder {{lang}} (bahasa target) dan {{count}} (jumlah baris); pertahankan aturan N|translation atau G.K|translation."
+  },
+  "optPromptReset": {
+    "message": "Kembalikan ke prompt bawaan"
+  },
+  "optPromptResetDone": {
+    "message": "Pengaturan prompt bawaan telah dipulihkan."
   }
 }

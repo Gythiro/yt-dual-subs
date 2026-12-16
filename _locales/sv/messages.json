@@ -1399,5 +1399,67 @@
   },
   "optHoldSpeedHint": {
     "message": "Håll högerpilen nere medan du tittar för att öka hastigheten och släpp för att återgå till din tidigare hastighet. Ett kort tryck hoppar fortfarande 5 sekunder framåt; ← är oförändrad."
+  },
+  "optAdvTitle": {
+    "message": "Avancerade alternativ"
+  },
+  "optAdvSub": {
+    "message": "Säkerhetskopia · Anpassad prompt"
+  },
+  "optCfgBackupTitle": {
+    "message": "Säkerhetskopiering och återställning"
+  },
+  "optCfgBackupHint": {
+    "message": "Exportera eller importera dina aktuella inställningar (JSON-fil). API-nycklar utesluts som standard så att hemligheter inte sparas i klartext."
+  },
+  "optCfgExport": {
+    "message": "Exportera inställningar (JSON)"
+  },
+  "optCfgImport": {
+    "message": "Importera inställningar (JSON)"
+  },
+  "optCfgExported": {
+    "message": "Säkerhetskopia av konfiguration exporterad (utan API-nycklar)."
+  },
+  "optCfgImported": {
+    "message": "Importerade $COUNT$ inställningar (utan API-nycklar).",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "optCfgImportBad": {
+    "message": "Ogiltig eller ostödd konfigurationsfil. Inget ändrades."
+  },
+  "optPromptTitle": {
+    "message": "Anpassad översättningsprompt"
+  },
+  "optPromptExtraLabel": {
+    "message": "Ytterligare översättningsinstruktioner (säkert tillägg)"
+  },
+  "optPromptExtraPh": {
+    "message": "T.ex.: behåll facktermer och kod på engelska; använd naturligt talspråk."
+  },
+  "optPromptExtraHint": {
+    "message": "Läggs till efter de inbyggda justeringsreglerna utan att påverka radnumreringen. Gäller chattmodeller med egen nyckel (DeepL och gratismotorer använder inte prompter)."
+  },
+  "optPromptRiskWarn": {
+    "message": "Att ersätta hela systemprompten kan förstöra radjusteringen, utlösa uppdelade omförsök och förbruka extra API-kvot. Exportera en säkerhetskopia ovan först."
+  },
+  "optPromptUnlockLabel": {
+    "message": "Jag förstår risken och har säkerhetskopierat mina inställningar; lås upp fullständig åsidosättning"
+  },
+  "optPromptSystemLabel": {
+    "message": "Fullständig systemprompt (ersätter inbyggda regler)"
+  },
+  "optPromptSystemHint": {
+    "message": "Om fältet lämnas tomt gäller den inbyggda prompten fortfarande. Stöder {{lang}} (målspråk) och {{count}} (antal rader); behåll reglerna N|translation eller G.K|translation."
+  },
+  "optPromptReset": {
+    "message": "Återställ standardprompt"
+  },
+  "optPromptResetDone": {
+    "message": "Standardinställningar för prompt återställdes."
   }
 }
