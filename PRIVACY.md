@@ -1,6 +1,6 @@
 # Privacy Policy — Dual Subtitles for YouTube™
 
-**Effective date:** 12 September 2026
+**Effective date:** 17 December 2026
 **Extension:** Dual Subtitles for YouTube™ (Chrome / Chromium browser extension)
 **Developer:** Gythiro · Source code: https://github.com/Gythiro/yt-dual-subs
 
@@ -30,7 +30,7 @@ There is **no developer-operated backend**. No data is ever sent to the develope
 ## Data the extension processes locally
 
 ### 1. Your settings (stored locally in your browser)
-Your display preferences — translation language, translation engine, subtitle position, fonts, colors, sizes, and on/off state — are saved using the browser's `chrome.storage.sync` API. This data stays in your own browser profile and is synced by **your browser account** across your own devices. It is **not transmitted to the developer** and contains no personal information.
+Your display preferences — translation language, translation engine, subtitle position, fonts, colors, sizes, optional custom translation prompts, and on/off state — are saved using the browser's `chrome.storage.sync` API. Settings backup and restore (JSON export/import) handles these synced preferences only and excludes your API keys by default. This data stays in your own browser profile and is synced by **your browser account** across your own devices. It is **not transmitted to the developer** and contains no personal information.
 
 ### 2. Caption text (sent only to the service you chose — to translate, or, on your explicit click, to summarize)
 To show a translated line, the extension reads the caption/subtitle text of the video you are **currently watching** and sends that text to a translation service **solely to obtain the translation**, which is then displayed back to you as an overlay. Depending on the engine selected in the settings — chosen by you, or picked per video by the default **Auto** mode:
