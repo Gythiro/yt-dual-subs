@@ -314,6 +314,8 @@ function modelChoices(p) {
 function renderModelField(p) {
   $("modelRow").hidden = p.kind !== "llm";
   if (p.kind !== "llm") return;
+  const fb = $("fetchModels");
+  if (fb) fb.hidden = !!p.noModelList;
 
   const sel = $("modelSel");
   const input = $("modelInput");
@@ -522,7 +524,7 @@ function paintKeyField(p) {
     id: p.id, store: "byoKeys",
     input: "key", show: "showKey", showWrap: "showKeyWrap",
     held: "keyHeld", heldText: "keyHeldText",
-    placeholder: p.kind === "deepl" ? "xxxxxxxx-xxxx-…:fx" : "sk-…",
+    placeholder: p.keyHint || (p.kind === "deepl" ? "xxxxxxxx-xxxx-…:fx" : "sk-…"),
     onKey: (has) => {
       storedKeys[p.id] = has;
       paintNeedBanner(p, has);          // the one thing a first-time visitor must notice
@@ -931,7 +933,7 @@ async function runFetchModels(pl) {
 // failure into a hard one for those keys: no default, no list, no way forward
 // but typing a name the reader does not know.
 function freshenModels(p) {
-  if (!p || p.kind !== "llm" || p.custom || p.noKey) return;
+  if (!p || p.kind !== "llm" || p.custom || p.noKey || p.noModelList) return;
   sendToBackground({ type: "byoModels", provider: p.id })
     .then((resp) => {
       if (!resp || !resp.ok || !resp.models || !resp.models.length) return;   // silent

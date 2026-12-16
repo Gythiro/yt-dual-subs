@@ -4,7 +4,8 @@
 // onto the global.
 //
 // "kind" picks the adapter:
-//   "llm"   -> OpenAI-compatible /chat/completions (numbered-line batch protocol)
+//   "llm"   -> OpenAI-compatible /chat/completions (or api: "vertex" for Vertex AI
+//              Express Mode native :generateContent) (numbered-line batch protocol)
 //   "deepl" -> DeepL v2 REST (natively batched, free/pro endpoint from the key)
 //
 // origin is what we ask for at runtime (chrome.permissions.request); it MUST be
@@ -222,6 +223,29 @@
       keyUrl: "https://openrouter.ai/keys",
       pricingUrl: "https://openrouter.ai/pricing",
       tint: "#6467F2", initials: "OR"
+    },
+    {
+      id: "tokenhub", name: "腾讯 TokenHub", nameKey: "provTokenhub",
+      short: "TokenHub", kind: "llm",
+      baseUrl: "https://tokenhub.tencentmaas.com/v1",
+      origin: "https://tokenhub.tencentmaas.com",
+      defaultModel: "",
+      models: [],
+      keyUrl: "https://console.cloud.tencent.com/tokenhub",
+      pricingUrl: "https://cloud.tencent.com/product/tokenhub",
+      tint: "#0052D9", initials: "TH"
+    },
+    {
+      id: "vertex", name: "Google Vertex AI", short: "Vertex AI",
+      kind: "llm", api: "vertex", noModelList: true,
+      baseUrl: "https://aiplatform.googleapis.com/v1",
+      origin: "https://aiplatform.googleapis.com",
+      defaultModel: "gemini-2.5-flash",
+      models: ["gemini-2.5-flash", "gemini-2.5-flash-lite"],
+      keyHint: "AQ.…",
+      keyUrl: "https://console.cloud.google.com/apis/credentials",
+      pricingUrl: "https://cloud.google.com/vertex-ai/generative-ai/pricing",
+      tint: "#1A73E8", initials: "VA"
     },
     {
       id: "deepl", name: "DeepL", short: "DeepL", kind: "deepl",

@@ -1053,8 +1053,14 @@ function meterAdd(meter, usage) {
   if (!meter) return;
   const num = (x) => (typeof x === "number" && isFinite(x) && x >= 0 ? x : -1);
   const u = usage || {};
-  const tin = num(u.prompt_tokens) >= 0 ? num(u.prompt_tokens) : num(u.input_tokens);
-  const tout = num(u.completion_tokens) >= 0 ? num(u.completion_tokens) : num(u.output_tokens);
+  const tin = num(u.prompt_tokens) >= 0 ? num(u.prompt_tokens)
+    : num(u.input_tokens) >= 0 ? num(u.input_tokens)
+    : num(u.promptTokenCount);
+  const cOut = num(u.candidatesTokenCount);
+  const tOut = num(u.thoughtsTokenCount);
+  const tout = num(u.completion_tokens) >= 0 ? num(u.completion_tokens)
+    : num(u.output_tokens) >= 0 ? num(u.output_tokens)
+    : (cOut >= 0 || tOut >= 0) ? Math.max(0, cOut) + Math.max(0, tOut) : -1;
   if (tin < 0 && tout < 0) { meter.unreported++; return; }
   meter.in += Math.max(0, tin);
   meter.out += Math.max(0, tout);
@@ -1099,7 +1105,97 @@ function spent(usageTo) {
   return usageTo && usageTo.in !== undefined ? usageTo : undefined;
 }
 
+function vertexRequestBody(messages, target) {
+  const sysParts = [];
+  const contents = [];
+  for (const m of messages || []) {
+    if (!m) continue;
+    if (m.role === "system") {
+      if (m.content) sysParts.push(String(m.content));
+      continue;
+    }
+    contents.push({
+      role: m.role === "assistant" ? "model" : "user",
+      parts: [{ text: String(m.content || "") }]
+    });
+  }
+  const body = Object.assign({
+    contents,
+    generationConfig: { temperature: 0.2 }
+  }, target.provider.extraBody || {});
+  if (sysParts.length) {
+    body.systemInstruction = { parts: [{ text: sysParts.join("\n\n") }] };
+  }
+  return body;
+}
+
+async function vertexOnce(texts, targetLang, target, opts) {
+  const bareOk = !!(opts && opts.bareOk);
+  const messages = (opts && opts.messages) ? opts.messages
+    : (opts && opts.aligned) ? alignedMessages(texts, targetLang)
+    : llmMessages(texts, targetLang);
+  const body = vertexRequestBody(messages, target);
+  const headers = Object.assign(
+    { "Content-Type": "application/json" },
+    target.key ? { "x-goog-api-key": target.key } : {},
+    target.provider.extraHeaders || {}
+  );
+  const modelId = String(target.model || "").replace(/^(?:publishers\/google\/)?models\//, "");
+
+  let res;
+  try {
+    res = await fetch(
+      target.endpoint + "/publishers/google/models/" + encodeURIComponent(modelId) + ":generateContent",
+      {
+        method: "POST",
+        headers,
+        body: JSON.stringify(body),
+        signal: AbortSignal.timeout(BYO_TIMEOUT_MS)
+      }
+    );
+  } catch (_e) {
+    throw tag(new Error("vertex fetch failed"), { netfail: true, code: "netfail" });
+  }
+  await throwForStatus(res, "vertex");
+
+  let data;
+  try {
+    data = await res.json();
+  } catch (_e) {
+    const ct = (res.headers.get("content-type") || "").toLowerCase();
+    if (ct.includes("html") || ct.includes("text/plain")) {
+      throw tag(new Error("vertex answered with a page, not JSON"),
+        { badShape: true, code: "notApi" });
+    }
+    throw tag(new Error("vertex bad json"), { badShape: true, code: "badShape" });
+  }
+  meterAdd(target.meter, data && data.usageMetadata);
+  const cand = data && data.candidates && data.candidates[0];
+  const parts = (cand && cand.content && Array.isArray(cand.content.parts)) ? cand.content.parts : [];
+  const content = parts.filter((p) => p && !p.thought && typeof p.text === "string")
+    .map((p) => p.text).join("");
+  const hasThought = parts.some((p) => p && p.thought && p.text) ||
+    !!(data && data.usageMetadata && data.usageMetadata.thoughtsTokenCount > 0);
+  if (!content.trim() && hasThought) {
+    throw tag(new Error("vertex answered with reasoning only"), {
+      badShape: true, code: "reasoning"
+    });
+  }
+  const parsed = (opts && opts.unpack)
+    ? opts.unpack(content)
+    : unpackNumbered(content, texts.length);
+  if (parsed) return parsed;
+  if (bareOk && texts.length === 1) {
+    const bare = String(content).replace(/^```[^\n]*\n?|\n?```$/g, "").trim();
+    if (bare) return [bare.split(/\r?\n/)[0].replace(/^\s*\d+\s*\|/, "").trim()];
+  }
+  return null;
+}
+
 async function llmOnce(texts, targetLang, target, opts) {
+  if (target.provider && target.provider.api === "vertex") {
+    return vertexOnce(texts, targetLang, target, opts);
+  }
   const bareOk = !!(opts && opts.bareOk);
   // extraBody carries provider-specific switches (see providers.js) — notably
   // DashScope's enable_thinking:false, worth ~4x on latency.
@@ -1540,6 +1636,7 @@ async function deeplTranslate(texts, targetLang, target, context) {
 function redactSecrets(text) {
   return String(text || "")
     .replace(/\b(sk|xi|AIza)[-_A-Za-z0-9]{12,}/g, "$1-REDACTED")
+    .replace(/\bAQ\.[-_A-Za-z0-9]{16,}/g, "AQ.REDACTED")
     .replace(/\b(Bearer|Basic)\s+[A-Za-z0-9._~+/=-]{8,}/gi, "$1 REDACTED")
     .replace(/\b(api[-_]?key|authorization|x-goog-api-key|xi-api-key|ocp-apim-subscription-key)\b\s*[:=]\s*"?[A-Za-z0-9._~+/=-]{8,}"?/gi,
       "$1: REDACTED");
@@ -2338,7 +2435,7 @@ async function byoTest(targetLang) {
 // already out of quota on free keys before we ever tested it).
 async function byoModels(providerId) {
   const t = await resolveByo({ needModel: false, provider: providerId });
-  if (t.provider.kind === "deepl") return { models: [] };
+  if (t.provider.kind === "deepl" || t.provider.noModelList) return { models: [] };
   const headers = Object.assign(
     t.key ? { Authorization: "Bearer " + t.key } : {},   // keyless custom: no header
     t.provider.extraHeaders || {}

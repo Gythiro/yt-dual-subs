@@ -60,6 +60,9 @@
   "provSiliconflow": {
     "message": "SiliconFlow"
   },
+  "provTokenhub": {
+    "message": "Tencent TokenHub"
+  },
   "provOllama": {
     "message": "Ollama (helyi)",
     "description": "Provider list: the Ollama preset, a model server on the user's own machine. Keep \"Ollama\"; translate only the word in brackets."

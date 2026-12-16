@@ -60,6 +60,9 @@
   "provSiliconflow": {
     "message": "SiliconFlow 矽基流動"
   },
+  "provTokenhub": {
+    "message": "騰訊 TokenHub"
+  },
   "provOllama": {
     "message": "Ollama（本機）",
     "description": "Provider list: the Ollama preset, a model server on the user's own machine. Keep \"Ollama\"; translate only the word in brackets."

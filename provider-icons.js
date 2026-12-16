@@ -102,7 +102,7 @@
   // browser's own, ElevenLabs) have no mark of ours to borrow and keep their
   // monogram — a Gemini spark on Google Cloud TTS would be the wrong badge on
   // the right company.
-  const SAME_HOUSE = { "openai-tts": "openai", "qwen-tts": "qwen" };
+  const SAME_HOUSE = { "openai-tts": "openai", "qwen-tts": "qwen", vertex: "google-tts" };
 
   function iconFor(provider) {
     const id = provider && (SAME_HOUSE[provider.id] || provider.id);

@@ -28,6 +28,8 @@
     "https://api.moonshot.ai/*",
     "https://api.z.ai/*",
     "https://openrouter.ai/*",
+    "https://tokenhub.tencentmaas.com/*",
+    "https://aiplatform.googleapis.com/*",
     "https://api-free.deepl.com/*",
     "https://api.deepl.com/*",
     "https://texttospeech.googleapis.com/*",
