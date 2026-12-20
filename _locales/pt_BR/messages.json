@@ -1567,5 +1567,8 @@
   },
   "aboutTourHint": {
     "message": "Muda para uma aba aberta do YouTube e mostra novamente o guia interativo de 5 etapas."
+  },
+  "layoutMoreTitle": {
+    "message": "Opções de escala e arrasto"
   }
 }

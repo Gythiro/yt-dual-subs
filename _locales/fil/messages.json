@@ -1571,5 +1571,8 @@
   },
   "aboutTourHint": {
     "message": "Lilipat sa nakabukas na tab ng YouTube at ipapakita ulit ang 5-hakbang na gabay."
+  },
+  "layoutMoreTitle": {
+    "message": "Mga opsyon sa laki at pag-drag"
   }
 }

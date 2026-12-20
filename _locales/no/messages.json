@@ -1571,5 +1571,8 @@
   },
   "aboutTourHint": {
     "message": "Bytter til en åpen YouTube-fane og viser den interaktive 5-trinnsguiden på nytt."
+  },
+  "layoutMoreTitle": {
+    "message": "Skalerings- og dravalg"
   }
 }

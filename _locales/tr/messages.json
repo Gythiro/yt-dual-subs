@@ -1567,5 +1567,8 @@
   },
   "aboutTourHint": {
     "message": "Açık bir YouTube sekmesine geçer ve 5 adımlı rehberi yeniden gösterir."
+  },
+  "layoutMoreTitle": {
+    "message": "Ölçekleme ve sürükleme seçenekleri"
   }
 }

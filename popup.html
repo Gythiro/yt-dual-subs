@@ -77,7 +77,7 @@
 
   <main class="ctrl">
     <!-- ============================ 翻译 ============================ -->
-    <section class="card">
+    <section class="card" id="transCard">
       <h2 class="card-title" data-i18n="secTranslation">翻译</h2>
 
       <div class="row">
@@ -242,7 +242,7 @@
     </section>
 
     <!-- ============================ 布局 ============================ -->
-    <section class="card">
+    <section class="card" id="layoutCard">
       <h2 class="card-title" data-i18n="secLayout">布局</h2>
 
       <div class="row">
@@ -281,25 +281,50 @@
         <input type="range" id="rowGap" min="0" max="160" step="1" />
       </div>
 
-      <label class="chk">
-        <input type="checkbox" id="scaleWithPlayer" />
-        <span data-i18n="scaleWithPlayerLabel">字号与行间距随播放器窗口缩放</span>
-      </label>
+      <div class="opt-group" id="layoutOpts">
+        <label class="sw-row">
+          <span class="sw-label" data-i18n="selectTextLabel">允许选中复制字幕文本</span>
+          <span class="mini-sw">
+            <input type="checkbox" id="selectText" />
+            <span class="mini-sw-track"><span class="mini-sw-thumb"></span></span>
+          </span>
+        </label>
 
-      <label class="chk">
-        <input type="checkbox" id="lockCenterX" />
-        <span data-i18n="lockCenterXLabel">拖动时水平锁定居中</span>
-      </label>
+        <button type="button" class="opt-fold-head" id="layoutMoreBtn"
+                aria-expanded="false" aria-controls="layoutMoreBody">
+          <span class="opt-fold-title" data-i18n="layoutMoreTitle">缩放与拖动选项</span>
+          <span class="opt-fold-badge" id="layoutMoreCount" hidden></span>
+          <svg class="fold-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+               aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+        </button>
 
-      <label class="chk">
-        <input type="checkbox" id="hideHandle" />
-        <span data-i18n="hideHandleLabel">隐藏视频上的拖动手柄</span>
-      </label>
+        <div class="opt-fold-body" id="layoutMoreBody" hidden>
+          <label class="sw-row">
+            <span class="sw-label" data-i18n="scaleWithPlayerLabel">字号与行间距随播放器窗口缩放</span>
+            <span class="mini-sw">
+              <input type="checkbox" id="scaleWithPlayer" />
+              <span class="mini-sw-track"><span class="mini-sw-thumb"></span></span>
+            </span>
+          </label>
 
-      <label class="chk">
-        <input type="checkbox" id="selectText" />
-        <span data-i18n="selectTextLabel">允许选中复制字幕文本</span>
-      </label>
+          <label class="sw-row">
+            <span class="sw-label" data-i18n="lockCenterXLabel">拖动时水平锁定居中</span>
+            <span class="mini-sw">
+              <input type="checkbox" id="lockCenterX" />
+              <span class="mini-sw-track"><span class="mini-sw-thumb"></span></span>
+            </span>
+          </label>
+
+          <label class="sw-row">
+            <span class="sw-label" data-i18n="hideHandleLabel">隐藏视频上的拖动手柄</span>
+            <span class="mini-sw">
+              <input type="checkbox" id="hideHandle" />
+              <span class="mini-sw-track"><span class="mini-sw-thumb"></span></span>
+            </span>
+          </label>
+        </div>
+      </div>
     </section>
 
     <!-- ====================== 行样式（标签页） ====================== -->
@@ -384,7 +409,7 @@
     </section>
 
     <!-- ============================ 导出 ============================ -->
-    <section class="card">
+    <section class="card" id="exportCard">
       <h2 class="card-title" data-i18n="secExport">导出字幕</h2>
 
       <div class="row">

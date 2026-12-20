@@ -1567,5 +1567,8 @@
   },
   "aboutTourHint": {
     "message": "Wechselt zu einem geöffneten YouTube-Video-Tab und zeigt die 5-Schritte-Anleitung erneut an."
+  },
+  "layoutMoreTitle": {
+    "message": "Skalierungs- und Ziehoptionen"
   }
 }

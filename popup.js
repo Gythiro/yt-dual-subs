@@ -2476,6 +2476,35 @@ function paintHandleHint() {
     : t("posHint", "也可直接在视频上拖动字幕框");
 }
 
+function paintLayoutMoreCount() {
+  const badge = $("layoutMoreCount");
+  if (!badge) return;
+  const n = (state.scaleWithPlayer ? 1 : 0) + (state.lockCenterX ? 1 : 0) + (state.hideHandle ? 1 : 0);
+  badge.textContent = String(n);
+  badge.hidden = n === 0;
+}
+
+function initLayoutMoreFold() {
+  const btn = $("layoutMoreBtn"), body = $("layoutMoreBody");
+  if (!btn || !body) return;
+  const apply = (open) => {
+    btn.classList.toggle("open", open);
+    btn.setAttribute("aria-expanded", String(open));
+    body.hidden = !open;
+  };
+  apply(false);
+  try {
+    chrome.storage.local.get({ uiLayoutMoreOpen: false }, (got) => {
+      if (got && got.uiLayoutMoreOpen === true) apply(true);
+    });
+  } catch (_e) { /* ignore */ }
+  btn.addEventListener("click", () => {
+    const open = body.hidden;
+    apply(open);
+    try { chrome.storage.local.set({ uiLayoutMoreOpen: open }); } catch (_e) { /* ignore */ }
+  });
+}
+
 function bindUI() {
   $("enabled").checked = state.enabled;
   $("updateNotes").checked = !!state.updateNotes;
@@ -2483,6 +2512,7 @@ function bindUI() {
   $("lockCenterX").checked = !!state.lockCenterX;
   $("hideHandle").checked = !!state.hideHandle;
   $("selectText").checked = !!state.selectText;
+  paintLayoutMoreCount();
   paintHandleHint();
   paintLangs();
   $("backend").value = state.engine;
@@ -2510,13 +2540,18 @@ function wire() {
   $("scaleWithPlayer").addEventListener("change", (e) => {
     const on = e.target.checked;
     setKey("scaleWithPlayer", on);
+    paintLayoutMoreCount();
     if (!on) {
       try { chrome.storage.local.set({ scaleBaseW: 0, scaleBaseH: 0 }); } catch (_e) { /* ignore */ }
     }
   });
-  $("lockCenterX").addEventListener("change", (e) => setKey("lockCenterX", e.target.checked));
+  $("lockCenterX").addEventListener("change", (e) => {
+    setKey("lockCenterX", e.target.checked);
+    paintLayoutMoreCount();
+  });
   $("hideHandle").addEventListener("change", (e) => {
     setKey("hideHandle", e.target.checked);
+    paintLayoutMoreCount();
     paintHandleHint();
   });
   $("selectText").addEventListener("change", (e) => setKey("selectText", e.target.checked));
@@ -2878,6 +2913,7 @@ function wire() {
         // left them re-opened the menu with the old choices still listed.
         "byoModelRecents", "ttsVoiceRecents",
         "scaleBaseW", "scaleBaseH",
+        "uiLayoutMoreOpen",
         "uiLineOpen"]);                  // the line-style card's open/closed memory
       // "Back to how it was when first installed" — so the first-run hints come
       // back too: the drag grip's and the corner arrow's budgets are re-seeded
@@ -2993,6 +3029,7 @@ self.YTDS_I18N.init().then(() => {
     bindUI();
     wire();
     initLineFold();
+    initLayoutMoreFold();
     initTtsWatch();
     initFontWatch();
     loadFonts();

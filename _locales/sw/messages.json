@@ -1571,5 +1571,8 @@
   },
   "aboutTourHint": {
     "message": "Huhamia kwenye kichupo cha YouTube kilicho wazi na kuonyesha tena mwongozo wa hatua 5."
+  },
+  "layoutMoreTitle": {
+    "message": "Chaguo za ukubwa na kuburuta"
   }
 }

@@ -1567,5 +1567,8 @@
   },
   "aboutTourHint": {
     "message": "Chuyển sang tab video YouTube đang mở và hiển thị lại hướng dẫn tương tác 5 bước."
+  },
+  "layoutMoreTitle": {
+    "message": "Tùy chọn thu phóng & kéo"
   }
 }

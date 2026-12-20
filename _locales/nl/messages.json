@@ -1571,5 +1571,8 @@
   },
   "aboutTourHint": {
     "message": "Gaat naar een geopend YouTube-tabblad en toont de interactieve gids van 5 stappen opnieuw."
+  },
+  "layoutMoreTitle": {
+    "message": "Schaal- en sleepopties"
   }
 }

@@ -1571,5 +1571,8 @@
   },
   "aboutTourHint": {
     "message": "Bertukar ke tab video YouTube yang terbuka dan memaparkan semula panduan 5 langkah."
+  },
+  "layoutMoreTitle": {
+    "message": "Pilihan skala & seret"
   }
 }

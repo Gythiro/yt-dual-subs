@@ -1567,5 +1567,8 @@
   },
   "aboutTourHint": {
     "message": "開いている YouTube 動画タブへ移動し、5 ステップのインタラクティブガイドを再表示します。"
+  },
+  "layoutMoreTitle": {
+    "message": "拡大縮小とドラッグのオプション"
   }
 }

@@ -1567,5 +1567,8 @@
   },
   "aboutTourHint": {
     "message": "Přepne na otevřený panel YouTube a znovu zobrazí 5krokového průvodce."
+  },
+  "layoutMoreTitle": {
+    "message": "Možnosti měřítka a přetažení"
   }
 }

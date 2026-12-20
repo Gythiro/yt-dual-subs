@@ -1571,5 +1571,8 @@
   },
   "aboutTourHint": {
     "message": "Växlar till en öppen YouTube-flik och visar 5-stegsguiden igen."
+  },
+  "layoutMoreTitle": {
+    "message": "Skalnings- och dragalternativ"
   }
 }

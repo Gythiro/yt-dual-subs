@@ -1567,5 +1567,8 @@
   },
   "aboutTourHint": {
     "message": "열려 있는 YouTube 동영상 탭으로 이동해 5단계 대화형 가이드를 다시 표시합니다."
+  },
+  "layoutMoreTitle": {
+    "message": "크기 조절 및 드래그 옵션"
   }
 }

@@ -1571,5 +1571,8 @@
   },
   "aboutTourHint": {
     "message": "Preklopi na odprt zavihek YouTube in znova prikaže 5-stopenjski vodnik."
+  },
+  "layoutMoreTitle": {
+    "message": "Možnosti povečave in vlečenja"
   }
 }

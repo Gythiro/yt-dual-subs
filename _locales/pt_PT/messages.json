@@ -1567,5 +1567,8 @@
   },
   "aboutTourHint": {
     "message": "Muda para um separador do YouTube aberto e volta a mostrar o guia interativo de 5 passos."
+  },
+  "layoutMoreTitle": {
+    "message": "Opções de escala e arrasto"
   }
 }

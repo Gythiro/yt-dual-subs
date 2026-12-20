@@ -1571,5 +1571,8 @@
   },
   "aboutTourHint": {
     "message": "Prepne na otvorenú kartu YouTube a znova zobrazí 5-krokového sprievodcu."
+  },
+  "layoutMoreTitle": {
+    "message": "Možnosti mierky a ťahania"
   }
 }

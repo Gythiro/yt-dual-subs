@@ -1567,5 +1567,8 @@
   },
   "aboutTourHint": {
     "message": "Salta a una pestaña de YouTube abierta y muestra de nuevo la guía interactiva de 5 pasos."
+  },
+  "layoutMoreTitle": {
+    "message": "Opciones de escala y arrastre"
   }
 }

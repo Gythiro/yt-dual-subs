@@ -1571,5 +1571,8 @@
   },
   "aboutTourHint": {
     "message": "Jump to an open YouTube video tab and show the 5-step interactive guide again."
+  },
+  "layoutMoreTitle": {
+    "message": "Scaling & drag options"
   }
 }

@@ -1571,5 +1571,8 @@
   },
   "aboutTourHint": {
     "message": "Pārslēdzas uz atvērtu YouTube cilni un atkārtoti parāda 5 soļu ceļvedi."
+  },
+  "layoutMoreTitle": {
+    "message": "Mērogošanas un vilkšanas opcijas"
   }
 }

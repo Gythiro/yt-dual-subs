@@ -1567,5 +1567,8 @@
   },
   "aboutTourHint": {
     "message": "Passa a una scheda YouTube aperta e mostra di nuovo la guida interattiva in 5 passaggi."
+  },
+  "layoutMoreTitle": {
+    "message": "Opzioni di scala e trascinamento"
   }
 }

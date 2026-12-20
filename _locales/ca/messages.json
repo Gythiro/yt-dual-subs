@@ -1571,5 +1571,8 @@
   },
   "aboutTourHint": {
     "message": "Salta a una pestanya de YouTube oberta i torna a mostrar la guia interactiva de 5 passos."
+  },
+  "layoutMoreTitle": {
+    "message": "Opcions d'escala i arrossegament"
   }
 }

@@ -1567,5 +1567,8 @@
   },
   "aboutTourHint": {
     "message": "Siirtyy avoimeen YouTube-välilehteen ja näyttää 5-vaiheisen oppaan uudelleen."
+  },
+  "layoutMoreTitle": {
+    "message": "Skaalaus- ja vetoasetukset"
   }
 }

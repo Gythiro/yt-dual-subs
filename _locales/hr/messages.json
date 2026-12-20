@@ -1571,5 +1571,8 @@
   },
   "aboutTourHint": {
     "message": "Prebacuje na otvorenu karticu YouTubea i ponovno prikazuje vodič u 5 koraka."
+  },
+  "layoutMoreTitle": {
+    "message": "Opcije skaliranja i povlačenja"
   }
 }

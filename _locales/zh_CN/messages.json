@@ -1562,5 +1562,8 @@
   },
   "aboutTourHint": {
     "message": "跳转到已打开的 YouTube 视频页并重新显示 5 步交互引导。"
+  },
+  "layoutMoreTitle": {
+    "message": "缩放与拖动选项"
   }
 }

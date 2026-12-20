@@ -1571,5 +1571,8 @@
   },
   "aboutTourHint": {
     "message": "Átvált egy nyitott YouTube-lapra, és újra megjeleníti az 5 lépéses útmutatót."
+  },
+  "layoutMoreTitle": {
+    "message": "Méretezés és húzás beállításai"
   }
 }

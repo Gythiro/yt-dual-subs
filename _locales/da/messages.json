@@ -1571,5 +1571,8 @@
   },
   "aboutTourHint": {
     "message": "Skifter til en åben YouTube-fane og viser 5-trinsguiden igen."
+  },
+  "layoutMoreTitle": {
+    "message": "Skalering og træk-indstillinger"
   }
 }

@@ -1567,5 +1567,8 @@
   },
   "aboutTourHint": {
     "message": "Lülitub avatud YouTube'i vahelehele ja kuvab uuesti 5-sammulise juhendi."
+  },
+  "layoutMoreTitle": {
+    "message": "Skaleerimise ja lohistamise valikud"
   }
 }

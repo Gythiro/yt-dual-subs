@@ -1567,5 +1567,8 @@
   },
   "aboutTourHint": {
     "message": "Przełącza na otwartą kartę YouTube i ponownie wyświetla 5-etapowy przewodnik."
+  },
+  "layoutMoreTitle": {
+    "message": "Opcje skalowania i przeciągania"
   }
 }

@@ -1571,5 +1571,8 @@
   },
   "aboutTourHint": {
     "message": "Perjungia į atidarytą YouTube skirtuką ir vėl parodo 5 žingsnių gidą."
+  },
+  "layoutMoreTitle": {
+    "message": "Mastelio ir vilkimo parinktys"
   }
 }

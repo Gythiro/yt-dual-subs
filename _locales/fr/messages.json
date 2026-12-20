@@ -1567,5 +1567,8 @@
   },
   "aboutTourHint": {
     "message": "Bascule vers un onglet vidéo YouTube ouvert et réaffiche le guide en 5 étapes."
+  },
+  "layoutMoreTitle": {
+    "message": "Options d’échelle et de déplacement"
   }
 }

@@ -1567,5 +1567,8 @@
   },
   "aboutTourHint": {
     "message": "Comută la o filă YouTube deschisă și afișează din nou ghidul în 5 pași."
+  },
+  "layoutMoreTitle": {
+    "message": "Opțiuni de scalare și tragere"
   }
 }

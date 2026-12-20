@@ -1561,5 +1561,8 @@
   },
   "aboutTourHint": {
     "message": "切換到已開啟的 YouTube 影片分頁並重新顯示 5 步互動導覽。"
+  },
+  "layoutMoreTitle": {
+    "message": "縮放與拖曳選項"
   }
 }
