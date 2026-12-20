@@ -1182,9 +1182,18 @@ function vertexRequestBody(messages, target) {
       parts: [{ text: String(m.content || "") }]
     });
   }
+  const modelId = String((target && target.model) || "").replace(/^(?:publishers\/google\/)?models\//, "");
+  const generationConfig = { temperature: 0.2 };
+  // Gemini 3 publisher models default to extended thinking and burn hundreds
+  // of reasoning tokens on single subtitle lines; minimal thinking keeps
+  // latency and token cost low without breaking Gemini 2.5 models that reject
+  // thinkingLevel.
+  if (/^gemini-3/i.test(modelId)) {
+    generationConfig.thinkingConfig = { thinkingLevel: "MINIMAL" };
+  }
   const body = Object.assign({
     contents,
-    generationConfig: { temperature: 0.2 }
+    generationConfig
   }, target.provider.extraBody || {});
   if (sysParts.length) {
     body.systemInstruction = { parts: [{ text: sysParts.join("\n\n") }] };

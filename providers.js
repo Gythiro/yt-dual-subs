@@ -240,8 +240,8 @@
       kind: "llm", api: "vertex", noModelList: true,
       baseUrl: "https://aiplatform.googleapis.com/v1",
       origin: "https://aiplatform.googleapis.com",
-      defaultModel: "gemini-2.5-flash",
-      models: ["gemini-2.5-flash", "gemini-2.5-flash-lite"],
+      defaultModel: "gemini-3-flash-preview",
+      models: ["gemini-3-flash-preview", "gemini-2.5-flash", "gemini-2.5-flash-lite"],
       keyHint: "AQ.…",
       keyUrl: "https://console.cloud.google.com/apis/credentials",
       pricingUrl: "https://cloud.google.com/vertex-ai/generative-ai/pricing",
@@ -395,7 +395,7 @@
   // translate a line of text (embeddings, TTS, image, rerank) or that would be
   // far too slow (reasoning/thinking variants — see the reasoning error code).
   const MODEL_REJECT =
-    /embed|rerank|tts|audio|speech|image|vision|ocr|video|guard|moderation|whisper|search|live|realtime|codex|thinking|reasoner|-r1\b/i;
+    /embed|rerank|tts|audio|speech|image|vision|ocr|video|guard|moderation|whisper|search|live|realtime|codex|thinking|reasoner|-r1\b|(?:^|[-/])(?:hi|hy-?)3d\b/i;
 
   function usableModels(ids) {
     const seen = new Set();
