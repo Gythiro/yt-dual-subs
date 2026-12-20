@@ -2507,7 +2507,13 @@ function wire() {
   $("enabled").addEventListener("change", (e) => setKey("enabled", e.target.checked));
   $("diagCopy").addEventListener("click", onDiagCopy);
   $("updateNotes").addEventListener("change", (e) => setKey("updateNotes", e.target.checked));
-  $("scaleWithPlayer").addEventListener("change", (e) => setKey("scaleWithPlayer", e.target.checked));
+  $("scaleWithPlayer").addEventListener("change", (e) => {
+    const on = e.target.checked;
+    setKey("scaleWithPlayer", on);
+    if (!on) {
+      try { chrome.storage.local.set({ scaleBaseW: 0, scaleBaseH: 0 }); } catch (_e) { /* ignore */ }
+    }
+  });
   $("lockCenterX").addEventListener("change", (e) => setKey("lockCenterX", e.target.checked));
   $("hideHandle").addEventListener("change", (e) => {
     setKey("hideHandle", e.target.checked);
@@ -2871,6 +2877,7 @@ function wire() {
         // provider" — these are remembered models and voices, so a reset that
         // left them re-opened the menu with the old choices still listed.
         "byoModelRecents", "ttsVoiceRecents",
+        "scaleBaseW", "scaleBaseH",
         "uiLineOpen"]);                  // the line-style card's open/closed memory
       // "Back to how it was when first installed" — so the first-run hints come
       // back too: the drag grip's and the corner arrow's budgets are re-seeded

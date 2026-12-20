@@ -503,6 +503,8 @@
   // ---- settings ------------------------------------------------------------
   function loadSettings() {
     return new Promise((resolve) => {
+      let syncDone = false, localDone = false;
+      const done = () => { if (syncDone && localDone) resolve(); };
       // get(null): fetch only what is actually stored, so normalizeEngine can
       // tell "engine never set" apart from an explicit value.
       chrome.storage.sync.get(null, (got) => {
@@ -521,8 +523,24 @@
           if (typeof got.origBgOpacity !== "number") settings.origBgOpacity = got.bgOpacity;
           if (typeof got.transBgOpacity !== "number") settings.transBgOpacity = got.bgOpacity;
         }
-        resolve();
+        syncDone = true;
+        done();
       });
+      if (chrome.storage.local && typeof chrome.storage.local.get === "function") {
+        chrome.storage.local.get({ scaleBaseW: 0, scaleBaseH: 0 }, (lg) => {
+          void (chrome.runtime && chrome.runtime.lastError);
+          lg = lg || {};
+          scaleBaseW = Number(lg.scaleBaseW) > 0 ? Number(lg.scaleBaseW) : 0;
+          scaleBaseH = Number(lg.scaleBaseH) > 0 ? Number(lg.scaleBaseH) : 0;
+          scaleBaseReady = true;
+          localDone = true;
+          done();
+        });
+      } else {
+        scaleBaseReady = true;
+        localDone = true;
+        done();
+      }
     });
   }
 
@@ -549,11 +567,22 @@
       tourDismissedInSession = true;
       if (tourEl && !tourReplay) closeTour();
     }
+    if (area === "local" && ("scaleBaseW" in changes || "scaleBaseH" in changes)) {
+      if ("scaleBaseW" in changes) {
+        scaleBaseW = Number(changes.scaleBaseW.newValue) > 0 ? Number(changes.scaleBaseW.newValue) : 0;
+      }
+      if ("scaleBaseH" in changes) {
+        scaleBaseH = Number(changes.scaleBaseH.newValue) > 0 ? Number(changes.scaleBaseH.newValue) : 0;
+      }
+      scaleBaseReady = true;
+      if (settings.scaleWithPlayer && overlay) styleOverlay();
+    }
     if (area === "sync" && changes.uiLocale) {
       const v = changes.uiLocale.newValue;
       if (v && v !== "auto") loadUiTable(); else { uiTable = null; uiTablePromise = null; }
     }
     if (area !== "sync") return;
+    const wasScale = !!settings.scaleWithPlayer;
     let needRecue = false;
     for (const k of Object.keys(changes)) {
       if (k in settings) {
@@ -565,6 +594,13 @@
         if (RECUE_KEYS.has(k) && oldV !== settings[k]) {
           needRecue = true;
         }
+      }
+    }
+    if ("scaleWithPlayer" in changes) {
+      if (settings.scaleWithPlayer && !wasScale) {
+        if (!captureScaleBase(getPlayer())) clearScaleBase();
+      } else if (!settings.scaleWithPlayer && wasScale) {
+        clearScaleBase();
       }
     }
     applyStateToDom();
@@ -1157,13 +1193,36 @@
   window.addEventListener("resize", scheduleLift);
 
   // ---- proportional scaling with player size -------------------------------
-  const SCALE_REF_W = 1280;
-  const SCALE_REF_H = 720;
+  // Anchor 1.0x to the player's own size when the switch is turned on so large
+  // displays or theater mode do not jump in size on enable; resizing afterwards
+  // scales proportionally around that baseline.
   const SCALE_MIN = 0.55;
   const SCALE_MAX = 1.8;
+  let scaleBaseW = 0;
+  let scaleBaseH = 0;
+  let scaleBaseReady = false;
   let sizeObserver = null;
   let sizeRaf = 0;
   let lastScale = 1;
+
+  function captureScaleBase(player) {
+    const pl = player || getPlayer();
+    if (!pl) return false;
+    const rect = pl.getBoundingClientRect();
+    if (!(rect.width > 0 && rect.height > 0)) return false;
+    scaleBaseW = Math.round(rect.width);
+    scaleBaseH = Math.round(rect.height);
+    scaleBaseReady = true;
+    extCall(() => chrome.storage.local.set({ scaleBaseW, scaleBaseH }));
+    return true;
+  }
+
+  function clearScaleBase() {
+    scaleBaseW = 0;
+    scaleBaseH = 0;
+    scaleBaseReady = true;
+    extCall(() => chrome.storage.local.set({ scaleBaseW: 0, scaleBaseH: 0 }));
+  }
 
   function playerScale() {
     if (!settings.scaleWithPlayer) return 1;
@@ -1171,7 +1230,11 @@
     if (!player) return 1;
     const rect = player.getBoundingClientRect();
     if (!(rect.width > 0 && rect.height > 0)) return 1;
-    const ratio = Math.min(rect.width / SCALE_REF_W, rect.height / SCALE_REF_H);
+    if (!(scaleBaseW > 0 && scaleBaseH > 0)) {
+      if (scaleBaseReady) captureScaleBase(player);
+      return 1;
+    }
+    const ratio = Math.min(rect.width / scaleBaseW, rect.height / scaleBaseH);
     return Math.max(SCALE_MIN, Math.min(SCALE_MAX, ratio));
   }
 
