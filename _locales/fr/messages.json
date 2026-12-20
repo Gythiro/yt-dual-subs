@@ -1570,5 +1570,65 @@
   },
   "layoutMoreTitle": {
     "message": "Options d’échelle et de déplacement"
+  },
+  "ptourS1Title": {
+    "message": "Activation, paramètres et guide"
+  },
+  "ptourS1Body": {
+    "message": "L’interrupteur en haut active ou désactive les sous-titres bilingues. L’engrenage ouvre les paramètres et ? relance ce guide à tout moment."
+  },
+  "ptourS2Title": {
+    "message": "Langue, moteur et résumé"
+  },
+  "ptourS2Body": {
+    "message": "Choisissez la langue cible et basculez entre moteurs gratuits ou clé personnelle. Sur une vidéo YouTube, le bouton Résumer apparaît juste en dessous."
+  },
+  "ptourS3Title": {
+    "message": "Position, espacement et options"
+  },
+  "ptourS3Body": {
+    "message": "Réglez l’ordre, la position, l’espacement jusqu’à 160px et la sélection du texte. Ouvrez « Options d’échelle et de déplacement » pour l’adaptation à la fenêtre, le centrage ou masquer la poignée."
+  },
+  "ptourS4Title": {
+    "message": "Style de ligne : police, taille et couleur"
+  },
+  "ptourS4Body": {
+    "message": "Basculez entre Traduction et Original pour personnaliser police, taille, couleur, fond et contour avec aperçu en direct."
+  },
+  "ptourS5Title": {
+    "message": "Export SRT et guide vidéo"
+  },
+  "ptourS5Body": {
+    "message": "Téléchargez vos fichiers SRT bilingues, originaux ou traduits ici. Pour revoir le guide du lecteur, cliquez sur « Guide vidéo » ci-dessous ou passez par les paramètres."
+  },
+  "ptourVideoBtn": {
+    "message": "Guide vidéo"
+  },
+  "otourS1Title": {
+    "message": "Navigation des paramètres"
+  },
+  "otourS1Body": {
+    "message": "Naviguez à tout moment entre Premiers pas, Service de traduction, Langues, Polices, Lecture vocale et À propos depuis cette barre latérale."
+  },
+  "otourS2Title": {
+    "message": "Clé IA et modèles locaux"
+  },
+  "otourS2Body": {
+    "message": "Les moteurs gratuits ne demandent aucune clé. Pour une traduction IA fluide ou les résumés, choisissez un fournisseur cloud ou Ollama local dans Service de traduction."
+  },
+  "otourS3Title": {
+    "message": "Langues, polices et lecture vocale"
+  },
+  "otourS3Body": {
+    "message": "Allégez les listes de langues et de polices du popup (ou importez vos propres polices), puis réglez les voix gratuites du navigateur ou cloud sous Lecture vocale."
+  },
+  "otourS4Title": {
+    "message": "Thèmes, raccourcis et sauvegarde"
+  },
+  "otourS4Body": {
+    "message": "Dans À propos, changez la langue d’interface, le thème, les raccourcis ou l’avance rapide avec →. En bas, Options avancées propose la sauvegarde JSON et les prompts personnalisés."
+  },
+  "optReplaySelfTour": {
+    "message": "Revoir le guide des paramètres"
   }
 }

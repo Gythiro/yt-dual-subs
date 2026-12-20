@@ -1574,5 +1574,65 @@
   },
   "layoutMoreTitle": {
     "message": "Mastelio ir vilkimo parinktys"
+  },
+  "ptourS1Title": {
+    "message": "Įjungimas, nustatymai ir gidas"
+  },
+  "ptourS1Body": {
+    "message": "Viršutinis jungiklis įjungia arba išjungia dvikalbius subtitrus. Krumpliaratis atveria Nustatymus, o ? leidžia bet kada pakartoti šį gidą."
+  },
+  "ptourS2Title": {
+    "message": "Kalba, variklis ir santrauka"
+  },
+  "ptourS2Body": {
+    "message": "Pasirinkite vertimo kalbą ir perjunkite tarp nemokamų variklių arba savo rakto. „YouTube“ vaizdo įraše žemiau pasirodys mygtukas Santrauka."
+  },
+  "ptourS3Title": {
+    "message": "Vieta, tarpas ir jungikliai"
+  },
+  "ptourS3Body": {
+    "message": "Nustatykite eilučių tvarką, vietą, tarpą iki 160px ir teksto žymėjimą. Atverkite «Mastelio ir vilkimo parinktys» lango masteliui, centravimui ar rankenėlės slėpimui."
+  },
+  "ptourS4Title": {
+    "message": "Eilutės stilius: šriftas, dydis ir spalva"
+  },
+  "ptourS4Body": {
+    "message": "Perjunkite tarp Vertimo ir Originalo kortelių, kad gyvai pritaikytumėte šriftą, dydį, spalvą, foną ir kontūrą."
+  },
+  "ptourS5Title": {
+    "message": "SRT eksportas ir vaizdo gidas"
+  },
+  "ptourS5Body": {
+    "message": "Čia atsisiųskite dvikalbius, originalius arba išverstus SRT failus. Grotuvo gidą atverkite paspaudę «Vaizdo gidas» žemiau arba Nustatymuose."
+  },
+  "ptourVideoBtn": {
+    "message": "Vaizdo gidas"
+  },
+  "otourS1Title": {
+    "message": "Nustatymų navigacija"
+  },
+  "otourS1Body": {
+    "message": "Šioje šoninėje juostoje bet kada pereikite tarp Pradžia, Vertimo paslauga, Kalbos, Šriftai, Skaitymas balsu ir Apie."
+  },
+  "otourS2Title": {
+    "message": "Savo AI raktas ir vietiniai modeliai"
+  },
+  "otourS2Body": {
+    "message": "Nemokamiems varikliams rakto nereikia. Sklandesniam AI vertimui ar santraukoms Vertimo paslaugoje pasirinkite debesies tiekėją arba vietinę Ollama."
+  },
+  "otourS3Title": {
+    "message": "Kalbos, šriftai ir skaitymas balsu"
+  },
+  "otourS3Body": {
+    "message": "Sutrumpinkite iškylančio lango kalbų ir šriftų sąrašus (arba įkelkite savo šriftus) ir nustatykite nemokamus naršyklės ar debesies balsus skiltyje Skaitymas balsu."
+  },
+  "otourS4Title": {
+    "message": "Temos, spartieji klavišai ir kopija"
+  },
+  "otourS4Body": {
+    "message": "Skiltyje Apie keiskite sąsajos kalbą, išvaizdą, sparčiuosius klavišus ir → greitinimą. Apačioje Išplėstinėse parinktyse rasite JSON atsarginę kopiją ir savus nurodymus."
+  },
+  "optReplaySelfTour": {
+    "message": "Kartoti nustatymų gidą"
   }
 }

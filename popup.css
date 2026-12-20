@@ -758,3 +758,68 @@ input[type="color"]::-webkit-color-swatch { border: 0; border-radius: 4px; }
 }
 .reset:hover { color: var(--txt); border-color: var(--muted); }
 .ver { margin: 0; font-size: 12.5px; color: var(--muted); flex: none; }
+
+/* ===================== INTERACTIVE SPOTLIGHT TOUR ===================== */
+.tour-focus {
+  position: relative;
+  z-index: 50;
+  border-radius: var(--radius);
+  box-shadow: 0 0 0 2px var(--accent), 0 0 0 5px var(--accent-dim), 0 10px 28px rgba(0, 0, 0, .55);
+}
+.hd.tour-focus { position: sticky; z-index: 50; border-radius: 0; }
+.ptour[hidden] { display: none; }
+.ptour-scrim {
+  position: fixed; inset: 0; z-index: 40;
+  background: rgba(0, 0, 0, .64);
+}
+.ptour-card {
+  position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 60;
+  padding: 13px 14px 12px;
+  background: var(--surface); color: var(--txt);
+  border: 1px solid var(--line-hi); border-radius: 12px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, .65);
+  display: flex; flex-direction: column; gap: 8px;
+}
+.ptour-card.ptour-top { top: 12px; bottom: auto; }
+.ptour-head { display: flex; align-items: center; gap: 8px; }
+.ptour-badge {
+  padding: 2px 8px; border-radius: 999px;
+  background: var(--accent); color: #06121f;
+  font-size: 11px; font-weight: 700; line-height: 1.35;
+}
+.ptour-step {
+  font-size: 12px; color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.ptour-close {
+  margin-left: auto; width: 26px; height: 26px; padding: 0;
+  border: 1px solid var(--line); border-radius: 7px;
+  background: transparent; color: var(--muted);
+  font-size: 16px; line-height: 1; cursor: pointer;
+  display: inline-grid; place-items: center;
+}
+.ptour-close[hidden] { display: none; }
+.ptour-close:hover { color: var(--txt); border-color: var(--muted); background: var(--surface-2); }
+.ptour-title { margin: 0; font-size: 14.5px; font-weight: 600; line-height: 1.3; color: var(--txt); }
+.ptour-body { margin: 0; font-size: 13px; line-height: 1.5; color: var(--muted); }
+.ptour-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 2px; }
+.ptour-dots { display: flex; align-items: center; gap: 5px; }
+.ptour-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--line-hi); transition: background .15s, width .15s;
+}
+.ptour-dot.active { width: 14px; border-radius: 999px; background: var(--accent); }
+.ptour-video { font-size: 12.5px; }
+.ptour-btns { display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin-top: 2px; }
+.ptour-btn {
+  padding: 6px 12px; font-size: 13px; font-weight: 600; line-height: 1.3;
+  border-radius: 7px; border: 1px solid var(--line);
+  background: var(--surface-2); color: var(--txt); cursor: pointer;
+  transition: filter .12s, border-color .12s, opacity .12s;
+}
+.ptour-btn:hover:not(:disabled) { border-color: var(--muted); }
+.ptour-btn:disabled { opacity: .45; cursor: default; }
+.ptour-btn.primary {
+  background: var(--accent); color: #06121f; border-color: var(--accent);
+}
+.ptour-btn.primary:hover { filter: brightness(1.08); }

@@ -36,6 +36,15 @@
         选一个服务商，填上你自己的 API Key。
       </p>
     </div>
+    <button type="button" class="ohd-help" id="optOpenTour"
+            title="新手指引" data-i18n-title="openTour" data-i18n-aria="openTour">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+           stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="9"/>
+        <path d="M9.6 9.5a2.4 2.4 0 0 1 4.6.8c0 1.6-2.2 2.1-2.2 3.3"/>
+        <circle cx="12" cy="17.2" r=".7" fill="currentColor" stroke="none"/>
+      </svg>
+    </button>
   </header>
 
   <main class="owrap">
@@ -186,7 +195,10 @@
       </div>
       <div class="otour-bar">
         <span class="otour-txt" data-i18n="startTourBar">想在 YouTube 播放页里一步步重看交互引导？</span>
-        <button type="button" class="obtn ghost" id="startReplayTour" data-i18n="replayTourBtn">在视频页重看引导</button>
+        <div class="otour-actions">
+          <button type="button" class="obtn ghost" id="startReplayOptTour" data-i18n="optReplaySelfTour">重看设置页引导</button>
+          <button type="button" class="obtn ghost" id="startReplayTour" data-i18n="replayTourBtn">在视频页重看引导</button>
+        </div>
         <p class="omsg" id="startReplayMsg" role="status" aria-live="polite" hidden></p>
       </div>
       <ol class="osteps">
@@ -707,7 +719,10 @@
       <p class="ohint" data-i18n="optHoldSpeedHint">播放视频时按住右方向键临时加速，松开恢复原倍速；短按仍是前进 5 秒，← 键不变。</p>
       <div class="orow">
         <label for="aboutReplayTour" data-i18n="aboutTourLabel">新手指引</label>
-        <button type="button" class="obtn ghost" id="aboutReplayTour" data-i18n="replayTourBtn">在视频页重看引导</button>
+        <div class="otour-actions">
+          <button type="button" class="obtn ghost" id="aboutReplayOptTour" data-i18n="optReplaySelfTour">重看设置页引导</button>
+          <button type="button" class="obtn ghost" id="aboutReplayTour" data-i18n="replayTourBtn">在视频页重看引导</button>
+        </div>
       </div>
       <p class="ohint" id="aboutReplayHint" data-i18n="aboutTourHint">跳转到已打开的 YouTube 视频页并重新显示 5 步交互引导。</p>
       <p class="omsg" id="aboutReplayMsg" role="status" aria-live="polite" hidden></p>
@@ -829,6 +844,29 @@
       <a id="feedbackLink" target="_blank" rel="noopener" data-i18n="optFeedbackLink">反馈问题</a>
     </p>
   </footer>
+
+  <!-- ============== OPTIONS INTERACTIVE SPOTLIGHT TOUR ============== -->
+  <div class="otour" id="optTour" hidden>
+    <div class="otour-scrim" id="optTourScrim" aria-hidden="true"></div>
+    <div class="otour-card" id="optTourCard" role="dialog" aria-modal="true"
+         aria-labelledby="optTourTitle" tabindex="-1">
+      <div class="otour-head">
+        <span class="otour-badge" id="optTourBadge" data-i18n="tourBadge">新手引导</span>
+        <span class="otour-step" id="optTourStep">1 / 4</span>
+        <button type="button" class="otour-close" id="optTourClose" hidden
+                title="关闭引导" data-i18n-title="tourClose" data-i18n-aria="tourClose">×</button>
+      </div>
+      <h2 class="otour-title" id="optTourTitle"></h2>
+      <p class="otour-body" id="optTourBody"></p>
+      <div class="otour-foot">
+        <div class="otour-dots" id="optTourDots" aria-hidden="true"></div>
+        <div class="otour-btns">
+          <button type="button" class="otour-btn" id="optTourPrev" data-i18n="tourPrev">上一步</button>
+          <button type="button" class="otour-btn primary" id="optTourNext" data-i18n="tourNext">下一步</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <script src="languages.js"></script>
   <script src="fonts.js"></script>

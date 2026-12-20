@@ -530,6 +530,30 @@
     <p class="disclaimer" data-i18n="disclaimer">非 YouTube / Google 官方出品，与其无关联。</p>
   </footer>
 
+  <!-- ============== POPUP INTERACTIVE SPOTLIGHT TOUR ============== -->
+  <div class="ptour" id="popupTour" hidden>
+    <div class="ptour-scrim" id="popupTourScrim" aria-hidden="true"></div>
+    <div class="ptour-card" id="popupTourCard" role="dialog" aria-modal="true"
+         aria-labelledby="popupTourTitle" tabindex="-1">
+      <div class="ptour-head">
+        <span class="ptour-badge" id="popupTourBadge" data-i18n="tourBadge">新手引导</span>
+        <span class="ptour-step" id="popupTourStep">1 / 5</span>
+        <button type="button" class="ptour-close" id="popupTourClose" hidden
+                title="关闭引导" data-i18n-title="tourClose" data-i18n-aria="tourClose">×</button>
+      </div>
+      <h2 class="ptour-title" id="popupTourTitle"></h2>
+      <p class="ptour-body" id="popupTourBody"></p>
+      <div class="ptour-meta">
+        <div class="ptour-dots" id="popupTourDots" aria-hidden="true"></div>
+        <button type="button" class="link ptour-video" id="popupTourVideo" data-i18n="ptourVideoBtn">视频页引导</button>
+      </div>
+      <div class="ptour-btns">
+        <button type="button" class="ptour-btn" id="popupTourPrev" data-i18n="tourPrev">上一步</button>
+        <button type="button" class="ptour-btn primary" id="popupTourNext" data-i18n="tourNext">下一步</button>
+      </div>
+    </div>
+  </div>
+
   <script src="languages.js"></script>
   <script src="fonts.js"></script>
   <script src="providers.js"></script>

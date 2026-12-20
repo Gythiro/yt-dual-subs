@@ -1574,5 +1574,65 @@
   },
   "layoutMoreTitle": {
     "message": "Mērogošanas un vilkšanas opcijas"
+  },
+  "ptourS1Title": {
+    "message": "Ieslēgšana, iestatījumi un ceļvedis"
+  },
+  "ptourS1Body": {
+    "message": "Augšējais slēdzis ieslēdz vai izslēdz divvalodu subtitrus. Zobrats atver Iestatījumus, bet ? jebkurā brīdī atkārto šo ceļvedi."
+  },
+  "ptourS2Title": {
+    "message": "Valoda, dzinējs un kopsavilkums"
+  },
+  "ptourS2Body": {
+    "message": "Izvēlies tulkojuma valodu un pārslēdzies starp bezmaksas dzinējiem vai savu atslēgu. YouTube video lapā zemāk parādās arī Kopsavilkums."
+  },
+  "ptourS3Title": {
+    "message": "Pozīcija, atstarpe un slēdži"
+  },
+  "ptourS3Body": {
+    "message": "Iestati rindu secību, pozīciju, atstarpi līdz 160px un teksta atlasi. Atver «Mērogošanas un vilkšanas opcijas» loga mērogošanai, centrēšanai vai roktura slēpšanai."
+  },
+  "ptourS4Title": {
+    "message": "Rindas stils: fonts, izmērs un krāsa"
+  },
+  "ptourS4Body": {
+    "message": "Pārslēdzies starp Tulkojuma un Oriģināla cilnēm, lai tiešraidē pielāgotu fontu, izmēru, teksta krāsu, fonu un kontūru."
+  },
+  "ptourS5Title": {
+    "message": "SRT eksports un video ceļvedis"
+  },
+  "ptourS5Body": {
+    "message": "Lejupielādē divvalodu, oriģinālos vai tulkotos SRT failus šeit. Atskaņotāja ceļvedi atver ar «Video ceļvedis» zemāk vai Iestatījumos."
+  },
+  "ptourVideoBtn": {
+    "message": "Video ceļvedis"
+  },
+  "otourS1Title": {
+    "message": "Iestatījumu navigācija"
+  },
+  "otourS1Body": {
+    "message": "No šīs sānu joslas jebkurā brīdī pārslēdzies starp Sākums, Tulkošanas serviss, Valodas, Fonti, Lasīšana skaļi un Par."
+  },
+  "otourS2Title": {
+    "message": "Savs AI atslēga un lokālie modeļi"
+  },
+  "otourS2Body": {
+    "message": "Bezmaksas dzinējiem atslēga nav vajadzīga. Plūstošākam AI tulkojumam vai kopsavilkumiem Tulkošanas servisā izvēlies mākoņa pakalpojumu vai lokālo Ollama."
+  },
+  "otourS3Title": {
+    "message": "Valodas, fonti un lasīšana skaļi"
+  },
+  "otourS3Body": {
+    "message": "Saīsini uznirstošā loga valodu un fontu sarakstus (vai importē savus fontus) un iestati bezmaksas pārlūka vai mākoņa balsis sadaļā Lasīšana skaļi."
+  },
+  "otourS4Title": {
+    "message": "Motīvi, īsinājumtaustiņi un kopija"
+  },
+  "otourS4Body": {
+    "message": "Sadaļā Par maini saskarnes valodu, izskatu, īsinājumtaustiņus un paātrināšanu turot →. Apakšā Papildu opcijās ir JSON dublējums un pielāgoti norādījumi."
+  },
+  "optReplaySelfTour": {
+    "message": "Atkārtot iestatījumu ceļvedi"
   }
 }

@@ -1570,5 +1570,65 @@
   },
   "layoutMoreTitle": {
     "message": "Skaalaus- ja vetoasetukset"
+  },
+  "ptourS1Title": {
+    "message": "Virta, asetukset ja opas"
+  },
+  "ptourS1Body": {
+    "message": "Yläosan kytkin ottaa kaksikieliset tekstitykset käyttöön tai pois. Ratas avaa Asetukset ja ? näyttää tämän oppaan uudelleen milloin vain."
+  },
+  "ptourS2Title": {
+    "message": "Kieli, moottori ja yhteenveto"
+  },
+  "ptourS2Body": {
+    "message": "Valitse käännöskieli ja vaihda ilmaisten moottorien tai oman avaimen välillä. YouTube-videolla Yhteenveto näkyy heti alapuolella."
+  },
+  "ptourS3Title": {
+    "message": "Sijainti, väli ja kytkimet"
+  },
+  "ptourS3Body": {
+    "message": "Säädä rivijärjestys, sijainti, riviväli 160px asti ja tekstin valinta. Avaa «Skaalaus- ja vetoasetukset» ikkunaskaalaukseen, keskitykseen tai kahvan piilotukseen."
+  },
+  "ptourS4Title": {
+    "message": "Rivin tyyli: fontti, koko ja väri"
+  },
+  "ptourS4Body": {
+    "message": "Vaihda Käännös- ja Alkuperäinen-välilehtien välillä säätääksesi fonttia, kokoa, tekstin väriä, taustaa ja reunusta reaaliajassa."
+  },
+  "ptourS5Title": {
+    "message": "SRT-vienti ja video-opas"
+  },
+  "ptourS5Body": {
+    "message": "Lataa täältä kaksikieliset, alkuperäiset tai käännetyt SRT-tiedostot. Soittimen oppaan saat auki alhaalta «Video-opas»-painikkeesta tai Asetuksista."
+  },
+  "ptourVideoBtn": {
+    "message": "Video-opas"
+  },
+  "otourS1Title": {
+    "message": "Asetusten valikko"
+  },
+  "otourS1Body": {
+    "message": "Vaihda tästä sivupalkista milloin tahansa Aloitus, Käännöspalvelu, Kielet, Fontit, Ääneenluku ja Tietoja -osioiden välillä."
+  },
+  "otourS2Title": {
+    "message": "Oma AI-avain ja paikalliset mallit"
+  },
+  "otourS2Body": {
+    "message": "Ilmaiset moottorit eivät tarvitse avainta. Sujuvampaa AI-käännöstä tai yhteenvetoja varten valitse Käännöspalvelussa pilvipalvelu tai paikallinen Ollama."
+  },
+  "otourS3Title": {
+    "message": "Kielet, fontit ja ääneenluku"
+  },
+  "otourS3Body": {
+    "message": "Karsi ponnahdusikkunan kieli- ja fonttilistoja (tai tuo omia fonttitiedostoja) ja valitse ilmainen selaimen tai pilven ääni Ääneenluvusta."
+  },
+  "otourS4Title": {
+    "message": "Teemat, pikanäppäimet ja varmuuskopio"
+  },
+  "otourS4Body": {
+    "message": "Tietoja-osiossa vaihdat käyttöliittymän kielen, ulkoasun, pikanäppäimet ja →-pidon nopeutuksen. Alaosan Lisäasetuksissa on JSON-varmuuskopio ja omat kehotteet."
+  },
+  "optReplaySelfTour": {
+    "message": "Toista asetusopas"
   }
 }

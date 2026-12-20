@@ -1574,5 +1574,65 @@
   },
   "layoutMoreTitle": {
     "message": "Opcije skaliranja i povlačenja"
+  },
+  "ptourS1Title": {
+    "message": "Uključivanje, postavke i vodič"
+  },
+  "ptourS1Body": {
+    "message": "Gornji prekidač uključuje ili isključuje dvojezične titlove. Zupčanik otvara Postavke, a ? ponovno pokreće ovaj vodič u bilo kojem trenutku."
+  },
+  "ptourS2Title": {
+    "message": "Jezik, mehanizam i sažetak"
+  },
+  "ptourS2Body": {
+    "message": "Odaberite jezik prijevoda i prebacujte se između besplatnih mehanizama ili vlastitog ključa. Na YouTube videu gumb Sažmi pojavljuje se odmah ispod."
+  },
+  "ptourS3Title": {
+    "message": "Položaj, razmak i prekidači"
+  },
+  "ptourS3Body": {
+    "message": "Postavite redoslijed redaka, položaj, razmak do 160px i odabir teksta. Otvorite «Opcije skaliranja i povlačenja» za skaliranje prozora, centriranje ili skrivanje ručice."
+  },
+  "ptourS4Title": {
+    "message": "Stil retka: font, veličina i boja"
+  },
+  "ptourS4Body": {
+    "message": "Prebacujte se između kartica Prijevod i Izvornik za prilagodbu fonta, veličine, boje, pozadine i obrisa uz pregled uživo."
+  },
+  "ptourS5Title": {
+    "message": "SRT izvoz i video vodič"
+  },
+  "ptourS5Body": {
+    "message": "Ovdje preuzmite dvojezične, izvorne ili prevedene SRT datoteke. Vodič za reproduktor otvorite putem «Video vodič» dolje ili u Postavkama."
+  },
+  "ptourVideoBtn": {
+    "message": "Video vodič"
+  },
+  "otourS1Title": {
+    "message": "Navigacija postavki"
+  },
+  "otourS1Body": {
+    "message": "Iz ove bočne trake u svakom trenutku prelazite između Početak, Usluga prevođenja, Jezici, Fontovi, Čitanje naglas i O proširenju."
+  },
+  "otourS2Title": {
+    "message": "Vlastiti AI ključ i lokalni modeli"
+  },
+  "otourS2Body": {
+    "message": "Besplatni mehanizmi ne trebaju ključ. Za glađi AI prijevod ili sažetke otvorite Uslugu prevođenja, odaberite pružatelja u oblaku ili lokalnu Ollamu i testirajte ključ."
+  },
+  "otourS3Title": {
+    "message": "Jezici, fontovi i čitanje naglas"
+  },
+  "otourS3Body": {
+    "message": "Skratite popise jezika i fontova u skočnom prozoru (ili uvezite vlastite fontove) te postavite besplatne glasove preglednika ili oblaka pod Čitanje naglas."
+  },
+  "otourS4Title": {
+    "message": "Teme, prečaci i napredna kopija"
+  },
+  "otourS4Body": {
+    "message": "Pod O proširenju mijenjate jezik sučelja, izgled, prečace i ubrzanje držanjem →. Na dnu u Naprednim opcijama nalaze se JSON sigurnosna kopija i vlastiti upiti."
+  },
+  "optReplaySelfTour": {
+    "message": "Ponovi vodič postavki"
   }
 }

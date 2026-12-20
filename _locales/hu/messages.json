@@ -1574,5 +1574,65 @@
   },
   "layoutMoreTitle": {
     "message": "Méretezés és húzás beállításai"
+  },
+  "ptourS1Title": {
+    "message": "Kapcsoló, beállítások és útmutató"
+  },
+  "ptourS1Body": {
+    "message": "A felső kapcsoló ki- vagy bekapcsolja a kétnyelvű feliratot. A fogaskerék megnyitja a Beállításokat, a ? pedig bármikor újraindítja ezt az útmutatót."
+  },
+  "ptourS2Title": {
+    "message": "Nyelv, motor és összefoglaló"
+  },
+  "ptourS2Body": {
+    "message": "Válassz fordítási nyelvet, és válts az ingyenes motorok vagy saját kulcs között. YouTube-videón az Összefoglaló gomb közvetlenül alatta jelenik meg."
+  },
+  "ptourS3Title": {
+    "message": "Pozíció, térköz és kapcsolók"
+  },
+  "ptourS3Body": {
+    "message": "Állítsd be a sorrendet, pozíciót, sortávolságot 160px-ig és a szövegkijelölést. A «Méretezés és húzás beállításai» alatt van az ablakméretezés, középre rögzítés és fogantyú elrejtése."
+  },
+  "ptourS4Title": {
+    "message": "Sorstílus: betűtípus, méret és szín"
+  },
+  "ptourS4Body": {
+    "message": "A Fordítás és Eredeti fülek között váltva élő előnézettel szabhatod testre a betűtípust, méretet, színt, hátteret és körvonalat."
+  },
+  "ptourS5Title": {
+    "message": "SRT export és videó útmutató"
+  },
+  "ptourS5Body": {
+    "message": "Itt tölthetsz le kétnyelvű, eredeti vagy fordított SRT fájlokat. A lejátszó útmutatóját az alábbi «Videó útmutató» gombbal vagy a Beállításokban nyithatod meg."
+  },
+  "ptourVideoBtn": {
+    "message": "Videó útmutató"
+  },
+  "otourS1Title": {
+    "message": "Beállítások menüje"
+  },
+  "otourS1Body": {
+    "message": "Erről az oldalsávról bármikor válthatsz a Kezdőlap, Fordítószolgáltatás, Nyelvek, Betűtípusok, Felolvasás és Névjegy között."
+  },
+  "otourS2Title": {
+    "message": "Saját AI-kulcs és helyi modellek"
+  },
+  "otourS2Body": {
+    "message": "Az ingyenes motorokhoz nem kell kulcs. Gördülékenyebb AI-fordításhoz vagy összefoglalóhoz válassz felhőszolgáltatót vagy helyi Ollamát a Fordítószolgáltatásnál."
+  },
+  "otourS3Title": {
+    "message": "Nyelvek, betűtípusok és felolvasás"
+  },
+  "otourS3Body": {
+    "message": "Rövidítsd a felugró ablak nyelv- és betűtípuslistáját (vagy importálj saját betűtípust), és állíts be ingyenes böngészős vagy felhős hangot a Felolvasásnál."
+  },
+  "otourS4Title": {
+    "message": "Témák, gyorsbillentyűk és mentés"
+  },
+  "otourS4Body": {
+    "message": "A Névjegy alatt válthatsz nyelvet, kinézetet, billentyűparancsot és → nyomva tartásos gyorsítást. Legalul a Haladó opciókban JSON mentés és egyéni prompt is van."
+  },
+  "optReplaySelfTour": {
+    "message": "Beállítási útmutató újra"
   }
 }

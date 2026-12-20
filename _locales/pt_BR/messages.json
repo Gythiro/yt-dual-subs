@@ -1570,5 +1570,65 @@
   },
   "layoutMoreTitle": {
     "message": "Opções de escala e arrasto"
+  },
+  "ptourS1Title": {
+    "message": "Ativar, configurações e guia"
+  },
+  "ptourS1Body": {
+    "message": "O botão no topo liga ou desliga as legendas duplas. A engrenagem abre as Configurações e ? reabre este guia quando você quiser."
+  },
+  "ptourS2Title": {
+    "message": "Idioma, motor e resumo"
+  },
+  "ptourS2Body": {
+    "message": "Escolha o idioma da tradução e alterne entre motores gratuitos ou sua própria chave. Em um vídeo do YouTube, Resumir aparece logo abaixo."
+  },
+  "ptourS3Title": {
+    "message": "Posição, espaço e opções"
+  },
+  "ptourS3Body": {
+    "message": "Ajuste ordem, posição, espaço de até 160px e seleção de texto. Abra «Opções de escala e arrasto» para escalar com a janela, travar no centro ou ocultar a alça."
+  },
+  "ptourS4Title": {
+    "message": "Estilo da linha: fonte, tamanho e cor"
+  },
+  "ptourS4Body": {
+    "message": "Alterne entre Tradução e Original para ajustar fonte, tamanho, cor, fundo e contorno com pré-visualização ao vivo."
+  },
+  "ptourS5Title": {
+    "message": "Exportar SRT e guia do vídeo"
+  },
+  "ptourS5Body": {
+    "message": "Baixe legendas SRT bilíngues, originais ou traduzidas aqui. Quer ver o guia do player também? Clique em «Guia do vídeo» abaixo ou abra as Configurações."
+  },
+  "ptourVideoBtn": {
+    "message": "Guia do vídeo"
+  },
+  "otourS1Title": {
+    "message": "Navegação das configurações"
+  },
+  "otourS1Body": {
+    "message": "Alterne entre Primeiros passos, Serviço de tradução, Idiomas, Fontes, Leitura em voz alta e Sobre nesta barra lateral quando quiser."
+  },
+  "otourS2Title": {
+    "message": "Chave própria de IA e modelos locais"
+  },
+  "otourS2Body": {
+    "message": "Motores gratuitos dispensam chave. Para tradução com IA mais fluida ou resumos, abra Serviço de tradução, escolha um provedor ou Ollama local e teste sua chave."
+  },
+  "otourS3Title": {
+    "message": "Idiomas, fontes e leitura"
+  },
+  "otourS3Body": {
+    "message": "Enxugue as listas de idiomas e fontes do popup (ou importe seus arquivos de fonte) e configure vozes gratuitas do navegador ou da nuvem em Leitura em voz alta."
+  },
+  "otourS4Title": {
+    "message": "Temas, atalhos e backup avançado"
+  },
+  "otourS4Body": {
+    "message": "Em Sobre, mude idioma da interface, aparência, atalhos e avanço segurando →. Em Opções avançadas no rodapé há backup JSON e prompts personalizados."
+  },
+  "optReplaySelfTour": {
+    "message": "Rever guia de configurações"
   }
 }

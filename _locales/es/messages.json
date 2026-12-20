@@ -1570,5 +1570,65 @@
   },
   "layoutMoreTitle": {
     "message": "Opciones de escala y arrastre"
+  },
+  "ptourS1Title": {
+    "message": "Encendido, ajustes y guía"
+  },
+  "ptourS1Body": {
+    "message": "El interruptor superior activa o desactiva los subtítulos bilingües. El engranaje abre Ajustes y ? vuelve a mostrar esta guía cuando quieras."
+  },
+  "ptourS2Title": {
+    "message": "Idioma, motor y resumen"
+  },
+  "ptourS2Body": {
+    "message": "Elige el idioma de traducción y cambia entre motores gratuitos o tu propia clave. En un vídeo de YouTube, Resumir aparece justo debajo."
+  },
+  "ptourS3Title": {
+    "message": "Posición, espacio e interruptores"
+  },
+  "ptourS3Body": {
+    "message": "Ajusta el orden, la posición, el espacio hasta 160px y la selección de texto. Abre «Opciones de escala y arrastre» para escalar con la ventana, centrar u ocultar el agarre."
+  },
+  "ptourS4Title": {
+    "message": "Estilo de línea: fuente, tamaño y color"
+  },
+  "ptourS4Body": {
+    "message": "Alterna entre las pestañas Traducción y Original para ajustar fuente, tamaño, color, fondo y contorno con vista previa en vivo."
+  },
+  "ptourS5Title": {
+    "message": "Exportar SRT y guía del vídeo"
+  },
+  "ptourS5Body": {
+    "message": "Descarga archivos SRT bilingües, originales o traducidos aquí. Para ver la guía del reproductor, usa «Guía de vídeo» abajo o desde Ajustes."
+  },
+  "ptourVideoBtn": {
+    "message": "Guía de vídeo"
+  },
+  "otourS1Title": {
+    "message": "Menú de ajustes"
+  },
+  "otourS1Body": {
+    "message": "Cambia en cualquier momento entre Primeros pasos, Servicio de traducción, Idiomas, Fuentes, Lectura en voz alta y Acerca de desde esta barra lateral."
+  },
+  "otourS2Title": {
+    "message": "Clave propia de IA y modelos locales"
+  },
+  "otourS2Body": {
+    "message": "Los motores gratuitos no requieren clave. Para traducción IA más fluida o resúmenes, elige un proveedor en la nube u Ollama local en Servicio de traducción."
+  },
+  "otourS3Title": {
+    "message": "Idiomas, fuentes y lectura en voz alta"
+  },
+  "otourS3Body": {
+    "message": "Reduce las listas de idiomas y fuentes del menú emergente (o importa tus propias fuentes) y configura voces del navegador o en la nube en Lectura en voz alta."
+  },
+  "otourS4Title": {
+    "message": "Temas, atajos y copia avanzada"
+  },
+  "otourS4Body": {
+    "message": "En Acerca de puedes cambiar idioma de interfaz, apariencia, atajos y aceleración con →. Abajo, Opciones avanzadas ofrece copia JSON y prompts personalizados."
+  },
+  "optReplaySelfTour": {
+    "message": "Ver guía de ajustes"
   }
 }

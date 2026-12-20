@@ -3747,6 +3747,7 @@ function wire() {
   if (startToAbout) startToAbout.addEventListener("click", () => showSection("about"));
   wireReplayTour("startReplayTour", "startReplayMsg");
   wireReplayTour("aboutReplayTour", "aboutReplayMsg");
+  wireOptionsTour();
   $("fontSearch").addEventListener("input", () => renderFonts());
   $("fontOnly").addEventListener("change", () => { fontProbeTries[checkLang()] = 0; renderFonts(); });   // a press is a fresh ask
   $("fontLang").addEventListener("change", onFontLangChange);
@@ -3899,6 +3900,174 @@ function wire() {
   });
 }
 
+// ---- options interactive 4-step spotlight tour ----------------------------
+const OPTIONS_TOUR_VER = 4;
+let optTourStep = 0;
+let optTourReplay = false;
+let optTourDone = false;
+let optTourFocusEl = null;
+
+const OPTIONS_TOUR_STEPS = [
+  {
+    sel: "#onav",
+    title: () => t("otourS1Title", "左侧设置导航"),
+    body: () => t("otourS1Body", "左侧导航按用途分成新手入门、翻译服务、译文语言、字幕字体、朗读和关于，点一下即可切换。")
+  },
+  {
+    sel: '#onav .onav-item[data-sec="setup"]',
+    title: () => t("otourS2Title", "配置自带 Key 与本机模型"),
+    body: () => t("otourS2Body", "免费引擎免配 Key；想要更连贯的 AI 翻译或视频总结，在「翻译服务」选云端服务商或本机 Ollama，贴好 Key 点「保存并测通」。")
+  },
+  {
+    sel: '#onav .onav-item[data-sec="readaloud"]',
+    title: () => t("otourS3Title", "管理语言、字体与朗读"),
+    body: () => t("otourS3Body", "在「译文语言列表」和「字幕字体」精简弹窗下拉或导入字体文件；在「朗读」里选浏览器免费语音或云端配音。")
+  },
+  {
+    sel: '#onav .onav-item[data-sec="about"]',
+    title: () => t("otourS4Title", "外观、快捷键与高级选项"),
+    body: () => t("otourS4Body", "在「关于」里可切换界面语言与外观、绑定快捷键或开启按住 → 键倍速；最底部「高级选项」支持 JSON 配置备份与自定义提示词。")
+  }
+];
+
+function clearOptionsTourFocus() {
+  if (optTourFocusEl) {
+    optTourFocusEl.classList.remove("otour-focus");
+    optTourFocusEl = null;
+  }
+}
+
+function closeOptionsTour() {
+  clearOptionsTourFocus();
+  const root = $("optTour");
+  if (root) root.hidden = true;
+}
+
+function completeOptionsTour() {
+  optTourDone = true;
+  closeOptionsTour();
+  try { chrome.storage.local.set({ optionsTourDoneVer: OPTIONS_TOUR_VER }); } catch (_e) { /* ignore */ }
+  try { chrome.storage.sync.set({ optionsTourDoneVer: OPTIONS_TOUR_VER }); } catch (_e) { /* ignore */ }
+}
+
+function renderOptionsTour() {
+  const root = $("optTour");
+  if (!root) return;
+  const total = OPTIONS_TOUR_STEPS.length;
+  const step = OPTIONS_TOUR_STEPS[optTourStep];
+  clearOptionsTourFocus();
+  const target = step && step.sel ? document.querySelector(step.sel) : null;
+  if (target) {
+    target.classList.add("otour-focus");
+    optTourFocusEl = target;
+    try { target.scrollIntoView({ block: "center", behavior: "instant" }); } catch (_e) { /* ignore */ }
+  }
+  $("optTourBadge").textContent = t("tourBadge", "新手引导");
+  $("optTourStep").textContent = tsub("tourStepNum", [String(optTourStep + 1), String(total)], "$1$ / $2$");
+  $("optTourClose").hidden = !optTourReplay;
+  $("optTourTitle").textContent = step.title();
+  $("optTourBody").textContent = step.body();
+  const dots = $("optTourDots");
+  dots.textContent = "";
+  for (let i = 0; i < total; i++) {
+    const d = document.createElement("span");
+    d.className = "otour-dot" + (i === optTourStep ? " active" : "");
+    dots.appendChild(d);
+  }
+  const prev = $("optTourPrev"), next = $("optTourNext");
+  prev.textContent = t("tourPrev", "上一步");
+  prev.disabled = optTourStep <= 0;
+  const isLast = optTourStep >= total - 1;
+  next.textContent = isLast
+    ? (optTourReplay && optTourDone ? t("tourDone", "完成") : t("tourFinish", "开始使用"))
+    : t("tourNext", "下一步");
+}
+
+function openOptionsTour(replay) {
+  const root = $("optTour");
+  if (!root) return;
+  optTourReplay = !!replay;
+  optTourStep = 0;
+  root.hidden = false;
+  renderOptionsTour();
+  try { $("optTourNext").focus({ preventScroll: true }); } catch (_e) { /* ignore */ }
+}
+
+function wireOptionsTour() {
+  const root = $("optTour");
+  if (!root) return;
+  for (const id of ["optOpenTour", "startReplayOptTour", "aboutReplayOptTour"]) {
+    const btn = $(id);
+    if (btn) btn.addEventListener("click", () => openOptionsTour(true));
+  }
+  $("optTourScrim").addEventListener("click", () => {
+    if (optTourReplay) closeOptionsTour();
+  });
+  $("optTourClose").addEventListener("click", closeOptionsTour);
+  $("optTourPrev").addEventListener("click", () => {
+    if (optTourStep > 0) { optTourStep--; renderOptionsTour(); }
+  });
+  $("optTourNext").addEventListener("click", () => {
+    if (optTourStep < OPTIONS_TOUR_STEPS.length - 1) {
+      optTourStep++;
+      renderOptionsTour();
+      return;
+    }
+    if (optTourReplay && optTourDone) closeOptionsTour();
+    else completeOptionsTour();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (root.hidden) return;
+    if (e.key === "Escape") {
+      e.preventDefault();
+      e.stopPropagation();
+      if (optTourReplay) closeOptionsTour();
+      return;
+    }
+    if (e.key === "Tab") {
+      const focusables = [...root.querySelectorAll("button:not(:disabled)")].filter((b) => !b.hidden);
+      if (focusables.length) {
+        const first = focusables[0], last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    }
+  }, true);
+  try {
+    chrome.storage.onChanged.addListener((changes, area) => {
+      if ((area === "local" || area === "sync") && changes.optionsTourDoneVer &&
+          Number(changes.optionsTourDoneVer.newValue || 0) >= OPTIONS_TOUR_VER) {
+        optTourDone = true;
+        if (!root.hidden && !optTourReplay) closeOptionsTour();
+      }
+    });
+  } catch (_e) { /* ignore */ }
+}
+
+function maybeStartOptionsTour() {
+  Promise.all([
+    new Promise((res) => {
+      try {
+        chrome.storage.local.get({ optionsTourDoneVer: 0 }, (g) => res(Number((g && g.optionsTourDoneVer) || 0)));
+      } catch (_e) { res(OPTIONS_TOUR_VER); }
+    }),
+    new Promise((res) => {
+      try {
+        chrome.storage.sync.get({ optionsTourDoneVer: 0 }, (g) => res(Number((g && g.optionsTourDoneVer) || 0)));
+      } catch (_e) { res(OPTIONS_TOUR_VER); }
+    })
+  ]).then(([lv, sv]) => {
+    const doneVer = Math.max(lv, sv);
+    if (doneVer >= OPTIONS_TOUR_VER) {
+      optTourDone = true;
+      if (lv < OPTIONS_TOUR_VER) { try { chrome.storage.local.set({ optionsTourDoneVer: OPTIONS_TOUR_VER }); } catch (_e) {} }
+      if (sv < OPTIONS_TOUR_VER) { try { chrome.storage.sync.set({ optionsTourDoneVer: OPTIONS_TOUR_VER }); } catch (_e) {} }
+      return;
+    }
+    openOptionsTour(false);
+  });
+}
+
 // ---- boot ------------------------------------------------------------------
 // i18n first: the override (if any) must be loaded before any string paints.
 self.YTDS_I18N.init().then(() => {
@@ -3912,6 +4081,7 @@ showSection(location.hash.slice(1));
 // nothing at all — no message, no state change. Handlers work off `state`, which
 // starts empty, so an early click reports "pick a provider" instead of dying.
 wire();
+maybeStartOptionsTour();
 
 chrome.storage.sync.get(
   { byoProvider: "", byoModel: "", byoBaseUrl: "", targetLang: "zh-CN", langShown: null,

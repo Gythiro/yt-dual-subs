@@ -1570,5 +1570,65 @@
   },
   "layoutMoreTitle": {
     "message": "Ölçekleme ve sürükleme seçenekleri"
+  },
+  "ptourS1Title": {
+    "message": "Aç/Kapat, ayarlar ve rehber"
+  },
+  "ptourS1Body": {
+    "message": "Üstteki anahtar çift altyazıyı açıp kapatır. Dişli simgesi Ayarlar'ı açar; ? düğmesi bu rehberi dilediğiniz zaman yeniden gösterir."
+  },
+  "ptourS2Title": {
+    "message": "Dil, motor ve özet"
+  },
+  "ptourS2Body": {
+    "message": "Çeviri dilini seçin ve ücretsiz motorlar ile kendi anahtarınız arasında geçin. YouTube videosunda Özetle düğmesi hemen altta görünür."
+  },
+  "ptourS3Title": {
+    "message": "Konum, aralık ve anahtarlar"
+  },
+  "ptourS3Body": {
+    "message": "Satır sırasını, konumu, 160px'e kadar satır aralığını ve metin seçimini ayarlayın. Pencere ölçekleme, orta kilidi veya tutamacı gizleme için «Ölçekleme ve sürükleme seçenekleri»ni açın."
+  },
+  "ptourS4Title": {
+    "message": "Satır stili: yazı tipi, boyut ve renk"
+  },
+  "ptourS4Body": {
+    "message": "Canlı önizleme ile yazı tipi, boyut, metin rengi, arka plan ve kenarlığı ayarlamak için Çeviri ve Orijinal sekmeleri arasında geçin."
+  },
+  "ptourS5Title": {
+    "message": "SRT dışa aktarma ve video rehberi"
+  },
+  "ptourS5Body": {
+    "message": "Çift dilli, orijinal veya çevrilmiş SRT dosyalarını buradan indirin. Oynatıcı rehberini görmek için alttaki «Video rehberi»ni veya Ayarlar'ı kullanın."
+  },
+  "ptourVideoBtn": {
+    "message": "Video rehberi"
+  },
+  "otourS1Title": {
+    "message": "Ayarlar gezintisi"
+  },
+  "otourS1Body": {
+    "message": "Bu kenar çubuğundan Başlangıç, Çeviri hizmeti, Diller, Yazı tipleri, Sesli okuma ve Hakkında bölümleri arasında istediğiniz zaman geçebilirsiniz."
+  },
+  "otourS2Title": {
+    "message": "Kendi AI anahtarınız ve yerel modeller"
+  },
+  "otourS2Body": {
+    "message": "Ücretsiz motorlar anahtar istemez. Daha akıcı yapay zeka çevirisi veya özetler için Çeviri hizmeti'nde bir bulut sağlayıcı ya da yerel Ollama seçip anahtarınızı test edin."
+  },
+  "otourS3Title": {
+    "message": "Diller, yazı tipleri ve sesli okuma"
+  },
+  "otourS3Body": {
+    "message": "Açılır penceredeki dil ve yazı tipi listelerini sadeleştirin (veya yazı tipi yükleyin); Sesli okuma altında ücretsiz tarayıcı ya da bulut seslerini ayarlayın."
+  },
+  "otourS4Title": {
+    "message": "Görünümler, kısayollar ve gelişmiş yedek"
+  },
+  "otourS4Body": {
+    "message": "Hakkında bölümünde arayüz dili, görünüm, klavye kısayolları ve → basılı hızlandırma bulunur. En alttaki Gelişmiş seçenekler JSON yedeği ve özel istemler sunar."
+  },
+  "optReplaySelfTour": {
+    "message": "Ayarlar rehberini tekrar izle"
   }
 }

@@ -1570,5 +1570,65 @@
   },
   "layoutMoreTitle": {
     "message": "Tùy chọn thu phóng & kéo"
+  },
+  "ptourS1Title": {
+    "message": "Bật/tắt, cài đặt & hướng dẫn"
+  },
+  "ptourS1Body": {
+    "message": "Công tắc trên cùng bật hoặc tắt phụ đề song ngữ. Biểu tượng bánh răng mở Cài đặt, còn nút ? giúp xem lại hướng dẫn bất cứ lúc nào."
+  },
+  "ptourS2Title": {
+    "message": "Ngôn ngữ, công cụ & tóm tắt"
+  },
+  "ptourS2Body": {
+    "message": "Chọn ngôn ngữ dịch và chuyển giữa công cụ miễn phí hoặc API Key riêng. Khi mở video YouTube, nút Tóm tắt sẽ hiện ngay bên dưới."
+  },
+  "ptourS3Title": {
+    "message": "Vị trí, khoảng cách & công tắc"
+  },
+  "ptourS3Body": {
+    "message": "Chỉnh thứ tự dòng, vị trí, khoảng cách tối đa 160px và chọn chép chữ. Mở «Tùy chọn thu phóng & kéo» để tự co chữ, khóa giữa hoặc ẩn tay nắm."
+  },
+  "ptourS4Title": {
+    "message": "Kiểu dòng: phông, cỡ chữ & màu"
+  },
+  "ptourS4Body": {
+    "message": "Chuyển giữa thẻ Bản dịch và Bản gốc để tùy chỉnh phông chữ, cỡ chữ, màu chữ, nền và viền với xem trước trực tiếp."
+  },
+  "ptourS5Title": {
+    "message": "Xuất SRT & hướng dẫn trình phát"
+  },
+  "ptourS5Body": {
+    "message": "Tải xuống tệp SRT song ngữ, bản gốc hoặc bản dịch tại đây. Muốn xem hướng dẫn trên trình phát, nhấn «Hướng dẫn video» bên dưới hoặc vào Cài đặt."
+  },
+  "ptourVideoBtn": {
+    "message": "Hướng dẫn video"
+  },
+  "otourS1Title": {
+    "message": "Điều hướng cài đặt"
+  },
+  "otourS1Body": {
+    "message": "Chuyển nhanh giữa Bắt đầu, Dịch vụ dịch, Ngôn ngữ, Phông chữ, Đọc to và Giới thiệu ngay từ thanh bên này."
+  },
+  "otourS2Title": {
+    "message": "AI dùng Key riêng & mô hình cục bộ"
+  },
+  "otourS2Body": {
+    "message": "Công cụ miễn phí không cần Key. Để dịch AI mượt hơn hoặc tóm tắt video, vào Dịch vụ dịch chọn nhà cung cấp đám mây hoặc Ollama cục bộ rồi kiểm tra Key."
+  },
+  "otourS3Title": {
+    "message": "Ngôn ngữ, phông chữ & đọc to"
+  },
+  "otourS3Body": {
+    "message": "Thu gọn danh sách ngôn ngữ và phông hệ thống trong cửa sổ bật lên (hoặc nhập tệp phông), và chọn giọng trình duyệt miễn phí hoặc đám mây trong Đọc to."
+  },
+  "otourS4Title": {
+    "message": "Giao diện, phím tắt & sao lưu nâng cao"
+  },
+  "otourS4Body": {
+    "message": "Trong Giới thiệu, đổi ngôn ngữ giao diện, giao diện màu, phím tắt hoặc giữ phím → để tua nhanh. Mục Tùy chọn nâng cao ở cuối hỗ trợ sao lưu JSON và prompt tùy chỉnh."
+  },
+  "optReplaySelfTour": {
+    "message": "Xem lại hướng dẫn cài đặt"
   }
 }

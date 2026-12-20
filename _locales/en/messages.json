@@ -1574,5 +1574,65 @@
   },
   "layoutMoreTitle": {
     "message": "Scaling & drag options"
+  },
+  "ptourS1Title": {
+    "message": "Power, settings & guide"
+  },
+  "ptourS1Body": {
+    "message": "The top switch turns bilingual subtitles on or off. Open Settings with the gear icon, or click ? anytime to replay this guide."
+  },
+  "ptourS2Title": {
+    "message": "Language, engine & summary"
+  },
+  "ptourS2Body": {
+    "message": "Pick your translation language and switch between free engines or your own key. On a YouTube video, Summarize appears right below."
+  },
+  "ptourS3Title": {
+    "message": "Position, spacing & switches"
+  },
+  "ptourS3Body": {
+    "message": "Set line order, position, line spacing up to 160px, and text selection. Open Scaling & drag options for window scaling, center lock, or hiding the grip."
+  },
+  "ptourS4Title": {
+    "message": "Line style: fonts, size & color"
+  },
+  "ptourS4Body": {
+    "message": "Switch between Translation and Original tabs to customize font, size, text color, background, and outline with live preview."
+  },
+  "ptourS5Title": {
+    "message": "Export SRT & video-page guide"
+  },
+  "ptourS5Body": {
+    "message": "Download bilingual, original, or translated SRT files here. Want the player walkthrough too? Open it from Video guide below or Settings."
+  },
+  "ptourVideoBtn": {
+    "message": "Video guide"
+  },
+  "otourS1Title": {
+    "message": "Settings navigation"
+  },
+  "otourS1Body": {
+    "message": "Switch between Getting started, Translation service, Languages, Fonts, Read aloud, and About from this sidebar anytime."
+  },
+  "otourS2Title": {
+    "message": "Own-key AI & local models"
+  },
+  "otourS2Body": {
+    "message": "Free engines need no key. For smoother AI translation or summaries, open Translation service, pick a cloud provider or local Ollama, paste your key, and test."
+  },
+  "otourS3Title": {
+    "message": "Languages, fonts & read aloud"
+  },
+  "otourS3Body": {
+    "message": "Trim the popup's language and system font lists (or import your own font files), and configure free browser speech or cloud voices under Read aloud."
+  },
+  "otourS4Title": {
+    "message": "Skins, shortcuts & advanced backup"
+  },
+  "otourS4Body": {
+    "message": "Under About, switch interface language or appearance, bind keyboard shortcuts, or enable hold-arrow speedup. Expand Advanced options at the bottom for JSON backup and custom prompts."
+  },
+  "optReplaySelfTour": {
+    "message": "Replay settings guide"
   }
 }

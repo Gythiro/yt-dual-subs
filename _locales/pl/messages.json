@@ -1570,5 +1570,65 @@
   },
   "layoutMoreTitle": {
     "message": "Opcje skalowania i przeciągania"
+  },
+  "ptourS1Title": {
+    "message": "Włącznik, ustawienia i przewodnik"
+  },
+  "ptourS1Body": {
+    "message": "Górny przełącznik włącza lub wyłącza podwójne napisy. Ikona koła zębatego otwiera Ustawienia, a przycisk ? pozwala zawsze wrócić do tego przewodnika."
+  },
+  "ptourS2Title": {
+    "message": "Język, silnik i podsumowanie"
+  },
+  "ptourS2Body": {
+    "message": "Wybierz język tłumaczenia i przełączaj między darmowymi silnikami a własnym kluczem. Na filmie YouTube poniżej pojawi się przycisk Podsumuj."
+  },
+  "ptourS3Title": {
+    "message": "Pozycja, odstęp i przełączniki"
+  },
+  "ptourS3Body": {
+    "message": "Ustaw kolejność linii, pozycję, odstęp do 160px i zaznaczanie tekstu. Rozwiń «Opcje skalowania i przeciągania», aby włączyć skalowanie, blokadę środka lub ukryć uchwyt."
+  },
+  "ptourS4Title": {
+    "message": "Styl linii: czcionka, rozmiar i kolor"
+  },
+  "ptourS4Body": {
+    "message": "Przełączaj między kartami Tłumaczenie i Oryginał, aby dostosować czcionkę, rozmiar, kolor, tło i obrys z podglądem na żywo."
+  },
+  "ptourS5Title": {
+    "message": "Eksport SRT i przewodnik wideo"
+  },
+  "ptourS5Body": {
+    "message": "Pobierz tutaj dwujęzyczne, oryginalne lub przetłumaczone napisy SRT. Przewodnik odtwarzacza otworzysz przyciskiem «Przewodnik wideo» poniżej lub w Ustawieniach."
+  },
+  "ptourVideoBtn": {
+    "message": "Przewodnik wideo"
+  },
+  "otourS1Title": {
+    "message": "Nawigacja ustawień"
+  },
+  "otourS1Body": {
+    "message": "W tym panelu bocznym w każdej chwili przełączysz się między Start, Usługa tłumaczenia, Języki, Czcionki, Czytanie na głos i Informacje."
+  },
+  "otourS2Title": {
+    "message": "Własny klucz AI i modele lokalne"
+  },
+  "otourS2Body": {
+    "message": "Darmowe silniki nie wymagają klucza. Dla płynniejszego tłumaczenia AI lub podsumowań wybierz dostawcę w chmurze lub lokalną Ollamę w Usłudze tłumaczenia."
+  },
+  "otourS3Title": {
+    "message": "Języki, czcionki i czytanie na głos"
+  },
+  "otourS3Body": {
+    "message": "Skróć listy języków i czcionek w oknie (lub zaimportuj własne pliki czcionek) oraz skonfiguruj darmowe głosy przeglądarki lub chmury w Czytaniu na głos."
+  },
+  "otourS4Title": {
+    "message": "Motywy, skróty i kopia zapasowa"
+  },
+  "otourS4Body": {
+    "message": "W Informacjach zmienisz język interfejsu, wygląd, skróty i przyspieszanie klawiszem →. Na dole w Opcjach zaawansowanych są kopia JSON i własne prompty."
+  },
+  "optReplaySelfTour": {
+    "message": "Otwórz przewodnik ustawień"
   }
 }

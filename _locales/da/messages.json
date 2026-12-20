@@ -1574,5 +1574,65 @@
   },
   "layoutMoreTitle": {
     "message": "Skalering og træk-indstillinger"
+  },
+  "ptourS1Title": {
+    "message": "Tænd/sluk, indstillinger og guide"
+  },
+  "ptourS1Body": {
+    "message": "Kontakten øverst slår dobbelte undertekster til eller fra. Tandhjulet åbner Indstillinger, og ? viser denne guide igen når som helst."
+  },
+  "ptourS2Title": {
+    "message": "Sprog, motor og resumé"
+  },
+  "ptourS2Body": {
+    "message": "Vælg oversættelsessprog og skift mellem gratis motorer eller din egen nøgle. På en YouTube-video vises Resumé lige nedenfor."
+  },
+  "ptourS3Title": {
+    "message": "Placering, afstand og kontakter"
+  },
+  "ptourS3Body": {
+    "message": "Indstil rækkefølge, placering, linjeafstand op til 160px og tekstmarkering. Åbn «Skalering og træk-indstillinger» for vinduesskalering, midterlås eller skjul greb."
+  },
+  "ptourS4Title": {
+    "message": "Linjestil: skrift, størrelse og farve"
+  },
+  "ptourS4Body": {
+    "message": "Skift mellem Oversættelse og Original for at tilpasse skrifttype, størrelse, tekstfarve, baggrund og kontur med live forhåndsvisning."
+  },
+  "ptourS5Title": {
+    "message": "Eksportér SRT og videoguide"
+  },
+  "ptourS5Body": {
+    "message": "Download tosprogede, originale eller oversatte SRT-filer her. Vil du se afspillerguiden igen? Klik på «Videoguide» nedenfor eller åbn Indstillinger."
+  },
+  "ptourVideoBtn": {
+    "message": "Videoguide"
+  },
+  "otourS1Title": {
+    "message": "Indstillingsmenu"
+  },
+  "otourS1Body": {
+    "message": "Skift når som helst mellem Kom i gang, Oversættelsestjeneste, Sprog, Skrifttyper, Oplæsning og Om fra denne sidebjælke."
+  },
+  "otourS2Title": {
+    "message": "Egen AI-nøgle og lokale modeller"
+  },
+  "otourS2Body": {
+    "message": "Gratis motorer kræver ingen nøgle. For bedre AI-oversættelse eller resuméer vælger du en cloud-udbyder eller lokal Ollama under Oversættelsestjeneste."
+  },
+  "otourS3Title": {
+    "message": "Sprog, skrifttyper og oplæsning"
+  },
+  "otourS3Body": {
+    "message": "Begræns popup’ens sprog- og skrifttypelister (eller importér egne skrifttyper), og vælg gratis browser- eller cloudstemmer under Oplæsning."
+  },
+  "otourS4Title": {
+    "message": "Temaer, genveje og avanceret kopi"
+  },
+  "otourS4Body": {
+    "message": "Under Om kan du skifte sprog, udseende, tastaturgenveje og →-hold for fart. Nederst giver Avancerede indstillinger JSON-backup og egne prompts."
+  },
+  "optReplaySelfTour": {
+    "message": "Genafspil indstillingsguide"
   }
 }

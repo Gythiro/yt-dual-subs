@@ -1570,5 +1570,65 @@
   },
   "layoutMoreTitle": {
     "message": "Skaleerimise ja lohistamise valikud"
+  },
+  "ptourS1Title": {
+    "message": "Lüliti, sätted ja juhend"
+  },
+  "ptourS1Body": {
+    "message": "Ülemine lüliti lülitab kakskeelsed subtiitrid sisse või välja. Hammasratas avab Sätted ja ? näitab seda juhendit igal ajal uuesti."
+  },
+  "ptourS2Title": {
+    "message": "Keel, mootor ja kokkuvõte"
+  },
+  "ptourS2Body": {
+    "message": "Vali tõlkekeel ja lülitu tasuta mootorite või oma võtme vahel. YouTube'i videol ilmub allapoole ka Kokkuvõte."
+  },
+  "ptourS3Title": {
+    "message": "Asukoht, vahe ja lülitid"
+  },
+  "ptourS3Body": {
+    "message": "Määra ridade järjekord, asukoht, vahe kuni 160px ja teksti valik. Ava «Skaleerimise ja lohistamise valikud» akna skaleerimiseks, keskele lukustamiseks või käepideme peitmiseks."
+  },
+  "ptourS4Title": {
+    "message": "Rea stiil: font, suurus ja värv"
+  },
+  "ptourS4Body": {
+    "message": "Lülitu Tõlke ja Originaali vahelehtede vahel, et muuta fonti, suurust, värvi, tausta ja äärist reaalajas eelvaatega."
+  },
+  "ptourS5Title": {
+    "message": "SRT eksport ja videojuhend"
+  },
+  "ptourS5Body": {
+    "message": "Laadi siit alla kakskeelsed, originaal- või tõlgitud SRT-failid. Pleieri juhendi saad avada alt «Videojuhend» nupust või Sätetest."
+  },
+  "ptourVideoBtn": {
+    "message": "Videojuhend"
+  },
+  "otourS1Title": {
+    "message": "Sätete menüü"
+  },
+  "otourS1Body": {
+    "message": "Liigu sellelt külgribalt igal ajal Alustamine, Tõlketeenus, Keeled, Fondid, Ettelugemine ja Teave vahel."
+  },
+  "otourS2Title": {
+    "message": "Oma AI-võti ja kohalikud mudelid"
+  },
+  "otourS2Body": {
+    "message": "Tasuta mootorid ei vaja võtit. Sujuvama AI-tõlke või kokkuvõtete jaoks vali Tõlketeenuses pilveteenus või kohalik Ollama ja testi oma võtit."
+  },
+  "otourS3Title": {
+    "message": "Keeled, fondid ja ettelugemine"
+  },
+  "otourS3Body": {
+    "message": "Piira hüpikakna keelte ja fontide loendeid (või impordi oma fondifaile) ning määra Ettelugemise all tasuta brauseri- või pilvehääled."
+  },
+  "otourS4Title": {
+    "message": "Teemad, kiirklahvid ja varundus"
+  },
+  "otourS4Body": {
+    "message": "Teabe all saad muuta liidese keelt, välimust, kiirklahve ja →-hoidmise kiirendust. Allosas Lisavalikutes on JSON-varundus ja kohandatud viibad."
+  },
+  "optReplaySelfTour": {
+    "message": "Korda sätete juhendit"
   }
 }

@@ -1564,5 +1564,65 @@
   },
   "layoutMoreTitle": {
     "message": "縮放與拖曳選項"
+  },
+  "ptourS1Title": {
+    "message": "總開關、設定與導覽"
+  },
+  "ptourS1Body": {
+    "message": "頂欄開關控制雙語字幕總啟停；點齒輪開啟完整設定頁；點 ? 可隨時重看這份導覽。"
+  },
+  "ptourS2Title": {
+    "message": "譯文語言、引擎與總結"
+  },
+  "ptourS2Body": {
+    "message": "在這裡選譯文語言，並在免費引擎或自備 Key 之間切換；開啟 YouTube 影片時，下方還會出現「總結此影片」。"
+  },
+  "ptourS3Title": {
+    "message": "位置、間距與行為開關"
+  },
+  "ptourS3Body": {
+    "message": "調整譯文上下順序、位置、最大 160px 行距與選取複製；展開「縮放與拖曳選項」可開視窗縮放、水平置中或隱藏握把。"
+  },
+  "ptourS4Title": {
+    "message": "行樣式：字級、字型與顏色"
+  },
+  "ptourS4Body": {
+    "message": "切換「譯文」和「原文」分頁，分別調整字型、字級、文字、背景與描邊，頂部預覽與影片畫面即時同步。"
+  },
+  "ptourS5Title": {
+    "message": "匯出 SRT 與影片頁導覽"
+  },
+  "ptourS5Body": {
+    "message": "底部可一鍵下載雙語、原文或譯文 SRT 字幕；想看播放器操作示範，點下方「影片頁導覽」或到設定頁重看。"
+  },
+  "ptourVideoBtn": {
+    "message": "影片頁導覽"
+  },
+  "otourS1Title": {
+    "message": "左側設定導覽"
+  },
+  "otourS1Body": {
+    "message": "左側導覽依用途分成新手入門、翻譯服務、譯文語言、字幕字型、朗讀與關於，點一下即可切換。"
+  },
+  "otourS2Title": {
+    "message": "設定自備 Key 與本機模型"
+  },
+  "otourS2Body": {
+    "message": "免費引擎免設 Key；想要更流暢的 AI 翻譯或影片總結，在「翻譯服務」選雲端服務商或本機 Ollama，貼好 Key 點「儲存並測試」。"
+  },
+  "otourS3Title": {
+    "message": "管理語言、字型與朗讀"
+  },
+  "otourS3Body": {
+    "message": "在「譯文語言列表」與「字幕字型」精簡彈窗下拉或匯入字型檔；在「朗讀」裡選瀏覽器免費語音或雲端配音。"
+  },
+  "otourS4Title": {
+    "message": "外觀、快速鍵與進階選項"
+  },
+  "otourS4Body": {
+    "message": "在「關於」裡可切換介面語言與外觀、綁定快速鍵或開啟按住 → 鍵倍速；最底部「進階選項」支援 JSON 設定備份與自訂提示詞。"
+  },
+  "optReplaySelfTour": {
+    "message": "重看設定頁導覽"
   }
 }

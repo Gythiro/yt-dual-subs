@@ -1570,5 +1570,65 @@
   },
   "layoutMoreTitle": {
     "message": "Možnosti měřítka a přetažení"
+  },
+  "ptourS1Title": {
+    "message": "Zapnutí, nastavení a průvodce"
+  },
+  "ptourS1Body": {
+    "message": "Horní přepínač zapíná nebo vypíná dvojjazyčné titulky. Ozubené kolo otevře Nastavení a tlačítko ? kdykoli znovu spustí tohoto průvodce."
+  },
+  "ptourS2Title": {
+    "message": "Jazyk, engine a shrnutí"
+  },
+  "ptourS2Body": {
+    "message": "Vyberte jazyk překladu a přepínejte mezi bezplatnými enginy nebo vlastním klíčem. Na videu YouTube se níže zobrazí i Shrnutí."
+  },
+  "ptourS3Title": {
+    "message": "Pozice, mezera a přepínače"
+  },
+  "ptourS3Body": {
+    "message": "Nastavte pořadí řádků, pozici, mezeru až 160px a výběr textu. V «Možnosti měřítka a přetažení» najdete škálování podle okna, střed a skrytí úchytu."
+  },
+  "ptourS4Title": {
+    "message": "Styl řádku: písmo, velikost a barva"
+  },
+  "ptourS4Body": {
+    "message": "Přepínejte mezi kartami Překlad a Originál pro úpravu písma, velikosti, barvy, pozadí a obrysu s živým náhledem."
+  },
+  "ptourS5Title": {
+    "message": "Export SRT a průvodce videem"
+  },
+  "ptourS5Body": {
+    "message": "Stáhněte dvojjazyčné, originální nebo přeložené soubory SRT. Průvodce přehrávačem otevřete dole přes «Průvodce videem» nebo v Nastavení."
+  },
+  "ptourVideoBtn": {
+    "message": "Průvodce videem"
+  },
+  "otourS1Title": {
+    "message": "Navigace nastavení"
+  },
+  "otourS1Body": {
+    "message": "Z tohoto postranního panelu kdykoli přepnete mezi Začínáme, Překladová služba, Jazyky, Písma, Čtení nahlas a O rozšíření."
+  },
+  "otourS2Title": {
+    "message": "Vlastní AI klíč a lokální modely"
+  },
+  "otourS2Body": {
+    "message": "Bezplatné enginy klíč nepotřebují. Pro plynulejší AI překlad nebo shrnutí vyberte v Překladové službě cloudového poskytovatele nebo lokální Ollama."
+  },
+  "otourS3Title": {
+    "message": "Jazyky, písma a čtení nahlas"
+  },
+  "otourS3Body": {
+    "message": "Zkraťte seznamy jazyků a písem v okně (nebo importujte vlastní písma) a nastavte bezplatné hlasy prohlížeče či cloudu v Čtení nahlas."
+  },
+  "otourS4Title": {
+    "message": "Vzhled, zkratky a záloha"
+  },
+  "otourS4Body": {
+    "message": "V O rozšíření změníte jazyk rozhraní, vzhled, klávesové zkratky a zrychlení podržením →. Dole v Pokročilých možnostech je JSON záloha a vlastní prompty."
+  },
+  "optReplaySelfTour": {
+    "message": "Zopakovat průvodce nastavením"
   }
 }

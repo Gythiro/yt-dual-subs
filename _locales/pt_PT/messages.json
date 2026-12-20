@@ -1570,5 +1570,65 @@
   },
   "layoutMoreTitle": {
     "message": "Opções de escala e arrasto"
+  },
+  "ptourS1Title": {
+    "message": "Ativar, definições e guia"
+  },
+  "ptourS1Body": {
+    "message": "O interruptor no topo liga ou desliga as legendas duplas. A roda dentada abre as Definições e ? reabre este guia quando quiser."
+  },
+  "ptourS2Title": {
+    "message": "Idioma, motor e resumo"
+  },
+  "ptourS2Body": {
+    "message": "Escolha o idioma da tradução e alterne entre motores gratuitos ou a sua própria chave. Num vídeo do YouTube, Resumir aparece logo abaixo."
+  },
+  "ptourS3Title": {
+    "message": "Posição, espaço e opções"
+  },
+  "ptourS3Body": {
+    "message": "Defina a ordem, posição, espaço até 160px e seleção de texto. Abra «Opções de escala e arrasto» para escalar com a janela, centrar ou ocultar a pega."
+  },
+  "ptourS4Title": {
+    "message": "Estilo da linha: letra, tamanho e cor"
+  },
+  "ptourS4Body": {
+    "message": "Alterne entre Tradução e Original para ajustar tipo de letra, tamanho, cor, fundo e contorno com pré-visualização imediata."
+  },
+  "ptourS5Title": {
+    "message": "Exportar SRT e guia de vídeo"
+  },
+  "ptourS5Body": {
+    "message": "Transfira ficheiros SRT bilingues, originais ou traduzidos aqui. Para rever o guia do leitor, clique em «Guia de vídeo» abaixo ou nas Definições."
+  },
+  "ptourVideoBtn": {
+    "message": "Guia de vídeo"
+  },
+  "otourS1Title": {
+    "message": "Navegação das definições"
+  },
+  "otourS1Body": {
+    "message": "Alterne entre Primeiros passos, Serviço de tradução, Idiomas, Tipos de letra, Leitura em voz alta e Acerca nesta barra lateral."
+  },
+  "otourS2Title": {
+    "message": "Chave própria de IA e modelos locais"
+  },
+  "otourS2Body": {
+    "message": "Os motores gratuitos não precisam de chave. Para tradução com IA ou resumos, escolha um fornecedor ou Ollama local em Serviço de tradução e teste a chave."
+  },
+  "otourS3Title": {
+    "message": "Idiomas, tipos de letra e leitura"
+  },
+  "otourS3Body": {
+    "message": "Reduza as listas de idiomas e tipos de letra do popup (ou importe ficheiros de letra) e configure vozes do navegador ou da nuvem em Leitura em voz alta."
+  },
+  "otourS4Title": {
+    "message": "Temas, atalhos e cópia avançada"
+  },
+  "otourS4Body": {
+    "message": "Em Acerca, mude idioma, aparência, atalhos e velocidade ao manter →. No fundo, Opções avançadas inclui cópia JSON e prompts personalizados."
+  },
+  "optReplaySelfTour": {
+    "message": "Rever guia das definições"
   }
 }

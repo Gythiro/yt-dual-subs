@@ -1574,5 +1574,65 @@
   },
   "layoutMoreTitle": {
     "message": "Opcions d'escala i arrossegament"
+  },
+  "ptourS1Title": {
+    "message": "Activació, configuració i guia"
+  },
+  "ptourS1Body": {
+    "message": "L'interruptor superior activa o desactiva els subtítols bilingües. L'engranatge obre Configuració i ? torna a mostrar aquesta guia en qualsevol moment."
+  },
+  "ptourS2Title": {
+    "message": "Idioma, motor i resum"
+  },
+  "ptourS2Body": {
+    "message": "Tria l'idioma de traducció i canvia entre motors gratuïts o la teva clau. En un vídeo de YouTube, Resumir apareix just a sota."
+  },
+  "ptourS3Title": {
+    "message": "Posició, espaiat i interruptors"
+  },
+  "ptourS3Body": {
+    "message": "Ajusta l'ordre, la posició, l'espaiat fins a 160px i la selecció de text. Obre «Opcions d'escala i arrossegament» per escalar amb la finestra, centrar o amagar la nansa."
+  },
+  "ptourS4Title": {
+    "message": "Estil de línia: font, mida i color"
+  },
+  "ptourS4Body": {
+    "message": "Alterna entre Traducció i Original per personalitzar font, mida, color, fons i contorn amb previsualització en directe."
+  },
+  "ptourS5Title": {
+    "message": "Exporta SRT i guia del vídeo"
+  },
+  "ptourS5Body": {
+    "message": "Descarrega fitxers SRT bilingües, originals o traduïts aquí. Per veure la guia del reproductor, prem «Guia de vídeo» a sota o entra a Configuració."
+  },
+  "ptourVideoBtn": {
+    "message": "Guia de vídeo"
+  },
+  "otourS1Title": {
+    "message": "Navegació de configuració"
+  },
+  "otourS1Body": {
+    "message": "Canvia en qualsevol moment entre Primers passos, Servei de traducció, Idiomes, Fonts, Lectura en veu alta i Quant a des d'aquesta barra lateral."
+  },
+  "otourS2Title": {
+    "message": "Clau pròpia d'IA i models locals"
+  },
+  "otourS2Body": {
+    "message": "Els motors gratuïts no necessiten clau. Per a traducció IA més fluida o resums, tria un proveïdor al núvol o Ollama local a Servei de traducció."
+  },
+  "otourS3Title": {
+    "message": "Idiomes, fonts i lectura en veu alta"
+  },
+  "otourS3Body": {
+    "message": "Redueix les llistes d'idiomes i fonts del menú emergent (o importa les teves fonts) i configura veus del navegador o al núvol a Lectura en veu alta."
+  },
+  "otourS4Title": {
+    "message": "Temes, dreceres i còpia avançada"
+  },
+  "otourS4Body": {
+    "message": "A Quant a pots canviar l'idioma de la interfície, l'aparença, les dreceres o accelerar mantenint →. A sota, Opcions avançades ofereix còpia JSON i prompts personalitzats."
+  },
+  "optReplaySelfTour": {
+    "message": "Torna a veure la guia"
   }
 }

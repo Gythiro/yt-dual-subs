@@ -1574,5 +1574,65 @@
   },
   "layoutMoreTitle": {
     "message": "Skalerings- og dravalg"
+  },
+  "ptourS1Title": {
+    "message": "Av/på, innstillinger og guide"
+  },
+  "ptourS1Body": {
+    "message": "Bryteren øverst slår tospråklige undertekster av eller på. Tannhjulet åpner Innstillinger, og ? viser denne guiden på nytt når som helst."
+  },
+  "ptourS2Title": {
+    "message": "Språk, motor og sammendrag"
+  },
+  "ptourS2Body": {
+    "message": "Velg oversettelsesspråk og bytt mellom gratis motorer eller din egen nøkkel. På en YouTube-video vises Sammendrag rett under."
+  },
+  "ptourS3Title": {
+    "message": "Posisjon, avstand og brytere"
+  },
+  "ptourS3Body": {
+    "message": "Still inn rekkefølge, posisjon, linjeavstand opptil 160px og tekstvalg. Åpne «Skalerings- og dravalg» for vindusskalering, midtlås eller skjuling av håndtaket."
+  },
+  "ptourS4Title": {
+    "message": "Linjestil: skrift, størrelse og farge"
+  },
+  "ptourS4Body": {
+    "message": "Bytt mellom Oversettelse og Original for å tilpasse skrift, størrelse, tekstfarge, bakgrunn og omriss med direkte forhåndsvisning."
+  },
+  "ptourS5Title": {
+    "message": "Eksporter SRT og videoguide"
+  },
+  "ptourS5Body": {
+    "message": "Last ned tospråklige, originale eller oversatte SRT-filer her. Vil du se spillerguiden også? Trykk «Videoguide» under eller åpne Innstillinger."
+  },
+  "ptourVideoBtn": {
+    "message": "Videoguide"
+  },
+  "otourS1Title": {
+    "message": "Innstillingsmeny"
+  },
+  "otourS1Body": {
+    "message": "Bytt når som helst mellom Kom i gang, Oversettelsestjeneste, Språk, Skrifttyper, Opplesing og Om fra denne sidepanelet."
+  },
+  "otourS2Title": {
+    "message": "Egen AI-nøkkel og lokale modeller"
+  },
+  "otourS2Body": {
+    "message": "Gratis motorer trenger ingen nøkkel. For bedre AI-oversettelse eller sammendrag velger du en skyleverandør eller lokal Ollama under Oversettelsestjeneste."
+  },
+  "otourS3Title": {
+    "message": "Språk, skrifttyper og opplesing"
+  },
+  "otourS3Body": {
+    "message": "Rydd opp i språk- og skriftlistene i popupen (eller importer egne skriftfiler), og velg gratis nettleser- eller skystemmer under Opplesing."
+  },
+  "otourS4Title": {
+    "message": "Temaer, snarveier og avansert kopi"
+  },
+  "otourS4Body": {
+    "message": "Under Om endrer du grensesnittspråk, utseende, hurtigtaster og →-holding for fart. Nederst gir Avanserte valg JSON-sikkerhetskopi og egne prompter."
+  },
+  "optReplaySelfTour": {
+    "message": "Spill av innstillingsguiden"
   }
 }

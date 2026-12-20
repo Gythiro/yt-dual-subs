@@ -1570,5 +1570,65 @@
   },
   "layoutMoreTitle": {
     "message": "Opțiuni de scalare și tragere"
+  },
+  "ptourS1Title": {
+    "message": "Pornire, setări și ghid"
+  },
+  "ptourS1Body": {
+    "message": "Comutatorul de sus pornește sau oprește subtitrările bilingve. Rotița deschide Setările, iar ? redeschide acest ghid oricând."
+  },
+  "ptourS2Title": {
+    "message": "Limbă, motor și rezumat"
+  },
+  "ptourS2Body": {
+    "message": "Alege limba de traducere și comută între motoarele gratuite sau cheia ta. Pe un videoclip YouTube, Rezumat apare chiar dedesubt."
+  },
+  "ptourS3Title": {
+    "message": "Poziție, spațiere și comutatoare"
+  },
+  "ptourS3Body": {
+    "message": "Setează ordinea, poziția, spațierea până la 160px și selecția textului. Deschide «Opțiuni de scalare și tragere» pentru scalare, centrare sau ascunderea mânerului."
+  },
+  "ptourS4Title": {
+    "message": "Stil linie: font, mărime și culoare"
+  },
+  "ptourS4Body": {
+    "message": "Comută între filele Traducere și Original pentru a personaliza fontul, mărimea, culoarea, fundalul și conturul cu previzualizare live."
+  },
+  "ptourS5Title": {
+    "message": "Export SRT și ghid video"
+  },
+  "ptourS5Body": {
+    "message": "Descarcă de aici fișiere SRT bilingve, originale sau traduse. Pentru ghidul playerului, apasă «Ghid video» mai jos sau intră în Setări."
+  },
+  "ptourVideoBtn": {
+    "message": "Ghid video"
+  },
+  "otourS1Title": {
+    "message": "Navigare setări"
+  },
+  "otourS1Body": {
+    "message": "Comută oricând între Primii pași, Serviciu de traducere, Limbi, Fonturi, Citire cu voce tare și Despre din această bară laterală."
+  },
+  "otourS2Title": {
+    "message": "Cheie AI proprie și modele locale"
+  },
+  "otourS2Body": {
+    "message": "Motoarele gratuite nu cer cheie. Pentru traduceri AI mai fluide sau rezumate, alege un furnizor cloud ori Ollama local în Serviciu de traducere."
+  },
+  "otourS3Title": {
+    "message": "Limbi, fonturi și citire vocală"
+  },
+  "otourS3Body": {
+    "message": "Scurtează listele de limbi și fonturi din popup (sau importă propriile fonturi) și alege voci gratuite din browser sau cloud în Citire cu voce tare."
+  },
+  "otourS4Title": {
+    "message": "Teme, scurtături și backup avansat"
+  },
+  "otourS4Body": {
+    "message": "În Despre schimbi limba interfeței, aspectul, scurtăturile și accelerarea ținând →. Jos, Opțiuni avansate oferă backup JSON și prompturi personalizate."
+  },
+  "optReplaySelfTour": {
+    "message": "Reia ghidul setărilor"
   }
 }

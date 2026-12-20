@@ -1570,5 +1570,65 @@
   },
   "layoutMoreTitle": {
     "message": "Opzioni di scala e trascinamento"
+  },
+  "ptourS1Title": {
+    "message": "Attivazione, impostazioni e guida"
+  },
+  "ptourS1Body": {
+    "message": "L'interruttore in alto attiva o disattiva i sottotitoli bilingue. L'ingranaggio apre le Impostazioni e ? riapre questa guida in qualsiasi momento."
+  },
+  "ptourS2Title": {
+    "message": "Lingua, motore e riassunto"
+  },
+  "ptourS2Body": {
+    "message": "Scegli la lingua di traduzione e passa tra motori gratuiti o la tua chiave. Su un video YouTube, Riassumi compare subito sotto."
+  },
+  "ptourS3Title": {
+    "message": "Posizione, spazio e interruttori"
+  },
+  "ptourS3Body": {
+    "message": "Imposta ordine, posizione, spaziatura fino a 160px e selezione del testo. Apri «Opzioni di scala e trascinamento» per scala finestra, centro fisso o nascondi maniglia."
+  },
+  "ptourS4Title": {
+    "message": "Stile riga: font, dimensione e colore"
+  },
+  "ptourS4Body": {
+    "message": "Passa tra le schede Traduzione e Originale per regolare font, dimensione, colore testo, sfondo e bordo con anteprima dal vivo."
+  },
+  "ptourS5Title": {
+    "message": "Esporta SRT e guida video"
+  },
+  "ptourS5Body": {
+    "message": "Scarica qui i file SRT bilingue, originali o tradotti. Vuoi rivedere la guida nel player? Premi «Guida video» qui sotto o apri le Impostazioni."
+  },
+  "ptourVideoBtn": {
+    "message": "Guida video"
+  },
+  "otourS1Title": {
+    "message": "Menu delle impostazioni"
+  },
+  "otourS1Body": {
+    "message": "Passa in qualsiasi momento tra Per iniziare, Servizio di traduzione, Lingue, Font, Lettura vocale e Informazioni da questa barra laterale."
+  },
+  "otourS2Title": {
+    "message": "Chiave IA e modelli locali"
+  },
+  "otourS2Body": {
+    "message": "I motori gratuiti non richiedono chiavi. Per traduzioni IA più fluide o riassunti, scegli un provider cloud o Ollama locale in Servizio di traduzione."
+  },
+  "otourS3Title": {
+    "message": "Lingue, font e lettura vocale"
+  },
+  "otourS3Body": {
+    "message": "Snellisci le liste di lingue e font del popup (o importa file font) e imposta le voci gratuite del browser o cloud in Lettura vocale."
+  },
+  "otourS4Title": {
+    "message": "Temi, scorciatoie e backup avanzato"
+  },
+  "otourS4Body": {
+    "message": "In Informazioni cambi lingua, aspetto, scorciatoie e velocità tenendo premuto →. In fondo, Opzioni avanzate offre backup JSON e prompt personalizzati."
+  },
+  "optReplaySelfTour": {
+    "message": "Rivedi guida impostazioni"
   }
 }

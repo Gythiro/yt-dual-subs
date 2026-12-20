@@ -1570,5 +1570,65 @@
   },
   "layoutMoreTitle": {
     "message": "Skalierungs- und Ziehoptionen"
+  },
+  "ptourS1Title": {
+    "message": "Ein/Aus, Einstellungen & Anleitung"
+  },
+  "ptourS1Body": {
+    "message": "Der obere Schalter aktiviert zweisprachige Untertitel. Das Zahnrad öffnet die Einstellungen, und ? startet diese Anleitung jederzeit erneut."
+  },
+  "ptourS2Title": {
+    "message": "Sprache, Engine & Zusammenfassung"
+  },
+  "ptourS2Body": {
+    "message": "Wähle die Zielsprache und wechsle zwischen kostenlosen Engines oder eigenem Schlüssel. Auf YouTube-Videos erscheint darunter die Zusammenfassung."
+  },
+  "ptourS3Title": {
+    "message": "Position, Abstand & Schalter"
+  },
+  "ptourS3Body": {
+    "message": "Stelle Reihenfolge, Position, Zeilenabstand bis 160px und Textauswahl ein. Unter „Skalierungs- und Ziehoptionen“ findest du Fensterskalierung, Zentriersperre und Griff ausblenden."
+  },
+  "ptourS4Title": {
+    "message": "Zeilenstil: Schrift, Größe & Farbe"
+  },
+  "ptourS4Body": {
+    "message": "Wechsle zwischen Übersetzung und Original, um Schriftart, Größe, Textfarbe, Hintergrund und Kontur mit Live-Vorschau anzupassen."
+  },
+  "ptourS5Title": {
+    "message": "SRT-Export & Video-Anleitung"
+  },
+  "ptourS5Body": {
+    "message": "Lade zweisprachige, originale oder übersetzte SRT-Dateien herunter. Die Player-Anleitung öffnest du über „Video-Anleitung“ unten oder in den Einstellungen."
+  },
+  "ptourVideoBtn": {
+    "message": "Video-Anleitung"
+  },
+  "otourS1Title": {
+    "message": "Einstellungs-Navigation"
+  },
+  "otourS1Body": {
+    "message": "Wechsle über diese Seitenleiste jederzeit zwischen Erste Schritte, Übersetzungsdienst, Sprachen, Schriftarten, Vorlesen und Über."
+  },
+  "otourS2Title": {
+    "message": "Eigener KI-Schlüssel & lokale Modelle"
+  },
+  "otourS2Body": {
+    "message": "Kostenlose Engines brauchen keinen Schlüssel. Für flüssigere KI-Übersetzung oder Zusammenfassungen wähle unter Übersetzungsdienst einen Anbieter oder lokales Ollama."
+  },
+  "otourS3Title": {
+    "message": "Sprachen, Schriften & Vorlesen"
+  },
+  "otourS3Body": {
+    "message": "Kürze die Sprach- und Schriftlisten des Popups (oder importiere eigene Schriftdateien) und richte unter Vorlesen Browser- oder Cloud-Stimmen ein."
+  },
+  "otourS4Title": {
+    "message": "Designs, Kürzel & Erweitert"
+  },
+  "otourS4Body": {
+    "message": "Unter Über änderst du Sprache, Design, Tastenkürzel und →-Halten für Tempo. Ganz unten bieten Erweiterte Optionen JSON-Sicherung und eigene Prompts."
+  },
+  "optReplaySelfTour": {
+    "message": "Einstellungs-Anleitung öffnen"
   }
 }

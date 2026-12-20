@@ -1574,5 +1574,65 @@
   },
   "layoutMoreTitle": {
     "message": "Skalnings- och dragalternativ"
+  },
+  "ptourS1Title": {
+    "message": "Av/på, inställningar och guide"
+  },
+  "ptourS1Body": {
+    "message": "Reglaget högst upp slår på eller av dubbla undertexter. Kugghjulet öppnar Inställningar och ? startar om denna guide när som helst."
+  },
+  "ptourS2Title": {
+    "message": "Språk, motor och sammanfattning"
+  },
+  "ptourS2Body": {
+    "message": "Välj översättningsspråk och växla mellan gratis motorer eller egen nyckel. På en YouTube-video visas Sammanfatta direkt nedanför."
+  },
+  "ptourS3Title": {
+    "message": "Position, avstånd och reglage"
+  },
+  "ptourS3Body": {
+    "message": "Ställ in ordning, position, radavstånd upp till 160px och textmarkering. Öppna «Skalnings- och dragalternativ» för fönsterskalning, centrering eller dolt handtag."
+  },
+  "ptourS4Title": {
+    "message": "Radstil: teckensnitt, storlek och färg"
+  },
+  "ptourS4Body": {
+    "message": "Växla mellan Översättning och Original för att anpassa teckensnitt, storlek, textfärg, bakgrund och kontur med liveförhandsvisning."
+  },
+  "ptourS5Title": {
+    "message": "Exportera SRT och videoguide"
+  },
+  "ptourS5Body": {
+    "message": "Ladda ner tvåspråkiga, original- eller översatta SRT-filer här. Vill du se spelarguiden igen? Klicka på «Videoguide» nedan eller öppna Inställningar."
+  },
+  "ptourVideoBtn": {
+    "message": "Videoguide"
+  },
+  "otourS1Title": {
+    "message": "Inställningsnavigering"
+  },
+  "otourS1Body": {
+    "message": "Växla när som helst mellan Kom igång, Översättningstjänst, Språk, Teckensnitt, Uppläsning och Om i detta sidofält."
+  },
+  "otourS2Title": {
+    "message": "Egen AI-nyckel och lokala modeller"
+  },
+  "otourS2Body": {
+    "message": "Gratis motorer kräver ingen nyckel. För smidigare AI-översättning eller sammanfattningar väljer du en molnleverantör eller lokal Ollama under Översättningstjänst."
+  },
+  "otourS3Title": {
+    "message": "Språk, teckensnitt och uppläsning"
+  },
+  "otourS3Body": {
+    "message": "Korta ner popupens språk- och teckensnittslistor (eller importera egna teckensnitt) och välj gratis webbläsar- eller molnröster under Uppläsning."
+  },
+  "otourS4Title": {
+    "message": "Teman, genvägar och säkerhetskopia"
+  },
+  "otourS4Body": {
+    "message": "Under Om byter du gränssnittsspråk, utseende, kortkommandon och snabbspolning med →. Längst ner i Avancerat finns JSON-kopia och egna prompter."
+  },
+  "optReplaySelfTour": {
+    "message": "Spela om inställningsguiden"
   }
 }

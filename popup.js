@@ -2632,18 +2632,9 @@ function wire() {
   // for a hash.
   const openTourBtn = $("openTour");
   if (openTourBtn) {
-    openTourBtn.addEventListener("click", async () => {
-      const tab = await getActiveTab();
-      const resp = (tab && tab.id != null)
-        ? await sendToTab(tab.id, { type: "openTour" }, 500)
-        : null;
-      if (resp && resp.ok) {
-        window.close();
-        return;
-      }
-      openOptionsAt("#start");
-    });
+    openTourBtn.addEventListener("click", () => openPopupTour(true));
   }
+  wirePopupTour();
   $("openOptions").addEventListener("click", () => openOptionsAt());
   // …and this one names its pane. Without the hash it calls openOptionsPage(),
   // which FOCUSES a settings tab that is already open — leaving the reader on
@@ -2914,6 +2905,7 @@ function wire() {
         "byoModelRecents", "ttsVoiceRecents",
         "scaleBaseW", "scaleBaseH",
         "uiLayoutMoreOpen",
+        "tourDoneVer", "popupTourDoneVer", "optionsTourDoneVer",
         "uiLineOpen"]);                  // the line-style card's open/closed memory
       // "Back to how it was when first installed" — so the first-run hints come
       // back too: the drag grip's and the corner arrow's budgets are re-seeded
@@ -2926,6 +2918,7 @@ function wire() {
       // still remembered the model and voice last used with it.
       chrome.storage.sync.remove(["ttsProvider", "ttsVoice", "ttsRegion",
         "ttsComplete", "byoModelBy", "ttsModelBy", "byoSiteBy",
+        "tourDoneVer", "popupTourDoneVer", "optionsTourDoneVer",
         "byoPromptExtra", "byoPromptOverride", "byoPromptSystem"]);
       paintByoPanel();               // the summary must stop claiming a key
       paintTtsCard();                // …and so must the read-aloud card
@@ -3006,6 +2999,196 @@ function initWhatsNew() {
   } catch (_e) { /* ignore */ }
 }
 
+// ---- popup interactive 5-step spotlight tour ----------------------------
+const POPUP_TOUR_VER = 4;
+let popupTourStep = 0;
+let popupTourReplay = false;
+let popupTourDone = false;
+let popupTourFocusEl = null;
+
+const POPUP_TOUR_STEPS = [
+  {
+    sel: ".hd",
+    top: false,
+    title: () => t("ptourS1Title", "总开关、设置与引导"),
+    body: () => t("ptourS1Body", "顶栏开关控制双语字幕总启停；点齿轮打开完整设置页；点 ? 可随时重看这份引导。")
+  },
+  {
+    sel: "#transCard",
+    top: false,
+    title: () => t("ptourS2Title", "译文语言、引擎与总结"),
+    body: () => t("ptourS2Body", "在这里选译文语言，并在免费引擎或自带 Key 之间切换；打开 YouTube 视频时，下方还会出现「总结此视频」。")
+  },
+  {
+    sel: "#layoutCard",
+    top: false,
+    title: () => t("ptourS3Title", "位置、间距与行为开关"),
+    body: () => t("ptourS3Body", "调节译文上下顺序、位置、最大 160px 行间距与选中复制；展开「缩放与拖动选项」可开窗口缩放、水平居中或隐藏手柄。")
+  },
+  {
+    sel: "#lineCard",
+    top: false,
+    title: () => t("ptourS4Title", "行样式：字号、字体与颜色"),
+    body: () => t("ptourS4Body", "切换「译文」和「原文」标签，分别调整字体、字号、文字、背景和描边，顶部预览与视频画面实时同步。")
+  },
+  {
+    sel: "#exportCard",
+    top: true,
+    title: () => t("ptourS5Title", "导出 SRT 与视频页引导"),
+    body: () => t("ptourS5Body", "底部可一键下载双语、原文或译文 SRT 字幕；想看播放器操作演示，点下方「视频页引导」或去设置页重看。")
+  }
+];
+
+function clearPopupTourFocus() {
+  if (popupTourFocusEl) {
+    popupTourFocusEl.classList.remove("tour-focus");
+    popupTourFocusEl = null;
+  }
+}
+
+function closePopupTour() {
+  clearPopupTourFocus();
+  const root = $("popupTour");
+  if (root) root.hidden = true;
+}
+
+function completePopupTour() {
+  popupTourDone = true;
+  closePopupTour();
+  try { chrome.storage.local.set({ popupTourDoneVer: POPUP_TOUR_VER }); } catch (_e) { /* ignore */ }
+  try { chrome.storage.sync.set({ popupTourDoneVer: POPUP_TOUR_VER }); } catch (_e) { /* ignore */ }
+}
+
+function renderPopupTour() {
+  const root = $("popupTour");
+  const card = $("popupTourCard");
+  if (!root || !card) return;
+  const total = POPUP_TOUR_STEPS.length;
+  const step = POPUP_TOUR_STEPS[popupTourStep];
+  clearPopupTourFocus();
+  const target = step && step.sel ? document.querySelector(step.sel) : null;
+  if (target) {
+    target.classList.add("tour-focus");
+    popupTourFocusEl = target;
+    try {
+      if (step.sel === ".hd") window.scrollTo(0, 0);
+      else target.scrollIntoView({ block: "center", behavior: "instant" });
+    } catch (_e) { /* ignore */ }
+  }
+  card.classList.toggle("ptour-top", !!(step && step.top));
+  $("popupTourBadge").textContent = t("tourBadge", "新手引导");
+  $("popupTourStep").textContent = tsub("tourStepNum", [String(popupTourStep + 1), String(total)], "$1$ / $2$");
+  $("popupTourClose").hidden = !popupTourReplay;
+  $("popupTourTitle").textContent = step.title();
+  $("popupTourBody").textContent = step.body();
+  const dots = $("popupTourDots");
+  dots.textContent = "";
+  for (let i = 0; i < total; i++) {
+    const d = document.createElement("span");
+    d.className = "ptour-dot" + (i === popupTourStep ? " active" : "");
+    dots.appendChild(d);
+  }
+  const prev = $("popupTourPrev"), next = $("popupTourNext");
+  prev.textContent = t("tourPrev", "上一步");
+  prev.disabled = popupTourStep <= 0;
+  const isLast = popupTourStep >= total - 1;
+  next.textContent = isLast
+    ? (popupTourReplay && popupTourDone ? t("tourDone", "完成") : t("tourFinish", "开始使用"))
+    : t("tourNext", "下一步");
+}
+
+function openPopupTour(replay) {
+  const root = $("popupTour");
+  if (!root) return;
+  popupTourReplay = !!replay;
+  popupTourStep = 0;
+  root.hidden = false;
+  renderPopupTour();
+  try { $("popupTourNext").focus({ preventScroll: true }); } catch (_e) { /* ignore */ }
+}
+
+function wirePopupTour() {
+  const root = $("popupTour");
+  if (!root) return;
+  $("popupTourScrim").addEventListener("click", () => {
+    if (popupTourReplay) closePopupTour();
+  });
+  $("popupTourClose").addEventListener("click", closePopupTour);
+  $("popupTourPrev").addEventListener("click", () => {
+    if (popupTourStep > 0) { popupTourStep--; renderPopupTour(); }
+  });
+  $("popupTourNext").addEventListener("click", () => {
+    if (popupTourStep < POPUP_TOUR_STEPS.length - 1) {
+      popupTourStep++;
+      renderPopupTour();
+      return;
+    }
+    if (popupTourReplay && popupTourDone) closePopupTour();
+    else completePopupTour();
+  });
+  $("popupTourVideo").addEventListener("click", async () => {
+    const tab = await getActiveTab();
+    const resp = (tab && tab.id != null)
+      ? await sendToTab(tab.id, { type: "openTour" }, 500)
+      : null;
+    if (resp && resp.ok) {
+      window.close();
+      return;
+    }
+    openOptionsAt("#start");
+  });
+  document.addEventListener("keydown", (e) => {
+    if (root.hidden) return;
+    if (e.key === "Escape") {
+      e.preventDefault();
+      e.stopPropagation();
+      if (popupTourReplay) closePopupTour();
+      return;
+    }
+    if (e.key === "Tab") {
+      const focusables = [...root.querySelectorAll("button:not(:disabled)")].filter((b) => !b.hidden);
+      if (focusables.length) {
+        const first = focusables[0], last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    }
+  }, true);
+  try {
+    chrome.storage.onChanged.addListener((changes, area) => {
+      if ((area === "local" || area === "sync") && changes.popupTourDoneVer &&
+          Number(changes.popupTourDoneVer.newValue || 0) >= POPUP_TOUR_VER) {
+        popupTourDone = true;
+        if (!root.hidden && !popupTourReplay) closePopupTour();
+      }
+    });
+  } catch (_e) { /* ignore */ }
+}
+
+function maybeStartPopupTour() {
+  Promise.all([
+    new Promise((res) => {
+      try {
+        chrome.storage.local.get({ popupTourDoneVer: 0 }, (g) => res(Number((g && g.popupTourDoneVer) || 0)));
+      } catch (_e) { res(POPUP_TOUR_VER); }
+    }),
+    new Promise((res) => {
+      try {
+        chrome.storage.sync.get({ popupTourDoneVer: 0 }, (g) => res(Number((g && g.popupTourDoneVer) || 0)));
+      } catch (_e) { res(POPUP_TOUR_VER); }
+    })
+  ]).then(([lv, sv]) => {
+    const doneVer = Math.max(lv, sv);
+    if (doneVer >= POPUP_TOUR_VER) {
+      popupTourDone = true;
+      if (lv < POPUP_TOUR_VER) { try { chrome.storage.local.set({ popupTourDoneVer: POPUP_TOUR_VER }); } catch (_e) {} }
+      if (sv < POPUP_TOUR_VER) { try { chrome.storage.sync.set({ popupTourDoneVer: POPUP_TOUR_VER }); } catch (_e) {} }
+      return;
+    }
+    openPopupTour(false);
+  });
+}
+
 // ---- boot ----------------------------------------------------------------
 // The i18n override has to be known before anything paints text — one storage
 // read (and, only under an override, one fetch of a packaged file).
@@ -3032,6 +3215,7 @@ self.YTDS_I18N.init().then(() => {
     initLayoutMoreFold();
     initTtsWatch();
     initFontWatch();
+    maybeStartPopupTour();
     loadFonts();
     refreshEngineStatus();
     refreshTtsStatus();

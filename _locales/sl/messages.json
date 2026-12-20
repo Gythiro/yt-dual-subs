@@ -1574,5 +1574,65 @@
   },
   "layoutMoreTitle": {
     "message": "Možnosti povečave in vlečenja"
+  },
+  "ptourS1Title": {
+    "message": "Vklop, nastavitve in vodnik"
+  },
+  "ptourS1Body": {
+    "message": "Zgornje stikalo vklopi ali izklopi dvojezične podnapise. Zobnik odpre Nastavitve, gumb ? pa kadar koli znova odpre ta vodnik."
+  },
+  "ptourS2Title": {
+    "message": "Jezik, pogon in povzetek"
+  },
+  "ptourS2Body": {
+    "message": "Izberite jezik prevoda in preklapljajte med brezplačnimi pogoni ali svojim ključem. Na videu YouTube se spodaj prikaže tudi Povzetek."
+  },
+  "ptourS3Title": {
+    "message": "Položaj, razmik in stikala"
+  },
+  "ptourS3Body": {
+    "message": "Nastavite vrstni red, položaj, razmik do 160px in izbiranje besedila. Odprite «Možnosti povečave in vlečenja» za skaliranje okna, sredinjenje ali skrivanje ročaja."
+  },
+  "ptourS4Title": {
+    "message": "Slog vrstice: pisava, velikost in barva"
+  },
+  "ptourS4Body": {
+    "message": "Preklapljajte med zavihkoma Prevod in Izvirnik za prilagoditev pisave, velikosti, barve, ozadja in obrobe s predogledom v živo."
+  },
+  "ptourS5Title": {
+    "message": "Izvoz SRT in video vodnik"
+  },
+  "ptourS5Body": {
+    "message": "Tukaj prenesite dvojezične, izvirne ali prevedene datoteke SRT. Vodnik predvajalnika odprete z gumbom «Video vodnik» spodaj ali v Nastavitvah."
+  },
+  "ptourVideoBtn": {
+    "message": "Video vodnik"
+  },
+  "otourS1Title": {
+    "message": "Krmarjenje po nastavitvah"
+  },
+  "otourS1Body": {
+    "message": "V tej stranski vrstici kadar koli preklopite med Začetek, Prevajalna storitev, Jeziki, Pisave, Glasno branje in O razširitvi."
+  },
+  "otourS2Title": {
+    "message": "Lasten AI ključ in lokalni modeli"
+  },
+  "otourS2Body": {
+    "message": "Brezplačni pogoni ne potrebujejo ključa. Za boljši AI prevod ali povzetke v Prevajalni storitvi izberite ponudnika v oblaku ali lokalno Ollamo."
+  },
+  "otourS3Title": {
+    "message": "Jeziki, pisave in glasno branje"
+  },
+  "otourS3Body": {
+    "message": "Skrajšajte sezname jezikov in pisav v pojavnem oknu (ali uvozite svoje pisave) ter nastavite brezplačne glasove brskalnika ali oblaka pod Glasno branje."
+  },
+  "otourS4Title": {
+    "message": "Teme, bližnjice in varnostna kopija"
+  },
+  "otourS4Body": {
+    "message": "Pod O razširitvi nastavite jezik vmesnika, videz, bližnjice in pospešitev z držanjem →. Spodaj v Naprednih možnostih sta JSON kopija in lastni pozivi."
+  },
+  "optReplaySelfTour": {
+    "message": "Ponovi vodnik nastavitev"
   }
 }

@@ -1574,5 +1574,65 @@
   },
   "layoutMoreTitle": {
     "message": "Mga opsyon sa laki at pag-drag"
+  },
+  "ptourS1Title": {
+    "message": "Power, mga setting at gabay"
+  },
+  "ptourS1Body": {
+    "message": "Binubuksan o isinasara ng switch sa itaas ang dalawang subtitle. Bubuksan ng gear ang Mga Setting, at maaari mong pindutin ang ? anumang oras para ulitin ang gabay."
+  },
+  "ptourS2Title": {
+    "message": "Wika, engine at buod"
+  },
+  "ptourS2Body": {
+    "message": "Piliin ang wika ng salin at lumipat sa libreng engine o sarili mong key. Sa video sa YouTube, lalabas din ang Ibuod sa ibaba."
+  },
+  "ptourS3Title": {
+    "message": "Posisyon, pagitan at mga switch"
+  },
+  "ptourS3Body": {
+    "message": "Itakda ang ayos ng linya, posisyon, pagitan hanggang 160px, at pagpili ng teksto. Buksan ang «Mga opsyon sa laki at pag-drag» para sa window scaling, center lock, o pagtago ng hawakan."
+  },
+  "ptourS4Title": {
+    "message": "Estilo ng linya: font, laki at kulay"
+  },
+  "ptourS4Body": {
+    "message": "Lumipat sa tab na Salin at Orihinal para i-adjust ang font, laki, kulay ng teksto, background, at outline na may live preview."
+  },
+  "ptourS5Title": {
+    "message": "I-export ang SRT at gabay sa video"
+  },
+  "ptourS5Body": {
+    "message": "Mag-download ng bilingguwal, orihinal, o isinaling SRT dito. Gusto mo ring makita ang gabay sa player? Pindutin ang «Gabay sa video» sa ibaba o sa Mga Setting."
+  },
+  "ptourVideoBtn": {
+    "message": "Gabay sa video"
+  },
+  "otourS1Title": {
+    "message": "Nabigasyon ng mga setting"
+  },
+  "otourS1Body": {
+    "message": "Lumipat anumang oras sa Pagsisimula, Serbisyo ng pagsasalin, Mga Wika, Mga Font, Basahin nang malakas, at Tungkol mula sa sidebar na ito."
+  },
+  "otourS2Title": {
+    "message": "Sariling AI key at lokal na modelo"
+  },
+  "otourS2Body": {
+    "message": "Hindi kailangan ng key sa libreng engine. Para sa mas natural na AI salin o buod, pumili ng cloud provider o lokal na Ollama sa Serbisyo ng pagsasalin at i-test ang key."
+  },
+  "otourS3Title": {
+    "message": "Mga wika, font at pagbabasa"
+  },
+  "otourS3Body": {
+    "message": "Piliin ang mga wika at font na lilitaw sa popup (o mag-import ng sariling font), at i-set ang libreng boses ng browser o cloud sa Basahin nang malakas."
+  },
+  "otourS4Title": {
+    "message": "Tema, shortcut at advanced backup"
+  },
+  "otourS4Body": {
+    "message": "Sa Tungkol, palitan ang wika, tema, mga shortcut, o pabilisin gamit ang matagal na pindot sa →. Sa Advanced sa ibaba may JSON backup at custom prompt."
+  },
+  "optReplaySelfTour": {
+    "message": "Ulitin ang gabay sa setting"
   }
 }

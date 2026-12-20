@@ -1574,5 +1574,65 @@
   },
   "layoutMoreTitle": {
     "message": "Schaal- en sleepopties"
+  },
+  "ptourS1Title": {
+    "message": "Aan/uit, instellingen en gids"
+  },
+  "ptourS1Body": {
+    "message": "Met de schakelaar bovenin zet je dubbele ondertitels aan of uit. Het tandwiel opent Instellingen en met ? herhaal je deze gids wanneer je wilt."
+  },
+  "ptourS2Title": {
+    "message": "Taal, engine en samenvatting"
+  },
+  "ptourS2Body": {
+    "message": "Kies de vertaaltaal en wissel tussen gratis engines of je eigen sleutel. Op een YouTube-video verschijnt Samenvatten direct eronder."
+  },
+  "ptourS3Title": {
+    "message": "Positie, afstand en schakelaars"
+  },
+  "ptourS3Body": {
+    "message": "Stel volgorde, positie, regelafstand tot 160px en tekstselectie in. Open «Schaal- en sleepopties» voor vensterschaling, centreren of greep verbergen."
+  },
+  "ptourS4Title": {
+    "message": "Regelstijl: lettertype, grootte en kleur"
+  },
+  "ptourS4Body": {
+    "message": "Wissel tussen Vertaling en Origineel om lettertype, grootte, tekstkleur, achtergrond en omtrek met live voorbeeld aan te passen."
+  },
+  "ptourS5Title": {
+    "message": "SRT exporteren en videogids"
+  },
+  "ptourS5Body": {
+    "message": "Download hier tweetalige, originele of vertaalde SRT-bestanden. De spelergids open je via «Videogids» hieronder of via Instellingen."
+  },
+  "ptourVideoBtn": {
+    "message": "Videogids"
+  },
+  "otourS1Title": {
+    "message": "Instellingennavigatie"
+  },
+  "otourS1Body": {
+    "message": "Wissel via deze zijbalk op elk moment tussen Aan de slag, Vertaaldienst, Talen, Lettertypen, Voorlezen en Over."
+  },
+  "otourS2Title": {
+    "message": "Eigen AI-sleutel en lokale modellen"
+  },
+  "otourS2Body": {
+    "message": "Gratis engines hebben geen sleutel nodig. Voor vloeiendere AI-vertaling of samenvattingen kies je een cloudprovider of lokale Ollama bij Vertaaldienst."
+  },
+  "otourS3Title": {
+    "message": "Talen, lettertypen en voorlezen"
+  },
+  "otourS3Body": {
+    "message": "Beperk de taal- en lettertypelijsten in de popup (of importeer eigen lettertypen) en stel browser- of cloudstemmen in bij Voorlezen."
+  },
+  "otourS4Title": {
+    "message": "Thema's, sneltoetsen en geavanceerd"
+  },
+  "otourS4Body": {
+    "message": "Onder Over wijzig je interfacetaal, uiterlijk, sneltoetsen en versnellen met →. Onderaan bieden Geavanceerde opties JSON-back-up en eigen prompts."
+  },
+  "optReplaySelfTour": {
+    "message": "Instellingengids opnieuw openen"
   }
 }

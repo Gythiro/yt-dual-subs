@@ -1574,5 +1574,65 @@
   },
   "layoutMoreTitle": {
     "message": "Chaguo za ukubwa na kuburuta"
+  },
+  "ptourS1Title": {
+    "message": "Washa/zima, mipangilio na mwongozo"
+  },
+  "ptourS1Body": {
+    "message": "Swichi ya juu huwasha au kuzima manukuu ya lugha mbili. Ikoni ya gia hufungua Mipangilio, na ? hurudia mwongozo huu wakati wowote."
+  },
+  "ptourS2Title": {
+    "message": "Lugha, injini na muhtasari"
+  },
+  "ptourS2Body": {
+    "message": "Chagua lugha ya tafsiri na ubadilishe kati ya injini za bure au ufunguo wako mwenyewe. Kwenye video ya YouTube, Fupisha huonekana hapo chini."
+  },
+  "ptourS3Title": {
+    "message": "Nafasi, nafasi ya mistari na swichi"
+  },
+  "ptourS3Body": {
+    "message": "Weka mpangilio wa mistari, nafasi, pengo hadi 160px, na uteuzi wa maandishi. Fungua «Chaguo za ukubwa na kuburuta» kwa ukubwa wa dirisha, kati au kuficha kishikio."
+  },
+  "ptourS4Title": {
+    "message": "Mtindo wa mstari: fonti, ukubwa na rangi"
+  },
+  "ptourS4Body": {
+    "message": "Badilisha kati ya vichupo vya Tafsiri na Asili ili kurekebisha fonti, ukubwa, rangi, mandharinyuma na mpaka kwa mwonekano wa papo hapo."
+  },
+  "ptourS5Title": {
+    "message": "Hamisha SRT na mwongozo wa video"
+  },
+  "ptourS5Body": {
+    "message": "Pakua faili za SRT za lugha mbili, asili au zilizotafsiriwa hapa. Unataka mwongozo wa kichezaji pia? Bofya «Mwongozo wa video» chini au kupitia Mipangilio."
+  },
+  "ptourVideoBtn": {
+    "message": "Mwongozo wa video"
+  },
+  "otourS1Title": {
+    "message": "Urambazaji wa mipangilio"
+  },
+  "otourS1Body": {
+    "message": "Badilisha wakati wowote kati ya Kuanza, Huduma ya tafsiri, Lugha, Fonti, Soma kwa sauti na Kuhusu kutoka upau huu wa pembeni."
+  },
+  "otourS2Title": {
+    "message": "Ufunguo wa AI na miundo ya ndani"
+  },
+  "otourS2Body": {
+    "message": "Injini za bure hazihitaji ufunguo. Kwa tafsiri bora ya AI au muhtasari, chagua mtoa huduma wa wingu au Ollama ya ndani kwenye Huduma ya tafsiri kisha jaribu."
+  },
+  "otourS3Title": {
+    "message": "Lugha, fonti na usomaji kwa sauti"
+  },
+  "otourS3Body": {
+    "message": "Punguza orodha za lugha na fonti kwenye dirisha ibukizi (au ingiza faili zako za fonti) na uchague sauti za kivinjari bure au za wingu kwenye Soma kwa sauti."
+  },
+  "otourS4Title": {
+    "message": "Mandhari, njia za mkato na nakala rudufu"
+  },
+  "otourS4Body": {
+    "message": "Chini ya Kuhusu, badilisha lugha ya kiolesura, mwonekano, njia za mkato au kuongeza kasi kwa kushikilia →. Chaguo za juu chini zina nakala ya JSON na maagizo maalum."
+  },
+  "optReplaySelfTour": {
+    "message": "Rudia mwongozo wa mipangilio"
   }
 }

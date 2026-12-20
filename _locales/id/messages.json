@@ -1574,5 +1574,65 @@
   },
   "layoutMoreTitle": {
     "message": "Opsi skala & seret"
+  },
+  "ptourS1Title": {
+    "message": "Sakelar, pengaturan & panduan"
+  },
+  "ptourS1Body": {
+    "message": "Sakelar di atas menyalakan atau mematikan subtitle ganda. Ikon gir membuka Pengaturan, dan ? memutar ulang panduan ini kapan saja."
+  },
+  "ptourS2Title": {
+    "message": "Bahasa, mesin & ringkasan"
+  },
+  "ptourS2Body": {
+    "message": "Pilih bahasa terjemahan dan beralih antara mesin gratis atau kunci Anda sendiri. Di video YouTube, tombol Ringkas muncul tepat di bawahnya."
+  },
+  "ptourS3Title": {
+    "message": "Posisi, jarak & sakelar"
+  },
+  "ptourS3Body": {
+    "message": "Atur urutan baris, posisi, jarak hingga 160px, dan pilih teks. Buka «Opsi skala & seret» untuk skala jendela, kunci tengah, atau sembunyikan pegangan."
+  },
+  "ptourS4Title": {
+    "message": "Gaya baris: font, ukuran & warna"
+  },
+  "ptourS4Body": {
+    "message": "Beralih antara tab Terjemahan dan Asli untuk mengatur font, ukuran, warna teks, latar belakang, dan garis tepi dengan pratinjau langsung."
+  },
+  "ptourS5Title": {
+    "message": "Ekspor SRT & panduan video"
+  },
+  "ptourS5Body": {
+    "message": "Unduh file SRT dwibahasa, asli, atau terjemahan di sini. Ingin melihat panduan pemutar juga? Klik «Panduan video» di bawah atau buka Pengaturan."
+  },
+  "ptourVideoBtn": {
+    "message": "Panduan video"
+  },
+  "otourS1Title": {
+    "message": "Navigasi pengaturan"
+  },
+  "otourS1Body": {
+    "message": "Beralih kapan saja antara Mulai, Layanan terjemahan, Bahasa, Font, Baca keras, dan Tentang dari bilah samping ini."
+  },
+  "otourS2Title": {
+    "message": "Kunci AI sendiri & model lokal"
+  },
+  "otourS2Body": {
+    "message": "Mesin gratis tidak butuh kunci. Untuk terjemahan AI lebih halus atau ringkasan, buka Layanan terjemahan, pilih penyedia cloud atau Ollama lokal, lalu uji kunci Anda."
+  },
+  "otourS3Title": {
+    "message": "Bahasa, font & baca keras"
+  },
+  "otourS3Body": {
+    "message": "Ringkas daftar bahasa dan font di popup (atau impor file font sendiri), lalu atur suara browser gratis atau suara cloud di Baca keras."
+  },
+  "otourS4Title": {
+    "message": "Tema, pintasan & cadangan lanjutan"
+  },
+  "otourS4Body": {
+    "message": "Di Tentang, ubah bahasa antarmuka, tampilan, pintasan keyboard, atau percepat dengan tahan →. Buka Opsi lanjutan di bawah untuk cadangan JSON dan prompt khusus."
+  },
+  "optReplaySelfTour": {
+    "message": "Putar ulang panduan pengaturan"
   }
 }

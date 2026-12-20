@@ -1574,5 +1574,65 @@
   },
   "layoutMoreTitle": {
     "message": "Pilihan skala & seret"
+  },
+  "ptourS1Title": {
+    "message": "Suis, tetapan & panduan"
+  },
+  "ptourS1Body": {
+    "message": "Suis di atas menghidupkan atau mematikan sari kata dwibahasa. Ikon gear membuka Tetapan, dan ? memainkan semula panduan ini pada bila-bila masa."
+  },
+  "ptourS2Title": {
+    "message": "Bahasa, enjin & ringkasan"
+  },
+  "ptourS2Body": {
+    "message": "Pilih bahasa terjemahan dan tukar antara enjin percuma atau kunci sendiri. Pada video YouTube, butang Ringkaskan muncul di bawahnya."
+  },
+  "ptourS3Title": {
+    "message": "Kedudukan, jarak & suis"
+  },
+  "ptourS3Body": {
+    "message": "Tetapkan susunan baris, kedudukan, jarak hingga 160px, dan pilihan teks. Buka «Pilihan skala & seret» untuk skala tetingkap, kunci tengah, atau sembunyikan pemegang."
+  },
+  "ptourS4Title": {
+    "message": "Gaya baris: fon, saiz & warna"
+  },
+  "ptourS4Body": {
+    "message": "Tukar antara tab Terjemahan dan Asal untuk melaras fon, saiz, warna teks, latar belakang dan garis luar dengan pratonton langsung."
+  },
+  "ptourS5Title": {
+    "message": "Eksport SRT & panduan video"
+  },
+  "ptourS5Body": {
+    "message": "Muat turun fail SRT dwibahasa, asal atau terjemahan di sini. Mahu lihat panduan pemain juga? Klik «Panduan video» di bawah atau melalui Tetapan."
+  },
+  "ptourVideoBtn": {
+    "message": "Panduan video"
+  },
+  "otourS1Title": {
+    "message": "Navigasi tetapan"
+  },
+  "otourS1Body": {
+    "message": "Tukar bila-bila masa antara Mula, Perkhidmatan terjemahan, Bahasa, Fon, Baca lantang dan Perihal dari bar sisi ini."
+  },
+  "otourS2Title": {
+    "message": "Kunci AI sendiri & model setempat"
+  },
+  "otourS2Body": {
+    "message": "Enjin percuma tidak perlukan kunci. Untuk terjemahan AI lebih lancar atau ringkasan, buka Perkhidmatan terjemahan, pilih penyedia awan atau Ollama setempat dan uji kunci."
+  },
+  "otourS3Title": {
+    "message": "Bahasa, fon & baca lantang"
+  },
+  "otourS3Body": {
+    "message": "Ringkaskan senarai bahasa dan fon dalam popup (atau import fail fon sendiri), dan tetapkan suara pelayar percuma atau awan di Baca lantang."
+  },
+  "otourS4Title": {
+    "message": "Tema, pintasan & sandaran lanjutan"
+  },
+  "otourS4Body": {
+    "message": "Di Perihal, tukar bahasa antara muka, penampilan, pintasan kekunci atau pecut dengan tahan →. Pilihan lanjutan di bawah menyokong sandaran JSON dan gesaan tersuai."
+  },
+  "optReplaySelfTour": {
+    "message": "Main semula panduan tetapan"
   }
 }
