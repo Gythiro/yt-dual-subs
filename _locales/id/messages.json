@@ -1609,28 +1609,58 @@
     "message": "Panduan video"
   },
   "otourS1Title": {
-    "message": "Navigasi pengaturan"
+    "message": "Menu samping & Mulai cepat"
   },
   "otourS1Body": {
-    "message": "Beralih kapan saja antara Mulai, Layanan terjemahan, Bahasa, Font, Baca keras, dan Tentang dari bilah samping ini."
+    "message": "Klik «Berikutnya» dan halaman ini akan berpindah bagian otomatis sambil menyorot pengaturan penting. Di «Mulai cepat», ubah bahasa terjemahan tebakan awal di atas, putar ulang panduan kapan saja, atau lihat 5 dasar visual di bawah."
   },
   "otourS2Title": {
-    "message": "Kunci AI sendiri & model lokal"
+    "message": "Layanan terjemahan: kunci sendiri, model & AI lokal"
   },
   "otourS2Body": {
-    "message": "Mesin gratis tidak butuh kunci. Untuk terjemahan AI lebih halus atau ringkasan, buka Layanan terjemahan, pilih penyedia cloud atau Ollama lokal, lalu uji kunci Anda."
+    "message": "Mesin gratis langsung jalan tanpa pengaturan. Untuk terjemahan AI lebih alami atau ringkasan, pilih penyedia cloud, Ollama lokal, atau endpoint kustom di kiri (mengklik daftar belum mengganti layanan aktif; beberapa memisahkan akun Tiongkok dan global). Ambil daftar model dengan kunci Anda atau isi manual lalu klik \"Simpan dan tes\" — kunci hanya tersimpan di perangkat ini."
   },
   "otourS3Title": {
-    "message": "Bahasa, font & baca keras"
+    "message": "Penghemat tersembunyi: Baca ke depan"
   },
   "otourS3Body": {
-    "message": "Ringkas daftar bahasa dan font di popup (atau impor file font sendiri), lalu atur suara browser gratis atau suara cloud di Baca keras."
+    "message": "Tersembunyi di bagian bawah «Layanan terjemahan» dan berlaku untuk semua penyedia berkunci sendiri. «Standar» menerjemahkan lebih jauh saat kecepatan tinggi; «Hemat» hanya menerjemahkan dua kalimat berikutnya agar permintaan dan biaya jauh lebih rendah (sesekali jeda singkat saat melompat)."
   },
   "otourS4Title": {
-    "message": "Tema, pintasan & cadangan lanjutan"
+    "message": "Atur daftar bahasa di popup"
   },
   "otourS4Body": {
-    "message": "Di Tentang, ubah bahasa antarmuka, tampilan, pintasan keyboard, atau percepat dengan tahan →. Buka Opsi lanjutan di bawah untuk cadangan JSON dan prompt khusus."
+    "message": "Puluhan bahasa terjemahan tersedia, namun popup awalnya hanya menampilkan pilihan utama. Di kiri hapus yang jarang dipakai dengan ×, di kanan tambahkan dengan +, dan klik atur ulang di bawah kapan saja."
+  },
+  "otourS5Title": {
+    "message": "Pratinjau font, filter bahasa & impor file lokal"
+  },
+  "otourS5Body": {
+    "message": "Tiga fitur yang sering terlewat: klik nama font untuk pratinjau ukuran subtitle asli di atas; pilih bahasa (termasuk video terakhir ditonton) dan saring font yang mendukung karakternya; atau impor file .ttf/.otf/.woff/.woff2 lokal. Ukuran dan warna ada di «Gaya baris» popup."
+  },
+  "otourS6Title": {
+    "message": "Bacakan: suara gratis, pratinjau & daftar lengkap"
+  },
+  "otourS6Body": {
+    "message": "Suara bawaan browser gratis tanpa kunci. Untuk suara lebih alami, pilih layanan cloud atau server suara lokal (seperti Kokoro atau openai-edge-tts) di kiri. Gunakan «Pratinjau» sebelum menyimpan, dan ambil daftar suara lengkap untuk bahasa tersebut pada penyedia yang mendukung."
+  },
+  "otourS7Title": {
+    "message": "Pemutaran & «Selesaikan tiap kalimat»"
+  },
+  "otourS7Body": {
+    "message": "Di bawah ini Anda menyalakan pembacaan dan menyeimbangkan volume suara dengan audio asli. Jangan lewatkan «Selesaikan tiap kalimat»: saat dipercepat kalimat panjang sering terpotong — opsi ini memperlambat video seperlunya hingga selesai dibaca lalu mengejar di jeda."
+  },
+  "otourS8Title": {
+    "message": "Tema, 6 pintasan & tahan → untuk percepat"
+  },
+  "otourS8Body": {
+    "message": "Empat kontrol praktis di atas «Tentang»: ganti bahasa antarmuka dan 6 tema langsung; buka pintasan Chrome untuk mengatur hingga 6 aksi (kosong secara default: subtitle/baca/terjemahan serta ulangi/sebelumnya/berikutnya); aktifkan tahan → untuk 2×/3× sementara (tekan singkat tetap +5 dtk); dan putar ulang panduan."
+  },
+  "otourS9Title": {
+    "message": "Diagnostik & «Opsi lanjutan» yang terlipat"
+  },
+  "otourS9Body": {
+    "message": "Di paling bawah «Tentang»: gunakan «Salin info diagnostik» di atasnya bila subtitle bermasalah, dan buka «Opsi lanjutan» (dibuka di sini untuk pratinjau) untuk ekspor/impor pengaturan JSON (tanpa kunci API) serta prompt terjemahan kustom 2 tingkat dengan reset sekali klik."
   },
   "optReplaySelfTour": {
     "message": "Putar ulang panduan pengaturan"

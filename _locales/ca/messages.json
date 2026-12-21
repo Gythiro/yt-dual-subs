@@ -1609,28 +1609,58 @@
     "message": "Guia de vídeo"
   },
   "otourS1Title": {
-    "message": "Navegació de configuració"
+    "message": "Menú lateral i Primers passos"
   },
   "otourS1Body": {
-    "message": "Canvia en qualsevol moment entre Primers passos, Servei de traducció, Idiomes, Fonts, Lectura en veu alta i Quant a des d'aquesta barra lateral."
+    "message": "Fes clic a «Següent» i la pàgina canviarà automàticament de secció tot destacant les opcions clau. A «Primers passos» pots corregir dalt l'idioma de traducció detectat, repetir qualsevol guia o repassar els 5 passos visuals."
   },
   "otourS2Title": {
-    "message": "Clau pròpia d'IA i models locals"
+    "message": "Servei de traducció: clau pròpia, models i IA local"
   },
   "otourS2Body": {
-    "message": "Els motors gratuïts no necessiten clau. Per a traducció IA més fluida o resums, tria un proveïdor al núvol o Ollama local a Servei de traducció."
+    "message": "Els motors gratuïts funcionen sense configurar res. Per a traducció IA més natural o resums, tria a l'esquerra un proveïdor al núvol, Ollama local o un punt final propi (navegar la llista no canvia el servei actiu; alguns separen comptes de la Xina i globals). Obtén models amb la clau o escriu-ne un i prem \"Desa i prova\" — les claus es queden en aquest dispositiu."
   },
   "otourS3Title": {
-    "message": "Idiomes, fonts i lectura en veu alta"
+    "message": "Estalvi ocult: Lectura anticipada"
   },
   "otourS3Body": {
-    "message": "Redueix les llistes d'idiomes i fonts del menú emergent (o importa les teves fonts) i configura veus del navegador o al núvol a Lectura en veu alta."
+    "message": "Al final de «Servei de traducció», s'aplica a tots els proveïdors amb clau pròpia. «Estàndard» tradueix més endavant a velocitats altes; «Econòmic» només tradueix les dues frases següents, reduint molt peticions i cost (amb una breu espera en saltar)."
   },
   "otourS4Title": {
-    "message": "Temes, dreceres i còpia avançada"
+    "message": "Personalitza la llista d'idiomes del popup"
   },
   "otourS4Body": {
-    "message": "A Quant a pots canviar l'idioma de la interfície, l'aparença, les dreceres o accelerar mantenint →. A sota, Opcions avançades ofereix còpia JSON i prompts personalitzats."
+    "message": "Hi ha desenes d'idiomes inclosos, però el popup mostra inicialment només els habituals. A l'esquerra treu els que no facis servir amb ×, a la dreta afegeix-ne amb + i a baix restaura la llista quan vulguis."
+  },
+  "otourS5Title": {
+    "message": "Previsualització, filtre d'idioma i tipus de lletra locals"
+  },
+  "otourS5Body": {
+    "message": "Tres eines fàcils de passar per alt: fes clic a una lletra per provar-la dalt a mida real de subtítol; tria un idioma (inclosos vídeos recents) i filtra les compatibles; o importa fitxers locals .ttf/.otf/.woff/.woff2. Mida i colors són a «Estil de línia» del popup."
+  },
+  "otourS6Title": {
+    "message": "Lectura en veu alta: veus gratuïtes, prova i llistes"
+  },
+  "otourS6Body": {
+    "message": "Les veus del navegador són gratuïtes i sense clau. Per a una veu més natural tria a l'esquerra un proveïdor al núvol o un servidor local (com Kokoro o openai-edge-tts). Usa «Previsualitza» abans de desar i baixa la llista completa de veus d'aquell idioma on sigui compatible."
+  },
+  "otourS7Title": {
+    "message": "Reproducció i «Acabar cada frase»"
+  },
+  "otourS7Body": {
+    "message": "A sota actives la lectura i equilibres el volum amb l'àudio original. No et perdis «Acabar cada frase»: a velocitats altes les frases llargues sovint es tallen — aquesta opció alenteix breument el vídeo fins acabar-la i recupera en les pauses."
+  },
+  "otourS8Title": {
+    "message": "Temes, 6 dreceres i mantenir → per accelerar"
+  },
+  "otourS8Body": {
+    "message": "Quatre opcions pràctiques a dalt de «Quant a»: canvia idioma d'interfície i 6 temes a l'instant; obre les dreceres de Chrome per assignar fins a 6 accions (cap d'assignada per defecte: subtítols/lectura/traducció i repetir/anterior/següent frase); activa mantenir → per 2×/3× temporal (toc curt segueix avançant 5 s); i repeteix les guies."
+  },
+  "otourS9Title": {
+    "message": "Diagnòstic i «Opcions avançades» plegades"
+  },
+  "otourS9Body": {
+    "message": "Al fons de «Quant a»: usa «Copia el diagnòstic» just a sobre si alguna cosa falla, i desplega «Opcions avançades» (obert aquí de mostra) per exportar/importar ajustos en JSON (sense claus API) o personalitzar el prompt de traducció — afegit segur o substitució completa amb restabliment d'un clic."
   },
   "optReplaySelfTour": {
     "message": "Torna a veure la guia"

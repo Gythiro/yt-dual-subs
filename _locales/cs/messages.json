@@ -1605,28 +1605,58 @@
     "message": "Průvodce videem"
   },
   "otourS1Title": {
-    "message": "Navigace nastavení"
+    "message": "Boční navigace a Začínáme"
   },
   "otourS1Body": {
-    "message": "Z tohoto postranního panelu kdykoli přepnete mezi Začínáme, Překladová služba, Jazyky, Písma, Čtení nahlas a O rozšíření."
+    "message": "Klikněte na „Další“ a stránka bude sama přepínat sekce a zvýrazňovat klíčové volby. V „Začínáme“ nahoře upravíte odhadnutý jazyk překladu, kdykoli znovu spustíte průvodce nebo projdete 5 základních kroků."
   },
   "otourS2Title": {
-    "message": "Vlastní AI klíč a lokální modely"
+    "message": "Překladová služba: vlastní klíč, modely a lokální AI"
   },
   "otourS2Body": {
-    "message": "Bezplatné enginy klíč nepotřebují. Pro plynulejší AI překlad nebo shrnutí vyberte v Překladové službě cloudového poskytovatele nebo lokální Ollama."
+    "message": "Bezplatné enginy fungují bez nastavování. Pro plynulejší AI překlad či shrnutí vyberte vlevo cloud, lokální Ollamu nebo vlastní adresu (procházení seznamu nepřepne aktivní službu; někteří oddělují čínské a globální účty). Načtěte modely klíčem nebo zadejte vlastní a klikněte na «Uložit a otestovat» — klíče zůstávají jen v tomto zařízení."
   },
   "otourS3Title": {
-    "message": "Jazyky, písma a čtení nahlas"
+    "message": "Skrytá úspora: Předčítání dopředu"
   },
   "otourS3Body": {
-    "message": "Zkraťte seznamy jazyků a písem v okně (nebo importujte vlastní písma) a nastavte bezplatné hlasy prohlížeče či cloudu v Čtení nahlas."
+    "message": "Úplně dole v „Překladové službě“ platí pro všechny služby s vlastním klíčem. „Standardní“ překládá při vyšší rychlosti dále dopředu; „Úsporný“ bere jen dvě další věty a výrazně šetří požadavky i kredit (po přeskočení může chvilku počkat)."
   },
   "otourS4Title": {
-    "message": "Vzhled, zkratky a záloha"
+    "message": "Úprava nabídky jazyků v okně rozšíření"
   },
   "otourS4Body": {
-    "message": "V O rozšíření změníte jazyk rozhraní, vzhled, klávesové zkratky a zrychlení podržením →. Dole v Pokročilých možnostech je JSON záloha a vlastní prompty."
+    "message": "Vestavěny jsou desítky jazyků, ale vyskakovací okno nejprve ukazuje jen základní výběr. Vlevo nepotřebné odeberte křížkem ×, vpravo přidejte další přes + a dole se kdykoli vrátíte k výchozímu seznamu."
+  },
+  "otourS5Title": {
+    "message": "Náhled písem, filtr jazyka a vlastní soubory"
+  },
+  "otourS5Body": {
+    "message": "Tři snadno přehlédnutelné nástroje: kliknutím na písmo zobrazíte nahoře náhled v reálné velikosti titulků; vyberte jazyk (včetně nedávných videí) a vyfiltrujte nepodporovaná písma; nebo naimportujte lokální .ttf/.otf/.woff/.woff2. Velikost a barvy jsou ve „Stylu řádku“ v okně rozšíření."
+  },
+  "otourS6Title": {
+    "message": "Předčítání: zdarma, ukázka a plné seznamy"
+  },
+  "otourS6Body": {
+    "message": "Hlasy prohlížeče jsou zdarma bez klíče. Pro přirozenější hlas vyberte vlevo cloudovou službu nebo lokální server (např. Kokoro či openai-edge-tts). Tlačítkem „Ukázka“ si hlas před uložením poslechnete a u podporovaných služeb stáhnete kompletní seznam hlasů daného jazyka."
+  },
+  "otourS7Title": {
+    "message": "Přehrávání a „Dočíst každou větu“"
+  },
+  "otourS7Body": {
+    "message": "Níže zapnete předčítání a vyvážíte jeho hlasitost s původním zvukem. Nepřehlédněte „Dočíst každou větu“: při zrychlení se dlouhé věty často utnou — volba video lehce zpomalí do konce věty a v mezerách ztrátu dožene."
+  },
+  "otourS8Title": {
+    "message": "Vzhledy, 6 zkratek a podržení → pro zrychlení"
+  },
+  "otourS8Body": {
+    "message": "Nahoře v „O rozšíření“ jsou čtyři šikovné volby: okamžitá změna jazyka rozhraní a 6 vzhledů; otevření zkratek Chrome až pro 6 akcí (ve výchozím stavu nenastaveny: titulky/čtení/překlad a opakovat/předchozí/další věta); podržení → pro dočasné 2×/3× (krátký stisk zůstává +5 s); a zopakování průvodců."
+  },
+  "otourS9Title": {
+    "message": "Diagnostika a sbalené „Pokročilé možnosti“"
+  },
+  "otourS9Body": {
+    "message": "Úplně dole v „O rozšíření“: hned nad tím je „Kopírovat diagnostiku“ pro řešení potíží a po rozbalení „Pokročilých možností“ (zde rozbaleno k náhledu) můžete zálohovat/obnovit nastavení jako JSON (bez API klíčů) nebo upravit vlastní prompt překladu — bezpečným doplněním či plným přepsáním s resetem jedním klikem."
   },
   "optReplaySelfTour": {
     "message": "Zopakovat průvodce nastavením"

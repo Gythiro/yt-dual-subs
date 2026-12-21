@@ -1605,28 +1605,58 @@
     "message": "Guide vidéo"
   },
   "otourS1Title": {
-    "message": "Navigation des paramètres"
+    "message": "Menu latéral et Premiers pas"
   },
   "otourS1Body": {
-    "message": "Naviguez à tout moment entre Premiers pas, Service de traduction, Langues, Polices, Lecture vocale et À propos depuis cette barre latérale."
+    "message": "Cliquez sur « Suivant » : la page changera automatiquement de section à chaque étape. Dans « Premiers pas », corrigez la langue devinée en haut, relancez l’un des guides ou parcourez les 5 essentiels illustrés."
   },
   "otourS2Title": {
-    "message": "Clé IA et modèles locaux"
+    "message": "Traduction : clé personnelle, modèles et IA locale"
   },
   "otourS2Body": {
-    "message": "Les moteurs gratuits ne demandent aucune clé. Pour une traduction IA fluide ou les résumés, choisissez un fournisseur cloud ou Ollama local dans Service de traduction."
+    "message": "Les moteurs gratuits fonctionnent sans réglage. Pour une traduction IA plus fluide ou des résumés, choisissez à gauche un service cloud, Ollama local ou une adresse personnalisée (parcourir la liste ne change pas le service actif ; certains séparent comptes Chine et mondiaux). Récupérez les modèles ou saisissez un nom personnalisé puis cliquez sur « Enregistrer et tester » : les clés restent sur cet appareil."
   },
   "otourS3Title": {
-    "message": "Langues, polices et lecture vocale"
+    "message": "Économie cachée : Prélecture anticipée"
   },
   "otourS3Body": {
-    "message": "Allégez les listes de langues et de polices du popup (ou importez vos propres polices), puis réglez les voix gratuites du navigateur ou cloud sous Lecture vocale."
+    "message": "Placée en bas de « Service de traduction », cette option s’applique à tous les fournisseurs avec votre clé. « Standard » traduit plus loin à vitesse élevée ; « Économe » ne traduit que les deux phrases suivantes pour réduire nettement requêtes et coûts (avec parfois une brève attente après un saut)."
   },
   "otourS4Title": {
-    "message": "Thèmes, raccourcis et sauvegarde"
+    "message": "Personnaliser le menu des langues"
   },
   "otourS4Body": {
-    "message": "Dans À propos, changez la langue d’interface, le thème, les raccourcis ou l’avance rapide avec →. En bas, Options avancées propose la sauvegarde JSON et les prompts personnalisés."
+    "message": "Des dizaines de langues sont intégrées, mais la fenêtre contextuelle n’affiche par défaut qu’une sélection. À gauche, retirez les inutiles avec × ; à droite, ajoutez-en avec + ; en bas, réinitialisez la liste à tout moment."
+  },
+  "otourS5Title": {
+    "message": "Aperçu, filtre par langue et polices locales"
+  },
+  "otourS5Body": {
+    "message": "Trois outils discrets ici : cliquez sur une police pour la prévisualiser à taille réelle en haut ; choisissez une langue (dont vos vidéos récentes) et cochez le filtre de compatibilité pour masquer les polices incomplètes ; ou importez des fichiers .ttf/.otf/.woff/.woff2. Taille et couleurs se règlent dans « Style de ligne » du popup."
+  },
+  "otourS6Title": {
+    "message": "Lecture vocale : voix gratuites, écoute et listes"
+  },
+  "otourS6Body": {
+    "message": "Les voix du navigateur sont gratuites sans clé. Pour un rendu plus naturel, choisissez à gauche un fournisseur cloud ou un serveur local (Kokoro, openai-edge-tts). Utilisez « Écouter » pour tester sans modifier la voix active, et récupérez la liste complète des voix d’une langue sur les services pris en charge."
+  },
+  "otourS7Title": {
+    "message": "Lecture et « Terminer chaque phrase »"
+  },
+  "otourS7Body": {
+    "message": "En dessous, activez la lecture vocale et équilibrez son volume avec celui de la vidéo. Ne manquez pas « Terminer chaque phrase » : en vitesse accélérée, les phrases longues sont souvent coupées — cette option ralentit brièvement la vidéo le temps de finir la phrase, puis rattrape dans les silences."
+  },
+  "otourS8Title": {
+    "message": "Thèmes, 6 raccourcis et maintien de →"
+  },
+  "otourS8Body": {
+    "message": "Quatre réglages pratiques en haut d’« À propos » : changez la langue d’interface et parmi 6 thèmes instantanément ; ouvrez les raccourcis Chrome pour assigner jusqu’à 6 actions (aucune par défaut : sous-titres/lecture/traduction, rejouer/précédente/suivante) ; activez l’accélération 2×/3× en maintenant → (un appui court avance toujours de 5 s) ; et relancez les guides."
+  },
+  "otourS9Title": {
+    "message": "Diagnostic et « Options avancées » repliées"
+  },
+  "otourS9Body": {
+    "message": "Tout en bas d’« À propos » : utilisez « Copier les infos de diagnostic » juste au-dessus en cas de souci, et dépliez « Options avancées » (ouvert ici en aperçu) pour sauvegarder/restaurer vos réglages en JSON (sans clés API) ou ajuster le prompt de traduction — ajout sûr ou remplacement complet avec réinitialisation en un clic."
   },
   "optReplaySelfTour": {
     "message": "Revoir le guide des paramètres"

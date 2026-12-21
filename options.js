@@ -2111,15 +2111,19 @@ function paintPromptFields(src) {
   }
 }
 
+function setAdvancedOpen(open) {
+  const toggle = $("advToggle");
+  const body = $("advBody");
+  if (!toggle || !body) return;
+  body.hidden = !open;
+  toggle.setAttribute("aria-expanded", String(!!open));
+}
+
 function initAdvanced() {
   const toggle = $("advToggle");
   const body = $("advBody");
   if (toggle && body) {
-    toggle.addEventListener("click", () => {
-      const open = body.hidden;
-      body.hidden = !open;
-      toggle.setAttribute("aria-expanded", String(open));
-    });
+    toggle.addEventListener("click", () => setAdvancedOpen(body.hidden));
   }
 
   const expBtn = $("cfgExportBtn");
@@ -3900,47 +3904,149 @@ function wire() {
   });
 }
 
-// ---- options interactive 4-step spotlight tour ----------------------------
+// ---- options interactive 9-step page-following spotlight tour -----------
 const OPTIONS_TOUR_VER = 4;
 let optTourStep = 0;
 let optTourReplay = false;
 let optTourDone = false;
-let optTourFocusEl = null;
+let optTourFocusEls = [];
+let optTourOriginSec = "";
+let optTourOriginScrollY = 0;
+let optTourAdvWasOpen = false;
 
 const OPTIONS_TOUR_STEPS = [
   {
+    sec: "start",
     sel: "#onav",
-    title: () => t("otourS1Title", "左侧设置导航"),
-    body: () => t("otourS1Body", "左侧导航按用途分成新手入门、翻译服务、译文语言、字幕字体、朗读和关于，点一下即可切换。")
+    also: [".otgt", ".otour-bar"],
+    scroll: "top",
+    cardPos: "bottom",
+    title: () => t("otourS1Title", "左侧分区与新手入门"),
+    body: () => t("otourS1Body", "点击「下一步」，页面会自动切到每个分区并高亮重点控件。当前在「新手入门」：顶部可修改装好时自动猜出的「译文语言」，也能随时重看设置页或视频页引导，下方还有 5 步图文速览。")
   },
   {
-    sel: '#onav .onav-item[data-sec="setup"]',
-    title: () => t("otourS2Title", "配置自带 Key 与本机模型"),
-    body: () => t("otourS2Body", "免费引擎免配 Key；想要更连贯的 AI 翻译或视频总结，在「翻译服务」选云端服务商或本机 Ollama，贴好 Key 点「保存并测通」。")
+    sec: "setup",
+    sel: "#detail",
+    also: ["#plist"],
+    pinNav: true,
+    scroll: "top",
+    cardPos: "bottom",
+    title: () => t("otourS2Title", "翻译服务：自带 Key、拉取模型与本机服务"),
+    body: () => t("otourS2Body", "日常看视频用免费引擎即可。需要更连贯的 AI 整句翻译或「总结」时，在左侧选云端服务商、本机 Ollama 或自定义接口（点左侧只切换配置界面，不影响当前使用；部分服务商分中国大陆与国际站，Key 不通用）。填好 Key 可点「用我的 Key 拉取模型」或选「自定义…」手填模型，再点「保存并测通」；Key 仅存本机。")
   },
   {
-    sel: '#onav .onav-item[data-sec="readaloud"]',
-    title: () => t("otourS3Title", "管理语言、字体与朗读"),
-    body: () => t("otourS3Body", "在「译文语言列表」和「字幕字体」精简弹窗下拉或导入字体文件；在「朗读」里选浏览器免费语音或云端配音。")
+    sec: "setup",
+    sel: "#prefetchRow",
+    pinNav: true,
+    scroll: "bottom",
+    cardPos: "top",
+    title: () => t("otourS3Title", "隐藏省钱开关：「往前预读」"),
+    body: () => t("otourS3Body", "这个开关藏在「翻译服务」最底部，对所有「自带 Key」服务商生效。默认「标准：倍速越快翻得越远」倍速高时预翻更多，衔接流畅；改为「省流：只翻下两句」能显著减少请求与额度消耗（跳着看时偶尔稍等一下），免费引擎仍走默认策略。")
   },
   {
-    sel: '#onav .onav-item[data-sec="about"]',
-    title: () => t("otourS4Title", "外观、快捷键与高级选项"),
-    body: () => t("otourS4Body", "在「关于」里可切换界面语言与外观、绑定快捷键或开启按住 → 键倍速；最底部「高级选项」支持 JSON 配置备份与自定义提示词。")
+    sec: "langs",
+    sel: "#secLangs",
+    pinNav: true,
+    scroll: "top",
+    cardPos: "bottom",
+    title: () => t("otourS4Title", "自定义弹窗里的「译文语言列表」"),
+    body: () => t("otourS4Body", "扩展支持数十种译文语言，弹窗下拉默认只放常用项。这里左侧是「弹窗里显示的」，点 × 移除不用的精简菜单；右侧是「其他语言」，点 + 即可加入常用；底部点「恢复默认」可随时还原。")
+  },
+  {
+    sec: "fonts",
+    sel: "#secFonts",
+    pinNav: true,
+    scroll: "top",
+    cardPos: "bottom",
+    title: () => t("otourS5Title", "字体试衣镜、按语言筛选与本地导入"),
+    body: () => t("otourS5Body", "这里藏着三个实用功能：① 点任意字体名可在顶部按真实字幕字号预览；② 在「按语言看」（含最近看过的视频语言）勾选「只看能显示的」，自动筛掉缺字字体；③ 点「导入字体文件…」可将本地 .ttf / .otf / .woff / .woff2 字体存进浏览器。想调字幕字号与颜色，请回弹窗「行样式」。")
+  },
+  {
+    sec: "readaloud",
+    sel: "#secReadaloud",
+    also: ["#plist"],
+    pinNav: true,
+    scroll: "top",
+    cardPos: "bottom",
+    title: () => t("otourS6Title", "朗读配音：免费音色、试听与拉取清单"),
+    body: () => t("otourS6Body", "左侧默认的「浏览器内置音色」免 Key 即用；想换更自然的人声，可选云端服务商或本机语音服务（如 Kokoro、openai-edge-tts）。选中音色后可先点「试听」听效果，不会立即改动当前配音；部分云服务商还支持拉取当前语言的完整音色清单。")
+  },
+  {
+    sec: "readaloud",
+    sel: "#ttsUse",
+    pinNav: true,
+    scroll: "bottom",
+    cardPos: "top",
+    title: () => t("otourS7Title", "倍速救星：「尽量每句读完」与音量压低"),
+    body: () => t("otourS7Body", "在「朗读」下方可开启译文朗读，并分别调节「朗读音量」和「朗读时的原声音量」。容易错过的实用开关是「尽量每句读完」：开倍速时长句常被下一句顶掉结尾，勾上后画面会按需自动放慢到念完为止，空隙处再追回原速，极慢时还会进一步压低原声。")
+  },
+  {
+    sec: "about",
+    sel: "#secAbout .osettings",
+    pinNav: true,
+    scroll: "top",
+    cardPos: "bottom",
+    title: () => t("otourS8Title", "皮肤、6 项快捷键与「按住 → 键倍速」"),
+    body: () => t("otourS8Body", "「关于」顶部这张卡里藏了四件高频好物：① 独立切换「界面语言」与 6 套「界面外观」皮肤（点击即生效）；② 「键盘快捷键」由 Chrome 管理、默认全未绑，点「设置快捷键」可绑定 6 项（开关字幕/朗读/译文行，以及重听/上一句/下一句）；③ 开启「按住 → 键倍速」可按住右方向键临时 2×/3× 加速、松手恢复（短按仍快进 5 秒）；④ 随时在这里重看引导。")
+  },
+  {
+    sec: "about",
+    sel: "#aboutAdvanced",
+    pinNav: true,
+    expandAdv: true,
+    scroll: "bottom",
+    cardPos: "top",
+    title: () => t("otourS9Title", "排错诊断与折叠的「高级选项」"),
+    body: () => t("otourS9Body", "滑到「关于」最底部还有两处实用入口：① 遇到字幕异常可点上方「复制诊断信息」一键生成排错报告；② 默认折叠的「高级选项」（已为你展开预览）提供 JSON 配置导出与还原（默认不含 API Key，安全换机），以及两层「自定义翻译提示词」——上栏安全追加术语/风格，勾选确认后可解锁完整系统提示词覆盖，并可一键恢复默认。")
   }
 ];
 
 function clearOptionsTourFocus() {
-  if (optTourFocusEl) {
-    optTourFocusEl.classList.remove("otour-focus");
-    optTourFocusEl = null;
+  for (const el of optTourFocusEls) {
+    el.classList.remove("otour-focus", "otour-subfocus", "otour-nav-pin");
   }
+  optTourFocusEls = [];
+}
+
+function rectOverlapArea(a, b) {
+  const w = Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left));
+  const h = Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top));
+  return w * h;
+}
+
+function positionOptionsTourCard(target, step) {
+  const card = $("optTourCard");
+  if (!card) return;
+  if (step && (step.cardPos === "top" || step.cardPos === "bottom")) {
+    card.classList.toggle("otour-top", step.cardPos === "top");
+    return;
+  }
+  if (!target) {
+    card.classList.toggle("otour-top", false);
+    return;
+  }
+  const tr = target.getBoundingClientRect();
+  const cw = card.offsetWidth || 500;
+  const ch = card.offsetHeight || 220;
+  const vw = window.innerWidth;
+  const vh = window.innerHeight;
+  const right = Math.max(16, vw - 24);
+  const left = Math.max(16, right - cw);
+  const bottomRect = { left, right, top: Math.max(16, vh - 18 - ch), bottom: Math.max(16, vh - 18) };
+  const topRect = { left, right, top: 14, bottom: 14 + ch };
+  const botArea = rectOverlapArea(tr, bottomRect);
+  const topArea = rectOverlapArea(tr, topRect);
+  card.classList.toggle("otour-top", topArea < botArea);
 }
 
 function closeOptionsTour() {
-  clearOptionsTourFocus();
   const root = $("optTour");
-  if (root) root.hidden = true;
+  if (!root || root.hidden) return;
+  clearOptionsTourFocus();
+  root.hidden = true;
+  setAdvancedOpen(optTourAdvWasOpen);
+  if (optTourOriginSec) showSection(optTourOriginSec);
+  try { window.scrollTo(0, optTourOriginScrollY || 0); } catch (_e) { /* ignore */ }
 }
 
 function completeOptionsTour() {
@@ -3956,11 +4062,23 @@ function renderOptionsTour() {
   const total = OPTIONS_TOUR_STEPS.length;
   const step = OPTIONS_TOUR_STEPS[optTourStep];
   clearOptionsTourFocus();
+  if (step && step.sec) showSection(step.sec);
+  setAdvancedOpen(step && step.expandAdv ? true : optTourAdvWasOpen);
+  const mark = (el, cls) => {
+    if (!el) return;
+    el.classList.add(cls);
+    optTourFocusEls.push(el);
+  };
   const target = step && step.sel ? document.querySelector(step.sel) : null;
-  if (target) {
-    target.classList.add("otour-focus");
-    optTourFocusEl = target;
-    try { target.scrollIntoView({ block: "center", behavior: "instant" }); } catch (_e) { /* ignore */ }
+  mark(target, "otour-focus");
+  if (step && Array.isArray(step.also)) {
+    for (const s of step.also) {
+      const el = document.querySelector(s);
+      if (el && !el.hidden) mark(el, "otour-subfocus");
+    }
+  }
+  if (step && step.pinNav && step.sec) {
+    mark(document.querySelector('#onav .onav-item[data-sec="' + step.sec + '"]'), "otour-nav-pin");
   }
   $("optTourBadge").textContent = t("tourBadge", "新手引导");
   $("optTourStep").textContent = tsub("tourStepNum", [String(optTourStep + 1), String(total)], "$1$ / $2$");
@@ -3981,11 +4099,23 @@ function renderOptionsTour() {
   next.textContent = isLast
     ? (optTourReplay && optTourDone ? t("tourDone", "完成") : t("tourFinish", "开始使用"))
     : t("tourNext", "下一步");
+  try {
+    if (step && step.scroll === "top") window.scrollTo(0, 0);
+    else if (target && step && step.scroll === "bottom") target.scrollIntoView({ block: "end", behavior: "instant" });
+    else if (target) target.scrollIntoView({ block: "center", behavior: "instant" });
+  } catch (_e) { /* ignore */ }
+  positionOptionsTourCard(target, step);
 }
 
 function openOptionsTour(replay) {
   const root = $("optTour");
   if (!root) return;
+  if (root.hidden) {
+    optTourOriginSec = listSec || "setup";
+    optTourOriginScrollY = window.scrollY || 0;
+    const advBody = $("advBody");
+    optTourAdvWasOpen = !!(advBody && !advBody.hidden);
+  }
   optTourReplay = !!replay;
   optTourStep = 0;
   root.hidden = false;
@@ -4015,6 +4145,12 @@ function wireOptionsTour() {
     }
     if (optTourReplay && optTourDone) closeOptionsTour();
     else completeOptionsTour();
+  });
+  window.addEventListener("resize", () => {
+    if (root.hidden) return;
+    const step = OPTIONS_TOUR_STEPS[optTourStep];
+    const target = step && step.sel ? document.querySelector(step.sel) : null;
+    positionOptionsTourCard(target, step);
   });
   document.addEventListener("keydown", (e) => {
     if (root.hidden) return;

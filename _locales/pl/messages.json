@@ -1605,28 +1605,58 @@
     "message": "Przewodnik wideo"
   },
   "otourS1Title": {
-    "message": "Nawigacja ustawień"
+    "message": "Panel boczny i Pierwsze kroki"
   },
   "otourS1Body": {
-    "message": "W tym panelu bocznym w każdej chwili przełączysz się między Start, Usługa tłumaczenia, Języki, Czcionki, Czytanie na głos i Informacje."
+    "message": "Kliknij „Dalej”, a strona sama przełączy sekcje i wskaże najważniejsze ustawienia. W „Pierwszych krokach” poprawisz u góry wykryty język tłumaczenia, uruchomisz ponownie dowolny przewodnik lub przejrzysz 5 podstawowych kroków."
   },
   "otourS2Title": {
-    "message": "Własny klucz AI i modele lokalne"
+    "message": "Usługa tłumaczenia: własny klucz, modele i lokalne AI"
   },
   "otourS2Body": {
-    "message": "Darmowe silniki nie wymagają klucza. Dla płynniejszego tłumaczenia AI lub podsumowań wybierz dostawcę w chmurze lub lokalną Ollamę w Usłudze tłumaczenia."
+    "message": "Darmowe silniki działają bez konfiguracji. Dla płynniejszego tłumaczenia AI lub podsumowań wybierz po lewej dostawcę w chmurze, lokalną Ollamę lub własny adres (przeglądanie listy nie zmienia aktywnego dostawcy; część rozdziela konta chińskie i globalne). Pobierz modele kluczem lub wpisz ręcznie i kliknij „Zapisz i przetestuj” — klucze zostają lokalnie."
   },
   "otourS3Title": {
-    "message": "Języki, czcionki i czytanie na głos"
+    "message": "Ukryta oszczędność: Wyprzedzające tłumaczenie"
   },
   "otourS3Body": {
-    "message": "Skróć listy języków i czcionek w oknie (lub zaimportuj własne pliki czcionek) oraz skonfiguruj darmowe głosy przeglądarki lub chmury w Czytaniu na głos."
+    "message": "Na samym dole „Usługi tłumaczenia” działa dla wszystkich dostawców z własnym kluczem. „Standardowe” tłumaczy dalej przy wyższej prędkości; „Oszczędne” obejmuje tylko dwa kolejne zdania, wyraźnie ograniczając zapytania i koszty (z krótką pauzą po przewinięciu)."
   },
   "otourS4Title": {
-    "message": "Motywy, skróty i kopia zapasowa"
+    "message": "Dostosuj listę języków w okienku"
   },
   "otourS4Body": {
-    "message": "W Informacjach zmienisz język interfejsu, wygląd, skróty i przyspieszanie klawiszem →. Na dole w Opcjach zaawansowanych są kopia JSON i własne prompty."
+    "message": "Wbudowano dziesiątki języków, lecz okienko pokazuje domyślnie tylko podstawowe. Po lewej usuń zbędne przyciskiem ×, po prawej dodaj kolejne przez +, a na dole w dowolnej chwili przywróć ustawienia domyślne."
+  },
+  "otourS5Title": {
+    "message": "Podgląd czcionek, filtr języka i import plików"
+  },
+  "otourS5Body": {
+    "message": "Trzy łatwe do przeoczenia narzędzia: kliknij czcionkę, by obejrzeć ją u góry w realnym rozmiarze napisów; wybierz język (również z ostatnich filmów) i odfiltruj brakujące znaki; lub zaimportuj lokalne pliki .ttf/.otf/.woff/.woff2. Rozmiar i kolory znajdziesz w „Stylu linii” w okienku."
+  },
+  "otourS6Title": {
+    "message": "Lektor: darmowe głosy, odsłuch i pełne listy"
+  },
+  "otourS6Body": {
+    "message": "Głosy przeglądarki są darmowe i bez klucza. Dla bardziej naturalnej mowy wybierz po lewej usługę w chmurze lub lokalny serwer (np. Kokoro, openai-edge-tts). Użyj „Odsłuchaj” przed zapisaniem i pobierz pełną listę głosów języka u wspieranych dostawców."
+  },
+  "otourS7Title": {
+    "message": "Odtwarzanie i „Dokończ każde zdanie”"
+  },
+  "otourS7Body": {
+    "message": "Poniżej włączysz lektora i ustawisz głośność głosu oraz oryginału. Zwróć uwagę na „Dokończ każde zdanie”: przy przyspieszeniu długie kwestie bywają ucinane — opcja lekko zwalnia obraz, by dokończyć zdanie, i nadrabia w przerwach."
+  },
+  "otourS8Title": {
+    "message": "Motywy, 6 skrótów i przytrzymanie →"
+  },
+  "otourS8Body": {
+    "message": "Cztery wygodne ustawienia na górze „O rozszerzeniu”: zmiana języka interfejsu i 6 motywów na żywo; skróty Chrome do przypisania aż 6 akcji (domyślnie puste: napisy/lektor/tłumaczenie oraz powtórz/poprzednie/następne zdanie); przytrzymanie → dla 2×/3× (krótkie naciśnięcie to nadal +5 s); oraz ponowne otwarcie przewodników."
+  },
+  "otourS9Title": {
+    "message": "Diagnostyka i zwinięte „Opcje zaawansowane”"
+  },
+  "otourS9Body": {
+    "message": "Na samym dole „O rozszerzeniu”: wyżej znajdziesz „Kopiuj informacje diagnostyczne” na wypadek problemów, a po rozwinięciu „Opcji zaawansowanych” (otwartych tutaj do podglądu) wyeksportujesz/zaimportujesz ustawienia JSON (bez kluczy API) oraz ustawisz własny prompt tłumaczenia — bezpieczne dopisanie lub pełne nadpisanie z resetem jednym kliknięciem."
   },
   "optReplaySelfTour": {
     "message": "Otwórz przewodnik ustawień"

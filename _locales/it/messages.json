@@ -1605,28 +1605,58 @@
     "message": "Guida video"
   },
   "otourS1Title": {
-    "message": "Menu delle impostazioni"
+    "message": "Menu laterale e Per iniziare"
   },
   "otourS1Body": {
-    "message": "Passa in qualsiasi momento tra Per iniziare, Servizio di traduzione, Lingue, Font, Lettura vocale e Informazioni da questa barra laterale."
+    "message": "Fai clic su «Avanti» e questa pagina cambierà sezione automaticamente a ogni passo. In «Per iniziare» puoi correggere in alto la lingua di traduzione rilevata, rivedere entrambe le guide o scorrere i 5 passaggi illustrati."
   },
   "otourS2Title": {
-    "message": "Chiave IA e modelli locali"
+    "message": "Servizio di traduzione: chiave, modelli e IA locale"
   },
   "otourS2Body": {
-    "message": "I motori gratuiti non richiedono chiavi. Per traduzioni IA più fluide o riassunti, scegli un provider cloud o Ollama locale in Servizio di traduzione."
+    "message": "I motori gratuiti non richiedono configurazione. Per traduzioni IA più fluide o riassunti, scegli a sinistra un provider cloud, Ollama locale o un endpoint personalizzato (sfogliare l'elenco non cambia il servizio attivo; alcuni separano account Cina e globali). Scarica i modelli con la tua chiave o inseriscine uno manualmente e clicca \"Salva e prova\": le chiavi restano su questo dispositivo."
   },
   "otourS3Title": {
-    "message": "Lingue, font e lettura vocale"
+    "message": "Risparmio nascosto: Pre-lettura anticipata"
   },
   "otourS3Body": {
-    "message": "Snellisci le liste di lingue e font del popup (o importa file font) e imposta le voci gratuite del browser o cloud in Lettura vocale."
+    "message": "In fondo a «Servizio di traduzione», questa opzione vale per tutti i provider con chiave propria. «Standard» traduce più avanti alle alte velocità; «Essenziale» traduce solo le due frasi successive riducendo richieste e costi (con una breve attesa dopo un salto)."
   },
   "otourS4Title": {
-    "message": "Temi, scorciatoie e backup avanzato"
+    "message": "Personalizza le lingue nel popup"
   },
   "otourS4Body": {
-    "message": "In Informazioni cambi lingua, aspetto, scorciatoie e velocità tenendo premuto →. In fondo, Opzioni avanzate offre backup JSON e prompt personalizzati."
+    "message": "Sono supportate decine di lingue, ma il popup mostra solo una selezione iniziale. A sinistra rimuovi con × quelle inutili, a destra aggiungine altre con + e in basso ripristina i valori predefiniti quando vuoi."
+  },
+  "otourS5Title": {
+    "message": "Anteprima font, filtro lingua e file locali"
+  },
+  "otourS5Body": {
+    "message": "Tre strumenti poco noti: clicca un font per provarlo sopra a dimensioni reali di sottotitolo; scegli una lingua (anche dei video recenti) e filtra i font compatibili; oppure importa file locali .ttf/.otf/.woff/.woff2. Dimensione e colori si regolano in «Stile riga» nel popup."
+  },
+  "otourS6Title": {
+    "message": "Lettura vocale: voci gratis, ascolto ed elenchi"
+  },
+  "otourS6Body": {
+    "message": "Le voci del browser sono gratuite e senza chiave. Per voci più naturali scegli a sinistra un provider cloud o un server locale (es. Kokoro o openai-edge-tts). Usa «Anteprima» prima di salvare e scarica l'elenco completo delle voci per quella lingua sui servizi supportati."
+  },
+  "otourS7Title": {
+    "message": "Riproduzione e «Completa ogni frase»"
+  },
+  "otourS7Body": {
+    "message": "Sotto attivi la lettura e bilanci il volume vocale rispetto all'audio originale. Da non perdere «Completa ogni frase»: a velocità elevate le frasi lunghe vengono spesso troncate; attivandola il video rallenta quanto basta per finirle e recupera nelle pause."
+  },
+  "otourS8Title": {
+    "message": "Temi, 6 scorciatoie e tieni premuto →"
+  },
+  "otourS8Body": {
+    "message": "Quattro funzioni pratiche in cima a «Informazioni»: cambia lingua dell'interfaccia e 6 temi all'istante; apri le scorciatoie di Chrome per assegnare fino a 6 azioni (nessuna impostata di default: sottotitoli/lettura/traduzione e ripeti/precedente/successiva); attiva «Tieni premuto →» per 2×/3× temporaneo (tocco breve resta +5 s); e riapri le guide."
+  },
+  "otourS9Title": {
+    "message": "Diagnostica e «Opzioni avanzate» nascoste"
+  },
+  "otourS9Body": {
+    "message": "In fondo a «Informazioni»: usa «Copia diagnostica» subito sopra in caso di problemi ed espandi «Opzioni avanzate» (aperto qui in anteprima) per esportare/importare le impostazioni in JSON (senza chiavi API) o personalizzare il prompt di traduzione — aggiunta sicura o sostituzione completa con ripristino in un clic."
   },
   "optReplaySelfTour": {
     "message": "Rivedi guida impostazioni"

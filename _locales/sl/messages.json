@@ -1609,28 +1609,58 @@
     "message": "Video vodnik"
   },
   "otourS1Title": {
-    "message": "Krmarjenje po nastavitvah"
+    "message": "Stranski meni in Začetek"
   },
   "otourS1Body": {
-    "message": "V tej stranski vrstici kadar koli preklopite med Začetek, Prevajalna storitev, Jeziki, Pisave, Glasno branje in O razširitvi."
+    "message": "Kliknite »Naprej« in stran bo samodejno preklapljala razdelke ter poudarjala pomembne nastavitve. V »Začetku« zgoraj popravite uganjeni jezik prevoda, kadarkoli ponovite vodnika ali pregledate 5 osnovnih korakov."
   },
   "otourS2Title": {
-    "message": "Lasten AI ključ in lokalni modeli"
+    "message": "Storitev prevajanja: lastni ključ, modeli in lokalni AI"
   },
   "otourS2Body": {
-    "message": "Brezplačni pogoni ne potrebujejo ključa. Za boljši AI prevod ali povzetke v Prevajalni storitvi izberite ponudnika v oblaku ali lokalno Ollamo."
+    "message": "Brezplačni motorji delujejo brez nastavitev. Za bolj naraven AI prevod ali povzetke levo izberite oblačnega ponudnika, lokalno Ollamo ali lasten naslov (brskanje po seznamu ne zamenja aktivne storitve; nekateri ločijo kitajske in globalne račune). Pridobite modele s ključem ali vpišite ročno in kliknite «Shrani in preizkusi» — ključi ostanejo v tej napravi."
   },
   "otourS3Title": {
-    "message": "Jeziki, pisave in glasno branje"
+    "message": "Skrit prihranek: Vnaprejšnje branje"
   },
   "otourS3Body": {
-    "message": "Skrajšajte sezname jezikov in pisav v pojavnem oknu (ali uvozite svoje pisave) ter nastavite brezplačne glasove brskalnika ali oblaka pod Glasno branje."
+    "message": "Na dnu »Storitve prevajanja« velja za vse ponudnike z lastnim ključem. »Standardno« prevaja dlje naprej pri višji hitrosti; »Varčno« prevede le naslednji dve povedi ter občutno zmanjša zahteve in stroške (ob preskoku je možen kratek premor)."
   },
   "otourS4Title": {
-    "message": "Teme, bližnjice in varnostna kopija"
+    "message": "Prilagodite seznam jezikov v oknu razširitve"
   },
   "otourS4Body": {
-    "message": "Pod O razširitvi nastavite jezik vmesnika, videz, bližnjice in pospešitev z držanjem →. Spodaj v Naprednih možnostih sta JSON kopija in lastni pozivi."
+    "message": "Vgrajenih je na desetine jezikov, a pojavno okno sprva kaže le osnovni izbor. Levo odstranite odvečne z ×, desno dodajte nove z +, spodaj pa kadarkoli ponastavite privzeti seznam."
+  },
+  "otourS5Title": {
+    "message": "Predogled pisav, jezikovni filter in lokalne datoteke"
+  },
+  "otourS5Body": {
+    "message": "Tri uporabna orodja: kliknite pisavo za predogled zgoraj v pravi velikosti podnapisov; izberite jezik (tudi nedavnih videov) in skrijte nepodprte pisave; ali uvozite lokalne .ttf/.otf/.woff/.woff2 datoteke. Velikost in barve so v »Slogu vrstice« v pojavnem oknu."
+  },
+  "otourS6Title": {
+    "message": "Branje na glas: brezplačni glasovi, predogled in seznami"
+  },
+  "otourS6Body": {
+    "message": "Vgrajeni glasovi brskalnika so brezplačni brez ključa. Za naravnejši govor levo izberite oblačno storitev ali lokalni strežnik (npr. Kokoro, openai-edge-tts). Pred shranjevanjem poslušajte s »Predogled« in pri podprtih ponudnikih prenesite celoten seznam glasov jezika."
+  },
+  "otourS7Title": {
+    "message": "Predvajanje in »Dokončaj vsak stavek«"
+  },
+  "otourS7Body": {
+    "message": "Spodaj vklopite branje in uskladite glasnost govora z izvirnim zvokom. Ne spreglejte »Dokončaj vsak stavek«: pri pohitritvi se dolgi stavki pogosto prekinejo — možnost kratko upočasni video do konca stavka in nadoknadi v premorih."
+  },
+  "otourS8Title": {
+    "message": "Teme, 6 bližnjic in držanje → za pohitritev"
+  },
+  "otourS8Body": {
+    "message": "Štiri priročne nastavitve na vrhu »O razširitvi«: takojšnja menjava jezika vmesnika in 6 tem; bližnjice Chroma za do 6 dejanj (privzeto prazno: podnapisi/branje/prevod ter ponovi/prejšnji/naslednji stavek); držanje → za začasno 2×/3× (kratek pritisk ostane +5 s); in ponovni ogled vodnikov."
+  },
+  "otourS9Title": {
+    "message": "Diagnostika in strnjene »Napredne možnosti«"
+  },
+  "otourS9Body": {
+    "message": "Povsem na dnu »O razširitvi«: ob težavah zgoraj uporabite »Kopiraj diagnostiko«, in razširite »Napredne možnosti« (tukaj odprte v predogled) za JSON varnostno kopijo/obnovitev (brez API ključev) ali prilagojen poziv prevajanja — varno dodajanje ali popolna zamenjava s ponastavitvijo na en klik."
   },
   "optReplaySelfTour": {
     "message": "Ponovi vodnik nastavitev"

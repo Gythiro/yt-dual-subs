@@ -1605,28 +1605,58 @@
     "message": "Hướng dẫn video"
   },
   "otourS1Title": {
-    "message": "Điều hướng cài đặt"
+    "message": "Thanh mục bên trái & Bắt đầu nhanh"
   },
   "otourS1Body": {
-    "message": "Chuyển nhanh giữa Bắt đầu, Dịch vụ dịch, Ngôn ngữ, Phông chữ, Đọc to và Giới thiệu ngay từ thanh bên này."
+    "message": "Nhấn «Tiếp theo» để trang tự chuyển qua từng mục và làm nổi bật tùy chọn quan trọng. Tại «Bắt đầu nhanh», bạn có thể đổi ngôn ngữ dịch được đoán sẵn ở trên, xem lại hướng dẫn bất cứ lúc nào hoặc lướt qua 5 bước minh họa."
   },
   "otourS2Title": {
-    "message": "AI dùng Key riêng & mô hình cục bộ"
+    "message": "Dịch vụ dịch: Khóa riêng, tải mô hình & AI nội bộ"
   },
   "otourS2Body": {
-    "message": "Công cụ miễn phí không cần Key. Để dịch AI mượt hơn hoặc tóm tắt video, vào Dịch vụ dịch chọn nhà cung cấp đám mây hoặc Ollama cục bộ rồi kiểm tra Key."
+    "message": "Công cụ miễn phí dùng ngay không cần cài đặt. Để dịch AI mượt hơn hoặc tóm tắt video, chọn nhà cung cấp đám mây, Ollama nội bộ hoặc máy chủ tùy chỉnh ở bên trái (nhấn xem không đổi ngay dịch vụ đang dùng; vài hãng tách tài khoản Trung Quốc và quốc tế). Dán khóa để tải danh sách mô hình hoặc nhập tay rồi bấm \"Lưu và kiểm tra\" — khóa chỉ lưu trên máy này."
   },
   "otourS3Title": {
-    "message": "Ngôn ngữ, phông chữ & đọc to"
+    "message": "Mẹo tiết kiệm ẩn: Đọc trước bản dịch"
   },
   "otourS3Body": {
-    "message": "Thu gọn danh sách ngôn ngữ và phông hệ thống trong cửa sổ bật lên (hoặc nhập tệp phông), và chọn giọng trình duyệt miễn phí hoặc đám mây trong Đọc to."
+    "message": "Nằm ở cuối mục «Dịch vụ dịch», tùy chọn này áp dụng cho mọi nhà cung cấp dùng khóa riêng. «Tiêu chuẩn» dịch trước xa hơn khi tăng tốc; chuyển sang «Tiết kiệm» (chỉ 2 câu tiếp theo) giúp giảm rõ rệt số yêu cầu và chi phí (chỉ hơi chờ chút khi tua)."
   },
   "otourS4Title": {
-    "message": "Giao diện, phím tắt & sao lưu nâng cao"
+    "message": "Tùy chỉnh danh sách ngôn ngữ trong popup"
   },
   "otourS4Body": {
-    "message": "Trong Giới thiệu, đổi ngôn ngữ giao diện, giao diện màu, phím tắt hoặc giữ phím → để tua nhanh. Mục Tùy chọn nâng cao ở cuối hỗ trợ sao lưu JSON và prompt tùy chỉnh."
+    "message": "Hỗ trợ hàng chục ngôn ngữ dịch, nhưng popup mặc định chỉ hiện các ngôn ngữ phổ biến. Bên trái bấm × để bỏ mục ít dùng cho gọn, bên phải bấm + để thêm, và bấm đặt lại ở dưới bất kỳ lúc nào."
+  },
+  "otourS5Title": {
+    "message": "Xem thử phông chữ, lọc theo ngôn ngữ & nhập tệp"
+  },
+  "otourS5Body": {
+    "message": "Ba tính năng dễ bỏ sót: bấm tên phông để xem thử đúng cỡ phụ đề ở khung trên; chọn ngôn ngữ (gồm cả ngôn ngữ video vừa xem) rồi lọc chỉ phông hiển thị được chữ; hoặc nhập trực tiếp tệp .ttf/.otf/.woff/.woff2 từ máy. Cỡ chữ và màu nằm trong «Kiểu dòng» của popup."
+  },
+  "otourS6Title": {
+    "message": "Đọc to: Giọng miễn phí, nghe thử & tải danh sách"
+  },
+  "otourS6Body": {
+    "message": "Giọng tích hợp của trình duyệt miễn phí, không cần khóa. Muốn giọng tự nhiên hơn, chọn dịch vụ đám mây hoặc máy chủ cục bộ (như Kokoro, openai-edge-tts) ở bên trái. Bấm «Nghe thử» trước khi lưu và tải trọn bộ giọng của ngôn ngữ đó với các hãng hỗ trợ."
+  },
+  "otourS7Title": {
+    "message": "Phát giọng đọc & «Cố đọc hết từng câu»"
+  },
+  "otourS7Body": {
+    "message": "Phía dưới bật đọc bản dịch và chỉnh cân bằng âm lượng giọng đọc với âm thanh gốc. Công tắc cực hữu ích dễ bỏ qua là «Cố đọc hết từng câu»: khi xem tốc độ nhanh câu dài hay bị ngắt giữa chừng — bật lên video sẽ tự chậm vừa đủ để đọc hết rồi bắt kịp ở đoạn nghỉ."
+  },
+  "otourS8Title": {
+    "message": "Giao diện, 6 phím tắt & giữ phím → để tăng tốc"
+  },
+  "otourS8Body": {
+    "message": "Bốn tiện ích nằm trên cùng mục «Giới thiệu»: đổi ngôn ngữ giao diện và 6 chủ đề màu tức thì; mở trang phím tắt Chrome để gán tối đa 6 lệnh (mặc định chưa gán: bật/tắt phụ đề, đọc to, dòng dịch và nghe lại/câu trước/câu sau); bật giữ → để tăng tốc tạm 2×/3× (bấm nhanh vẫn tua 5 giây); và mở lại hướng dẫn."
+  },
+  "otourS9Title": {
+    "message": "Chẩn đoán lỗi & «Tùy chọn nâng cao» đang gập"
+  },
+  "otourS9Body": {
+    "message": "Ở cuối mục «Giới thiệu»: dùng nút «Sao chép thông tin chẩn đoán» ngay phía trên khi phụ đề trục trặc, và mở «Tùy chọn nâng cao» (đã mở sẵn ở đây) để sao lưu/khôi phục cài đặt JSON (mặc định không kèm khóa API) hoặc tùy chỉnh prompt dịch theo 2 lớp kèm nút đặt lại một chạm."
   },
   "optReplaySelfTour": {
     "message": "Xem lại hướng dẫn cài đặt"

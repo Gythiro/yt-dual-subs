@@ -1605,28 +1605,58 @@
     "message": "Guia de vídeo"
   },
   "otourS1Title": {
-    "message": "Navegação das definições"
+    "message": "Menu lateral e Primeiros passos"
   },
   "otourS1Body": {
-    "message": "Alterne entre Primeiros passos, Serviço de tradução, Idiomas, Tipos de letra, Leitura em voz alta e Acerca nesta barra lateral."
+    "message": "Clique em «Seguinte» e a página mudará automaticamente de secção em cada passo. Em «Primeiros passos», corrija no topo o idioma de tradução detetado, reveja qualquer guia ou veja os 5 passos visuais abaixo."
   },
   "otourS2Title": {
-    "message": "Chave própria de IA e modelos locais"
+    "message": "Serviço de tradução: chave própria, modelos e IA local"
   },
   "otourS2Body": {
-    "message": "Os motores gratuitos não precisam de chave. Para tradução com IA ou resumos, escolha um fornecedor ou Ollama local em Serviço de tradução e teste a chave."
+    "message": "Os motores gratuitos funcionam sem configuração. Para tradução de IA mais fluida ou resumos, escolha à esquerda um fornecedor na nuvem, Ollama local ou endereço personalizado (explorar a lista não muda o serviço ativo; alguns separam contas China e globais). Obtenha modelos com a sua chave ou use «Personalizado…» e clique em \"Guardar e testar\" — as chaves ficam só neste dispositivo."
   },
   "otourS3Title": {
-    "message": "Idiomas, tipos de letra e leitura"
+    "message": "Poupança oculta: Pré-leitura antecipada"
   },
   "otourS3Body": {
-    "message": "Reduza as listas de idiomas e tipos de letra do popup (ou importe ficheiros de letra) e configure vozes do navegador ou da nuvem em Leitura em voz alta."
+    "message": "No fundo de «Serviço de tradução», esta opção aplica-se a todos os fornecedores com chave própria. «Padrão» traduz mais à frente em velocidades altas; «Económico» traduz apenas as duas frases seguintes, reduzindo pedidos e custos (com breve pausa após saltar)."
   },
   "otourS4Title": {
-    "message": "Temas, atalhos e cópia avançada"
+    "message": "Personalize a lista de idiomas do popup"
   },
   "otourS4Body": {
-    "message": "Em Acerca, mude idioma, aparência, atalhos e velocidade ao manter →. No fundo, Opções avançadas inclui cópia JSON e prompts personalizados."
+    "message": "Estão incluídas dezenas de idiomas, mas o popup mostra apenas uma seleção inicial. À esquerda remova com × os que não usa, à direita adicione mais com + e em baixo reponha o padrão quando quiser."
+  },
+  "otourS5Title": {
+    "message": "Pré-visualização, filtro por idioma e tipos de letra locais"
+  },
+  "otourS5Body": {
+    "message": "Três ferramentas discretas: clique num tipo de letra para o testar acima em tamanho real de legenda; escolha um idioma (incluindo vídeos recentes) e filtre apenas os compatíveis; ou importe ficheiros .ttf/.otf/.woff/.woff2 locais. Tamanho e cores ajustam-se em «Estilo da linha» no popup."
+  },
+  "otourS6Title": {
+    "message": "Leitura em voz alta: vozes grátis, prévia e listas"
+  },
+  "otourS6Body": {
+    "message": "As vozes do navegador são gratuitas e sem chave. Para vozes mais naturais, escolha à esquerda um fornecedor cloud ou servidor local (como Kokoro ou openai-edge-tts). Use «Pré-visualizar» antes de guardar e obtenha a lista completa de vozes do idioma nos serviços suportados."
+  },
+  "otourS7Title": {
+    "message": "Reprodução e «Terminar cada frase»"
+  },
+  "otourS7Body": {
+    "message": "Abaixo ativa a leitura e equilibra o volume da voz com o som original. Não perca «Terminar cada frase»: a velocidades elevadas as frases longas podem ser cortadas; com esta opção o vídeo abranda o necessário para concluir a frase e recupera nas pausas."
+  },
+  "otourS8Title": {
+    "message": "Temas, 6 atalhos e manter → para acelerar"
+  },
+  "otourS8Body": {
+    "message": "Quatro controlos práticos no topo de «Acerca»: mude o idioma da interface e 6 temas imediatamente; abra os atalhos do Chrome para associar até 6 ações (nenhuma definida por predefinição: legendas/leitura/tradução e repetir/anterior/seguinte frase); ative manter → para 2×/3× temporário (toque curto continua a avançar 5 s); e reveja os guias."
+  },
+  "otourS9Title": {
+    "message": "Diagnóstico e «Opções avançadas» recolhidas"
+  },
+  "otourS9Body": {
+    "message": "No fundo de «Acerca»: use «Copiar diagnóstico» logo acima se surgir algum erro, e expanda «Opções avançadas» (aberto aqui como prévia) para exportar/importar definições em JSON (sem chaves API) ou ajustar o prompt de tradução — acréscimo seguro ou substituição total com reposição num clique."
   },
   "optReplaySelfTour": {
     "message": "Rever guia das definições"

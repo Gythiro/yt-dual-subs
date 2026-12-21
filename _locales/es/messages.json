@@ -1605,28 +1605,58 @@
     "message": "Guía de vídeo"
   },
   "otourS1Title": {
-    "message": "Menú de ajustes"
+    "message": "Menú lateral y Primeros pasos"
   },
   "otourS1Body": {
-    "message": "Cambia en cualquier momento entre Primeros pasos, Servicio de traducción, Idiomas, Fuentes, Lectura en voz alta y Acerca de desde esta barra lateral."
+    "message": "Pulsa «Siguiente» y esta página cambiará de sección automáticamente en cada paso. En «Primeros pasos» puedes corregir arriba el idioma de traducción detectado, repetir cualquiera de las guías o repasar los 5 pasos visuales."
   },
   "otourS2Title": {
-    "message": "Clave propia de IA y modelos locales"
+    "message": "Traducción: tu clave, modelos e IA local"
   },
   "otourS2Body": {
-    "message": "Los motores gratuitos no requieren clave. Para traducción IA más fluida o resúmenes, elige un proveedor en la nube u Ollama local en Servicio de traducción."
+    "message": "Los motores gratuitos funcionan sin configurar nada. Para traducción IA más natural o resúmenes, elige a la izquierda un proveedor en la nube, Ollama local o un endpoint propio (explorar la lista no cambia el proveedor activo; algunos separan cuentas de China y globales). Obtén modelos con tu clave o usa «Personalizado…» y pulsa \"Guardar y probar\" — las claves solo se guardan en este equipo."
   },
   "otourS3Title": {
-    "message": "Idiomas, fuentes y lectura en voz alta"
+    "message": "Ahorro oculto: Lectura anticipada"
   },
   "otourS3Body": {
-    "message": "Reduce las listas de idiomas y fuentes del menú emergente (o importa tus propias fuentes) y configura voces del navegador o en la nube en Lectura en voz alta."
+    "message": "Al final de «Servicio de traducción», esta opción rige para todos los proveedores con tu propia clave. «Estándar» traduce más adelante a mayor velocidad; «Ahorro» traduce solo las dos frases siguientes y reduce peticiones y gasto (con alguna breve espera al saltar)."
   },
   "otourS4Title": {
-    "message": "Temas, atajos y copia avanzada"
+    "message": "Personaliza la lista de idiomas del menú"
   },
   "otourS4Body": {
-    "message": "En Acerca de puedes cambiar idioma de interfaz, apariencia, atajos y aceleración con →. Abajo, Opciones avanzadas ofrece copia JSON y prompts personalizados."
+    "message": "Hay decenas de idiomas integrados, pero el popup muestra solo una selección inicial. A la izquierda deja tus favoritos (× quita los que no uses), a la derecha añade más con + y abajo puedes restaurar la lista predeterminada cuando quieras."
+  },
+  "otourS5Title": {
+    "message": "Vista previa, filtro por idioma y fuentes locales"
+  },
+  "otourS5Body": {
+    "message": "Tres utilidades fáciles de pasar por alto: haz clic en cualquier fuente para probarla arriba a tamaño real; elige un idioma (incluidos vídeos recientes) y filtra las fuentes compatibles; o importa archivos .ttf/.otf/.woff/.woff2 locales. Tamaño y colores están en «Estilo de línea» del popup."
+  },
+  "otourS6Title": {
+    "message": "Lectura en voz alta: voces gratis, prueba y listas"
+  },
+  "otourS6Body": {
+    "message": "Las voces del navegador son gratuitas y sin clave. Para voces más naturales, elige a la izquierda un proveedor cloud o servidor local (como Kokoro u openai-edge-tts). Pulsa «Escuchar» para probar antes de guardar y descarga la lista completa de voces de ese idioma cuando el proveedor lo admita."
+  },
+  "otourS7Title": {
+    "message": "Reproducción y «Terminar cada frase»"
+  },
+  "otourS7Body": {
+    "message": "Abajo puedes activar la lectura y equilibrar su volumen con el audio original. No te pierdas «Terminar cada frase»: a mayor velocidad las frases largas suelen cortarse; al activarlo el vídeo frena lo justo para terminarla y recupera el ritmo en las pausas."
+  },
+  "otourS8Title": {
+    "message": "Temas, 6 atajos y mantener → para acelerar"
+  },
+  "otourS8Body": {
+    "message": "Cuatro ajustes muy útiles arriba de «Acerca de»: cambia idioma de interfaz y 6 temas al instante; abre los atajos de Chrome para asignar hasta 6 acciones (ninguna asignada por defecto: subtítulos/lectura/traducción y repetir/anterior/siguiente frase); activa mantener → para 2×/3× temporal (toque corto sigue avanzando 5 s); y repite las guías."
+  },
+  "otourS9Title": {
+    "message": "Diagnóstico y «Opciones avanzadas» ocultas"
+  },
+  "otourS9Body": {
+    "message": "Al final de «Acerca de»: usa «Copiar diagnóstico» justo arriba si algo falla, y despliega «Opciones avanzadas» (abierto aquí para verlo) para exportar/importar ajustes en JSON (sin claves API) o personalizar el prompt de traducción: añade reglas seguras o desbloquea el reemplazo completo con restablecimiento en un clic."
   },
   "optReplaySelfTour": {
     "message": "Ver guía de ajustes"

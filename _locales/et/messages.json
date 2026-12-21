@@ -1605,28 +1605,58 @@
     "message": "Videojuhend"
   },
   "otourS1Title": {
-    "message": "Sätete menüü"
+    "message": "Külgmenüü ja Alustamine"
   },
   "otourS1Body": {
-    "message": "Liigu sellelt külgribalt igal ajal Alustamine, Tõlketeenus, Keeled, Fondid, Ettelugemine ja Teave vahel."
+    "message": "Klõpsa „Edasi“ ja see leht vahetab jaotisi automaatselt, tõstes esile olulised seaded. Jaotises „Alustamine“ saad ülal parandada arvatud tõlkekeele, käivitada juhendid uuesti või sirvida 5 põhisammu."
   },
   "otourS2Title": {
-    "message": "Oma AI-võti ja kohalikud mudelid"
+    "message": "Tõlketeenus: oma võti, mudelid ja kohalik AI"
   },
   "otourS2Body": {
-    "message": "Tasuta mootorid ei vaja võtit. Sujuvama AI-tõlke või kokkuvõtete jaoks vali Tõlketeenuses pilveteenus või kohalik Ollama ja testi oma võtit."
+    "message": "Tasuta mootorid töötavad kohe. Sujuvama AI-tõlke või kokkuvõtete jaoks vali vasakult pilveteenus, kohalik Ollama või oma aadress (loendi sirvimine ei vaheta aktiivset teenust; mõnel on Hiina ja globaalne konto eraldi). Laadi mudelid võtmega või sisesta käsitsi ja klõpsa «Salvesta ja testi» — võtmed jäävad ainult siia seadmesse."
   },
   "otourS3Title": {
-    "message": "Keeled, fondid ja ettelugemine"
+    "message": "Peidetud kokkuhoid: Eellugemine"
   },
   "otourS3Body": {
-    "message": "Piira hüpikakna keelte ja fontide loendeid (või impordi oma fondifaile) ning määra Ettelugemise all tasuta brauseri- või pilvehääled."
+    "message": "Asub „Tõlketeenuse“ allosas ja kehtib kõigile oma võtmega teenustele. „Standardne“ tõlgib suuremal kiirusel kaugemale ette; „Säästlik“ tõlgib vaid kaks järgmist lauset, vähendades päringuid ja kulu (hüppamisel võib tekkida lühike ootehetk)."
   },
   "otourS4Title": {
-    "message": "Teemad, kiirklahvid ja varundus"
+    "message": "Kohanda hüpikakna keelte loendit"
   },
   "otourS4Body": {
-    "message": "Teabe all saad muuta liidese keelt, välimust, kiirklahve ja →-hoidmise kiirendust. Allosas Lisavalikutes on JSON-varundus ja kohandatud viibad."
+    "message": "Sisseehitatud on kümneid keeli, kuid hüpikmenüü näitab vaikimisi vaid valikut. Eemalda vasakult mittevajalikud ×-ga, lisa paremalt +-ga ja taasta all vaikevalik igal ajal."
+  },
+  "otourS5Title": {
+    "message": "Fondi eelvaade, keelefilter ja kohalikud failid"
+  },
+  "otourS5Body": {
+    "message": "Kolm kergesti märkamatuks jäävat tööriista: klõpsa fondil, et näha ülal päris subtiitrisuurust; vali keel (sh hiljutised videod) ja filtreeri sobivad fondid; või impordi kohalikud .ttf/.otf/.woff/.woff2 failid. Suurus ja värvid on hüpikakna „Reastiilis“."
+  },
+  "otourS6Title": {
+    "message": "Ettelugemine: tasuta hääled, proov ja loendid"
+  },
+  "otourS6Body": {
+    "message": "Brauseri enda hääled töötavad tasuta ilma võtmeta. Loomulikuma kõne jaoks vali vasakult pilveteenus või kohalik kõneserver (nt Kokoro, openai-edge-tts). Kuula enne salvestamist „Eelvaatega“ ja laadi toetatud teenustes selle keele täielik häälte loend."
+  },
+  "otourS7Title": {
+    "message": "Taasesitus ja „Loe iga lause lõpuni“"
+  },
+  "otourS7Body": {
+    "message": "Allpool lülitad ettelugemise sisse ja tasakaalustad selle helitugevuse originaalheliga. Ära jäta märkamata „Loe iga lause lõpuni“: kiirendamisel katkevad pikad laused sageli — sisselülitatult aeglustab video hetkeks lugemise lõpuni ja püüab pausides järele."
+  },
+  "otourS8Title": {
+    "message": "Teemad, 6 otseteed ja → allhoidmine kiirendamiseks"
+  },
+  "otourS8Body": {
+    "message": "Neli käepärast seadet „Teave“ ülaosas: vaheta kohe liidese keelt ja 6 teemat; ava Chrome'i otseteed kuni 6 toiminguks (vaikimisi sidumata: subtiitrid/ettelugemine/tõlge ning korda/eelmine/järgmine lause); lülita sisse → allhoidmine 2×/3× kiiruseks (lühike vajutus jääb +5 s); ja korda juhendeid."
+  },
+  "otourS9Title": {
+    "message": "Diagnostika ja peidetud „Lisavalikud“"
+  },
+  "otourS9Body": {
+    "message": "„Teave“ kõige all: tõrgete korral kasuta ülalpool „Kopeeri diagnostika“ ja ava „Lisavalikud“ (siin eelvaateks avatud), et eksportida/importida seaded JSON-ina (ilma API-võtmeteta) või seadistada kohandatud tõlkeprompt — turvaline lisandus või täielik ülekirjutus ühe klõpsuga lähtestamisega."
   },
   "optReplaySelfTour": {
     "message": "Korda sätete juhendit"

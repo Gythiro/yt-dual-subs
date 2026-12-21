@@ -1609,28 +1609,58 @@
     "message": "Videoguide"
   },
   "otourS1Title": {
-    "message": "Indstillingsmenu"
+    "message": "Sidepanel & Kom i gang"
   },
   "otourS1Body": {
-    "message": "Skift når som helst mellem Kom i gang, Oversættelsestjeneste, Sprog, Skrifttyper, Oplæsning og Om fra denne sidebjælke."
+    "message": "Klik på »Næste«, så skifter siden automatisk afsnit og fremhæver vigtige indstillinger. I »Kom i gang« kan du rette det gættede oversættelsessprog øverst, genspille begge guider eller se de 5 grundtrin."
   },
   "otourS2Title": {
-    "message": "Egen AI-nøgle og lokale modeller"
+    "message": "Oversættelse: egen nøgle, modeller & lokal AI"
   },
   "otourS2Body": {
-    "message": "Gratis motorer kræver ingen nøgle. For bedre AI-oversættelse eller resuméer vælger du en cloud-udbyder eller lokal Ollama under Oversættelsestjeneste."
+    "message": "Gratis motorer virker uden opsætning. Til mere flydende AI-oversættelse eller opsummeringer vælger du en cloud-udbyder, lokal Ollama eller eget endpoint til venstre (at klikke i listen skifter ikke aktiv tjeneste; nogle adskiller Kina- og globale konti). Hent modeller med nøglen eller indtast selv og klik på «Gem og test» — nøgler bliver på denne enhed."
   },
   "otourS3Title": {
-    "message": "Sprog, skrifttyper og oplæsning"
+    "message": "Skjult besparelse: Forudlæsning"
   },
   "otourS3Body": {
-    "message": "Begræns popup’ens sprog- og skrifttypelister (eller importér egne skrifttyper), og vælg gratis browser- eller cloudstemmer under Oplæsning."
+    "message": "Nederst i »Oversættelsestjeneste« gælder dette alle udbydere med egen nøgle. »Standard« oversætter længere frem ved høj hastighed; »Sparsom« oversætter kun de næste to sætninger og skærer klart i kald og forbrug (med kort ventetid ved spring)."
   },
   "otourS4Title": {
-    "message": "Temaer, genveje og avanceret kopi"
+    "message": "Tilpas sprogmenuen i popuppen"
   },
   "otourS4Body": {
-    "message": "Under Om kan du skifte sprog, udseende, tastaturgenveje og →-hold for fart. Nederst giver Avancerede indstillinger JSON-backup og egne prompts."
+    "message": "Snesevis af sprog er indbygget, men popuppen viser kun et udvalg som standard. Fjern ubrugte til venstre med ×, tilføj flere til højre med +, eller nulstil listen nederst når som helst."
+  },
+  "otourS5Title": {
+    "message": "Skrifteksempel, sprogfilter & lokale filer"
+  },
+  "otourS5Body": {
+    "message": "Tre nemt oversete værktøjer: klik på en skrifttype for eksempel i ægte undertekststørrelse øverst; vælg sprog (også nylige videoer) og filtrér skrifter uden tegnstøtte væk; eller importér lokale .ttf/.otf/.woff/.woff2-filer. Størrelse og farver ligger i popuppens »Linjestil«."
+  },
+  "otourS6Title": {
+    "message": "Oplæsning: gratis stemmer, forhåndslyt & lister"
+  },
+  "otourS6Body": {
+    "message": "Browserens egne stemmer er gratis uden nøgle. For mere naturlig tale vælger du en cloud-tjeneste eller lokal taleserver (som Kokoro eller openai-edge-tts) til venstre. Brug »Forhåndslyt« før du gemmer, og hent hele sprogets stemmeliste hos understøttede udbydere."
+  },
+  "otourS7Title": {
+    "message": "Afspilning & »Læs hver sætning færdig«"
+  },
+  "otourS7Body": {
+    "message": "Nedenfor tænder du oplæsning og justerer volumen i forhold til originallyden. Gå ikke glip af »Læs hver sætning færdig«: ved højere fart afbrydes lange sætninger ofte — slået til sænker den videoen lige nok til at læse færdig og indhenter i pauserne."
+  },
+  "otourS8Title": {
+    "message": "Temaer, 6 genveje & hold → for hastighed"
+  },
+  "otourS8Body": {
+    "message": "Fire nyttige valg øverst i »Om«: skift grænsefladesprog og 6 temaer med det samme; åbn Chrome-genveje for op til 6 handlinger (ingen bundet som standard: undertekster/oplæsning/oversættelse samt gentag/forrige/næste sætning); aktivér hold → for 2×/3× (kort tryk er stadig +5 s); og genspil guiderne."
+  },
+  "otourS9Title": {
+    "message": "Diagnostik & skjulte »Avancerede indstillinger«"
+  },
+  "otourS9Body": {
+    "message": "Nederst i »Om«: brug »Kopiér diagnostik« lige over ved fejl, og fold »Avancerede indstillinger« ud (åbnet her som forhåndsvisning) for JSON-backup/gendannelse (uden API-nøgler) eller tilpasset oversættelsesprompt — sikker tilføjelse eller fuld tilsidesættelse med ét-kliks nulstilling."
   },
   "optReplaySelfTour": {
     "message": "Genafspil indstillingsguide"

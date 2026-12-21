@@ -1609,28 +1609,58 @@
     "message": "Videogids"
   },
   "otourS1Title": {
-    "message": "Instellingennavigatie"
+    "message": "Zijbalk & Aan de slag"
   },
   "otourS1Body": {
-    "message": "Wissel via deze zijbalk op elk moment tussen Aan de slag, Vertaaldienst, Talen, Lettertypen, Voorlezen en Over."
+    "message": "Klik op \"Volgende\" en deze pagina schakelt automatisch mee per stap. In \"Aan de slag\" pas je bovenaan de automatisch gekozen doeltaal aan, start je beide gidsen opnieuw of bekijk je de 5 visuele basisstappen."
   },
   "otourS2Title": {
-    "message": "Eigen AI-sleutel en lokale modellen"
+    "message": "Vertaaldienst: eigen sleutel, modellen & lokale AI"
   },
   "otourS2Body": {
-    "message": "Gratis engines hebben geen sleutel nodig. Voor vloeiendere AI-vertaling of samenvattingen kies je een cloudprovider of lokale Ollama bij Vertaaldienst."
+    "message": "Gratis engines werken zonder instellen. Voor vloeiendere AI-vertaling of samenvattingen kies je links een clouddienst, lokale Ollama of eigen endpoint (aanklikken wisselt je actieve dienst niet; sommige scheiden China- en globale accounts). Haal modellen op met je sleutel of typ er zelf een en klik op \"Opslaan en testen\" — sleutels blijven op dit apparaat."
   },
   "otourS3Title": {
-    "message": "Talen, lettertypen en voorlezen"
+    "message": "Verborgen bespaartip: Vooruit lezen"
   },
   "otourS3Body": {
-    "message": "Beperk de taal- en lettertypelijsten in de popup (of importeer eigen lettertypen) en stel browser- of cloudstemmen in bij Voorlezen."
+    "message": "Onderaan \"Vertaaldienst\" geldt dit voor alle providers met een eigen sleutel. \"Standaard\" vertaalt verder vooruit bij hogere snelheid; \"Zuinig\" vertaalt alleen de volgende twee zinnen en bespaart aanvragen en kosten (met soms een korte pauze na doorspoelen)."
   },
   "otourS4Title": {
-    "message": "Thema's, sneltoetsen en geavanceerd"
+    "message": "Taalmenu in de pop-up aanpassen"
   },
   "otourS4Body": {
-    "message": "Onder Over wijzig je interfacetaal, uiterlijk, sneltoetsen en versnellen met →. Onderaan bieden Geavanceerde opties JSON-back-up en eigen prompts."
+    "message": "Tientallen talen zijn ingebouwd, terwijl de pop-up standaard maar een selectie toont. Verwijder links ongebruikte talen met ×, voeg rechts extra talen toe met + of herstel onderaan de standaardlijst."
+  },
+  "otourS5Title": {
+    "message": "Lettertypevoorbeeld, taalfilter & eigen bestanden"
+  },
+  "otourS5Body": {
+    "message": "Drie handige extra's: klik op een lettertype voor een voorbeeld op echte ondertitelgrootte; kies een taal (ook recente video's) en filter op ondersteunde tekens; of importeer lokale .ttf/.otf/.woff/.woff2-bestanden. Grootte en kleuren staan in \"Regelstijl\" in de pop-up."
+  },
+  "otourS6Title": {
+    "message": "Voorlezen: gratis stemmen, voorbeeld & lijsten"
+  },
+  "otourS6Body": {
+    "message": "Browserstemmen werken gratis zonder sleutel. Voor natuurlijkere spraak kies je links een clouddienst of lokale spraakserver (zoals Kokoro of openai-edge-tts). Luister eerst met \"Voorbeeld\" zonder op te slaan en haal bij ondersteunde diensten de volledige stemmenlijst op."
+  },
+  "otourS7Title": {
+    "message": "Afspelen & \"Elke zin zoveel mogelijk uitspreken\""
+  },
+  "otourS7Body": {
+    "message": "Hieronder schakel je voorlezen in en stel je het stem- en videovolume af. Mis \"Elke zin zoveel mogelijk uitspreken\" niet: op hoge snelheid worden lange zinnen vaak afgekapt — hiermee vertraagt de video kort tot de zin klaar is en haalt daarna weer in."
+  },
+  "otourS8Title": {
+    "message": "Thema's, 6 sneltoetsen & → ingedrukt houden"
+  },
+  "otourS8Body": {
+    "message": "Vier handige opties bovenaan \"Over\": wissel direct van interfacetaal en 6 thema's; open Chrome-sneltoetsen om tot 6 acties toe te wijzen (standaard leeg: ondertitels/voorlezen/vertaling en herhaal/vorige/volgende zin); schakel \"→ ingedrukt houden\" in voor 2×/3× snelheid (kort tikken blijft +5 s); en herhaal de gidsen."
+  },
+  "otourS9Title": {
+    "message": "Diagnose & ingeklapte \"Geavanceerde opties\""
+  },
+  "otourS9Body": {
+    "message": "Onderaan \"Over\": gebruik \"Diagnosegegevens kopiëren\" erboven bij problemen, en open \"Geavanceerde opties\" (nu uitgeklapt) voor JSON-back-up/herstel (zonder API-sleutels) of aangepaste vertaalprompts — veilig aanvullen of volledig overschrijven met één-klik-reset."
   },
   "optReplaySelfTour": {
     "message": "Instellingengids opnieuw openen"

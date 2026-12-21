@@ -1605,28 +1605,58 @@
     "message": "Video rehberi"
   },
   "otourS1Title": {
-    "message": "Ayarlar gezintisi"
+    "message": "Kenar çubuğu ve Başlarken"
   },
   "otourS1Body": {
-    "message": "Bu kenar çubuğundan Başlangıç, Çeviri hizmeti, Diller, Yazı tipleri, Sesli okuma ve Hakkında bölümleri arasında istediğiniz zaman geçebilirsiniz."
+    "message": "“İleri”ye tıkladıkça bu sayfa bölümleri otomatik değiştirip önemli ayarları vurgular. “Başlarken”de üstten tahmin edilen çeviri dilini düzeltebilir, rehberleri yeniden açabilir veya aşağıdaki 5 görsel adımı inceleyebilirsiniz."
   },
   "otourS2Title": {
-    "message": "Kendi AI anahtarınız ve yerel modeller"
+    "message": "Çeviri hizmeti: kendi anahtarın, modeller ve yerel AI"
   },
   "otourS2Body": {
-    "message": "Ücretsiz motorlar anahtar istemez. Daha akıcı yapay zeka çevirisi veya özetler için Çeviri hizmeti'nde bir bulut sağlayıcı ya da yerel Ollama seçip anahtarınızı test edin."
+    "message": "Ücretsiz motorlar kurulum gerektirmez. Daha akıcı yapay zekâ çevirisi veya video özeti için soldan bulut sağlayıcı, yerel Ollama ya da özel uç nokta seçin (listeye tıklamak aktif hizmeti değiştirmez; bazıları Çin ve küresel hesapları ayırır). Anahtarınızla modelleri çekin veya özel ad girip \"Kaydet ve dene\" düğmesine basın — anahtarlar yalnızca bu cihazda kalır."
   },
   "otourS3Title": {
-    "message": "Diller, yazı tipleri ve sesli okuma"
+    "message": "Gizli tasarruf ayarı: İleriye ön okuma"
   },
   "otourS3Body": {
-    "message": "Açılır penceredeki dil ve yazı tipi listelerini sadeleştirin (veya yazı tipi yükleyin); Sesli okuma altında ücretsiz tarayıcı ya da bulut seslerini ayarlayın."
+    "message": "“Çeviri hizmeti”nin en altındadır ve kendi anahtarınızla çalışan tüm sağlayıcılarda geçerlidir. “Standart” yüksek hızda daha ileriyi çevirir; “Tasarruflu” yalnızca sonraki iki cümleyi çevirip istek ve maliyeti belirgin biçimde azaltır (atlama sonrası kısa bekleme olabilir)."
   },
   "otourS4Title": {
-    "message": "Görünümler, kısayollar ve gelişmiş yedek"
+    "message": "Açılır pencere dil listesini özelleştirin"
   },
   "otourS4Body": {
-    "message": "Hakkında bölümünde arayüz dili, görünüm, klavye kısayolları ve → basılı hızlandırma bulunur. En alttaki Gelişmiş seçenekler JSON yedeği ve özel istemler sunar."
+    "message": "Onlarca çeviri dili yerleşiktir ancak açılır menüde başta yalnızca sık kullanılanlar görünür. Solda × ile gereksizleri kaldırın, sağda + ile yenilerini ekleyin; alttan istediğiniz zaman varsayılana dönün."
+  },
+  "otourS5Title": {
+    "message": "Yazı tipi önizleme, dil filtresi ve dosya içe aktarma"
+  },
+  "otourS5Body": {
+    "message": "Gözden kaçabilen üç araç: herhangi bir yazı tipine tıklayıp üstte gerçek altyazı boyutunda önizleyin; dil seçip (son izlenen videolar dâhil) yalnızca o dili çizebilenleri filtreleyin; veya yerel .ttf/.otf/.woff/.woff2 dosyaları içe aktarın. Boyut ve renkler açılır penceredeki “Satır stili”ndedir."
+  },
+  "otourS6Title": {
+    "message": "Sesli okuma: ücretsiz sesler, önizleme ve listeler"
+  },
+  "otourS6Body": {
+    "message": "Tarayıcı sesleri anahtar olmadan ücretsiz çalışır. Daha doğal seslendirme için soldan bulut sağlayıcı veya yerel ses sunucusu (Kokoro, openai-edge-tts gibi) seçin. Kaydetmeden önce “Önizle” ile dinleyin; desteklenen servislerde dilin tam ses listesini çekebilirsiniz."
+  },
+  "otourS7Title": {
+    "message": "Oynatma ve “Her cümleyi bitirmeye çalış”"
+  },
+  "otourS7Body": {
+    "message": "Aşağıda sesli okumayı açıp okuma sesi ile orijinal ses dengesini ayarlayabilirsiniz. “Her cümleyi bitirmeye çalış” hızlandırılmış izlemede çok işe yarar: uzun cümlelerin kesilmemesi için videoyu gerektiğinde yavaşlatır ve boşluklarda hızı geri toparlar."
+  },
+  "otourS8Title": {
+    "message": "Temalar, 6 kısayol ve → tuşunu basılı tutma"
+  },
+  "otourS8Body": {
+    "message": "“Hakkında” üstünde dört kullanışlı ayar bulunur: arayüz dilini ve 6 temayı anında değiştirin; Chrome kısayollarında 6 eyleme kadar atama yapın (varsayılan olarak atanmamıştır: altyazı/okuma/çeviri ve cümleyi tekrarla/önceki/sonraki); → tuşunu basılı tutarak geçici 2×/3× hızı açın (kısa basış yine +5 sn); rehberleri yeniden izleyin."
+  },
+  "otourS9Title": {
+    "message": "Tanılama ve gizli “Gelişmiş seçenekler”"
+  },
+  "otourS9Body": {
+    "message": "“Hakkında” en altında: sorun yaşarsanız hemen üstteki “Tanılama bilgisini kopyala”yı kullanın ve “Gelişmiş seçenekler”i (burada açıldı) inceleyin — API anahtarları hariç JSON yedekleme/geri yükleme ile güvenli ekleme veya tam üzerine yazma destekli özel çeviri istemi ve tek tıkla sıfırlama sunar."
   },
   "optReplaySelfTour": {
     "message": "Ayarlar rehberini tekrar izle"

@@ -1609,28 +1609,58 @@
     "message": "Panduan video"
   },
   "otourS1Title": {
-    "message": "Navigasi tetapan"
+    "message": "Menu sisi & Mula pantas"
   },
   "otourS1Body": {
-    "message": "Tukar bila-bila masa antara Mula, Perkhidmatan terjemahan, Bahasa, Fon, Baca lantang dan Perihal dari bar sisi ini."
+    "message": "Klik «Seterusnya» dan halaman ini akan menukar bahagian secara automatik sambil menyerlahkan tetapan penting. Di «Mula pantas», tukar bahasa terjemahan tekaan di atas, ulang mana-mana panduan atau lihat 5 asas bergambar di bawah."
   },
   "otourS2Title": {
-    "message": "Kunci AI sendiri & model setempat"
+    "message": "Perkhidmatan terjemahan: kunci sendiri, model & AI tempatan"
   },
   "otourS2Body": {
-    "message": "Enjin percuma tidak perlukan kunci. Untuk terjemahan AI lebih lancar atau ringkasan, buka Perkhidmatan terjemahan, pilih penyedia awan atau Ollama setempat dan uji kunci."
+    "message": "Enjin percuma sedia digunakan tanpa tetapan. Untuk terjemahan AI lebih lancar atau ringkasan, pilih pembekal awan, Ollama tempatan atau titik akhir tersuai di kiri (mengklik senarai tidak menukar perkhidmatan aktif; sesetengah memisahkan akaun China dan global). Ambil model dengan kunci anda atau isi sendiri lalu klik \"Simpan dan uji\" — kunci kekal pada peranti ini."
   },
   "otourS3Title": {
-    "message": "Bahasa, fon & baca lantang"
+    "message": "Penjimatan tersembunyi: Prabaca ke hadapan"
   },
   "otourS3Body": {
-    "message": "Ringkaskan senarai bahasa dan fon dalam popup (atau import fail fon sendiri), dan tetapkan suara pelayar percuma atau awan di Baca lantang."
+    "message": "Terletak di bawah sekali «Perkhidmatan terjemahan» untuk semua pembekal berkunci sendiri. «Standard» menterjemah lebih jauh pada kelajuan tinggi; «Jimat» hanya menterjemah dua ayat seterusnya bagi mengurangkan permintaan dan kos (jeda ringkas kadang kala selepas melompat)."
   },
   "otourS4Title": {
-    "message": "Tema, pintasan & sandaran lanjutan"
+    "message": "Sesuaikan senarai bahasa dalam popup"
   },
   "otourS4Body": {
-    "message": "Di Perihal, tukar bahasa antara muka, penampilan, pintasan kekunci atau pecut dengan tahan →. Pilihan lanjutan di bawah menyokong sandaran JSON dan gesaan tersuai."
+    "message": "Berpuluh bahasa terjemahan terbina dalam, tetapi popup hanya memaparkan pilihan asas dahulu. Di kiri buang yang jarang guna dengan ×, di kanan tambah lagi dengan +, dan tetapkan semula di bawah bila-bila masa."
+  },
+  "otourS5Title": {
+    "message": "Pratonton fon, penapis bahasa & fail tempatan"
+  },
+  "otourS5Body": {
+    "message": "Tiga alat berguna yang mudah terlepas: klik mana-mana fon untuk pratonton saiz sarikata sebenar di atas; pilih bahasa (termasuk video terkini) dan tapis fon yang menyokong aksaranya; atau import fail .ttf/.otf/.woff/.woff2 tempatan. Saiz dan warna berada dalam «Gaya baris» di popup."
+  },
+  "otourS6Title": {
+    "message": "Baca kuat: suara percuma, pratonton & senarai penuh"
+  },
+  "otourS6Body": {
+    "message": "Suara terbina pelayar percuma tanpa kunci. Untuk suara lebih semula jadi, pilih perkhidmatan awan atau pelayan suara tempatan (seperti Kokoro atau openai-edge-tts) di kiri. Gunakan «Pratonton» sebelum menyimpan dan ambil senarai penuh suara bahasa tersebut bagi pembekal yang menyokong."
+  },
+  "otourS7Title": {
+    "message": "Main balik & «Habiskan setiap ayat»"
+  },
+  "otourS7Body": {
+    "message": "Di bawah anda hidupkan bacaan dan seimbangkan kelantangan suara dengan audio asal. Jangan terlepas «Habiskan setiap ayat»: pada kelajuan pantas ayat panjang mudah terpotong — pilihan ini memperlahankan video secukupnya sehingga habis dibaca lalu mengejar semula di ruang senyap."
+  },
+  "otourS8Title": {
+    "message": "Tema, 6 pintasan & tahan → untuk lajukan"
+  },
+  "otourS8Body": {
+    "message": "Empat kawalan praktikal di atas «Perihal»: tukar bahasa antara muka dan 6 tema serta-merta; buka pintasan Chrome untuk tetapkan hingga 6 tindakan (tiada ditetapkan secara lalai: sarikata/bacaan/terjemahan serta ulang/sebelum/seterusnya); hidupkan tahan → untuk 2×/3× sementara (tekan singkat kekal +5 saat); dan ulang panduan."
+  },
+  "otourS9Title": {
+    "message": "Diagnostik & «Pilihan lanjutan» yang terlipat"
+  },
+  "otourS9Body": {
+    "message": "Di paling bawah «Perihal»: gunakan «Salin maklumat diagnostik» di atasnya jika sarikata bermasalah, dan buka «Pilihan lanjutan» (dibuka di sini untuk pratonton) bagi sandaran/pulih tetapan JSON (tanpa kunci API) serta gesaan terjemahan tersuai dua tahap dengan set semula satu klik."
   },
   "optReplaySelfTour": {
     "message": "Main semula panduan tetapan"

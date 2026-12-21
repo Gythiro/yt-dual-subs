@@ -1609,28 +1609,58 @@
     "message": "Videó útmutató"
   },
   "otourS1Title": {
-    "message": "Beállítások menüje"
+    "message": "Oldalsáv és Első lépések"
   },
   "otourS1Body": {
-    "message": "Erről az oldalsávról bármikor válthatsz a Kezdőlap, Fordítószolgáltatás, Nyelvek, Betűtípusok, Felolvasás és Névjegy között."
+    "message": "Kattints a „Tovább” gombra, és az oldal automatikusan vált a szekciók között, kiemelve a fontos opciókat. Az „Első lépések” tetején javíthatod az automatikusan felismert nyelvet, újranézheted az útmutatókat vagy átfuthatod az 5 alaplépést."
   },
   "otourS2Title": {
-    "message": "Saját AI-kulcs és helyi modellek"
+    "message": "Fordítási szolgáltatás: saját kulcs, modellek és helyi AI"
   },
   "otourS2Body": {
-    "message": "Az ingyenes motorokhoz nem kell kulcs. Gördülékenyebb AI-fordításhoz vagy összefoglalóhoz válassz felhőszolgáltatót vagy helyi Ollamát a Fordítószolgáltatásnál."
+    "message": "Az ingyenes motorok beállítás nélkül működnek. Gördülékenyebb AI-fordításhoz vagy összefoglalóhoz válassz balról felhős szolgáltatót, helyi Ollamát vagy egyéni végpontot (a böngészés nem váltja át az aktív motort; némelyik külön kezeli a kínai és globális fiókokat). Tölts le modelleket a kulcsoddal vagy adj meg egyénit, majd kattints a «Mentés és teszt» gombra — a kulcsok ezen az eszközön maradnak."
   },
   "otourS3Title": {
-    "message": "Nyelvek, betűtípusok és felolvasás"
+    "message": "Rejtett költségkímélő: Előreolvasás"
   },
   "otourS3Body": {
-    "message": "Rövidítsd a felugró ablak nyelv- és betűtípuslistáját (vagy importálj saját betűtípust), és állíts be ingyenes böngészős vagy felhős hangot a Felolvasásnál."
+    "message": "A „Fordítási szolgáltatás” legalján található, és minden saját kulcsos szolgáltatóra hat. A „Normál” nagyobb sebességnél messzebbre fordít előre; a „Takarékos” csak a következő két mondatot kéri le, csökkentve a kéréseket és költséget (tekerésnél néha rövid várakozással)."
   },
   "otourS4Title": {
-    "message": "Témák, gyorsbillentyűk és mentés"
+    "message": "A felugró ablak nyelvi listájának testreszabása"
   },
   "otourS4Body": {
-    "message": "A Névjegy alatt válthatsz nyelvet, kinézetet, billentyűparancsot és → nyomva tartásos gyorsítást. Legalul a Haladó opciókban JSON mentés és egyéni prompt is van."
+    "message": "Több tucat fordítási nyelv elérhető, de a felugró menü alapból csak a gyakoribbakat mutatja. Bal oldalon × gombbal rejtsd el a feleslegeseket, jobb oldalon + gombbal adj hozzá újakat, alul pedig bármikor visszaállíthatod."
+  },
+  "otourS5Title": {
+    "message": "Betűtípus-próba, nyelvszűrő és helyi fájlok"
+  },
+  "otourS5Body": {
+    "message": "Három könnyen elnézhető eszköz: kattints bármely betűtípusra a valódi feliratméretű előnézethez felül; válassz nyelvet (akár nemrég nézett videóét) és szűrd ki a hiányos karakterűeket; vagy importálj helyi .ttf/.otf/.woff/.woff2 fájlokat. A méret és színek a felugró „Sorstílus” részében vannak."
+  },
+  "otourS6Title": {
+    "message": "Felolvasás: ingyenes hangok, próba és listák"
+  },
+  "otourS6Body": {
+    "message": "A böngésző beépített hangjai kulcs nélkül ingyenesek. Természetesebb beszédhez válassz balról felhős szolgáltatót vagy helyi szervert (pl. Kokoro, openai-edge-tts). Mentés előtt hallgasd meg a „Minta” gombbal, a támogatott szolgáltatóknál pedig lekérheted a nyelv teljes hanglistáját."
+  },
+  "otourS7Title": {
+    "message": "Lejátszás és „Minden mondat végigolvasása”"
+  },
+  "otourS7Body": {
+    "message": "Alább bekapcsolhatod a felolvasást és beállíthatod a felolvasás és az eredeti hang arányát. Ne hagyd ki a „Minden mondat végigolvasása” kapcsolót: gyorsításkor a hosszú mondatok vége gyakran levágódik — bekapcsolva a videó annyira lassít, hogy befejezze, majd a szünetekben behozza."
+  },
+  "otourS8Title": {
+    "message": "Témák, 6 gyorsbillentyű és → nyomva tartása"
+  },
+  "otourS8Body": {
+    "message": "A „Névjegy” tetején négy hasznos beállítás rejlik: felületnyelv és 6 téma azonnali váltása; Chrome-gyorsbillentyűk akár 6 művelethez (alapból nincs kiosztva: felirat/felolvasás/fordítás és mondat ismétlése/előző/következő); → nyomva tartása ideiglenes 2×/3× gyorsításhoz (rövid nyomás marad +5 mp); valamint útmutatók újranézése."
+  },
+  "otourS9Title": {
+    "message": "Diagnosztika és összecsukott „Haladó beállítások”"
+  },
+  "otourS9Body": {
+    "message": "A „Névjegy” legalján: hiba esetén használd feljebb a „Diagnosztika másolása” gombot, és nyisd ki a „Haladó beállítások” kártyát (itt előnézetként kinyitva) JSON mentéshez/visszaállításhoz (API-kulcsok nélkül) vagy kétlépcsős egyéni fordítási promptokhoz egykattintásos visszaállítással."
   },
   "optReplaySelfTour": {
     "message": "Beállítási útmutató újra"

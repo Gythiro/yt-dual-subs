@@ -1609,28 +1609,58 @@
     "message": "Video ceļvedis"
   },
   "otourS1Title": {
-    "message": "Iestatījumu navigācija"
+    "message": "Sānu izvēlne un Darba sākšana"
   },
   "otourS1Body": {
-    "message": "No šīs sānu joslas jebkurā brīdī pārslēdzies starp Sākums, Tulkošanas serviss, Valodas, Fonti, Lasīšana skaļi un Par."
+    "message": "Spied «Tālāk», un lapa pati pārslēgs sadaļas, izceļot būtiskākos iestatījumus. Sadaļā «Darba sākšana» augšā vari labot uzminēto tulkošanas valodu, jebkurā brīdī atkārtot ceļvežus vai apskatīt 5 pamata soļus."
   },
   "otourS2Title": {
-    "message": "Savs AI atslēga un lokālie modeļi"
+    "message": "Tulkošanas pakalpojums: sava atslēga, modeļi un vietējais AI"
   },
   "otourS2Body": {
-    "message": "Bezmaksas dzinējiem atslēga nav vajadzīga. Plūstošākam AI tulkojumam vai kopsavilkumiem Tulkošanas servisā izvēlies mākoņa pakalpojumu vai lokālo Ollama."
+    "message": "Bezmaksas dzinēji strādā uzreiz. Plūstošākam AI tulkojumam vai kopsavilkumiem kreisajā pusē izvēlies mākoņa pakalpojumu, vietējo Ollama vai pielāgotu adresi (saraksta pārlūkošana nemaina aktīvo pakalpojumu; daži šķir Ķīnas un globālos kontus). Ielādē modeļus ar atslēgu vai ievadi pats un spied «Saglabāt un pārbaudīt» — atslēgas paliek tikai šajā ierīcē."
   },
   "otourS3Title": {
-    "message": "Valodas, fonti un lasīšana skaļi"
+    "message": "Slēptā ekonomija: Priekšlasīšana"
   },
   "otourS3Body": {
-    "message": "Saīsini uznirstošā loga valodu un fontu sarakstus (vai importē savus fontus) un iestati bezmaksas pārlūka vai mākoņa balsis sadaļā Lasīšana skaļi."
+    "message": "«Tulkošanas pakalpojuma» pašā apakšā šī opcija attiecas uz visiem pakalpojumiem ar savu atslēgu. «Standarta» tulko tālāk pie lielāka ātruma; «Taupīgais» tulko tikai nākamās divas frāzes, manāmi samazinot pieprasījumus un izmaksas (pēc pārtīšanas reizēm īsa pauze)."
   },
   "otourS4Title": {
-    "message": "Motīvi, īsinājumtaustiņi un kopija"
+    "message": "Pielāgo valodu sarakstu uznirstošajā logā"
   },
   "otourS4Body": {
-    "message": "Sadaļā Par maini saskarnes valodu, izskatu, īsinājumtaustiņus un paātrināšanu turot →. Apakšā Papildu opcijās ir JSON dublējums un pielāgoti norādījumi."
+    "message": "Iebūvēti desmitiem valodu, taču uznirstošajā logā sākumā redzama tikai daļa. Kreisajā pusē noņem nevajadzīgās ar ×, labajā pievieno ar +, bet apakšā jebkurā brīdī atjauno noklusējumu."
+  },
+  "otourS5Title": {
+    "message": "Fontu priekšskatījums, valodas filtrs un vietējie faili"
+  },
+  "otourS5Body": {
+    "message": "Trīs noderīgi rīki: noklikšķini uz fonta, lai augšā redzētu īsto subtitru izmēru; izvēlies valodu (tostarp neseno video valodas) un paslēp neatbalstītos fontus; vai importē vietējos .ttf/.otf/.woff/.woff2 failus. Izmērs un krāsas atrodas uznirstošā loga «Rindas stilā»."
+  },
+  "otourS6Title": {
+    "message": "Lasīšana skaļi: bezmaksas balsis, noklausīšanās un saraksti"
+  },
+  "otourS6Body": {
+    "message": "Pārlūka iebūvētās balsis ir bezmaksas bez atslēgas. Dabiskākai runai kreisajā pusē izvēlies mākoņpakalpojumu vai vietējo serveri (piem., Kokoro, openai-edge-tts). Pirms saglabāšanas izmēģini ar «Priekšskatīt» un atbalstītajos servisos ielādē pilnu valodas balsu sarakstu."
+  },
+  "otourS7Title": {
+    "message": "Atskaņošana un «Pabeigt katru teikumu»"
+  },
+  "otourS7Body": {
+    "message": "Zemāk ieslēdz lasīšanu un sabalansē balss skaļumu ar oriģinālo audio. Nepalaid garām «Pabeigt katru teikumu»: ātrākā atskaņošanā garas frāzes mēdz pārtrūkt — šī opcija nedaudz palēnina video līdz teikuma beigām un pauzēs panāk."
+  },
+  "otourS8Title": {
+    "message": "Tēmas, 6 īsinājumtaustiņi un → turēšana paātrināšanai"
+  },
+  "otourS8Body": {
+    "message": "Četras ērtas iespējas «Par» augšdaļā: tūlītēja saskarnes valodas un 6 tēmu maiņa; Chrome īsinājumtaustiņi līdz 6 darbībām (pēc noklusējuma nav piesaistīti: subtitri/lasīšana/tulkojums un atkārtot/iepriekšējais/nākamais teikums); turēt → īslaicīgam 2×/3× (īss spiediens paliek +5 s); un ceļvežu atkārtošana."
+  },
+  "otourS9Title": {
+    "message": "Diagnostika un sakļautās «Papildu opcijas»"
+  },
+  "otourS9Body": {
+    "message": "«Par» pašā apakšā: problēmu gadījumā augstāk spied «Kopēt diagnostiku», un atver «Papildu opcijas» (šeit atvērtas priekšskatījumam) JSON dublēšanai/atjaunošanai (bez API atslēgām) vai pielāgotai tulkošanas uzvednei — droša pievienošana vai pilna aizstāšana ar viena klikšķa atiestatīšanu."
   },
   "optReplaySelfTour": {
     "message": "Atkārtot iestatījumu ceļvedi"

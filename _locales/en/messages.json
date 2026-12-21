@@ -1609,28 +1609,58 @@
     "message": "Video guide"
   },
   "otourS1Title": {
-    "message": "Settings navigation"
+    "message": "Sidebar sections & Getting started"
   },
   "otourS1Body": {
-    "message": "Switch between Getting started, Translation service, Languages, Fonts, Read aloud, and About from this sidebar anytime."
+    "message": "Click Next and this page will switch sections automatically as we go. Here in Getting started, fix the auto-guessed translation language at the top, replay either guide anytime, or skim the 5 visual basics below."
   },
   "otourS2Title": {
-    "message": "Own-key AI & local models"
+    "message": "Translation service: own keys, models & local AI"
   },
   "otourS2Body": {
-    "message": "Free engines need no key. For smoother AI translation or summaries, open Translation service, pick a cloud provider or local Ollama, paste your key, and test."
+    "message": "Free engines work with no setup. For smoother AI translation or summaries, pick a cloud provider, local Ollama, or a custom endpoint on the left (browsing the list won't switch your active engine; some providers separate China and global accounts). Fetch fresh models with your key or choose Custom…, then Save and test — keys stay on this device."
   },
   "otourS3Title": {
-    "message": "Languages, fonts & read aloud"
+    "message": "Hidden cost saver: Look-ahead prefetch"
   },
   "otourS3Body": {
-    "message": "Trim the popup's language and system font lists (or import your own font files), and configure free browser speech or cloud voices under Read aloud."
+    "message": "Tucked at the bottom of Translation service, this applies to every own-key provider. Standard translates further ahead at higher speeds for smoother playback; switch to Lean (next two sentences only) to cut API requests and token spend, with an occasional brief pause after seeking."
   },
   "otourS4Title": {
-    "message": "Skins, shortcuts & advanced backup"
+    "message": "Customize the popup's language menu"
   },
   "otourS4Body": {
-    "message": "Under About, switch interface language or appearance, bind keyboard shortcuts, or enable hold-arrow speedup. Expand Advanced options at the bottom for JSON backup and custom prompts."
+    "message": "Dozens of translation languages are built in, while the popup only shows a starter subset. Keep your favorites on the left (× removes unused ones), add more with + on the right, or click Reset to default anytime."
+  },
+  "otourS5Title": {
+    "message": "Font preview, language filter & custom files"
+  },
+  "otourS5Body": {
+    "message": "Three easy-to-miss tools here: click any font to preview it at real subtitle size above; pick a language (including recent video languages) and tick \"Only fonts that can draw it\" to hide missing-glyph fonts; or click \"Import font file…\" to add local .ttf/.otf/.woff/.woff2 fonts. Size and color live in the popup's Line style."
+  },
+  "otourS6Title": {
+    "message": "Read aloud: free voices, preview & full lists"
+  },
+  "otourS6Body": {
+    "message": "Your browser's own voices work free with no key. For more natural speech, choose a cloud provider or local speech server (such as Kokoro or openai-edge-tts) on the left. Use Preview to audition voices before saving, and fetch the full language-specific voice list on supported cloud providers."
+  },
+  "otourS7Title": {
+    "message": "Read-aloud playback & \"Finish every sentence\""
+  },
+  "otourS7Body": {
+    "message": "Below, toggle read-aloud and balance read-aloud volume against the video's original audio. Don't miss \"Finish every sentence\": at faster speeds long lines get cut off by the next caption — enabling this slows the video just enough to finish speaking, then catches back up in the gaps."
+  },
+  "otourS8Title": {
+    "message": "Skins, 6 shortcuts & hold → to speed up"
+  },
+  "otourS8Body": {
+    "message": "Four handy controls live at the top of About: switch interface language and 6 appearance skins live; open Chrome's \"Set shortcuts\" to bind up to 6 actions (none are bound by default: toggle subtitles/read-aloud/translation, plus replay/prev/next sentence); enable \"Hold → key for speed\" (2×/3× while held, short tap still skips 5s); and replay guides anytime."
+  },
+  "otourS9Title": {
+    "message": "Diagnostics & hidden Advanced options"
+  },
+  "otourS9Body": {
+    "message": "At the bottom of About: use \"Copy diagnostic info\" right above if subtitles misbehave, and expand \"Advanced options\" (opened here for you) to export/import your settings as JSON (API keys excluded by default) or tune \"Custom translation prompt\" — safely append glossary/tone rules, or unlock full system-prompt override with one-click reset."
   },
   "optReplaySelfTour": {
     "message": "Replay settings guide"

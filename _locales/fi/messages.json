@@ -1605,28 +1605,58 @@
     "message": "Video-opas"
   },
   "otourS1Title": {
-    "message": "Asetusten valikko"
+    "message": "Sivuvalikko ja Aloitus"
   },
   "otourS1Body": {
-    "message": "Vaihda tästä sivupalkista milloin tahansa Aloitus, Käännöspalvelu, Kielet, Fontit, Ääneenluku ja Tietoja -osioiden välillä."
+    "message": "Napsauta ”Seuraava”, niin sivu vaihtaa osiota automaattisesti ja korostaa tärkeät asetukset. ”Aloitus”-osiossa voit vaihtaa ylhäällä oletetun käännöskielen, toistaa kumman tahansa oppaan tai katsoa 5 perusvaihetta."
   },
   "otourS2Title": {
-    "message": "Oma AI-avain ja paikalliset mallit"
+    "message": "Käännöspalvelu: oma avain, mallit ja paikallinen AI"
   },
   "otourS2Body": {
-    "message": "Ilmaiset moottorit eivät tarvitse avainta. Sujuvampaa AI-käännöstä tai yhteenvetoja varten valitse Käännöspalvelussa pilvipalvelu tai paikallinen Ollama."
+    "message": "Ilmaismoottorit toimivat ilman asetuksia. Sujuvampaan AI-käännökseen tai tiivistelmiin valitse vasemmalta pilvipalvelu, paikallinen Ollama tai oma osoite (listan selaaminen ei vaihda aktiivista palvelua; osa erottaa Kiinan ja kansainväliset tilit). Hae mallit avaimellasi tai syötä itse ja paina «Tallenna ja testaa» — avaimet pysyvät vain tällä laitteella."
   },
   "otourS3Title": {
-    "message": "Kielet, fontit ja ääneenluku"
+    "message": "Piilotettu säästövalinta: Ennakkoluku"
   },
   "otourS3Body": {
-    "message": "Karsi ponnahdusikkunan kieli- ja fonttilistoja (tai tuo omia fonttitiedostoja) ja valitse ilmainen selaimen tai pilven ääni Ääneenluvusta."
+    "message": "Löytyy ”Käännöspalvelun” alareunasta ja koskee kaikkia oman avaimen palveluita. ”Vakio” kääntää nopeudella pidemmälle eteenpäin; ”Säästävä” kääntää vain seuraavat kaksi lausetta vähentäen pyyntöjä ja kuluja (kelatessa voi tulla lyhyt tauko)."
   },
   "otourS4Title": {
-    "message": "Teemat, pikanäppäimet ja varmuuskopio"
+    "message": "Muokkaa ponnahdusikkunan kielilistaa"
   },
   "otourS4Body": {
-    "message": "Tietoja-osiossa vaihdat käyttöliittymän kielen, ulkoasun, pikanäppäimet ja →-pidon nopeutuksen. Alaosan Lisäasetuksissa on JSON-varmuuskopio ja omat kehotteet."
+    "message": "Kymmeniä käännöskieliä on mukana, mutta ponnahdusikkuna näyttää aluksi vain tavallisimmat. Poista turhat vasemmalta ×-napilla, lisää uusia oikealta +-napilla tai palauta oletukset alhaalta milloin tahansa."
+  },
+  "otourS5Title": {
+    "message": "Fonttiesikatselu, kielisuodatin ja omat tiedostot"
+  },
+  "otourS5Body": {
+    "message": "Kolme helposti huomaamatonta työkalua: napsauta fonttia nähdäksesi sen ylhäällä oikeassa tekstityskoossa; valitse kieli (myös viimeksi katsotut videot) ja suodata pois puutteelliset fontit; tai tuo paikallisia .ttf/.otf/.woff/.woff2-tiedostoja. Koko ja värit ovat ponnahdusikkunan ”Rivin tyyli” -osiossa."
+  },
+  "otourS6Title": {
+    "message": "Ääneenluku: ilmaiset äänet, koekuuntelu ja listat"
+  },
+  "otourS6Body": {
+    "message": "Selaimen omat äänet toimivat ilmaiseksi ilman avainta. Luonnollisempaan puheeseen valitse vasemmalta pilvipalvelu tai paikallinen puhepalvelin (kuten Kokoro tai openai-edge-tts). Kokeile ”Esikuuntele”-napilla ennen tallennusta ja hae kielen täysi äänilista tuetuista palveluista."
+  },
+  "otourS7Title": {
+    "message": "Toisto ja ”Lue jokainen lause loppuun”"
+  },
+  "otourS7Body": {
+    "message": "Alhaalla otat ääneenluvun käyttöön ja säädät sen sekä alkuperäisäänen voimakkuuden. Huomaa erityisesti ”Lue jokainen lause loppuun”: nopeutetussa katselussa pitkät lauseet katkeavat helposti — tämä hidastaa videota sen verran että lause ehtii loppuun ja kiri tauoissa kiinni."
+  },
+  "otourS8Title": {
+    "message": "Teemat, 6 pikanäppäintä ja →-pohjassa pikakelaus"
+  },
+  "otourS8Body": {
+    "message": "”Tietoja”-osion yläosassa on neljä kätevää säädintä: vaihda käyttöliittymän kieli ja 6 teemaa heti; avaa Chromen pikanäppäimet jopa 6 toiminnolle (ei oletusnäppäimiä: tekstitys/ääneenluku/käännös sekä toista/edellinen/seuraava lause); ota käyttöön → pohjassa 2×/3× (lyhyt painallus pysyy +5 s); ja katso oppaat uudelleen."
+  },
+  "otourS9Title": {
+    "message": "Diagnostiikka ja piilotetut ”Lisäasetukset”"
+  },
+  "otourS9Body": {
+    "message": "”Tietoja”-osion pohjalla: ongelmatilanteissa kopioi yläpuolelta ”Kopioi diagnostiikkatiedot” ja avaa ”Lisäasetukset” (avattu tähän esikatseluun) JSON-varmuuskopiointiin/palautukseen (ilman API-avaimia) sekä mukautettuun käännöskehotteeseen — turvallinen lisäys tai täysi korvaus yhdellä klikkauksella palautettavissa."
   },
   "optReplaySelfTour": {
     "message": "Toista asetusopas"

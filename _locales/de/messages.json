@@ -1605,28 +1605,58 @@
     "message": "Video-Anleitung"
   },
   "otourS1Title": {
-    "message": "Einstellungs-Navigation"
+    "message": "Seitenleiste & Erste Schritte"
   },
   "otourS1Body": {
-    "message": "Wechsle über diese Seitenleiste jederzeit zwischen Erste Schritte, Übersetzungsdienst, Sprachen, Schriftarten, Vorlesen und Über."
+    "message": "Mit „Weiter“ wechselt diese Seite automatisch durch alle Bereiche und hebt wichtige Optionen hervor. Unter „Erste Schritte“ kannst du oben die Zielsprache korrigieren, beide Einführungen erneut starten oder unten die 5 Grundlagen ansehen."
   },
   "otourS2Title": {
-    "message": "Eigener KI-Schlüssel & lokale Modelle"
+    "message": "Übersetzungsdienst: Eigener Key, Modelle & lokal"
   },
   "otourS2Body": {
-    "message": "Kostenlose Engines brauchen keinen Schlüssel. Für flüssigere KI-Übersetzung oder Zusammenfassungen wähle unter Übersetzungsdienst einen Anbieter oder lokales Ollama."
+    "message": "Kostenlose Engines laufen ohne Einrichtung. Für flüssigere KI-Übersetzungen oder Zusammenfassungen wähle links einen Cloud-Anbieter, lokales Ollama oder einen eigenen Endpunkt (Anklicken wechselt noch nicht den aktiven Dienst; manche Anbieter trennen China- und globale Konten). Lade Modelle mit deinem Key oder wähle „Benutzerdefiniert…“ und klicke auf „Speichern und testen“ — Keys bleiben lokal."
   },
   "otourS3Title": {
-    "message": "Sprachen, Schriften & Vorlesen"
+    "message": "Versteckter Kostensparer: Vorauslesen"
   },
   "otourS3Body": {
-    "message": "Kürze die Sprach- und Schriftlisten des Popups (oder importiere eigene Schriftdateien) und richte unter Vorlesen Browser- oder Cloud-Stimmen ein."
+    "message": "Ganz unten im Übersetzungsdienst gilt diese Option für alle Dienste mit eigenem Key. „Standard“ übersetzt bei höherem Tempo weiter voraus; „Sparsam“ übersetzt nur die nächsten zwei Sätze und spart deutlich Anfragen und Guthaben (mit kurzer Pause nach Sprüngen)."
   },
   "otourS4Title": {
-    "message": "Designs, Kürzel & Erweitert"
+    "message": "Sprachmenü im Popup anpassen"
   },
   "otourS4Body": {
-    "message": "Unter Über änderst du Sprache, Design, Tastenkürzel und →-Halten für Tempo. Ganz unten bieten Erweiterte Optionen JSON-Sicherung und eigene Prompts."
+    "message": "Dutzende Zielsprachen sind eingebaut, im Popup erscheint zunächst nur eine Auswahl. Links verwaltest du deine Favoriten (× entfernt ungenutzte), rechts fügst du per + weitere hinzu und unten setzt du alles jederzeit zurück."
+  },
+  "otourS5Title": {
+    "message": "Schriftvorschau, Sprachfilter & eigene Dateien"
+  },
+  "otourS5Body": {
+    "message": "Drei oft übersehene Werkzeuge: Klicke eine Schrift für die Echtgrößen-Vorschau oben; wähle eine Sprache (auch kürzlich gesehene) und aktiviere „Nur Schriften, die sie darstellen können“ gegen fehlende Zeichen; oder importiere lokale .ttf/.otf/.woff/.woff2-Dateien. Größe und Farben liegen im Popup unter „Zeilenstil“."
+  },
+  "otourS6Title": {
+    "message": "Vorlesen: Gratis-Stimmen, Probehören & Listen"
+  },
+  "otourS6Body": {
+    "message": "Die Browser-Stimmen funktionieren kostenlos ohne Key. Für natürlichere Sprache wähle links einen Cloud-Anbieter oder lokalen Sprachserver (z. B. Kokoro oder openai-edge-tts). Mit „Probehören“ testest du Stimmen vor dem Speichern; bei unterstützten Cloud-Diensten lässt sich die komplette Sprach-Stimmenliste abrufen."
+  },
+  "otourS7Title": {
+    "message": "Wiedergabe & „Jeden Satz möglichst aussprechen“"
+  },
+  "otourS7Body": {
+    "message": "Unten schaltest du das Vorlesen ein und regelst Vorlese- sowie Originalton-Lautstärke. Wichtig bei höherem Tempo: „Jeden Satz möglichst aussprechen“ verhindert abgeschnittene lange Sätze, indem das Video kurz verlangsamt wird, bis der Satz endet, und in Pausen wieder aufholt."
+  },
+  "otourS8Title": {
+    "message": "Designs, 6 Tastenkürzel & → gedrückt halten"
+  },
+  "otourS8Body": {
+    "message": "Oben unter „Über“ warten vier Extras: Wechsle Sprache und 6 Designs sofort; öffne Chromes „Tastenkürzel festlegen“ für bis zu 6 Aktionen (standardmäßig unbelegt: Untertitel/Vorlesen/Übersetzung sowie Satz wiederholen/vor/zurück); aktiviere „→ gedrückt halten“ für temporäres 2×/3×-Tempo (kurzes Tippen bleibt +5 s); und starte Einführungen neu."
+  },
+  "otourS9Title": {
+    "message": "Diagnose & eingeklappte „Erweiterte Optionen“"
+  },
+  "otourS9Body": {
+    "message": "Ganz unten unter „Über“: Kopiere bei Problemen direkt darüber „Diagnoseinfos kopieren“ und klappe „Erweiterte Optionen“ auf (hier für dich geöffnet) für JSON-Backup/Import (ohne API-Keys) sowie „Benutzerdefinierter Übersetzungs-Prompt“ — sichere Zusatzregeln oder vollständige Überschreibung mit Ein-Klick-Reset."
   },
   "optReplaySelfTour": {
     "message": "Einstellungs-Anleitung öffnen"

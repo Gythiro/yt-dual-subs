@@ -1609,28 +1609,58 @@
     "message": "Videoguide"
   },
   "otourS1Title": {
-    "message": "Inställningsnavigering"
+    "message": "Sidomeny & Kom igång"
   },
   "otourS1Body": {
-    "message": "Växla när som helst mellan Kom igång, Översättningstjänst, Språk, Teckensnitt, Uppläsning och Om i detta sidofält."
+    "message": "Klicka på ”Nästa” så växlar sidan automatiskt avsnitt och markerar viktiga val. I ”Kom igång” kan du ändra det förvalda översättningsspråket överst, spela upp guiderna igen eller skumma de 5 visuella grunderna."
   },
   "otourS2Title": {
-    "message": "Egen AI-nyckel och lokala modeller"
+    "message": "Översättningstjänst: egen nyckel, modeller & lokal AI"
   },
   "otourS2Body": {
-    "message": "Gratis motorer kräver ingen nyckel. För smidigare AI-översättning eller sammanfattningar väljer du en molnleverantör eller lokal Ollama under Översättningstjänst."
+    "message": "Gratistjänsterna kräver ingen inställning. För smidigare AI-översättning eller sammanfattningar väljer du en molntjänst, lokal Ollama eller egen adress till vänster (att bläddra byter inte aktiv tjänst; vissa separerar Kina- och globala konton). Hämta modeller med nyckeln eller ange eget namn och klicka på «Spara och testa» — nycklar stannar lokalt."
   },
   "otourS3Title": {
-    "message": "Språk, teckensnitt och uppläsning"
+    "message": "Dold besparing: Förhandsläsning"
   },
   "otourS3Body": {
-    "message": "Korta ner popupens språk- och teckensnittslistor (eller importera egna teckensnitt) och välj gratis webbläsar- eller molnröster under Uppläsning."
+    "message": "Längst ned i ”Översättningstjänst” gäller detta alla tjänster med egen nyckel. ”Standard” översätter längre fram vid högre hastighet; ”Sparsam” tar bara nästa två meningar och minskar anrop och kostnad (med en kort paus vid hopp)."
   },
   "otourS4Title": {
-    "message": "Teman, genvägar och säkerhetskopia"
+    "message": "Anpassa språklistan i popupen"
   },
   "otourS4Body": {
-    "message": "Under Om byter du gränssnittsspråk, utseende, kortkommandon och snabbspolning med →. Längst ner i Avancerat finns JSON-kopia och egna prompter."
+    "message": "Tiotals språk ingår, men popupen visar bara ett grundurval från början. Ta bort oanvända till vänster med ×, lägg till fler till höger med + eller återställ listan längst ned."
+  },
+  "otourS5Title": {
+    "message": "Typsnittsförhandsvisning, språkfilter & egna filer"
+  },
+  "otourS5Body": {
+    "message": "Tre lättmissade verktyg: klicka på ett typsnitt för förhandsvisning i verklig textstorlek ovan; välj språk (inklusive nyligen sedda videor) och filtrera bort typsnitt som saknar tecken; eller importera lokala .ttf/.otf/.woff/.woff2-filer. Storlek och färg finns i popupens ”Radstil”."
+  },
+  "otourS6Title": {
+    "message": "Uppläsning: gratis röster, förlyssning & listor"
+  },
+  "otourS6Body": {
+    "message": "Webbläsarens egna röster är gratis utan nyckel. För naturligare tal väljer du en molntjänst eller lokal röstserver (som Kokoro eller openai-edge-tts) till vänster. Använd ”Förhandslyssna” innan du sparar och hämta språkets fullständiga röstlista där det stöds."
+  },
+  "otourS7Title": {
+    "message": "Uppspelning & ”Läs färdigt varje mening”"
+  },
+  "otourS7Body": {
+    "message": "Nedan slår du på uppläsning och balanserar dess volym mot originalljudet. Missa inte ”Läs färdigt varje mening”: i högre hastighet klipps långa meningar ofta av — aktiverat saktar det ned videon precis nog för att läsa klart och tar ikapp i pauserna."
+  },
+  "otourS8Title": {
+    "message": "Teman, 6 genvägar & håll ned → för snabbspolning"
+  },
+  "otourS8Body": {
+    "message": "Fyra smidiga reglage överst i ”Om”: byt gränssnittsspråk och 6 teman direkt; öppna Chromes genvägar för upp till 6 kommandon (inga satta som standard: textning/uppläsning/översättning samt spela om/föregående/nästa mening); slå på håll → för tillfällig 2×/3× (kort tryck är kvar på +5 s); och starta om guiderna."
+  },
+  "otourS9Title": {
+    "message": "Diagnostik & dolda ”Avancerade alternativ”"
+  },
+  "otourS9Body": {
+    "message": "Längst ned i ”Om”: använd ”Kopiera diagnostik” strax ovanför vid fel, och fäll ut ”Avancerade alternativ” (öppnad här åt dig) för JSON-säkerhetskopia/återställning (utan API-nycklar) eller egen översättningsprompt — säkert tillägg eller full ersättning med återställning i ett klick."
   },
   "optReplaySelfTour": {
     "message": "Spela om inställningsguiden"

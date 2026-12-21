@@ -1605,28 +1605,58 @@
     "message": "Ghid video"
   },
   "otourS1Title": {
-    "message": "Navigare setări"
+    "message": "Meniul lateral și Primii pași"
   },
   "otourS1Body": {
-    "message": "Comută oricând între Primii pași, Serviciu de traducere, Limbi, Fonturi, Citire cu voce tare și Despre din această bară laterală."
+    "message": "Apasă «Următorul» și pagina va schimba automat secțiunile, evidențiind opțiunile cheie. În «Primii pași» poți corecta sus limba de traducere ghicită, poți relua oricare ghid sau poți vedea cei 5 pași vizuali."
   },
   "otourS2Title": {
-    "message": "Cheie AI proprie și modele locale"
+    "message": "Serviciu de traducere: cheie proprie, modele și AI local"
   },
   "otourS2Body": {
-    "message": "Motoarele gratuite nu cer cheie. Pentru traduceri AI mai fluide sau rezumate, alege un furnizor cloud ori Ollama local în Serviciu de traducere."
+    "message": "Motoarele gratuite merg fără configurare. Pentru traduceri AI mai naturale sau rezumate, alege din stânga un furnizor cloud, Ollama local sau un endpoint propriu (răsfoirea listei nu schimbă serviciul activ; unii separă conturile China și globale). Preia modelele cu cheia ta sau introdu manual și apasă «Salvează și testează» — cheile rămân pe acest dispozitiv."
   },
   "otourS3Title": {
-    "message": "Limbi, fonturi și citire vocală"
+    "message": "Economie ascunsă: Citire în avans"
   },
   "otourS3Body": {
-    "message": "Scurtează listele de limbi și fonturi din popup (sau importă propriile fonturi) și alege voci gratuite din browser sau cloud în Citire cu voce tare."
+    "message": "În josul «Serviciului de traducere», această opțiune se aplică tuturor furnizorilor cu cheie proprie. «Standard» traduce mai departe la viteze mari; «Economic» traduce doar următoarele două propoziții, reducând cererile și costul (cu o scurtă așteptare la derulare)."
   },
   "otourS4Title": {
-    "message": "Teme, scurtături și backup avansat"
+    "message": "Personalizează lista de limbi din popup"
   },
   "otourS4Body": {
-    "message": "În Despre schimbi limba interfeței, aspectul, scurtăturile și accelerarea ținând →. Jos, Opțiuni avansate oferă backup JSON și prompturi personalizate."
+    "message": "Zeci de limbi sunt incluse, dar popupul afișează inițial doar câteva uzuale. În stânga elimină cu × ce nu folosești, în dreapta adaugă cu +, iar jos poți reseta lista oricând."
+  },
+  "otourS5Title": {
+    "message": "Previzualizare fonturi, filtru de limbă și fișiere locale"
+  },
+  "otourS5Body": {
+    "message": "Trei unelte ușor de ratat: apasă pe un font pentru previzualizare sus la mărimea reală a subtitrării; alege o limbă (inclusiv videoclipuri recente) și filtrează fonturile fără caractere; sau importă fișiere locale .ttf/.otf/.woff/.woff2. Mărimea și culorile sunt în «Stil rând» din popup."
+  },
+  "otourS6Title": {
+    "message": "Citire cu voce: voci gratuite, probă și liste"
+  },
+  "otourS6Body": {
+    "message": "Vocile browserului sunt gratuite fără cheie. Pentru voci mai naturale alege din stânga un serviciu cloud sau un server local (ex. Kokoro, openai-edge-tts). Folosește «Previzualizare» înainte de salvare și descarcă lista completă de voci a limbii la furnizorii compatibili."
+  },
+  "otourS7Title": {
+    "message": "Redare și «Termină fiecare propoziție»"
+  },
+  "otourS7Body": {
+    "message": "Mai jos pornești citirea și reglezi volumul vocii față de sunetul original. Nu rata «Termină fiecare propoziție»: la viteze mari frazele lungi sunt tăiate — opțiunea încetinește ușor videoclipul până termină și recuperează în pauze."
+  },
+  "otourS8Title": {
+    "message": "Teme, 6 scurtături și menținere → pentru viteză"
+  },
+  "otourS8Body": {
+    "message": "Patru opțiuni practice sus în «Despre»: schimbă instant limba interfeței și 6 teme; deschide scurtăturile Chrome pentru până la 6 acțiuni (niciuna setată implicit: subtitrări/citire/traducere și repetă/anterioara/următoarea frază); activează menținerea → pentru 2×/3× temporar (apăsarea scurtă rămâne +5 s); și reia ghidurile."
+  },
+  "otourS9Title": {
+    "message": "Diagnostic și «Opțiuni avansate» ascunse"
+  },
+  "otourS9Body": {
+    "message": "Chiar jos în «Despre»: folosește «Copiază diagnosticul» de mai sus dacă apar probleme și deschide «Opțiuni avansate» (deschis aici pentru previzualizare) pentru export/import JSON (fără chei API) sau prompt personalizat de traducere — adăugare sigură ori înlocuire completă cu resetare dintr-un clic."
   },
   "optReplaySelfTour": {
     "message": "Reia ghidul setărilor"

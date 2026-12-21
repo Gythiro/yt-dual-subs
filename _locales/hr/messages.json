@@ -1609,28 +1609,58 @@
     "message": "Video vodič"
   },
   "otourS1Title": {
-    "message": "Navigacija postavki"
+    "message": "Bočni izbornik i Početak"
   },
   "otourS1Body": {
-    "message": "Iz ove bočne trake u svakom trenutku prelazite između Početak, Usluga prevođenja, Jezici, Fontovi, Čitanje naglas i O proširenju."
+    "message": "Kliknite „Dalje“ i stranica će sama mijenjati odjeljke te isticati važne opcije. U „Početku“ na vrhu možete promijeniti prepoznati jezik prijevoda, ponovno pokrenuti vodiče ili pregledati 5 osnovnih koraka."
   },
   "otourS2Title": {
-    "message": "Vlastiti AI ključ i lokalni modeli"
+    "message": "Usluga prijevoda: vlastiti ključ, modeli i lokalni AI"
   },
   "otourS2Body": {
-    "message": "Besplatni mehanizmi ne trebaju ključ. Za glađi AI prijevod ili sažetke otvorite Uslugu prevođenja, odaberite pružatelja u oblaku ili lokalnu Ollamu i testirajte ključ."
+    "message": "Besplatni alati rade bez podešavanja. Za prirodniji AI prijevod ili sažetke odaberite lijevo cloud pružatelja, lokalnu Ollamu ili vlastitu adresu (pregledavanje popisa ne mijenja aktivnu uslugu; neki odvajaju kineske i globalne račune). Dohvatite modele ključem ili upišite ručno i kliknite «Spremi i testiraj» — ključevi ostaju na ovom uređaju."
   },
   "otourS3Title": {
-    "message": "Jezici, fontovi i čitanje naglas"
+    "message": "Skrivena ušteda: Čitanje unaprijed"
   },
   "otourS3Body": {
-    "message": "Skratite popise jezika i fontova u skočnom prozoru (ili uvezite vlastite fontove) te postavite besplatne glasove preglednika ili oblaka pod Čitanje naglas."
+    "message": "Na dnu „Usluge prijevoda“ vrijedi za sve pružatelje s vlastitim ključem. „Standardno“ prevodi dalje pri većoj brzini; „Štedljivo“ prevodi samo sljedeće dvije rečenice, znatno smanjujući zahtjeve i trošak (uz kratku pauzu nakon preskakanja)."
   },
   "otourS4Title": {
-    "message": "Teme, prečaci i napredna kopija"
+    "message": "Prilagodite popis jezika u skočnom prozoru"
   },
   "otourS4Body": {
-    "message": "Pod O proširenju mijenjate jezik sučelja, izgled, prečace i ubrzanje držanjem →. Na dnu u Naprednim opcijama nalaze se JSON sigurnosna kopija i vlastiti upiti."
+    "message": "Ugrađeni su deseci jezika, ali skočni prozor isprva prikazuje samo osnovne. Lijevo uklonite suvišne tipkom ×, desno dodajte nove tipkom +, a dolje u bilo kojem trenutku vratite zadani popis."
+  },
+  "otourS5Title": {
+    "message": "Pregled fontova, filtar jezika i lokalne datoteke"
+  },
+  "otourS5Body": {
+    "message": "Tri korisna alata koja je lako propustiti: kliknite font za pregled gore u stvarnoj veličini titlova; odaberite jezik (uključujući nedavne videozapise) i sakrijte nepodržane fontove; ili uvezite lokalne .ttf/.otf/.woff/.woff2 datoteke. Veličina i boje nalaze se u „Stilu retka“ u skočnom prozoru."
+  },
+  "otourS6Title": {
+    "message": "Čitanje naglas: besplatni glasovi, proba i popisi"
+  },
+  "otourS6Body": {
+    "message": "Ugrađeni glasovi preglednika besplatni su bez ključa. Za prirodniji govor odaberite lijevo cloud uslugu ili lokalni poslužitelj (npr. Kokoro, openai-edge-tts). Poslušajte putem „Pregled“ prije spremanja i dohvatite cijeli popis glasova za taj jezik kod podržanih pružatelja."
+  },
+  "otourS7Title": {
+    "message": "Reprodukcija i „Dovrši svaku rečenicu“"
+  },
+  "otourS7Body": {
+    "message": "Ispod uključujete čitanje naglas i usklađujete glasnoću s izvornim zvukom. Ne propustite „Dovrši svaku rečenicu“: pri ubrzanju duge rečenice često budu prekinute — ova opcija kratko uspori video dok rečenica ne završi i nadoknadi u stankama."
+  },
+  "otourS8Title": {
+    "message": "Teme, 6 prečaca i držanje → za ubrzanje"
+  },
+  "otourS8Body": {
+    "message": "Četiri praktične postavke na vrhu „O proširenju“: trenutna promjena jezika sučelja i 6 tema; otvaranje Chrome prečaca za do 6 radnji (zadano prazno: titlovi/čitanje/prijevod te ponovi/prethodna/sljedeća rečenica); držanje → za privremeno 2×/3× (kratki pritisak ostaje +5 s); i ponovno pokretanje vodiča."
+  },
+  "otourS9Title": {
+    "message": "Dijagnostika i sažete „Napredne opcije“"
+  },
+  "otourS9Body": {
+    "message": "Na samom dnu „O proširenju“: ako titlovi ne rade kako treba, iznad kliknite „Kopiraj dijagnostiku“, a proširite „Napredne opcije“ (ovdje otvorene) za JSON sigurnosnu kopiju/vraćanje (bez API ključeva) ili prilagođeni prompt prijevoda — sigurno dodavanje ili potpuna zamjena s vraćanjem jednim klikom."
   },
   "optReplaySelfTour": {
     "message": "Ponovi vodič postavki"

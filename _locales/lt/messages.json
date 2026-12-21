@@ -1609,28 +1609,58 @@
     "message": "Vaizdo gidas"
   },
   "otourS1Title": {
-    "message": "Nustatymų navigacija"
+    "message": "Šoninis meniu ir Pradžia"
   },
   "otourS1Body": {
-    "message": "Šioje šoninėje juostoje bet kada pereikite tarp Pradžia, Vertimo paslauga, Kalbos, Šriftai, Skaitymas balsu ir Apie."
+    "message": "Spauskite „Toliau“ — puslapis pats perjungs skiltis ir paryškins svarbiausius nustatymus. Skiltyje „Pradžia“ viršuje pakeisite atspėtą vertimo kalbą, bet kada paleisite gidus iš naujo arba peržiūrėsite 5 pagrindinius žingsnius."
   },
   "otourS2Title": {
-    "message": "Savo AI raktas ir vietiniai modeliai"
+    "message": "Vertimo paslauga: savas raktas, modeliai ir vietinis AI"
   },
   "otourS2Body": {
-    "message": "Nemokamiems varikliams rakto nereikia. Sklandesniam AI vertimui ar santraukoms Vertimo paslaugoje pasirinkite debesies tiekėją arba vietinę Ollama."
+    "message": "Nemokami varikliai veikia be nustatymų. Sklandesniam AI vertimui ar santraukoms kairėje pasirinkite debesies tiekėją, vietinį Ollama ar savą adresą (sąrašo naršymas nekeičia aktyvios paslaugos; kai kurie atskiria Kinijos ir pasaulines paskyras). Atsisiųskite modelius su raktu arba įrašykite patys ir spustelėkite «Išsaugoti ir išbandyti» — raktai lieka tik šiame įrenginyje."
   },
   "otourS3Title": {
-    "message": "Kalbos, šriftai ir skaitymas balsu"
+    "message": "Paslėptas taupymas: Skaitymas į priekį"
   },
   "otourS3Body": {
-    "message": "Sutrumpinkite iškylančio lango kalbų ir šriftų sąrašus (arba įkelkite savo šriftus) ir nustatykite nemokamus naršyklės ar debesies balsus skiltyje Skaitymas balsu."
+    "message": "„Vertimo paslaugos“ apačioje ši parinktis galioja visiems tiekėjams su savu raktu. „Standartinis“ verčia toliau esant didesniam greičiui; „Taupus“ verčia tik dvi kitas frazes ir gerokai sumažina užklausas bei išlaidas (peršokus galima trumpa pauzė)."
   },
   "otourS4Title": {
-    "message": "Temos, spartieji klavišai ir kopija"
+    "message": "Tinkinkite kalbų sąrašą iššokančiame lange"
   },
   "otourS4Body": {
-    "message": "Skiltyje Apie keiskite sąsajos kalbą, išvaizdą, sparčiuosius klavišus ir → greitinimą. Apačioje Išplėstinėse parinktyse rasite JSON atsarginę kopiją ir savus nurodymus."
+    "message": "Įdiegtos dešimtys vertimo kalbų, bet iššokantis langas pradžioje rodo tik populiariausias. Kairėje pašalinkite nereikalingas su ×, dešinėje pridėkite su +, o apačioje bet kada atkurkite numatytąjį sąrašą."
+  },
+  "otourS5Title": {
+    "message": "Šriftų peržiūra, kalbos filtras ir vietiniai failai"
+  },
+  "otourS5Body": {
+    "message": "Trys naudingos priemonės: spustelėkite šriftą, kad viršuje pamatytumėte tikro dydžio subtitrus; pasirinkite kalbą (įskaitant neseniai žiūrėtus vaizdo įrašus) ir paslėpkite netinkamus šriftus; arba importuokite vietinius .ttf/.otf/.woff/.woff2 failus. Dydis ir spalvos yra iššokančio lango „Eilutės stiliuje“."
+  },
+  "otourS6Title": {
+    "message": "Įgarsinimas: nemokami balsai, perklausa ir sąrašai"
+  },
+  "otourS6Body": {
+    "message": "Naršyklės balsai nemokami ir nereikalauja rakto. Natūralesnei kalbai kairėje pasirinkite debesies tiekėją arba vietinį serverį (pvz., Kokoro, openai-edge-tts). Prieš išsaugodami išbandykite mygtuku „Peržiūra“, o palaikomuose servisuose atsisiųskite visą tos kalbos balsų sąrašą."
+  },
+  "otourS7Title": {
+    "message": "Atkūrimas ir „Užbaigti kiekvieną sakinį“"
+  },
+  "otourS7Body": {
+    "message": "Žemiau įjungsite įgarsinimą ir subalansuosite jo garsą su originaliu garsu. Nepražiopsokite „Užbaigti kiekvieną sakinį“: pagreitinus ilgos frazės dažnai nutrūksta — įjungus vaizdas trumpam sulėtėja iki sakinio pabaigos ir pasiveja pauzėse."
+  },
+  "otourS8Title": {
+    "message": "Temos, 6 spartieji klavišai ir laikymas →"
+  },
+  "otourS8Body": {
+    "message": "Keturios patogios funkcijos „Apie“ viršuje: akimirksniu keiskite sąsajos kalbą ir 6 temas; atidarykite „Chrome“ sparčiuosius klavišus iki 6 veiksmų (pagal numatymą nepriskirti: subtitrai/garsas/vertimas bei kartoti/ankstesnis/kitas sakinys); įjunkite laikymą → laikinam 2×/3× (trumpas paspaudimas lieka +5 s); ir pakartokite gidus."
+  },
+  "otourS9Title": {
+    "message": "Diagnostika ir sutrauktos „Išplėstinės parinktys“"
+  },
+  "otourS9Body": {
+    "message": "Pačioje „Apie“ apačioje: iškilus klaidoms viršuje spustelėkite „Kopijuoti diagnostiką“, o išskleidę „Išplėstines parinktis“ (čia atvertas peržiūrai) eksportuokite/importuokite nustatymus JSON formatu (be API raktų) arba koreguokite vertimo užklausą — saugus papildymas ar visiškas pakeitimas su atkūrimu vienu paspaudimu."
   },
   "optReplaySelfTour": {
     "message": "Kartoti nustatymų gidą"
