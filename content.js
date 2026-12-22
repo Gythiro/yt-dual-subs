@@ -449,6 +449,7 @@
       if (v && v !== "auto") loadUiTable(); else uiTable = null;
     }
     if (area !== "sync") return;
+    const wasEnabled = settings.enabled;
     let needRecue = false;
     for (const k of Object.keys(changes)) {
       if (k in settings) {
@@ -462,9 +463,9 @@
         }
       }
     }
-    applyStateToDom();
+    // The player button applies its toggle before the storage event arrives.
+    const enabledChanged = settings.enabled !== wasEnabled;
     if (overlay) styleOverlay();   // position/fonts/colors/bg/stroke/sizes apply live
-    if ("enabled" in changes) syncCaptions();   // master switch flipped from popup
     // …and switching ON re-arms the still-blank watch, which stops re-arming
     // itself while the extension is off (armBlankWatch checks before looping).
     if ("enabled" in changes && settings.enabled) armBlankWatch();
@@ -540,7 +541,7 @@
       if (pollTimer) { lastSource = ""; lastTransSource = ""; }
     }
     // engine / targetLang changed: re-request cues from inject.js
-    if (needRecue && settings.enabled) {
+    if (needRecue) {
       transCache.clear();
       transInflight.clear();
       gtxNetFails = 0;
@@ -561,6 +562,14 @@
         activeCueIdx = -1;          // force re-render of translation on next tick
         setTranslation("", "");
       }
+    }
+
+    // Enabling already requests the track, even when the same write also
+    // changes the language. A style-only write needs neither path.
+    if (enabledChanged) {
+      applyStateToDom();
+      syncCaptions();
+    } else if (needRecue && settings.enabled) {
       sendConfig();
     }
   };
