@@ -24,6 +24,8 @@
 
 * { box-sizing: border-box; }
 
+html, body { scroll-padding-top: 176px; }
+
 body {
   width: 360px;
   max-height: 600px;
@@ -68,7 +70,7 @@ a:focus-visible,
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 13px 15px;
+  padding: 12px 15px;
   border-bottom: 1px solid var(--line);
   position: sticky;
   top: 0;
@@ -101,9 +103,10 @@ a:focus-visible,
   display: inline-flex; align-items: center; justify-content: center;
   background: transparent; color: var(--muted);
   border: 1px solid var(--line); border-radius: 9px; cursor: pointer;
-  transition: color .12s, border-color .12s, background .12s;
+  transition: color .14s cubic-bezier(.22, 1, .36, 1), border-color .14s, background .14s, transform .1s;
 }
 .hd-gear:hover { color: var(--txt); border-color: var(--muted); background: var(--surface-2); }
+.hd-gear:active { transform: scale(.96); }
 .hd-gear svg { width: 17px; height: 17px; display: block; }
 
 .switch { cursor: pointer; flex: none; display: inline-flex; }
@@ -128,7 +131,7 @@ a:focus-visible,
   display: flex; align-items: center; gap: 8px;
   margin: 9px 15px 0; padding: 8px 11px;
   background: var(--accent-dim);
-  border: 1px solid rgba(62, 166, 255, 0.35);
+  border: 1px solid color-mix(in srgb, var(--accent) 42%, transparent);
   border-radius: 8px;
   color: var(--accent); font-size: 13px; font-weight: 600;
   text-decoration: none;
@@ -137,7 +140,17 @@ a:focus-visible,
 .whatsnew[hidden] { display: none; }
 
 /* ========================= LIVE PREVIEW ========================= */
-.preview { padding: 13px 15px 5px; }
+/* Sticky below the header so tuning Line style sliders further down the popup
+   always keeps the live bilingual preview in sight. */
+.preview {
+  position: sticky;
+  top: var(--hd-h, 62px);
+  z-index: 4;
+  padding: 8px 15px 9px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .24);
+}
 .preview-frame {
   position: relative;
   height: 92px;
@@ -173,13 +186,19 @@ a:focus-visible,
 .ytds-prev-trans { color: #ffe98a; font-size: 13px; }
 
 /* ============================ CARDS ============================ */
-.ctrl { padding: 9px 15px 4px; display: flex; flex-direction: column; gap: 11px; }
+.ctrl { padding: 11px 15px 4px; display: flex; flex-direction: column; gap: 11px; }
 .card {
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius);
   padding: 12px 13px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .035);
   display: flex; flex-direction: column; gap: 12px;
+}
+/* Compact the read-aloud card while it only carries a single switch row. */
+#ttsCard:not(:has(#ttsVolRow:not([hidden]), #ttsBroken:not([hidden]), #ttsStatus:not([hidden]), #ttsCompleteHint:not([hidden]))) {
+  padding: 10px 13px;
+  gap: 8px;
 }
 .card-title {
   margin: 0;
@@ -228,20 +247,26 @@ select:focus { border-color: var(--accent); }
 .seg {
   display: flex; background: var(--surface-2);
   border: 0; border-radius: 9px; overflow: hidden; padding: 3px; gap: 2px;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, .26);
 }
 .seg button {
   flex: 1; padding: 9px 4px; font-size: 13.5px;
   background: transparent; color: var(--muted);
   border: 0; border-radius: 6px; cursor: pointer; line-height: 1.25;
   display: inline-flex; align-items: center; justify-content: center; gap: 4px;
-  transition: background .12s, color .12s;
+  transition: background .14s cubic-bezier(.22, 1, .36, 1), color .14s, box-shadow .14s, transform .1s;
 }
 .seg button small {
   font-size: 9px; font-weight: 700; padding: 1px 4px; border-radius: 4px;
   background: var(--accent-dim); color: var(--accent);
 }
 .seg button:hover { color: var(--txt); }
-.seg button.on { background: var(--accent-dim); color: var(--accent); font-weight: 600; }
+.seg button:active { transform: scale(.98); }
+.seg button.on {
+  background: var(--accent-dim); color: var(--txt); font-weight: 600;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 42%, transparent),
+              inset 0 1px 0 rgba(255, 255, 255, .06), 0 1px 2px rgba(0, 0, 0, .28);
+}
 .seg button.on small { background: var(--accent); color: #06121f; }
 
 /* info button + tip */
@@ -522,8 +547,10 @@ select:focus { border-color: var(--accent); }
   font: inherit; font-size: 13px; font-weight: 600;
   color: var(--accent); background: var(--accent-dim);
   border: 1px solid var(--accent); border-radius: 8px; cursor: pointer;
+  transition: background .14s cubic-bezier(.22, 1, .36, 1), transform .1s;
 }
-.sum-btn:hover { background: rgba(62, 166, 255, 0.24); }
+.sum-btn:hover { background: color-mix(in srgb, var(--accent) 24%, transparent); }
+.sum-btn:active { transform: scale(.985); }
 .sum-btn[hidden] { display: none; }
 
 /* ranges */
@@ -554,7 +581,10 @@ input[type="color"] {
   cursor: pointer;
 }
 input[type="color"]::-webkit-color-swatch-wrapper { padding: 3px; }
-input[type="color"]::-webkit-color-swatch { border: 0; border-radius: 4px; }
+input[type="color"]::-webkit-color-swatch {
+  border: 0; border-radius: 4px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .18);
+}
 
 /* checkbox row */
 .check-row { flex-direction: row; }
@@ -633,20 +663,26 @@ input[type="color"]::-webkit-color-swatch { border: 0; border-radius: 4px; }
 .opt-fold-body[hidden] { display: none; }
 .opt-fold-body .sw-row { border-top: 1px solid var(--line); }
 
-/* tabs */
+/* tabs — match .seg's elevated wash so both segmented controls speak one visual language */
 .tabs {
   display: flex; gap: 4px; padding: 3px;
   background: var(--surface-2); border: 0;
   border-radius: 9px;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, .26);
 }
 .tab {
   flex: 1; padding: 8px 4px; font-size: 13.5px;
   background: transparent; color: var(--muted);
   border: 0; border-radius: 6px; cursor: pointer;
-  transition: background .12s, color .12s;
+  transition: background .14s cubic-bezier(.22, 1, .36, 1), color .14s, box-shadow .14s, transform .1s;
 }
 .tab:hover { color: var(--txt); }
-.tab.on { background: var(--accent); color: #06121f; font-weight: 600; }
+.tab:active { transform: scale(.98); }
+.tab.on {
+  background: var(--accent-dim); color: var(--txt); font-weight: 600;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 42%, transparent),
+              inset 0 1px 0 rgba(255, 255, 255, .06), 0 1px 2px rgba(0, 0, 0, .28);
+}
 
 /* per-line editor panel: preserve the card's inter-row spacing now that the
    controls are wrapped in a single role=tabpanel child of the card */
@@ -656,14 +692,19 @@ input[type="color"]::-webkit-color-swatch { border: 0; border-radius: 4px; }
 .export-btn {
   /* A skin may change this button's face (neon sets a monospace one); its
      height must not follow. A button's line-height is "normal" unless set,
-     and "normal" is read from the font's own metrics. */
-  width: 100%; padding: 11px; font-size: 14px; font-weight: 600; line-height: 1.3;
-  background: var(--accent); color: #06121f;
+     and "normal" is read from the font's own metrics. Keep border: 0 so skins
+     draw their outline via inset box-shadow without shifting height. */
+  width: 100%; padding: 10px 11px; font-size: 13.5px; font-weight: 600; line-height: 1.3;
+  background: var(--accent-dim); color: var(--accent);
   border: 0; border-radius: 8px; cursor: pointer;
-  transition: filter .12s, opacity .12s;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 52%, transparent);
+  transition: background .14s cubic-bezier(.22, 1, .36, 1), box-shadow .14s, opacity .12s, transform .1s;
 }
-.export-btn:hover { filter: brightness(1.08); }
-.export-btn:active { filter: brightness(.95); }
+.export-btn:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--accent) 24%, transparent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+.export-btn:active:not(:disabled) { transform: scale(.985); }
 .export-btn:disabled { opacity: .6; cursor: default; }
 /* 看不见，但在无障碍树里。不能用 display:none / visibility:hidden /
    hidden —— 那三样都会把元素从树上摘掉，读屏就再也收不到它的变化。 */
@@ -751,12 +792,13 @@ input[type="color"]::-webkit-color-swatch { border: 0; border-radius: 4px; }
   text-align: center; opacity: .85;
 }
 .reset {
-  flex: 1; padding: 10px; font-size: 13px;
-  background: var(--surface); color: var(--muted);
+  flex: 1; padding: 8px 10px; font-size: 12.5px;
+  background: transparent; color: var(--muted);
   border: 1px solid var(--line); border-radius: 8px; cursor: pointer;
-  transition: color .12s, border-color .12s;
+  transition: color .14s cubic-bezier(.22, 1, .36, 1), border-color .14s, background .14s, transform .1s;
 }
-.reset:hover { color: var(--txt); border-color: var(--muted); }
+.reset:hover { color: #ff8a8a; border-color: rgba(255, 138, 138, .45); background: rgba(255, 138, 138, .06); }
+.reset:active { transform: scale(.985); }
 .ver { margin: 0; font-size: 12.5px; color: var(--muted); flex: none; }
 
 /* ===================== INTERACTIVE SPOTLIGHT TOUR ===================== */
@@ -862,6 +904,8 @@ input[type="color"]::-webkit-color-swatch { border: 0; border-radius: 4px; }
 }
 .ptour-btn.primary:hover { filter: brightness(1.08); }
 @media (prefers-reduced-motion: reduce) {
-  .ptour-progress-fill, .ptour-dot, .ptour-btn { transition: none; }
-  .ptour-btn:active:not(:disabled) { transform: none; }
+  .ptour-progress-fill, .ptour-dot, .ptour-btn,
+  .hd-gear, .seg button, .tab, .sum-btn, .export-btn, .reset { transition: none; }
+  .ptour-btn:active:not(:disabled), .hd-gear:active, .seg button:active,
+  .tab:active, .sum-btn:active, .export-btn:active:not(:disabled), .reset:active { transform: none; }
 }

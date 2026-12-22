@@ -3247,6 +3247,10 @@ function maybeStartPopupTour() {
 // read (and, only under an override, one fetch of a packaged file).
 self.YTDS_I18N.init().then(() => {
   applyI18n();                     // localize static markup before first paint
+  const hdEl = document.querySelector(".hd");
+  if (hdEl && hdEl.offsetHeight) {
+    document.documentElement.style.setProperty("--hd-h", hdEl.offsetHeight + "px");
+  }
   initFooterLinks();
   initWhatsNew();
   initCompleteHint();
