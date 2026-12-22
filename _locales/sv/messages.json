@@ -1492,34 +1492,34 @@
     "message": "Stäng"
   },
   "tourS1Title": {
-    "message": "Tvåspråkig textning & fri placering"
+    "message": "Tvåspråkig textning och fri placering"
   },
   "tourS1Body": {
-    "message": "YouTube-videor med textning visar två rader automatiskt. Håll muspekaren över rutan och dra handtaget vart du vill på skärmen — positionen sparas."
+    "message": "• Automatiskt två rader: Textade YouTube-videor visar båda raderna direkt. • Dra var som helst: Håll över rutan och dra i handtaget — platsen sparas."
   },
   "tourS2Title": {
-    "message": "Snabbmeny i spelaren"
+    "message": "Snabbknappar i spelarfältet"
   },
   "tourS2Body": {
-    "message": "Ikonen längst ned till höger slår av och på textningen; pilen ▾ bredvid öppnar snabbmenyn med «Markera text», «Spela upp meningen igen» och «Sammanfattning»."
+    "message": "• Textikon: Slår på eller av tvåspråkig textning med ett klick. • ▾-pil: Öppnar snabbmenyn för ”Markera text”, ”Spela upp meningen igen” och ”Sammanfattning”."
   },
   "tourS3Title": {
-    "message": "Anpassa «Radstil» och «Utformning» i popupen"
+    "message": "”Radstil” och ”Layout” i popupen"
   },
   "tourS3Body": {
-    "message": "Öppna popupen från verktygsfältet: ändra teckensnitt, storlek, färg och bakgrund separat för «Översättning» och «Original» under «Radstil», och ordning under «Utformning»."
+    "message": "• Radstil: Öppna popupen för typsnitt, storlek, färg och bakgrund för varje rad. • Layout: Ordning, placering, radavstånd och fönsterskalning."
   },
   "tourS4Title": {
-    "message": "Gratis översättning och «Egen nyckel»"
+    "message": "Gratis översättning och ”Egen nyckel”"
   },
   "tourS4Body": {
-    "message": "Standard-«Motor» fungerar gratis utan nyckel. För smidigare AI-översättning, sammanfattningar eller molnröster «Läs upp» klickar du på kugghjulet och ställer in «Egen nyckel» under «Översättningstjänst»."
+    "message": "• Gratis som standard: ”Motor” fungerar direkt utan inställning. • Egen nyckel: Klicka kugghjulet till ”Översättningstjänst” för AI-översättning, sammanfattning och molnröst."
   },
   "tourS5Title": {
-    "message": "«Export», kortkommandon och se guiden igen"
+    "message": "SRT-export, kortkommandon och guide"
   },
   "tourS5Body": {
-    "message": "Hämta SRT-filer under «Export» längst ned i popupen, eller ställ in kortkommandon och håll-→-fart under «Om». Klicka på ? högst upp i popupen när som helst."
+    "message": "• Exportera SRT: Hämta två- eller enspråkiga SRT-filer längst ned i popupen. • Kortkommandon & fart: Ställ in 6 kortkommandon eller håll → under Inställningar → Om. • Visa igen: Klicka ? högst upp."
   },
   "toggleMoreTitle": {
     "message": "Snabbmeny för textning"
@@ -1576,91 +1576,91 @@
     "message": "Skalnings- och dragalternativ"
   },
   "ptourS1Title": {
-    "message": "Av/på, inställningar och guide"
+    "message": "Strömbrytare, inställningar och guide"
   },
   "ptourS1Body": {
-    "message": "Reglaget högst upp slår på eller av dubbla undertexter. Kugghjulet öppnar Inställningar och ? startar om denna guide när som helst."
+    "message": "• Övre brytare: Slår på eller pausar tvåspråkiga undertexter. • Kugghjul: Öppnar alla inställningar (leverantörer, typsnitt, uppläsning, kortkommandon). • ?-knapp: Öppnar denna guide igen när som helst."
   },
   "ptourS2Title": {
     "message": "Språk, motor och sammanfattning"
   },
   "ptourS2Body": {
-    "message": "Välj översättningsspråk och växla mellan gratis motorer eller egen nyckel. På en YouTube-video visas Sammanfatta direkt nedanför."
+    "message": "• Målspråk: Byt översättningsspråk för aktuell video. • Motor: Växla mellan gratis motorer och egen AI-nyckel. • Sammanfatta: På YouTube-videor visas AI-sammanfattning direkt nedanför."
   },
   "ptourS3Title": {
-    "message": "Position, avstånd och reglage"
+    "message": "Placering, avstånd och reglage"
   },
   "ptourS3Body": {
-    "message": "Ställ in ordning, position, radavstånd upp till 160px och textmarkering. Öppna «Skalnings- och dragalternativ» för fönsterskalning, centrering eller dolt handtag."
+    "message": "• Placering: Radordning, position, radavstånd upp till 160px och textmarkering. • Skala & dra: Fäll ut för fönsterskalning, centrering eller dolt handtag."
   },
   "ptourS4Title": {
-    "message": "Radstil: teckensnitt, storlek och färg"
+    "message": "Radstil: typsnitt, storlek och färg"
   },
   "ptourS4Body": {
-    "message": "Växla mellan Översättning och Original för att anpassa teckensnitt, storlek, textfärg, bakgrund och kontur med liveförhandsvisning."
+    "message": "• Separat stil: Byt mellan Översättning och Original för typsnitt, storlek, färger och kontur. • Liveförhandsvisning: Ändringar syns direkt överst och på videon."
   },
   "ptourS5Title": {
-    "message": "Exportera SRT och videoguide"
+    "message": "SRT-export och videoguide"
   },
   "ptourS5Body": {
-    "message": "Ladda ner tvåspråkiga, original- eller översatta SRT-filer här. Vill du se spelarguiden igen? Klicka på «Videoguide» nedan eller öppna Inställningar."
+    "message": "• Exportera SRT: Hämta tvåspråkig, original- eller översatt SRT med ett klick. • Videoguide: Klicka på ”Videoguide” nedan för guiden i spelaren."
   },
   "ptourVideoBtn": {
     "message": "Videoguide"
   },
   "otourS1Title": {
-    "message": "Sidomeny & Kom igång"
+    "message": "Sidomeny och Kom igång"
   },
   "otourS1Body": {
-    "message": "Klicka på ”Nästa” så växlar sidan automatiskt avsnitt och markerar viktiga val. I ”Kom igång” kan du ändra det förvalda översättningsspråket överst, spela upp guiderna igen eller skumma de 5 visuella grunderna."
+    "message": "Varje steg byter automatiskt avsnitt och lyfter fram kontrollen: • Målspråk: Justera det automatiskt valda språket överst. • Visa guider igen: Öppna inställnings- eller videoguiden när du vill. • 5 bildsteg: Skumma grunderna nedan vid behov."
   },
   "otourS2Title": {
-    "message": "Översättningstjänst: egen nyckel, modeller & lokal AI"
+    "message": "Översättningstjänst: egen nyckel & lokal AI"
   },
   "otourS2Body": {
-    "message": "Gratistjänsterna kräver ingen inställning. För smidigare AI-översättning eller sammanfattningar väljer du en molntjänst, lokal Ollama eller egen adress till vänster (att bläddra byter inte aktiv tjänst; vissa separerar Kina- och globala konton). Hämta modeller med nyckeln eller ange eget namn och klicka på «Spara och testa» — nycklar stannar lokalt."
+    "message": "Gratis motorer räcker i vardagen; ställ in nyckel här för AI eller sammanfattningar: • Välj leverantör: Moln, lokal Ollama eller eget API till vänster (att titta ändrar inte aktiv motor). • Modeller: Hämta med nyckel eller välj ”Anpassad…”. • Region & integritet: Vissa skiljer Kina- och globala konton; ”Spara och testa” aktiverar — nycklar stannar lokalt."
   },
   "otourS3Title": {
-    "message": "Dold besparing: Förhandsläsning"
+    "message": "Dold sparväxel: ”Förhandsläsning”"
   },
   "otourS3Body": {
-    "message": "Längst ned i ”Översättningstjänst” gäller detta alla tjänster med egen nyckel. ”Standard” översätter längre fram vid högre hastighet; ”Sparsam” tar bara nästa två meningar och minskar anrop och kostnad (med en kort paus vid hopp)."
+    "message": "Längst ned i Översättningstjänst, gäller alla leverantörer med egen nyckel: • Standard: Översätter längre fram vid hög fart för mjukt flöde. • Snål: Översätter bara de två nästa meningarna och sparar anrop och kostnad. • Gratis motorer: Behåller sitt standardbeteende."
   },
   "otourS4Title": {
     "message": "Anpassa språklistan i popupen"
   },
   "otourS4Body": {
-    "message": "Tiotals språk ingår, men popupen visar bara ett grundurval från början. Ta bort oanvända till vänster med ×, lägg till fler till höger med + eller återställ listan längst ned."
+    "message": "50 översättningsspråk ingår, medan popupen visar en kort startlista: • I popupen (vänster): Klicka × för att ta bort oanvända språk. • Andra språk (höger): Klicka + för att lägga till. • Återställ: Längst ned återställer du startlistan när som helst."
   },
   "otourS5Title": {
-    "message": "Typsnittsförhandsvisning, språkfilter & egna filer"
+    "message": "Typsnittsvisning, språkfilter och import"
   },
   "otourS5Body": {
-    "message": "Tre lättmissade verktyg: klicka på ett typsnitt för förhandsvisning i verklig textstorlek ovan; välj språk (inklusive nyligen sedda videor) och filtrera bort typsnitt som saknar tecken; eller importera lokala .ttf/.otf/.woff/.woff2-filer. Storlek och färg finns i popupens ”Radstil”."
+    "message": "• Livevisning: Klicka på ett typsnitt för att se det i verklig undertextstorlek ovan. • Filtrera glyfer: Välj språk (inkl. senaste videor) och kryssa i ”Endast som stödjer”. • Lokala filer: ”Importera typsnittsfil…” lägger till .ttf/.otf/.woff/.woff2. • Storlek & färg: Här hanteras bara listan; storlek och färger finns i ”Radstil” i popupen."
   },
   "otourS6Title": {
-    "message": "Uppläsning: gratis röster, förlyssning & listor"
+    "message": "Uppläsning: gratis röster, förhandshörning & moln"
   },
   "otourS6Body": {
-    "message": "Webbläsarens egna röster är gratis utan nyckel. För naturligare tal väljer du en molntjänst eller lokal röstserver (som Kokoro eller openai-edge-tts) till vänster. Använd ”Förhandslyssna” innan du sparar och hämta språkets fullständiga röstlista där det stöds."
+    "message": "• Webbläsarröster: Klara gratis utan API-nyckel. • Moln & lokalt: Välj molnleverantör eller lokal server (Kokoro, openai-edge-tts) till vänster. • Lyssna först: ”Förhandsvisa” testar utan att byta aktiv röst; stödda tjänster hämtar hela röstlistan."
   },
   "otourS7Title": {
-    "message": "Uppspelning & ”Läs färdigt varje mening”"
+    "message": "Volym och ”Läs klart varje mening”"
   },
   "otourS7Body": {
-    "message": "Nedan slår du på uppläsning och balanserar dess volym mot originalljudet. Missa inte ”Läs färdigt varje mening”: i högre hastighet klipps långa meningar ofta av — aktiverat saktar det ned videon precis nog för att läsa klart och tar ikapp i pauserna."
+    "message": "• Ljudbalans: Slå på uppläsning här och balansera tal mot originalljud. • Läs klart varje mening: Vid snabb uppspelning klipps långa rader — aktivera så saktar videon ner lagom och tar igen i pauser. • Extra dämpning: Vid stark inbromsning sänks originalljudet ännu mer."
   },
   "otourS8Title": {
-    "message": "Teman, 6 genvägar & håll ned → för snabbspolning"
+    "message": "Teman, 6 kortkommandon & håll →"
   },
   "otourS8Body": {
-    "message": "Fyra smidiga reglage överst i ”Om”: byt gränssnittsspråk och 6 teman direkt; öppna Chromes genvägar för upp till 6 kommandon (inga satta som standard: textning/uppläsning/översättning samt spela om/föregående/nästa mening); slå på håll → för tillfällig 2×/3× (kort tryck är kvar på +5 s); och starta om guiderna."
+    "message": "• Språk & 6 teman: Byt gränssnittsspråk och tema direkt, skilt från översättningsspråk. • 6 Chrome-kortkommandon: Tomma som standard — ”Ange kortkommandon” binder text/uppläsning/översättning samt repetera/föreg./nästa. • Håll →: Håll högerpil för tillfällig 2×/3×, släpp för återgång (kort tryck +5 s). • Guider: Öppna båda guiderna här."
   },
   "otourS9Title": {
-    "message": "Diagnostik & dolda ”Avancerade alternativ”"
+    "message": "Diagnostik och dolda ”Avancerade alternativ”"
   },
   "otourS9Body": {
-    "message": "Längst ned i ”Om”: använd ”Kopiera diagnostik” strax ovanför vid fel, och fäll ut ”Avancerade alternativ” (öppnad här åt dig) för JSON-säkerhetskopia/återställning (utan API-nycklar) eller egen översättningsprompt — säkert tillägg eller full ersättning med återställning i ett klick."
+    "message": "Längst ned under Om finns tre avancerade verktyg (öppnade som förhandsvisning): • Kopiera diagnostik: Knappen ovan skapar felsökningsrapport vid problem. • JSON-säkerhetskopia: Exportera eller importera synkade inställningar (API-nycklar utesluts). • Egen prompt: Lägg tryggt till ordlista/ton eller lås upp full ersättning med återställning i ett klick."
   },
   "optReplaySelfTour": {
     "message": "Spela om inställningsguiden"

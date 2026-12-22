@@ -1495,31 +1495,31 @@
     "message": "Dvojezični podnapisi in prosto premikanje"
   },
   "tourS1Body": {
-    "message": "Videoposnetki YouTube s podnapisi samodejno prikažejo dve vrstici. Premaknite miško čez polje in povlecite ročaj kamor koli na zaslonu — položaj se shrani."
+    "message": "• Dve vrstici samodejno: Videi YouTube s podnapisi takoj prikažejo obe vrstici. • Premakni kamor koli: Pomakni kazalec in povleci ročaj — položaj se shrani."
   },
   "tourS2Title": {
-    "message": "Hitri meni v predvajalniku"
+    "message": "Hitri ukazi v vrstici predvajalnika"
   },
   "tourS2Body": {
-    "message": "Ikona spodaj desno vklopi/izklopi podnapise; puščica ▾ ob njej odpre «Izberi besedilo», «Ponovno predvajaj poved» in «Povzetek»."
+    "message": "• Ikona podnapisov: Z enim klikom vklopi ali izklopi dvojezične podnapise. • ▾ puščica: Hitri meni za „Izberi besedilo“, „Ponovi stavek“ in „Povzetek“."
   },
   "tourS3Title": {
-    "message": "«Slog vrstice» in «Postavitev» v pojavnem oknu"
+    "message": "„Slog vrstice“ in „Postavitev“ v oknu"
   },
   "tourS3Body": {
-    "message": "Odprite okno iz orodne vrstice: ločeno nastavite pisavo, velikost, barvo in ozadje za «Prevod» in «Izvirnik» v «Slog vrstice» ter razpored v «Postavitev»."
+    "message": "• Slog vrstice: V pojavnem oknu ločeno nastavi pisavo, velikost, barvo in ozadje za vsako vrstico. • Postavitev: Vrstni red, položaj, razmik in merilo okna."
   },
   "tourS4Title": {
-    "message": "Brezplačno prevajanje in «Lastni ključ»"
+    "message": "Brezplačen prevod in „Lasten ključ“"
   },
   "tourS4Body": {
-    "message": "Privzeti «Prevajalnik» deluje brezplačno brez ključa. Za bolj tekoče AI prevajanje, povzetke ali oblačno «Branje naglas» kliknite zobnik in nastavite «Lastni ključ» pod «Prevajalska storitev»."
+    "message": "• Privzeto brezplačno: „Pogon“ deluje takoj brez nastavljanja. • Lasten ključ: Klikni zobnik do „Storitev prevajanja“ za AI-prevod, povzetke in branje v oblaku."
   },
   "tourS5Title": {
-    "message": "«Izvoz», bližnjice in ponovitev vodnika"
+    "message": "Izvoz SRT, bližnjice in ponovni ogled"
   },
   "tourS5Body": {
-    "message": "Prenesite SRT datoteke pod «Izvoz» na dnu okna ali nastavite bližnjice in pospešitev s tipko → pod «O». Kliknite ? na vrhu okna za ponovni ogled vodnika."
+    "message": "• Izvozi SRT: Prenesi dvojezične ali enojezične datoteke SRT na dnu okna. • Bližnjice in hitrost: V Nastavitve → O dodatku nastavi 6 bližnjic ali držanje →. • Znova odpri: Klikni ? zgoraj."
   },
   "toggleMoreTitle": {
     "message": "Hitri meni podnapisov"
@@ -1576,91 +1576,91 @@
     "message": "Možnosti povečave in vlečenja"
   },
   "ptourS1Title": {
-    "message": "Vklop, nastavitve in vodnik"
+    "message": "Stikalo, nastavitve in vodič"
   },
   "ptourS1Body": {
-    "message": "Zgornje stikalo vklopi ali izklopi dvojezične podnapise. Zobnik odpre Nastavitve, gumb ? pa kadar koli znova odpre ta vodnik."
+    "message": "• Zgornje stikalo: Vklopi ali začasno ustavi dvojezične podnapise. • Zobnik: Odpre vse nastavitve (ponudniki, pisave, branje, bližnjice). • ? gumb: Kadar koli znova odpre ta vodič."
   },
   "ptourS2Title": {
     "message": "Jezik, pogon in povzetek"
   },
   "ptourS2Body": {
-    "message": "Izberite jezik prevoda in preklapljajte med brezplačnimi pogoni ali svojim ključem. Na videu YouTube se spodaj prikaže tudi Povzetek."
+    "message": "• Ciljni jezik: Spremeni jezik prevoda za trenutni video. • Pogon: Preklaplja med brezplačnimi pogoni in tvojim AI-ključem. • Povzemi: Na videu YouTube se gumb za AI-povzetek prikaže takoj spodaj."
   },
   "ptourS3Title": {
     "message": "Položaj, razmik in stikala"
   },
   "ptourS3Body": {
-    "message": "Nastavite vrstni red, položaj, razmik do 160px in izbiranje besedila. Odprite «Možnosti povečave in vlečenja» za skaliranje okna, sredinjenje ali skrivanje ročaja."
+    "message": "• Razporeditev: Vrstni red vrstic, položaj, razmik do 160px in izbira besedila. • Merilo in vlečenje: Odpri za merilo okna, sredinsko zaklepanje ali skrivanje ročaja."
   },
   "ptourS4Title": {
     "message": "Slog vrstice: pisava, velikost in barva"
   },
   "ptourS4Body": {
-    "message": "Preklapljajte med zavihkoma Prevod in Izvirnik za prilagoditev pisave, velikosti, barve, ozadja in obrobe s predogledom v živo."
+    "message": "• Ločen slog: Preklapljaj Prevod in Izvirnik za pisavo, velikost, barve in obrobo. • Predogled v živo: Spremembe se takoj vidijo zgoraj in na videu."
   },
   "ptourS5Title": {
-    "message": "Izvoz SRT in video vodnik"
+    "message": "Izvoz SRT in video vodič"
   },
   "ptourS5Body": {
-    "message": "Tukaj prenesite dvojezične, izvirne ali prevedene datoteke SRT. Vodnik predvajalnika odprete z gumbom «Video vodnik» spodaj ali v Nastavitvah."
+    "message": "• Izvozi SRT: Prenesi dvojezični, izvirni ali prevedeni SRT z enim klikom. • Video vodič: Klikni „Video vodič“ spodaj za navodila v predvajalniku."
   },
   "ptourVideoBtn": {
     "message": "Video vodnik"
   },
   "otourS1Title": {
-    "message": "Stranski meni in Začetek"
+    "message": "Stranski razdelki in Začetek"
   },
   "otourS1Body": {
-    "message": "Kliknite »Naprej« in stran bo samodejno preklapljala razdelke ter poudarjala pomembne nastavitve. V »Začetku« zgoraj popravite uganjeni jezik prevoda, kadarkoli ponovite vodnika ali pregledate 5 osnovnih korakov."
+    "message": "Vsak korak samodejno preklopi razdelek in označi nadzor: • Ciljni jezik: Zgoraj popravi ob namestitvi izbran jezik. • Ponovi vodiče: Kadar koli odpri vodič nastavitev ali videa. • 5 slikovnih korakov: Spodaj hitro preleti osnove."
   },
   "otourS2Title": {
-    "message": "Storitev prevajanja: lastni ključ, modeli in lokalni AI"
+    "message": "Storitev prevajanja: lasten ključ in lokalni AI"
   },
   "otourS2Body": {
-    "message": "Brezplačni motorji delujejo brez nastavitev. Za bolj naraven AI prevod ali povzetke levo izberite oblačnega ponudnika, lokalno Ollamo ali lasten naslov (brskanje po seznamu ne zamenja aktivne storitve; nekateri ločijo kitajske in globalne račune). Pridobite modele s ključem ali vpišite ročno in kliknite «Shrani in preizkusi» — ključi ostanejo v tej napravi."
+    "message": "Za vsak dan zadoščajo brezplačni pogoni; za AI-prevod ali povzetke nastavi ključ tukaj: • Ponudnik: Levo oblak, lokalna Ollama ali lasten API (ogled ne spremeni aktivnega pogona). • Modeli: Pridobi s ključem ali izberi „Po meri…“. • Regije in zasebnost: Nekateri ločijo kitajske in globalne račune; „Shrani in preizkusi“ vklopi — ključi ostanejo lokalno."
   },
   "otourS3Title": {
-    "message": "Skrit prihranek: Vnaprejšnje branje"
+    "message": "Skrito varčevanje: „Vnaprejšnje branje“"
   },
   "otourS3Body": {
-    "message": "Na dnu »Storitve prevajanja« velja za vse ponudnike z lastnim ključem. »Standardno« prevaja dlje naprej pri višji hitrosti; »Varčno« prevede le naslednji dve povedi ter občutno zmanjša zahteve in stroške (ob preskoku je možen kratek premor)."
+    "message": "Na dnu Storitve prevajanja, velja za vse ponudnike z lastnim ključem: • Standardno: Pri višji hitrosti prevaja dlje naprej za tekoč prikaz. • Varčno: Prevede le naslednja dva stavka in zmanjša zahtevke ter stroške. • Brezplačni pogoni: Ohranijo privzeto delovanje."
   },
   "otourS4Title": {
-    "message": "Prilagodite seznam jezikov v oknu razširitve"
+    "message": "Prilagodi meni jezikov v oknu"
   },
   "otourS4Body": {
-    "message": "Vgrajenih je na desetine jezikov, a pojavno okno sprva kaže le osnovni izbor. Levo odstranite odvečne z ×, desno dodajte nove z +, spodaj pa kadarkoli ponastavite privzeti seznam."
+    "message": "Vgrajenih je 50 jezikov, pojavno okno pa prikazuje kratek začetni seznam: • V oknu (levo): Klikni × za odstranitev neuporabljenih. • Drugi jeziki (desno): Klikni + za dodajanje. • Ponastavi: Spodaj kadar koli povrneš začetni seznam."
   },
   "otourS5Title": {
-    "message": "Predogled pisav, jezikovni filter in lokalne datoteke"
+    "message": "Predogled pisav, jezikovni filter in uvoz"
   },
   "otourS5Body": {
-    "message": "Tri uporabna orodja: kliknite pisavo za predogled zgoraj v pravi velikosti podnapisov; izberite jezik (tudi nedavnih videov) in skrijte nepodprte pisave; ali uvozite lokalne .ttf/.otf/.woff/.woff2 datoteke. Velikost in barve so v »Slogu vrstice« v pojavnem oknu."
+    "message": "• Predogled v živo: Klikni pisavo za prikaz zgoraj v pravi velikosti podnapisov. • Filter manjkajočih znakov: Izberi jezik (tudi nedavne videe) in označi „Samo podprte“. • Lokalne pisave: „Uvozi datoteko pisave…“ doda .ttf/.otf/.woff/.woff2. • Velikost in barva: Tukaj urejaš le seznam; velikost in barve sta v „Slogu vrstice“."
   },
   "otourS6Title": {
-    "message": "Branje na glas: brezplačni glasovi, predogled in seznami"
+    "message": "Branje na glas: brezplačni glasovi, preizkus in oblak"
   },
   "otourS6Body": {
-    "message": "Vgrajeni glasovi brskalnika so brezplačni brez ključa. Za naravnejši govor levo izberite oblačno storitev ali lokalni strežnik (npr. Kokoro, openai-edge-tts). Pred shranjevanjem poslušajte s »Predogled« in pri podprtih ponudnikih prenesite celoten seznam glasov jezika."
+    "message": "• Glasovi brskalnika: Pripravljeni brezplačno brez API-ključa. • Oblak in lokalno: Levo izberi oblačni TTS ali lokalni strežnik (Kokoro, openai-edge-tts). • Najprej poslušaj: „Predogled“ preizkusi brez menjave aktivnega glasu; podprte storitve naložijo celoten seznam."
   },
   "otourS7Title": {
-    "message": "Predvajanje in »Dokončaj vsak stavek«"
+    "message": "Glasnost in „Dokončaj vsak stavek“"
   },
   "otourS7Body": {
-    "message": "Spodaj vklopite branje in uskladite glasnost govora z izvirnim zvokom. Ne spreglejte »Dokončaj vsak stavek«: pri pohitritvi se dolgi stavki pogosto prekinejo — možnost kratko upočasni video do konca stavka in nadoknadi v premorih."
+    "message": "• Ravnovesje zvoka: Tukaj vklopi branje in uskladi govor z izvirnim zvokom. • Dokončaj vsak stavek: Pri pohitritvi se dolgi stavki odrežejo — možnost rahlo upočasni video in nadoknadi v premorih. • Dodatno znižanje: Ob močni upočasnitvi se izvirni zvok še dodatno utiša."
   },
   "otourS8Title": {
-    "message": "Teme, 6 bližnjic in držanje → za pohitritev"
+    "message": "Teme, 6 bližnjic in držanje →"
   },
   "otourS8Body": {
-    "message": "Štiri priročne nastavitve na vrhu »O razširitvi«: takojšnja menjava jezika vmesnika in 6 tem; bližnjice Chroma za do 6 dejanj (privzeto prazno: podnapisi/branje/prevod ter ponovi/prejšnji/naslednji stavek); držanje → za začasno 2×/3× (kratek pritisk ostane +5 s); in ponovni ogled vodnikov."
+    "message": "• Jezik in 6 tem: Takoj zamenjaj jezik vmesnika in temo, ločeno od jezika prevoda. • 6 Chrome bližnjic: Privzeto prazne — „Nastavi bližnjice“ poveže podnapise/branje/prevod in ponovi/prejšnji/naslednji. • Drži →: Desna puščica za začasnih 2×/3×, spustitev povrne (kratek pritisk +5 s). • Vodiči: Oba odpri tukaj."
   },
   "otourS9Title": {
-    "message": "Diagnostika in strnjene »Napredne možnosti«"
+    "message": "Diagnostika in skrite „Napredne možnosti“"
   },
   "otourS9Body": {
-    "message": "Povsem na dnu »O razširitvi«: ob težavah zgoraj uporabite »Kopiraj diagnostiko«, in razširite »Napredne možnosti« (tukaj odprte v predogled) za JSON varnostno kopijo/obnovitev (brez API ključev) ali prilagojen poziv prevajanja — varno dodajanje ali popolna zamenjava s ponastavitvijo na en klik."
+    "message": "Na dnu O dodatku so tri napredna orodja (odprto za predogled): • Kopiraj diagnostiko: Gumb zgoraj ustvari poročilo ob težavah s podnapisi. • JSON varnostna kopija: Izvozi ali uvozi sinhronizirane nastavitve (API-ključi privzeto izključeni). • Lasten poziv: Varno dodaj slovar/ton ali po potrditvi zamenjaj celoten sistemski poziv s ponastavitvijo na en klik."
   },
   "optReplaySelfTour": {
     "message": "Ponovi vodnik nastavitev"

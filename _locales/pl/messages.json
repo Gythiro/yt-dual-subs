@@ -1488,34 +1488,34 @@
     "message": "Zamknij"
   },
   "tourS1Title": {
-    "message": "Dwujęzyczne napisy i dowolne przenoszenie"
+    "message": "Napisy dwujęzyczne i swobodne przesuwanie"
   },
   "tourS1Body": {
-    "message": "Filmy YouTube z napisami automatycznie pokazują dwa wiersze. Najedź na napisy i przeciągnij uchwyt w dowolne miejsce na ekranie — pozycja zostanie zapisana."
+    "message": "• Dwie linie automatycznie: Filmy YouTube z napisami od razu pokazują obie linie. • Dowolne miejsce: Najedź i przeciągnij za uchwyt — pozycja zostanie zapamiętana."
   },
   "tourS2Title": {
-    "message": "Szybkie menu w odtwarzaczu"
+    "message": "Szybkie sterowanie w pasku odtwarzacza"
   },
   "tourS2Body": {
-    "message": "Ikona w prawym dolnym rogu włącza i wyłącza napisy, a strzałka ▾ obok niej otwiera menu z opcjami „Zaznaczanie tekstu”, „Odtwórz zdanie ponownie” i „Podsumowanie”."
+    "message": "• Ikona napisów: Włącza lub wyłącza napisy dwujęzyczne jednym kliknięciem. • Strzałka ▾: Otwiera menu dla „Zaznacz tekst”, „Powtórz zdanie” i „Podsumowanie”."
   },
   "tourS3Title": {
-    "message": "Dopasuj „Styl wiersza” i „Układ” w oknie"
+    "message": "„Styl linii” i „Układ” w oknie"
   },
   "tourS3Body": {
-    "message": "Otwórz okno rozszerzenia na pasku narzędzi: ustaw czcionkę, rozmiar, kolor i tło osobno dla „Tłumaczenie” i „Oryginał” w „Styl wiersza”, a kolejność w „Układ”."
+    "message": "• Styl linii: W oknie rozszerzenia dopasuj czcionkę, rozmiar, kolor i tło osobno dla każdej linii. • Układ: Kolejność, pozycja, odstęp i skalowanie z oknem."
   },
   "tourS4Title": {
     "message": "Darmowe tłumaczenie i „Własny klucz”"
   },
   "tourS4Body": {
-    "message": "Domyślny „Silnik” działa za darmo bez klucza. Aby włączyć płynniejsze tłumaczenie AI, streszczenia lub głosy w chmurze „Czytaj na głos”, kliknij koło zębate i skonfiguruj „Własny klucz” w „Usługa tłumaczeń”."
+    "message": "• Domyślnie za darmo: „Silnik” działa od razu bez konfiguracji. • Własny klucz: Kliknij koło zębate i otwórz „Usługa tłumaczenia” dla AI, podsumowań i lektora z chmury."
   },
   "tourS5Title": {
-    "message": "„Eksport”, skróty i powtórzenie przewodnika"
+    "message": "Eksport SRT, skróty i powrót do przewodnika"
   },
   "tourS5Body": {
-    "message": "Pobierzesz pliki SRT w „Eksport” na dole okna, a skróty i przyspieszanie przytrzymaniem → ustawisz w „Informacje”. Kliknij ? u góry okna, aby otworzyć przewodnik ponownie."
+    "message": "• Eksport SRT: Pobierz napisy dwu- lub jednojęzyczne u dołu okna. • Skróty i prędkość: W Ustawienia → O rozszerzeniu ustaw 6 skrótów lub przytrzymanie →. • Otwórz ponownie: Kliknij ? u góry okna w dowolnym momencie."
   },
   "toggleMoreTitle": {
     "message": "Szybkie menu napisów"
@@ -1572,91 +1572,91 @@
     "message": "Opcje skalowania i przeciągania"
   },
   "ptourS1Title": {
-    "message": "Włącznik, ustawienia i przewodnik"
+    "message": "Zasilanie, ustawienia i przewodnik"
   },
   "ptourS1Body": {
-    "message": "Górny przełącznik włącza lub wyłącza podwójne napisy. Ikona koła zębatego otwiera Ustawienia, a przycisk ? pozwala zawsze wrócić do tego przewodnika."
+    "message": "• Górny przełącznik: Włącza lub wstrzymuje napisy dwujęzyczne. • Koło zębate: Otwiera pełne ustawienia (dostawcy, czcionki, lektor, skróty). • Przycisk ?: Otwiera ten przewodnik ponownie w każdej chwili."
   },
   "ptourS2Title": {
     "message": "Język, silnik i podsumowanie"
   },
   "ptourS2Body": {
-    "message": "Wybierz język tłumaczenia i przełączaj między darmowymi silnikami a własnym kluczem. Na filmie YouTube poniżej pojawi się przycisk Podsumuj."
+    "message": "• Język docelowy: Zmienia język tłumaczenia bieżącego filmu. • Silnik: Przełącza między darmowymi silnikami a własnym kluczem AI. • Podsumuj: Na filmie YouTube poniżej pojawi się przycisk podsumowania AI."
   },
   "ptourS3Title": {
     "message": "Pozycja, odstęp i przełączniki"
   },
   "ptourS3Body": {
-    "message": "Ustaw kolejność linii, pozycję, odstęp do 160px i zaznaczanie tekstu. Rozwiń «Opcje skalowania i przeciągania», aby włączyć skalowanie, blokadę środka lub ukryć uchwyt."
+    "message": "• Rozmieszczenie: Kolejność linii, pozycja, odstęp do 160px i zaznaczanie tekstu. • Skalowanie i przeciąganie: Rozwiń, by włączyć skalowanie okna, środek w poziomie lub ukrycie uchwytu."
   },
   "ptourS4Title": {
     "message": "Styl linii: czcionka, rozmiar i kolor"
   },
   "ptourS4Body": {
-    "message": "Przełączaj między kartami Tłumaczenie i Oryginał, aby dostosować czcionkę, rozmiar, kolor, tło i obrys z podglądem na żywo."
+    "message": "• Osobny styl: Zakładki Tłumaczenie i Oryginał pozwalają ustawić czcionkę, rozmiar, kolory i obrys. • Podgląd na żywo: Zmiany widać od razu u góry i na filmie."
   },
   "ptourS5Title": {
     "message": "Eksport SRT i przewodnik wideo"
   },
   "ptourS5Body": {
-    "message": "Pobierz tutaj dwujęzyczne, oryginalne lub przetłumaczone napisy SRT. Przewodnik odtwarzacza otworzysz przyciskiem «Przewodnik wideo» poniżej lub w Ustawieniach."
+    "message": "• Eksport SRT: Pobierz napisy dwujęzyczne, oryginalne lub tłumaczenie jednym kliknięciem. • Przewodnik wideo: Kliknij „Przewodnik wideo” poniżej, aby zobaczyć instrukcję w odtwarzaczu."
   },
   "ptourVideoBtn": {
     "message": "Przewodnik wideo"
   },
   "otourS1Title": {
-    "message": "Panel boczny i Pierwsze kroki"
+    "message": "Sekcje boczne i Pierwsze kroki"
   },
   "otourS1Body": {
-    "message": "Kliknij „Dalej”, a strona sama przełączy sekcje i wskaże najważniejsze ustawienia. W „Pierwszych krokach” poprawisz u góry wykryty język tłumaczenia, uruchomisz ponownie dowolny przewodnik lub przejrzysz 5 podstawowych kroków."
+    "message": "Każdy krok przełącza stronę na właściwą sekcję i podświetla kontrolkę: • Język docelowy: U góry popraw język dobrany przy instalacji. • Powtórz przewodniki: Otwórz przewodnik ustawień lub wideo w dowolnej chwili. • 5 ilustrowanych kroków: Poniżej szybka ściągawka z podstaw."
   },
   "otourS2Title": {
-    "message": "Usługa tłumaczenia: własny klucz, modele i lokalne AI"
+    "message": "Usługa tłumaczenia: własny klucz i lokalne AI"
   },
   "otourS2Body": {
-    "message": "Darmowe silniki działają bez konfiguracji. Dla płynniejszego tłumaczenia AI lub podsumowań wybierz po lewej dostawcę w chmurze, lokalną Ollamę lub własny adres (przeglądanie listy nie zmienia aktywnego dostawcy; część rozdziela konta chińskie i globalne). Pobierz modele kluczem lub wpisz ręcznie i kliknij „Zapisz i przetestuj” — klucze zostają lokalnie."
+    "message": "Na co dzień wystarczą darmowe silniki; tu ustawisz klucz do AI i podsumowań: • Wybierz dostawcę: Chmura, lokalna Ollama lub własne API po lewej (przeglądanie nie zmienia aktywnego silnika). • Modele: Pobierz listę swoim kluczem lub wpisz ręcznie przez „Własny…”. • Region i prywatność: Część usług rozdziela konta Chiny i globalne; „Zapisz i przetestuj” aktywuje — klucze zostają lokalnie."
   },
   "otourS3Title": {
-    "message": "Ukryta oszczędność: Wyprzedzające tłumaczenie"
+    "message": "Ukryta oszczędność: „Tłumaczenie z wyprzedzeniem”"
   },
   "otourS3Body": {
-    "message": "Na samym dole „Usługi tłumaczenia” działa dla wszystkich dostawców z własnym kluczem. „Standardowe” tłumaczy dalej przy wyższej prędkości; „Oszczędne” obejmuje tylko dwa kolejne zdania, wyraźnie ograniczając zapytania i koszty (z krótką pauzą po przewinięciu)."
+    "message": "Na samym dole Usługi tłumaczenia — działa dla wszystkich dostawców z własnym kluczem: • Standard: Przy wyższej prędkości tłumaczy dalej naprzód dla płynności. • Oszczędny: Tłumaczy tylko dwa następne zdania, zmniejszając liczbę zapytań i koszt. • Darmowe silniki: Zachowują domyślne działanie."
   },
   "otourS4Title": {
-    "message": "Dostosuj listę języków w okienku"
+    "message": "Dostosuj listę języków w oknie"
   },
   "otourS4Body": {
-    "message": "Wbudowano dziesiątki języków, lecz okienko pokazuje domyślnie tylko podstawowe. Po lewej usuń zbędne przyciskiem ×, po prawej dodaj kolejne przez +, a na dole w dowolnej chwili przywróć ustawienia domyślne."
+    "message": "Wbudowano 50 języków tłumaczenia, a okno pokazuje skróconą listę: • W oknie (lewo): Kliknij ×, aby ukryć nieużywane języki. • Inne języki (prawo): Kliknij +, aby dodać do okna. • Przywróć domyślne: Przycisk na dole przywraca listę startową."
   },
   "otourS5Title": {
-    "message": "Podgląd czcionek, filtr języka i import plików"
+    "message": "Podgląd czcionek, filtr i pliki lokalne"
   },
   "otourS5Body": {
-    "message": "Trzy łatwe do przeoczenia narzędzia: kliknij czcionkę, by obejrzeć ją u góry w realnym rozmiarze napisów; wybierz język (również z ostatnich filmów) i odfiltruj brakujące znaki; lub zaimportuj lokalne pliki .ttf/.otf/.woff/.woff2. Rozmiar i kolory znajdziesz w „Stylu linii” w okienku."
+    "message": "• Podgląd na żywo: Kliknij czcionkę, by obejrzeć ją u góry w realnym rozmiarze. • Filtr glifów: Wybierz język (także z ostatnich filmów) i zaznacz „Tylko obsługujące”. • Własne pliki: „Importuj plik czcionki…” dodaje .ttf/.otf/.woff/.woff2. • Rozmiar i kolor: Tu zarządzasz tylko listą; rozmiar i kolory są w oknie „Styl linii”."
   },
   "otourS6Title": {
-    "message": "Lektor: darmowe głosy, odsłuch i pełne listy"
+    "message": "Lektor: darmowe głosy, odsłuch i chmura"
   },
   "otourS6Body": {
-    "message": "Głosy przeglądarki są darmowe i bez klucza. Dla bardziej naturalnej mowy wybierz po lewej usługę w chmurze lub lokalny serwer (np. Kokoro, openai-edge-tts). Użyj „Odsłuchaj” przed zapisaniem i pobierz pełną listę głosów języka u wspieranych dostawców."
+    "message": "• Głosy przeglądarki: Gotowe od razu bez klucza API. • Chmura i lokalnie: Po lewej wybierz dostawcę TTS lub lokalny serwer (Kokoro, openai-edge-tts). • Odsłuch najpierw: „Podgląd” odtwarza głos bez zmiany aktywnego; obsługiwani dostawcy pobierają pełne listy głosów."
   },
   "otourS7Title": {
-    "message": "Odtwarzanie i „Dokończ każde zdanie”"
+    "message": "Głośność i „Dokończ każde zdanie”"
   },
   "otourS7Body": {
-    "message": "Poniżej włączysz lektora i ustawisz głośność głosu oraz oryginału. Zwróć uwagę na „Dokończ każde zdanie”: przy przyspieszeniu długie kwestie bywają ucinane — opcja lekko zwalnia obraz, by dokończyć zdanie, i nadrabia w przerwach."
+    "message": "• Balans audio: Włącz tu lektora i dopasuj głośność mowy oraz dźwięku filmu. • Dokończ każde zdanie: Przy przyspieszeniu długie zdania się urywają — ta opcja zwalnia wideo na czas odczytu i nadrabia w przerwach. • Mocniejsze ściszenie: Przy dużym spowolnieniu oryginał cichnie jeszcze bardziej."
   },
   "otourS8Title": {
     "message": "Motywy, 6 skrótów i przytrzymanie →"
   },
   "otourS8Body": {
-    "message": "Cztery wygodne ustawienia na górze „O rozszerzeniu”: zmiana języka interfejsu i 6 motywów na żywo; skróty Chrome do przypisania aż 6 akcji (domyślnie puste: napisy/lektor/tłumaczenie oraz powtórz/poprzednie/następne zdanie); przytrzymanie → dla 2×/3× (krótkie naciśnięcie to nadal +5 s); oraz ponowne otwarcie przewodników."
+    "message": "• Język i 6 motywów: Zmiana języka interfejsu i motywu na żywo, osobno od języka tłumaczenia. • 6 skrótów Chrome: Domyślnie puste — „Ustaw skróty” przypisuje napisy/lektora/tłumaczenie oraz powtórzenie/poprzednie/następne zdanie. • Przytrzymaj →: Przytrzymanie prawej strzałki daje 2×/3×, puszczenie przywraca (krótkie kliknięcie +5 s). • Powtórz przewodniki: Oba przewodniki otworzysz tutaj."
   },
   "otourS9Title": {
-    "message": "Diagnostyka i zwinięte „Opcje zaawansowane”"
+    "message": "Diagnostyka i ukryte „Opcje zaawansowane”"
   },
   "otourS9Body": {
-    "message": "Na samym dole „O rozszerzeniu”: wyżej znajdziesz „Kopiuj informacje diagnostyczne” na wypadek problemów, a po rozwinięciu „Opcji zaawansowanych” (otwartych tutaj do podglądu) wyeksportujesz/zaimportujesz ustawienia JSON (bez kluczy API) oraz ustawisz własny prompt tłumaczenia — bezpieczne dopisanie lub pełne nadpisanie z resetem jednym kliknięciem."
+    "message": "U dołu sekcji O rozszerzeniu są trzy zaawansowane narzędzia (rozwinięte do podglądu): • Kopiuj diagnostykę: Przycisk wyżej tworzy raport w razie kłopotów z napisami. • Kopia JSON: Eksport i import ustawień (klucze API domyślnie pominięte). • Własny prompt: Bezpiecznie dopisz słownik lub styl albo po potwierdzeniu zastąp cały prompt systemowy z resetem jednym kliknięciem."
   },
   "optReplaySelfTour": {
     "message": "Otwórz przewodnik ustawień"

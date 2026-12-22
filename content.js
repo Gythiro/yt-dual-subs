@@ -2176,24 +2176,24 @@
 
   const TOUR_STEPS = [
     {
-      title: () => ct("tourS1Title", "开启双语字幕与自由拖放"),
-      body: () => ct("tourS1Body", "打开带字幕的 YouTube 视频会自动显示双语字幕；把鼠标移到字幕上方拖动手柄，就能把字幕拖到画面任意位置，拖动后也会记住位置。")
+      title: () => ct("tourS1Title", "双语字幕与自由拖放"),
+      body: () => ct("tourS1Body", "• 自动显示：打开带字幕的 YouTube 视频会自动呈现双语字幕。 • 自由拖放：鼠标悬停字幕框并拖动手柄，可移到画面任意位置并自动记住。")
     },
     {
       title: () => ct("tourS2Title", "播放器右下角快捷入口"),
-      body: () => ct("tourS2Body", "播放器右下角有扩展图标和旁边的 ▾ 小箭头：点图标直接开关双语字幕，点 ▾ 小箭头打开快捷菜单，可一键切换「选中复制」、「重听这一句」和「总结」。")
+      body: () => ct("tourS2Body", "• 扩展图标：单击直接开关双语字幕。 • ▾ 小箭头：展开快捷菜单，一键用「选中复制」、「重听这一句」和「总结」。")
     },
     {
       title: () => ct("tourS3Title", "弹窗里调「行样式」与「布局」"),
-      body: () => ct("tourS3Body", "点浏览器工具栏里的扩展图标打开弹窗，在「行样式」里可分别调「译文」和「原文」的字体、字号、颜色与底色，在「布局」里调位置和间距。")
+      body: () => ct("tourS3Body", "• 行样式：点工具栏扩展图标，分别调「译文」和「原文」的字体、字号、颜色与底色。 • 布局：调整上下顺序、位置、行间距与窗口等比缩放。")
     },
     {
       title: () => ct("tourS4Title", "免费翻译与「自带 Key」"),
-      body: () => ct("tourS4Body", "「翻译引擎」默认免费可用；想获得更连贯的 AI 翻译、AI 总结或云端「朗读」，可点弹窗右上角齿轮进入「翻译服务」配置「自带 Key」。")
+      body: () => ct("tourS4Body", "• 默认免费：「翻译引擎」开箱即用，无需配置。 • 自带 Key：点弹窗齿轮进「翻译服务」，可解锁更连贯的 AI 翻译、视频总结与云端「朗读」。")
     },
     {
-      title: () => ct("tourS5Title", "「导出字幕」、重看引导与小技巧"),
-      body: () => ct("tourS5Body", "弹窗底部可「导出字幕」（SRT），设置页「关于」里可绑定键盘快捷键或按住 → 键倍速。想再看这份引导，点弹窗顶栏的 ? 按钮即可随时重看。")
+      title: () => ct("tourS5Title", "导出字幕、快捷键与重看引导"),
+      body: () => ct("tourS5Body", "• 导出字幕：在弹窗底部一键下载 SRT 双语或单语字幕。 • 快捷键与倍速：在设置页「关于」可绑 6 项快捷键或开启「按住 → 键倍速」。 • 随时重看：点弹窗顶栏 ? 按钮即可重新打开本引导。")
     }
   ];
 
@@ -2232,10 +2232,53 @@
     extCall(() => chrome.storage.sync.set({ tourDoneVer: TOUR_VER }));
   }
 
+  function renderTourBody(box, raw) {
+    if (!box) return;
+    box.textContent = "";
+    const text = String(raw || "").trim();
+    if (!text) return;
+    const parts = text.split(/\s*•\s+/);
+    const lead = parts[0].trim();
+    const items = parts.slice(1).map((s) => s.trim()).filter(Boolean);
+    if (lead) {
+      const p = document.createElement("p");
+      p.className = "ytds-tour-lead";
+      p.textContent = lead;
+      box.appendChild(p);
+    }
+    if (items.length) {
+      const ul = document.createElement("ul");
+      ul.className = "ytds-tour-list";
+      for (const item of items) {
+        const li = document.createElement("li");
+        li.className = "ytds-tour-item";
+        const m = /^([^:\uFF1A\n]{1,64}?)(\s*[:\uFF1A]\s*)(.+)$/.exec(item);
+        if (m) {
+          const key = document.createElement("strong");
+          key.className = "ytds-tour-key";
+          key.textContent = m[1].trim();
+          const desc = document.createElement("span");
+          desc.className = "ytds-tour-desc";
+          desc.textContent = m[2] + m[3];
+          li.appendChild(key);
+          li.appendChild(desc);
+        } else {
+          const desc = document.createElement("span");
+          desc.className = "ytds-tour-desc";
+          desc.textContent = item;
+          li.appendChild(desc);
+        }
+        ul.appendChild(li);
+      }
+      box.appendChild(ul);
+    }
+  }
+
   function renderTourCard() {
     if (!tourEl) return;
     const total = TOUR_STEPS.length;
     const cur = TOUR_STEPS[tourStep];
+    const progFill = tourEl.querySelector(".ytds-tour-progress-fill");
     const badge = tourEl.querySelector(".ytds-tour-badge");
     const stepEl = tourEl.querySelector(".ytds-tour-step");
     const closeBtn = tourEl.querySelector(".ytds-tour-close");
@@ -2245,11 +2288,12 @@
     const prevBtn = tourEl.querySelector("#ytds-tour-prev");
     const nextBtn = tourEl.querySelector("#ytds-tour-next");
 
+    if (progFill) progFill.style.width = (((tourStep + 1) / total) * 100).toFixed(2) + "%";
     if (badge) badge.textContent = ct("tourBadge", "新手引导");
     if (stepEl) stepEl.textContent = tsub("tourStepNum", [String(tourStep + 1), String(total)], "$1$ / $2$");
     if (closeBtn) closeBtn.hidden = !tourReplay;
     if (titleEl) titleEl.textContent = cur.title();
-    if (bodyEl) bodyEl.textContent = cur.body();
+    renderTourBody(bodyEl, cur.body());
     if (dotsEl) {
       dotsEl.textContent = "";
       for (let i = 0; i < total; i++) {
@@ -2308,6 +2352,13 @@
     card.addEventListener("mousedown", (e) => e.stopPropagation());
     card.addEventListener("click", (e) => e.stopPropagation());
 
+    const progress = document.createElement("div");
+    progress.className = "ytds-tour-progress";
+    progress.setAttribute("aria-hidden", "true");
+    const progressFill = document.createElement("div");
+    progressFill.className = "ytds-tour-progress-fill";
+    progress.appendChild(progressFill);
+
     const head = document.createElement("div");
     head.className = "ytds-tour-head";
     const badge = document.createElement("span");
@@ -2336,7 +2387,7 @@
     titleEl.className = "ytds-tour-title";
     titleEl.id = "ytds-tour-title";
 
-    const bodyEl = document.createElement("p");
+    const bodyEl = document.createElement("div");
     bodyEl.className = "ytds-tour-body";
 
     const foot = document.createElement("div");
@@ -2378,6 +2429,7 @@
     foot.appendChild(dotsEl);
     foot.appendChild(btns);
 
+    card.appendChild(progress);
     card.appendChild(head);
     card.appendChild(titleEl);
     card.appendChild(bodyEl);
@@ -2402,7 +2454,10 @@
         const focusables = [...tourEl.querySelectorAll("button:not(:disabled)")];
         if (focusables.length) {
           const first = focusables[0], last = focusables[focusables.length - 1];
-          if (e.shiftKey && document.activeElement === first) {
+          if (!focusables.includes(document.activeElement)) {
+            e.preventDefault();
+            (e.shiftKey ? last : first).focus();
+          } else if (e.shiftKey && document.activeElement === first) {
             e.preventDefault();
             last.focus();
           } else if (!e.shiftKey && document.activeElement === last) {
@@ -2422,7 +2477,7 @@
       e.stopImmediatePropagation();
     };
     window.addEventListener("keydown", tourKeyHandler, true);
-    try { nextBtn.focus({ preventScroll: true }); } catch (_e) { /* ignore */ }
+    try { card.focus({ preventScroll: true }); } catch (_e) { /* ignore */ }
   }
 
   function maybeStartTour() {

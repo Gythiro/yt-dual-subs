@@ -1495,31 +1495,31 @@
     "message": "Divvalodu subtitri un brīva pārvietošana"
   },
   "tourS1Body": {
-    "message": "YouTube videoklipos ar subtitriem automātiski parādās divas rindas. Virziet kursoru virs rāmja un velciet rokturi jebkur uz ekrāna — pozīcija tiek saglabāta."
+    "message": "• Divas rindas automātiski: YouTube video ar subtitriem uzreiz rāda abas rindas. • Velciet jebkur: Novietojiet kursoru un velciet aiz roktura — vieta saglabājas."
   },
   "tourS2Title": {
-    "message": "Ātrā izvēlne atskaņotājā"
+    "message": "Ātrā vadība atskaņotāja joslā"
   },
   "tourS2Body": {
-    "message": "Ikona apakšā pa labi ieslēdz/izslēdz subtitrus, bet bultiņa ▾ blakus tai atver izvēlni ar «Atlasīt tekstu», «Atskaņot teikumu vēlreiz» un «Kopsavilkums»."
+    "message": "• Subtitru ikona: Ieslēdz vai izslēdz divvalodu subtitrus ar vienu klikšķi. • ▾ bultiņa: Ātrā izvēlne opcijām „Atlasīt tekstu”, „Atkārtot teikumu” un „Kopsavilkums”."
   },
   "tourS3Title": {
-    "message": "«Rindas stils» un «Izkārtojums» uznirstošajā logā"
+    "message": "„Rindas stils” un „Izkārtojums” uznirstošajā logā"
   },
   "tourS3Body": {
-    "message": "Atveriet uznirstošo logu no rīkjoslas: atsevišķi pielāgojiet fontu, izmēru, krāsu un fonu rindām «Tulkojums» un «Oriģināls» sadaļā «Rindas stils» un izkārtojumu sadaļā «Izkārtojums»."
+    "message": "• Rindas stils: Atveriet logu, lai katrai rindai atsevišķi pielāgotu fontu, izmēru, krāsu un fonu. • Izkārtojums: Secība, pozīcija, atstarpe un loga mērogošana."
   },
   "tourS4Title": {
-    "message": "Bezmaksas tulkošana un «Sava atslēga»"
+    "message": "Bezmaksas tulkojums un „Savs atslēgas kods”"
   },
   "tourS4Body": {
-    "message": "Noklusējuma «Engine» darbojas bez maksas bez atslēgas. Plūstošākam MI tulkojumam, kopsavilkumiem vai mākoņa «Lasīt skaļi» noklikšķiniet uz zobrata un iestatiet «Sava atslēga» sadaļā «Tulkošanas pakalpojums»."
+    "message": "• Pēc noklusējuma bez maksas: „Dzinējs” darbojas uzreiz bez iestatīšanas. • Savs kods: Spiediet zobratu uz „Tulkošanas serviss” AI tulkošanai, kopsavilkumiem un mākoņa lasīšanai."
   },
   "tourS5Title": {
-    "message": "«Eksports», īsinājumtaustiņi un atkārtošana"
+    "message": "SRT eksports, īsinājumtaustiņi un ceļvedis"
   },
   "tourS5Body": {
-    "message": "Lejupielādējiet SRT failus sadaļā «Eksports» apakšā vai iestatiet taustiņus un paātrinājumu turot → sadaļā «Par». Noklikšķiniet uz ? loga augšdaļā, lai atkārtotu ceļvedi."
+    "message": "• Eksportēt SRT: Lejupielādējiet divvalodu vai vienvalodas SRT loga apakšā. • Taustiņi un ātrums: Iestatījumos → Par iestatiet 6 īsinājumus vai turiet →. • Skatīt vēlreiz: Spiediet ? augšā."
   },
   "toggleMoreTitle": {
     "message": "Subtitru ātrā izvēlne"
@@ -1576,91 +1576,91 @@
     "message": "Mērogošanas un vilkšanas opcijas"
   },
   "ptourS1Title": {
-    "message": "Ieslēgšana, iestatījumi un ceļvedis"
+    "message": "Slēdzis, iestatījumi un ceļvedis"
   },
   "ptourS1Body": {
-    "message": "Augšējais slēdzis ieslēdz vai izslēdz divvalodu subtitrus. Zobrats atver Iestatījumus, bet ? jebkurā brīdī atkārto šo ceļvedi."
+    "message": "• Augšējais slēdzis: Ieslēdz vai aptur divvalodu subtitrus. • Zobrats: Atver visus iestatījumus (pakalpojumi, fonti, lasīšana, taustiņi). • ? poga: Atver šo ceļvedi atkārtoti jebkurā brīdī."
   },
   "ptourS2Title": {
     "message": "Valoda, dzinējs un kopsavilkums"
   },
   "ptourS2Body": {
-    "message": "Izvēlies tulkojuma valodu un pārslēdzies starp bezmaksas dzinējiem vai savu atslēgu. YouTube video lapā zemāk parādās arī Kopsavilkums."
+    "message": "• Mērķa valoda: Maina tulkojuma valodu pašreizējam video. • Dzinējs: Pārslēdzas starp bezmaksas dzinējiem un jūsu AI atslēgu. • Kopsavilkums: YouTube video lapā poga parādās tieši zemāk."
   },
   "ptourS3Title": {
     "message": "Pozīcija, atstarpe un slēdži"
   },
   "ptourS3Body": {
-    "message": "Iestati rindu secību, pozīciju, atstarpi līdz 160px un teksta atlasi. Atver «Mērogošanas un vilkšanas opcijas» loga mērogošanai, centrēšanai vai roktura slēpšanai."
+    "message": "• Novietojums: Rindu secība, pozīcija, atstarpe līdz 160px un teksta atlase. • Mērogs un vilkšana: Izvērsiet loga mērogošanai, centrēšanai vai roktura slēpšanai."
   },
   "ptourS4Title": {
     "message": "Rindas stils: fonts, izmērs un krāsa"
   },
   "ptourS4Body": {
-    "message": "Pārslēdzies starp Tulkojuma un Oriģināla cilnēm, lai tiešraidē pielāgotu fontu, izmēru, teksta krāsu, fonu un kontūru."
+    "message": "• Atsevišķs stils: Pārslēdziet Tulkojums un Oriģināls cilnes fontam, izmēram, krāsām un kontūrai. • Tiešraides priekšskatījums: Izmaiņas redzamas uzreiz augšā un video."
   },
   "ptourS5Title": {
     "message": "SRT eksports un video ceļvedis"
   },
   "ptourS5Body": {
-    "message": "Lejupielādē divvalodu, oriģinālos vai tulkotos SRT failus šeit. Atskaņotāja ceļvedi atver ar «Video ceļvedis» zemāk vai Iestatījumos."
+    "message": "• Eksportēt SRT: Lejupielādējiet divvalodu, oriģināla vai tulkojuma SRT ar vienu klikšķi. • Video ceļvedis: Spiediet „Video ceļvedis” zemāk atskaņotāja pamācībai."
   },
   "ptourVideoBtn": {
     "message": "Video ceļvedis"
   },
   "otourS1Title": {
-    "message": "Sānu izvēlne un Darba sākšana"
+    "message": "Sānu sadaļas un Sākums"
   },
   "otourS1Body": {
-    "message": "Spied «Tālāk», un lapa pati pārslēgs sadaļas, izceļot būtiskākos iestatījumus. Sadaļā «Darba sākšana» augšā vari labot uzminēto tulkošanas valodu, jebkurā brīdī atkārtot ceļvežus vai apskatīt 5 pamata soļus."
+    "message": "Katrs solis pats pārslēdz sadaļu un izceļ vadīklu: • Mērķa valoda: Augšā labojiet uzstādīšanā minēto tulkojuma valodu. • Atkārtot ceļvežus: Atveriet iestatījumu vai video ceļvedi jebkurā laikā. • 5 vizuāli soļi: Zemāk ātri pārskatiet pamatus."
   },
   "otourS2Title": {
-    "message": "Tulkošanas pakalpojums: sava atslēga, modeļi un vietējais AI"
+    "message": "Tulkošanas serviss: sava atslēga un lokālais AI"
   },
   "otourS2Body": {
-    "message": "Bezmaksas dzinēji strādā uzreiz. Plūstošākam AI tulkojumam vai kopsavilkumiem kreisajā pusē izvēlies mākoņa pakalpojumu, vietējo Ollama vai pielāgotu adresi (saraksta pārlūkošana nemaina aktīvo pakalpojumu; daži šķir Ķīnas un globālos kontus). Ielādē modeļus ar atslēgu vai ievadi pats un spied «Saglabāt un pārbaudīt» — atslēgas paliek tikai šajā ierīcē."
+    "message": "Ikdienai pietiek ar bezmaksas dzinējiem; AI tulkojumam vai kopsavilkumam ievadiet atslēgu šeit: • Pakalpojums: Kreisajā pusē mākonis, lokālā Ollama vai pielāgots API (skatīšana nemaina aktīvo dzinēju). • Modeļi: Ielādējiet ar atslēgu vai izvēlieties „Pielāgots…”. • Reģions un privātums: Daži šķir Ķīnas un globālos kontus; „Saglabāt un pārbaudīt” aktivizē — atslēgas paliek lokāli."
   },
   "otourS3Title": {
-    "message": "Slēptā ekonomija: Priekšlasīšana"
+    "message": "Slēptā taupīšana: „Priekštulkošana”"
   },
   "otourS3Body": {
-    "message": "«Tulkošanas pakalpojuma» pašā apakšā šī opcija attiecas uz visiem pakalpojumiem ar savu atslēgu. «Standarta» tulko tālāk pie lielāka ātruma; «Taupīgais» tulko tikai nākamās divas frāzes, manāmi samazinot pieprasījumus un izmaksas (pēc pārtīšanas reizēm īsa pauze)."
+    "message": "Atrodas Tulkošanas servisa pašā apakšā visiem savas atslēgas pakalpojumiem: • Standarta: Lielākā ātrumā tulko tālāk uz priekšu plūstošai skatīšanai. • Taupīgais: Tulko tikai nākamus divus teikumus, mazinot pieprasījumus un izmaksas. • Bezmaksas dzinēji: Saglabā noklusēto darbību."
   },
   "otourS4Title": {
-    "message": "Pielāgo valodu sarakstu uznirstošajā logā"
+    "message": "Pielāgojiet uznirstošā loga valodu sarakstu"
   },
   "otourS4Body": {
-    "message": "Iebūvēti desmitiem valodu, taču uznirstošajā logā sākumā redzama tikai daļa. Kreisajā pusē noņem nevajadzīgās ar ×, labajā pievieno ar +, bet apakšā jebkurā brīdī atjauno noklusējumu."
+    "message": "Iebūvētas 50 tulkojuma valodas, bet logā redzams īss sākuma saraksts: • Logā (pa kreisi): Spiediet ×, lai izņemtu nevajadzīgās. • Citas valodas (pa labi): Spiediet +, lai pievienotu. • Atiestatīt: Apakšā atjaunojiet sākuma sarakstu jebkurā brīdī."
   },
   "otourS5Title": {
-    "message": "Fontu priekšskatījums, valodas filtrs un vietējie faili"
+    "message": "Fontu priekšskatījums, filtrs un vietējie faili"
   },
   "otourS5Body": {
-    "message": "Trīs noderīgi rīki: noklikšķini uz fonta, lai augšā redzētu īsto subtitru izmēru; izvēlies valodu (tostarp neseno video valodas) un paslēp neatbalstītos fontus; vai importē vietējos .ttf/.otf/.woff/.woff2 failus. Izmērs un krāsas atrodas uznirstošā loga «Rindas stilā»."
+    "message": "• Tiešraides apskate: Klikšķiniet fontu, lai redzētu to augšā īstā subtitru izmērā. • Trūkstošo zīmju filtrs: Izvēlieties valodu (arī neseno video) un atzīmējiet „Tikai atbalstītie”. • Vietējie fonti: „Importēt fonta failu…” pievieno .ttf/.otf/.woff/.woff2. • Izmērs un krāsa: Šeit pārvalda tikai sarakstu; izmērs un krāsas ir loga „Rindas stilā”."
   },
   "otourS6Title": {
-    "message": "Lasīšana skaļi: bezmaksas balsis, noklausīšanās un saraksti"
+    "message": "Lasīšana skaļi: bezmaksas balsis, tests un mākonis"
   },
   "otourS6Body": {
-    "message": "Pārlūka iebūvētās balsis ir bezmaksas bez atslēgas. Dabiskākai runai kreisajā pusē izvēlies mākoņpakalpojumu vai vietējo serveri (piem., Kokoro, openai-edge-tts). Pirms saglabāšanas izmēģini ar «Priekšskatīt» un atbalstītajos servisos ielādē pilnu valodas balsu sarakstu."
+    "message": "• Pārlūka balsis: Gatavas bez maksas bez API atslēgas. • Mākonis un lokāli: Kreisajā pusē izvēlieties mākoņa TTS vai vietējo serveri (Kokoro, openai-edge-tts). • Klausieties vispirms: „Priekšskatījums” pārbauda, nemainot aktīvo balsi; atbalstītie servisi ielādē pilnu sarakstu."
   },
   "otourS7Title": {
-    "message": "Atskaņošana un «Pabeigt katru teikumu»"
+    "message": "Skaļums un „Pabeigt katru teikumu”"
   },
   "otourS7Body": {
-    "message": "Zemāk ieslēdz lasīšanu un sabalansē balss skaļumu ar oriģinālo audio. Nepalaid garām «Pabeigt katru teikumu»: ātrākā atskaņošanā garas frāzes mēdz pārtrūkt — šī opcija nedaudz palēnina video līdz teikuma beigām un pauzēs panāk."
+    "message": "• Skaņas līdzsvars: Ieslēdziet lasīšanu šeit un sabalansējiet runu ar oriģināla skaņu. • Pabeigt katru teikumu: Paātrinājumā garas rindas pārtrūkst — opcija īslaicīgi palēnina video un pauzēs panāk. • Papildu klusināšana: Stipri palēninot, oriģināla skaņa kļūst vēl klusāka."
   },
   "otourS8Title": {
-    "message": "Tēmas, 6 īsinājumtaustiņi un → turēšana paātrināšanai"
+    "message": "Tēmas, 6 īsinājumi un turēt →"
   },
   "otourS8Body": {
-    "message": "Četras ērtas iespējas «Par» augšdaļā: tūlītēja saskarnes valodas un 6 tēmu maiņa; Chrome īsinājumtaustiņi līdz 6 darbībām (pēc noklusējuma nav piesaistīti: subtitri/lasīšana/tulkojums un atkārtot/iepriekšējais/nākamais teikums); turēt → īslaicīgam 2×/3× (īss spiediens paliek +5 s); un ceļvežu atkārtošana."
+    "message": "• Valoda un 6 tēmas: Mainiet saskarnes valodu un izskatu uzreiz, neatkarīgi no tulkojuma valodas. • 6 Chrome taustiņi: Pēc noklusējuma tukši — „Iestatīt īsinājumus” piesaista subtitrus/lasīšanu/tulkojumu un atkārtot/iepriekšējo/nākamo. • Turiet →: Labā bultiņa dod pagaidu 2×/3×, atlaižot atgriežas (īss spiediens +5 s). • Ceļveži: Abus atveriet šeit."
   },
   "otourS9Title": {
-    "message": "Diagnostika un sakļautās «Papildu opcijas»"
+    "message": "Diagnostika un slēptās „Papildu opcijas”"
   },
   "otourS9Body": {
-    "message": "«Par» pašā apakšā: problēmu gadījumā augstāk spied «Kopēt diagnostiku», un atver «Papildu opcijas» (šeit atvērtas priekšskatījumam) JSON dublēšanai/atjaunošanai (bez API atslēgām) vai pielāgotai tulkošanas uzvednei — droša pievienošana vai pilna aizstāšana ar viena klikšķa atiestatīšanu."
+    "message": "Sadaļas Par apakšā ir trīs papildu rīki (atvērti priekšskatījumam): • Kopēt diagnostiku: Poga augstāk izveido pārskatu, ja subtitri kļūdās. • JSON rezerves kopija: Eksportējiet vai importējiet sinhronizētos iestatījumus (API atslēgas noklusēti izslēgtas). • Pielāgots uzvednis: Droši pievienojiet glosāriju/toni vai pēc apstiprinājuma aizstājiet visu sistēmas uzvedni ar viena klikšķa atiestatīšanu."
   },
   "optReplaySelfTour": {
     "message": "Atkārtot iestatījumu ceļvedi"

@@ -1492,34 +1492,34 @@
     "message": "Close guide"
   },
   "tourS1Title": {
-    "message": "Automatic bilingual subtitles & drag placement"
+    "message": "Bilingual subtitles & drag placement"
   },
   "tourS1Body": {
-    "message": "Subtitled YouTube videos show two lines automatically. Hover the box and drag the handle anywhere on screen — your custom position is saved."
+    "message": "• Automatic dual lines: Subtitled YouTube videos show both lines automatically. • Drag anywhere: Hover the box and drag the handle — your custom spot is saved."
   },
   "tourS2Title": {
     "message": "Quick controls in the player bar"
   },
   "tourS2Body": {
-    "message": "Use the subtitle icon in the bottom-right player bar to toggle subtitles on/off, or click the ▾ arrow beside it for \"Select text\", \"Replay this sentence\", and \"Summary\"."
+    "message": "• Subtitle icon: Click to toggle bilingual subtitles on or off. • ▾ arrow: Open the quick menu for \"Select text\", \"Replay this sentence\", and \"Summary\"."
   },
   "tourS3Title": {
-    "message": "Customize \"Line style\" & \"Layout\" in the popup"
+    "message": "Customize \"Line style\" & \"Layout\""
   },
   "tourS3Body": {
-    "message": "Click the extension icon in your toolbar: tune font, size, color, and background separately for \"Translation\" and \"Original\" under \"Line style\", and spacing or order under \"Layout\"."
+    "message": "• Line style: Open the toolbar popup to tune font, size, color, and background for each line. • Layout: Adjust line order, position, spacing, and window-size scaling."
   },
   "tourS4Title": {
     "message": "Free translation & \"Your own key\""
   },
   "tourS4Body": {
-    "message": "\"Engine\" works free out of the box. For more natural AI translation, summaries, or cloud \"Read aloud\", click the gear icon to configure \"Your own key\" under \"Translation service\"."
+    "message": "• Free by default: \"Engine\" works right away with no setup. • Your own key: Open Settings via the gear icon for smoother AI translation, summaries, and cloud \"Read aloud\"."
   },
   "tourS5Title": {
-    "message": "\"Export\", shortcuts & replaying this guide"
+    "message": "Export, shortcuts & replaying this guide"
   },
   "tourS5Body": {
-    "message": "Download SRT files under \"Export\" at the bottom of the popup, or bind keyboard shortcuts and hold-to-speed under \"About\". Click ? in the popup header anytime to replay this guide."
+    "message": "• Export SRT: Download bilingual or single-language SRT files at the bottom of the popup. • Shortcuts & speed: Bind 6 shortcuts or enable hold-→ speedup under Settings → About. • Replay anytime: Click ? in the popup header to reopen this guide."
   },
   "toggleMoreTitle": {
     "message": "Subtitle quick menu (Select text, Replay, Summary)"
@@ -1579,31 +1579,31 @@
     "message": "Power, settings & guide"
   },
   "ptourS1Body": {
-    "message": "The top switch turns bilingual subtitles on or off. Open Settings with the gear icon, or click ? anytime to replay this guide."
+    "message": "• Top switch: Turn bilingual subtitles on or off. • Gear icon: Open full Settings (providers, fonts, read-aloud, shortcuts). • ? button: Replay this guide anytime."
   },
   "ptourS2Title": {
     "message": "Language, engine & summary"
   },
   "ptourS2Body": {
-    "message": "Pick your translation language and switch between free engines or your own key. On a YouTube video, Summarize appears right below."
+    "message": "• Target language: Switch the translation language for the current video. • Engine: Switch between free engines and your own-key AI provider. • Summarize: On a YouTube video, one-click AI summary appears below."
   },
   "ptourS3Title": {
     "message": "Position, spacing & switches"
   },
   "ptourS3Body": {
-    "message": "Set line order, position, line spacing up to 160px, and text selection. Open Scaling & drag options for window scaling, center lock, or hiding the grip."
+    "message": "• Placement: Set line order, position, line gap up to 160px, and text selection. • Scaling & drag options: Expand the drawer for window scaling, center lock, or hiding the grip."
   },
   "ptourS4Title": {
     "message": "Line style: fonts, size & color"
   },
   "ptourS4Body": {
-    "message": "Switch between Translation and Original tabs to customize font, size, text color, background, and outline with live preview."
+    "message": "• Separate styling: Switch Translation and Original tabs for independent font, size, colors, and outline. • Live preview: Changes update the preview card and video immediately."
   },
   "ptourS5Title": {
     "message": "Export SRT & video-page guide"
   },
   "ptourS5Body": {
-    "message": "Download bilingual, original, or translated SRT files here. Want the player walkthrough too? Open it from Video guide below or Settings."
+    "message": "• Export SRT: Download bilingual, original, or translated subtitle files in one click. • Video guide: Click \"Video guide\" below to replay the in-player walkthrough."
   },
   "ptourVideoBtn": {
     "message": "Video guide"
@@ -1612,55 +1612,55 @@
     "message": "Sidebar sections & Getting started"
   },
   "otourS1Body": {
-    "message": "Click Next and this page will switch sections automatically as we go. Here in Getting started, fix the auto-guessed translation language at the top, replay either guide anytime, or skim the 5 visual basics below."
+    "message": "Each step switches to its section and highlights the control: • Translation language: Fix the language guessed on install at the top. • Replay guides: Reopen the settings or video-page walkthrough anytime. • Visual basics: Skim the 5 illustrated steps below whenever needed."
   },
   "otourS2Title": {
-    "message": "Translation service: own keys, models & local AI"
+    "message": "Translation service: own keys & local AI"
   },
   "otourS2Body": {
-    "message": "Free engines work with no setup. For smoother AI translation or summaries, pick a cloud provider, local Ollama, or a custom endpoint on the left (browsing the list won't switch your active engine; some providers separate China and global accounts). Fetch fresh models with your key or choose Custom…, then Save and test — keys stay on this device."
+    "message": "Free engines work out of the box; configure a key here for smoother AI translation or summaries: • Pick a provider: Choose a cloud provider, local Ollama, or custom endpoint on the left — browsing won't switch your active engine. • Models: Click \"Fetch models with my key\" or pick \"Custom…\" to enter a model ID manually. • Regions & privacy: Some providers separate China and global accounts; click \"Save and test\" to activate — keys stay on this device."
   },
   "otourS3Title": {
     "message": "Hidden cost saver: Look-ahead prefetch"
   },
   "otourS3Body": {
-    "message": "Tucked at the bottom of Translation service, this applies to every own-key provider. Standard translates further ahead at higher speeds for smoother playback; switch to Lean (next two sentences only) to cut API requests and token spend, with an occasional brief pause after seeking."
+    "message": "Tucked at the bottom of Translation service for all own-key providers: • Standard: Translates further ahead at higher speeds for smoother playback. • Lean: Translates only the next two sentences to cut requests and spend, with an occasional pause after seeking. • Free engines: Keep their default look-ahead behavior."
   },
   "otourS4Title": {
     "message": "Customize the popup's language menu"
   },
   "otourS4Body": {
-    "message": "Dozens of translation languages are built in, while the popup only shows a starter subset. Keep your favorites on the left (× removes unused ones), add more with + on the right, or click Reset to default anytime."
+    "message": "50 translation languages are built in, while the popup shows a compact starter list: • Shown in popup (left): Click × to hide languages you don't use. • Other languages (right): Click + to add any language to the popup. • Reset to default: Restore the starter list from the bottom anytime."
   },
   "otourS5Title": {
-    "message": "Font preview, language filter & custom files"
+    "message": "Font preview, language filter & local files"
   },
   "otourS5Body": {
-    "message": "Three easy-to-miss tools here: click any font to preview it at real subtitle size above; pick a language (including recent video languages) and tick \"Only fonts that can draw it\" to hide missing-glyph fonts; or click \"Import font file…\" to add local .ttf/.otf/.woff/.woff2 fonts. Size and color live in the popup's Line style."
+    "message": "• Live preview: Click any font to preview it at real subtitle size above. • Filter missing glyphs: Pick a language (including recent videos) and tick \"Only fonts that can draw it\". • Import local fonts: Click \"Import font file…\" to add .ttf, .otf, .woff, or .woff2 files. • Size & color: This page picks available fonts; adjust size and colors in the popup's \"Line style\"."
   },
   "otourS6Title": {
-    "message": "Read aloud: free voices, preview & full lists"
+    "message": "Read aloud: free voices, preview & cloud TTS"
   },
   "otourS6Body": {
-    "message": "Your browser's own voices work free with no key. For more natural speech, choose a cloud provider or local speech server (such as Kokoro or openai-edge-tts) on the left. Use Preview to audition voices before saving, and fetch the full language-specific voice list on supported cloud providers."
+    "message": "• Browser voices: Ready out of the box with no API key. • Cloud & local TTS: Pick a cloud provider or local speech server (Kokoro, openai-edge-tts) on the left. • Preview first: Audition any voice with \"Preview\" without changing your active voice; supported providers can fetch full language voice lists."
   },
   "otourS7Title": {
-    "message": "Read-aloud playback & \"Finish every sentence\""
+    "message": "Playback balance & \"Finish every sentence\""
   },
   "otourS7Body": {
-    "message": "Below, toggle read-aloud and balance read-aloud volume against the video's original audio. Don't miss \"Finish every sentence\": at faster speeds long lines get cut off by the next caption — enabling this slows the video just enough to finish speaking, then catches back up in the gaps."
+    "message": "• Volume mix: Toggle read-aloud here and balance speech volume against the video's original audio. • Finish every sentence: At faster speeds long lines get cut off — enable this to slow playback until each line finishes, then catch back up in gaps. • Extra ducking: When slowed sharply, original audio ducks further to stay out of the way."
   },
   "otourS8Title": {
     "message": "Skins, 6 shortcuts & hold → to speed up"
   },
   "otourS8Body": {
-    "message": "Four handy controls live at the top of About: switch interface language and 6 appearance skins live; open Chrome's \"Set shortcuts\" to bind up to 6 actions (none are bound by default: toggle subtitles/read-aloud/translation, plus replay/prev/next sentence); enable \"Hold → key for speed\" (2×/3× while held, short tap still skips 5s); and replay guides anytime."
+    "message": "• Language & 6 skins: Switch UI language and appearance live, separate from translation language. • 6 Chrome shortcuts: Unbound by default — click \"Set shortcuts\" to bind subtitle/read-aloud/translation toggles and replay/prev/next sentence. • Hold → key for speed: Hold right arrow for temporary 2×/3× speed and release to restore (short tap still skips 5s). • Replay guides: Reopen either walkthrough here anytime."
   },
   "otourS9Title": {
     "message": "Diagnostics & hidden Advanced options"
   },
   "otourS9Body": {
-    "message": "At the bottom of About: use \"Copy diagnostic info\" right above if subtitles misbehave, and expand \"Advanced options\" (opened here for you) to export/import your settings as JSON (API keys excluded by default) or tune \"Custom translation prompt\" — safely append glossary/tone rules, or unlock full system-prompt override with one-click reset."
+    "message": "Three advanced tools sit at the bottom of About (expanded here for preview): • Copy diagnostic info: Generate a troubleshooting report right above if subtitles misbehave. • JSON settings backup: Export or import synced settings (API keys excluded by default). • Custom translation prompt: Safely append glossary or tone rules, or unlock full system-prompt override with one-click reset."
   },
   "optReplaySelfTour": {
     "message": "Replay settings guide"

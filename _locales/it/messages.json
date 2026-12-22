@@ -1491,31 +1491,31 @@
     "message": "Sottotitoli bilingue e trascinamento libero"
   },
   "tourS1Body": {
-    "message": "I video YouTube con sottotitoli mostrano due righe in automatico. Passa sopra con il mouse e trascina la maniglia ovunque sullo schermo: la posizione resta salvata."
+    "message": "• Due righe automatiche: I video YouTube con sottotitoli mostrano subito entrambe le righe. • Sposta ovunque: Passa il mouse e trascina la maniglia — la posizione viene salvata."
   },
   "tourS2Title": {
-    "message": "Menu rapido nel player"
+    "message": "Comandi rapidi nella barra del player"
   },
   "tourS2Body": {
-    "message": "L'icona in basso a destra attiva o disattiva i sottotitoli; la freccia ▾ accanto apre il menu rapido per \"Selezione testo\", \"Riascolta la frase\" e \"Riassunto\"."
+    "message": "• Icona sottotitoli: Attiva o disattiva i sottotitoli bilingue con un clic. • Freccia ▾: Apre il menu rapido per «Seleziona testo», «Ripeti frase» e «Riassunto»."
   },
   "tourS3Title": {
-    "message": "Personalizza \"Stile riga\" e \"Disposizione\" dal popup"
+    "message": "«Stile riga» e «Layout» nel popup"
   },
   "tourS3Body": {
-    "message": "Apri il popup dalla barra degli strumenti: regola font, dimensione, colore e sfondo separatamente per \"Traduzione\" e \"Originale\" in \"Stile riga\", e ordine in \"Disposizione\"."
+    "message": "• Stile riga: Apri il popup per regolare font, dimensione, colore e sfondo di ogni riga. • Layout: Regola ordine, posizione, spaziatura e scala finestra."
   },
   "tourS4Title": {
-    "message": "Traduzione gratuita e \"Chiave personale\""
+    "message": "Traduzione gratuita e «Tua chiave»"
   },
   "tourS4Body": {
-    "message": "Il motore predefinito funziona gratis senza chiave. Per traduzioni AI più fluide, riassunti o voce cloud \"Leggi ad alta voce\", clicca l'ingranaggio e configura \"Chiave personale\" in \"Servizio di traduzione\"."
+    "message": "• Gratis di base: «Motore» funziona subito senza configurazione. • Tua chiave: Apri «Servizio di traduzione» dall'ingranaggio per traduzione IA, riassunti e lettura cloud."
   },
   "tourS5Title": {
-    "message": "\"Esporta\", scorciatoie e rivedere questa guida"
+    "message": "Esporta SRT, scorciatoie e guida"
   },
   "tourS5Body": {
-    "message": "Scarica file SRT da \"Esporta\" in fondo al popup, oppure imposta scorciatoie e avanzamento tenendo → in \"Informazioni\". Clicca ? in cima al popup per rivedere la guida."
+    "message": "• Esporta SRT: Scarica file bilingue o monolingue in fondo al popup. • Scorciatoie e velocità: Imposta 6 scorciatoie o tieni premuto → in Impostazioni → Info. • Rivedi guida: Clicca ? in alto nel popup quando vuoi."
   },
   "toggleMoreTitle": {
     "message": "Menu rapido sottotitoli"
@@ -1572,91 +1572,91 @@
     "message": "Opzioni di scala e trascinamento"
   },
   "ptourS1Title": {
-    "message": "Attivazione, impostazioni e guida"
+    "message": "Interruttore, impostazioni e guida"
   },
   "ptourS1Body": {
-    "message": "L'interruttore in alto attiva o disattiva i sottotitoli bilingue. L'ingranaggio apre le Impostazioni e ? riapre questa guida in qualsiasi momento."
+    "message": "• Interruttore in alto: Attiva o mette in pausa i sottotitoli bilingue. • Ingranaggio: Apre le impostazioni complete (provider, font, lettura, scorciatoie). • Tasto ?: Riapre questa guida in qualsiasi momento."
   },
   "ptourS2Title": {
     "message": "Lingua, motore e riassunto"
   },
   "ptourS2Body": {
-    "message": "Scegli la lingua di traduzione e passa tra motori gratuiti o la tua chiave. Su un video YouTube, Riassumi compare subito sotto."
+    "message": "• Lingua tradotta: Cambia la lingua di traduzione per il video corrente. • Motore: Passa tra motori gratuiti e la tua chiave IA. • Riassumi: Su un video YouTube, il riassunto IA appare subito sotto."
   },
   "ptourS3Title": {
-    "message": "Posizione, spazio e interruttori"
+    "message": "Posizione, spaziatura e interruttori"
   },
   "ptourS3Body": {
-    "message": "Imposta ordine, posizione, spaziatura fino a 160px e selezione del testo. Apri «Opzioni di scala e trascinamento» per scala finestra, centro fisso o nascondi maniglia."
+    "message": "• Disposizione: Regola ordine, posizione, interlinea fino a 160px e selezione testo. • Scala e trascinamento: Espandi per scala finestra, centro fisso o nascondere la maniglia."
   },
   "ptourS4Title": {
     "message": "Stile riga: font, dimensione e colore"
   },
   "ptourS4Body": {
-    "message": "Passa tra le schede Traduzione e Originale per regolare font, dimensione, colore testo, sfondo e bordo con anteprima dal vivo."
+    "message": "• Stile separato: Alterna Traduzione e Originale per font, dimensione, colori e contorno. • Anteprima live: Le modifiche si vedono subito sopra e sul video."
   },
   "ptourS5Title": {
     "message": "Esporta SRT e guida video"
   },
   "ptourS5Body": {
-    "message": "Scarica qui i file SRT bilingue, originali o tradotti. Vuoi rivedere la guida nel player? Premi «Guida video» qui sotto o apri le Impostazioni."
+    "message": "• Esporta SRT: Scarica sottotitoli bilingue, originali o tradotti in un clic. • Guida video: Clicca «Guida video» qui sotto per rivedere il tour sul player."
   },
   "ptourVideoBtn": {
     "message": "Guida video"
   },
   "otourS1Title": {
-    "message": "Menu laterale e Per iniziare"
+    "message": "Sezioni laterali e Per iniziare"
   },
   "otourS1Body": {
-    "message": "Fai clic su «Avanti» e questa pagina cambierà sezione automaticamente a ogni passo. In «Per iniziare» puoi correggere in alto la lingua di traduzione rilevata, rivedere entrambe le guide o scorrere i 5 passaggi illustrati."
+    "message": "Ogni passaggio apre la sezione corretta ed evidenzia il controllo: • Lingua tradotta: Correggi in alto la lingua stimata all'installazione. • Rivedi guide: Riapri la guida impostazioni o video quando vuoi. • 5 basi visive: Scorri sotto i passaggi illustrati al bisogno."
   },
   "otourS2Title": {
-    "message": "Servizio di traduzione: chiave, modelli e IA locale"
+    "message": "Servizio di traduzione: chiavi e IA locale"
   },
   "otourS2Body": {
-    "message": "I motori gratuiti non richiedono configurazione. Per traduzioni IA più fluide o riassunti, scegli a sinistra un provider cloud, Ollama locale o un endpoint personalizzato (sfogliare l'elenco non cambia il servizio attivo; alcuni separano account Cina e globali). Scarica i modelli con la tua chiave o inseriscine uno manualmente e clicca \"Salva e prova\": le chiavi restano su questo dispositivo."
+    "message": "I motori gratuiti bastano ogni giorno; configura qui una chiave per IA o riassunti: • Scegli provider: Cloud, Ollama locale o API personalizzata a sinistra (esplorare non cambia il motore attivo). • Modelli: Scarica i modelli con la tua chiave o scegli «Personalizzato…». • Regioni e privacy: Alcuni separano account Cina e globali; «Salva e prova» attiva — chiavi solo locali."
   },
   "otourS3Title": {
-    "message": "Risparmio nascosto: Pre-lettura anticipata"
+    "message": "Risparmio nascosto: «Prelettura»"
   },
   "otourS3Body": {
-    "message": "In fondo a «Servizio di traduzione», questa opzione vale per tutti i provider con chiave propria. «Standard» traduce più avanti alle alte velocità; «Essenziale» traduce solo le due frasi successive riducendo richieste e costi (con una breve attesa dopo un salto)."
+    "message": "In fondo a Servizio di traduzione, vale per tutti i provider con chiave propria: • Standard: Traduce più avanti ad alta velocità per una resa fluida. • Risparmio: Traduce solo le due frasi successive riducendo richieste e spesa. • Motori gratuiti: Mantengono il comportamento predefinito."
   },
   "otourS4Title": {
-    "message": "Personalizza le lingue nel popup"
+    "message": "Personalizza il menu lingue del popup"
   },
   "otourS4Body": {
-    "message": "Sono supportate decine di lingue, ma il popup mostra solo una selezione iniziale. A sinistra rimuovi con × quelle inutili, a destra aggiungine altre con + e in basso ripristina i valori predefiniti quando vuoi."
+    "message": "50 lingue integrate, ma il popup mostra solo una selezione iniziale: • Nel popup (sinistra): Clicca × per rimuovere le lingue inutili. • Altre lingue (destra): Clicca + per aggiungerle al popup. • Ripristina: Recupera l'elenco iniziale dal basso quando vuoi."
   },
   "otourS5Title": {
-    "message": "Anteprima font, filtro lingua e file locali"
+    "message": "Anteprima font, filtro lingua e importazione"
   },
   "otourS5Body": {
-    "message": "Tre strumenti poco noti: clicca un font per provarlo sopra a dimensioni reali di sottotitolo; scegli una lingua (anche dei video recenti) e filtra i font compatibili; oppure importa file locali .ttf/.otf/.woff/.woff2. Dimensione e colori si regolano in «Stile riga» nel popup."
+    "message": "• Anteprima live: Clicca un font per vederlo sopra in dimensione reale. • Filtra glifi: Scegli una lingua (inclusi video recenti) e spunta «Solo compatibili». • Font locali: Clicca «Importa file font…» per aggiungere .ttf/.otf/.woff/.woff2. • Dimensione e colore: Qui gestisci solo l'elenco; dimensione e colori sono in «Stile riga» nel popup."
   },
   "otourS6Title": {
-    "message": "Lettura vocale: voci gratis, ascolto ed elenchi"
+    "message": "Lettura ad alta voce: gratis, prova e cloud"
   },
   "otourS6Body": {
-    "message": "Le voci del browser sono gratuite e senza chiave. Per voci più naturali scegli a sinistra un provider cloud o un server locale (es. Kokoro o openai-edge-tts). Usa «Anteprima» prima di salvare e scarica l'elenco completo delle voci per quella lingua sui servizi supportati."
+    "message": "• Voci del browser: Pronte gratis senza chiave API. • Cloud e locale: Scegli un provider cloud o server locale (Kokoro, openai-edge-tts) a sinistra. • Prova prima: «Anteprima» fa ascoltare senza cambiare la voce attiva; i servizi supportati caricano l'elenco completo."
   },
   "otourS7Title": {
-    "message": "Riproduzione e «Completa ogni frase»"
+    "message": "Volumi e «Completa ogni frase»"
   },
   "otourS7Body": {
-    "message": "Sotto attivi la lettura e bilanci il volume vocale rispetto all'audio originale. Da non perdere «Completa ogni frase»: a velocità elevate le frasi lunghe vengono spesso troncate; attivandola il video rallenta quanto basta per finirle e recupera nelle pause."
+    "message": "• Mix audio: Attiva la lettura qui e bilancia voce e audio originale. • Completa ogni frase: A velocità alta le frasi lunghe si troncano; attivalo per rallentare quanto basta e recuperare nelle pause. • Attenuazione extra: Quando rallenta molto, l'audio originale scende di più."
   },
   "otourS8Title": {
     "message": "Temi, 6 scorciatoie e tieni premuto →"
   },
   "otourS8Body": {
-    "message": "Quattro funzioni pratiche in cima a «Informazioni»: cambia lingua dell'interfaccia e 6 temi all'istante; apri le scorciatoie di Chrome per assegnare fino a 6 azioni (nessuna impostata di default: sottotitoli/lettura/traduzione e ripeti/precedente/successiva); attiva «Tieni premuto →» per 2×/3× temporaneo (tocco breve resta +5 s); e riapri le guide."
+    "message": "• Lingua e 6 temi: Cambia interfaccia e tema all'istante, separati dalla lingua tradotta. • 6 scorciatoie Chrome: Libere di base; «Imposta scorciatoie» lega sottotitoli/lettura/traduzione e ripeti/precedente/successiva. • Tieni premuto →: Tieni freccia destra per 2×/3× temporaneo, rilascia per tornare (tocco breve +5 s). • Rivedi guide: Riapri entrambe le guide qui."
   },
   "otourS9Title": {
-    "message": "Diagnostica e «Opzioni avanzate» nascoste"
+    "message": "Diagnostica e «Opzioni avanzate»"
   },
   "otourS9Body": {
-    "message": "In fondo a «Informazioni»: usa «Copia diagnostica» subito sopra in caso di problemi ed espandi «Opzioni avanzate» (aperto qui in anteprima) per esportare/importare le impostazioni in JSON (senza chiavi API) o personalizzare il prompt di traduzione — aggiunta sicura o sostituzione completa con ripristino in un clic."
+    "message": "In fondo a Info ci sono tre strumenti avanzati (aperti in anteprima): • Copia diagnostica: Crea un report subito sopra se i sottotitoli danno problemi. • Backup JSON: Esporta o importa impostazioni sincronizzate (chiavi API escluse di default). • Prompt personalizzato: Aggiungi glossario o tono in sicurezza, oppure sblocca la sostituzione completa con ripristino in un clic."
   },
   "optReplaySelfTour": {
     "message": "Rivedi guida impostazioni"

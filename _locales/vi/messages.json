@@ -1488,34 +1488,34 @@
     "message": "Đóng hướng dẫn"
   },
   "tourS1Title": {
-    "message": "Tự hiện phụ đề song ngữ & kéo thả tự do"
+    "message": "Phụ đề song ngữ và kéo thả tự do"
   },
   "tourS1Body": {
-    "message": "Mở video YouTube có phụ đề là phụ đề song ngữ tự hiện. Rê chuột vào khung phụ đề rồi kéo tay nắm đến bất kỳ đâu trên màn hình — vị trí sẽ được lưu lại."
+    "message": "• Tự động hai dòng: Video YouTube có phụ đề sẽ hiện ngay cả hai dòng. • Kéo thả tùy ý: Di chuột vào khung và kéo tay cầm tới mọi vị trí — vị trí sẽ được lưu."
   },
   "tourS2Title": {
-    "message": "Lối tắt ở góc dưới bên phải trình phát"
+    "message": "Nút nhanh trên thanh trình phát"
   },
   "tourS2Body": {
-    "message": "Nhấn biểu tượng ở góc dưới bên phải trình phát để bật/tắt phụ đề, hoặc nhấn mũi tên ▾ bên cạnh để mở menu nhanh gồm \"Chọn văn bản\", \"Nghe lại câu này\" và \"Tóm tắt\"."
+    "message": "• Biểu tượng phụ đề: Bấm để bật hoặc tắt nhanh phụ đề song ngữ. • Mũi tên ▾: Mở menu nhanh cho 'Chọn văn bản', 'Nghe lại câu này' và 'Tóm tắt'."
   },
   "tourS3Title": {
-    "message": "Chỉnh \"Kiểu dòng\" & \"Bố cục\" trong cửa sổ bật lên"
+    "message": "Chỉnh 'Kiểu dòng' và 'Bố cục' trong popup"
   },
   "tourS3Body": {
-    "message": "Nhấn biểu tượng tiện ích trên thanh công cụ: chỉnh phông, cỡ chữ, màu và nền riêng cho \"Bản dịch\" và \"Bản gốc\" trong \"Kiểu dòng\", và chỉnh thứ tự trong \"Bố cục\"."
+    "message": "• Kiểu dòng: Mở popup trên thanh công cụ để chỉnh phông, cỡ, màu và nền riêng từng dòng. • Bố cục: Chỉnh thứ tự, vị trí, khoảng cách và tỷ lệ theo cửa sổ."
   },
   "tourS4Title": {
-    "message": "Dịch miễn phí & \"Khóa của bạn\""
+    "message": "Dịch miễn phí và 'Khóa riêng'"
   },
   "tourS4Body": {
-    "message": "\"Công cụ\" mặc định dùng miễn phí không cần khóa. Để dịch AI mượt hơn, tóm tắt video hay \"Đọc to\" trên đám mây, bấm bánh răng để cấu hình \"Khóa của bạn\" tại \"Dịch vụ dịch\"."
+    "message": "• Miễn phí mặc định: 'Công cụ dịch' chạy ngay không cần thiết lập. • Khóa riêng: Bấm bánh răng vào 'Dịch vụ dịch' để dùng AI mượt hơn, tóm tắt và đọc giọng đám mây."
   },
   "tourS5Title": {
-    "message": "\"Xuất\", phím tắt & xem lại hướng dẫn"
+    "message": "Xuất SRT, phím tắt và xem lại hướng dẫn"
   },
   "tourS5Body": {
-    "message": "Tải tệp SRT ở mục \"Xuất\" cuối cửa sổ, hoặc cài phím tắt và giữ → để tua nhanh trong \"Giới thiệu\". Bấm nút ? trên đầu cửa sổ bất cứ lúc nào để xem lại hướng dẫn."
+    "message": "• Xuất SRT: Tải tệp SRT song ngữ hoặc đơn ngữ ở cuối popup. • Phím tắt & tốc độ: Gán 6 phím tắt hoặc giữ phím → tăng tốc tại Cài đặt → Giới thiệu. • Xem lại: Bấm nút ? trên đầu popup bất cứ lúc nào."
   },
   "toggleMoreTitle": {
     "message": "Menu nhanh phụ đề (Chọn văn bản, Nghe lại, Tóm tắt)"
@@ -1572,91 +1572,91 @@
     "message": "Tùy chọn thu phóng & kéo"
   },
   "ptourS1Title": {
-    "message": "Bật/tắt, cài đặt & hướng dẫn"
+    "message": "Công tắc, cài đặt và hướng dẫn"
   },
   "ptourS1Body": {
-    "message": "Công tắc trên cùng bật hoặc tắt phụ đề song ngữ. Biểu tượng bánh răng mở Cài đặt, còn nút ? giúp xem lại hướng dẫn bất cứ lúc nào."
+    "message": "• Công tắc trên cùng: Bật hoặc tạm dừng phụ đề song ngữ. • Biểu tượng bánh răng: Mở trang cài đặt đầy đủ (nhà cung cấp, phông, đọc, phím tắt). • Nút ?: Xem lại hướng dẫn này bất cứ lúc nào."
   },
   "ptourS2Title": {
-    "message": "Ngôn ngữ, công cụ & tóm tắt"
+    "message": "Ngôn ngữ, công cụ và tóm tắt"
   },
   "ptourS2Body": {
-    "message": "Chọn ngôn ngữ dịch và chuyển giữa công cụ miễn phí hoặc API Key riêng. Khi mở video YouTube, nút Tóm tắt sẽ hiện ngay bên dưới."
+    "message": "• Ngôn ngữ đích: Đổi ngôn ngữ dịch cho video đang xem. • Công cụ dịch: Chuyển giữa công cụ miễn phí và AI dùng khóa riêng. • Tóm tắt: Khi mở video YouTube, nút tóm tắt AI sẽ hiện ngay bên dưới."
   },
   "ptourS3Title": {
-    "message": "Vị trí, khoảng cách & công tắc"
+    "message": "Vị trí, khoảng cách và tùy chọn"
   },
   "ptourS3Body": {
-    "message": "Chỉnh thứ tự dòng, vị trí, khoảng cách tối đa 160px và chọn chép chữ. Mở «Tùy chọn thu phóng & kéo» để tự co chữ, khóa giữa hoặc ẩn tay nắm."
+    "message": "• Sắp xếp: Chỉnh thứ tự dòng, vị trí, khoảng cách tối đa 160px và chọn chép chữ. • Tùy chọn thu phóng & kéo: Mở ngăn gấp để bật tỷ lệ cửa sổ, khóa giữa ngang hoặc ẩn tay cầm."
   },
   "ptourS4Title": {
-    "message": "Kiểu dòng: phông, cỡ chữ & màu"
+    "message": "Kiểu dòng: phông, cỡ và màu sắc"
   },
   "ptourS4Body": {
-    "message": "Chuyển giữa thẻ Bản dịch và Bản gốc để tùy chỉnh phông chữ, cỡ chữ, màu chữ, nền và viền với xem trước trực tiếp."
+    "message": "• Chỉnh riêng từng dòng: Chuyển thẻ Bản dịch và Bản gốc để chỉnh phông, cỡ, màu, nền và viền. • Xem trước tức thì: Mọi thay đổi hiện ngay trên thẻ xem trước và video."
   },
   "ptourS5Title": {
-    "message": "Xuất SRT & hướng dẫn trình phát"
+    "message": "Xuất SRT và hướng dẫn trên video"
   },
   "ptourS5Body": {
-    "message": "Tải xuống tệp SRT song ngữ, bản gốc hoặc bản dịch tại đây. Muốn xem hướng dẫn trên trình phát, nhấn «Hướng dẫn video» bên dưới hoặc vào Cài đặt."
+    "message": "• Xuất SRT: Tải phụ đề song ngữ, gốc hoặc dịch chỉ với một bấm. • Hướng dẫn video: Bấm 'Hướng dẫn video' bên dưới để xem lại thao tác trong trình phát."
   },
   "ptourVideoBtn": {
     "message": "Hướng dẫn video"
   },
   "otourS1Title": {
-    "message": "Thanh mục bên trái & Bắt đầu nhanh"
+    "message": "Thanh mục bên trái và Bắt đầu"
   },
   "otourS1Body": {
-    "message": "Nhấn «Tiếp theo» để trang tự chuyển qua từng mục và làm nổi bật tùy chọn quan trọng. Tại «Bắt đầu nhanh», bạn có thể đổi ngôn ngữ dịch được đoán sẵn ở trên, xem lại hướng dẫn bất cứ lúc nào hoặc lướt qua 5 bước minh họa."
+    "message": "Mỗi bước tự chuyển sang đúng mục và tô sáng điều khiển: • Ngôn ngữ đích: Chỉnh ở trên cùng nếu ngôn ngữ đoán khi cài chưa đúng ý. • Xem lại hướng dẫn: Mở lại hướng dẫn cài đặt hoặc video bất cứ lúc nào. • 5 bước trực quan: Lướt nhanh hình minh họa bên dưới khi cần."
   },
   "otourS2Title": {
-    "message": "Dịch vụ dịch: Khóa riêng, tải mô hình & AI nội bộ"
+    "message": "Dịch vụ dịch: khóa riêng & AI cục bộ"
   },
   "otourS2Body": {
-    "message": "Công cụ miễn phí dùng ngay không cần cài đặt. Để dịch AI mượt hơn hoặc tóm tắt video, chọn nhà cung cấp đám mây, Ollama nội bộ hoặc máy chủ tùy chỉnh ở bên trái (nhấn xem không đổi ngay dịch vụ đang dùng; vài hãng tách tài khoản Trung Quốc và quốc tế). Dán khóa để tải danh sách mô hình hoặc nhập tay rồi bấm \"Lưu và kiểm tra\" — khóa chỉ lưu trên máy này."
+    "message": "Xem hằng ngày dùng công cụ miễn phí là đủ; cấu hình khóa tại đây khi cần AI hoặc tóm tắt: • Chọn nhà cung cấp: Chọn dịch vụ đám mây, Ollama cục bộ hoặc API tùy chỉnh bên trái (xem thử không đổi công cụ đang dùng). • Mô hình: Bấm lấy danh sách bằng khóa hoặc chọn 'Tùy chỉnh…' để tự nhập. • Vùng & riêng tư: Một số nơi tách tài khoản Trung Quốc/quốc tế; bấm 'Lưu và kiểm tra' để bật — khóa chỉ lưu trên máy này."
   },
   "otourS3Title": {
-    "message": "Mẹo tiết kiệm ẩn: Đọc trước bản dịch"
+    "message": "Công tắc tiết kiệm ẩn: 'Dịch đón trước'"
   },
   "otourS3Body": {
-    "message": "Nằm ở cuối mục «Dịch vụ dịch», tùy chọn này áp dụng cho mọi nhà cung cấp dùng khóa riêng. «Tiêu chuẩn» dịch trước xa hơn khi tăng tốc; chuyển sang «Tiết kiệm» (chỉ 2 câu tiếp theo) giúp giảm rõ rệt số yêu cầu và chi phí (chỉ hơi chờ chút khi tua)."
+    "message": "Nằm dưới cùng mục Dịch vụ dịch, áp dụng cho mọi nhà cung cấp dùng khóa riêng: • Tiêu chuẩn: Tốc độ cao sẽ dịch xa hơn để chữ nối mượt. • Tiết kiệm: Chỉ dịch 2 câu tiếp theo để giảm yêu cầu và chi phí, tua nhanh đôi khi chờ nhẹ. • Công cụ miễn phí: Giữ cơ chế mặc định."
   },
   "otourS4Title": {
-    "message": "Tùy chỉnh danh sách ngôn ngữ trong popup"
+    "message": "Tùy biến danh sách ngôn ngữ popup"
   },
   "otourS4Body": {
-    "message": "Hỗ trợ hàng chục ngôn ngữ dịch, nhưng popup mặc định chỉ hiện các ngôn ngữ phổ biến. Bên trái bấm × để bỏ mục ít dùng cho gọn, bên phải bấm + để thêm, và bấm đặt lại ở dưới bất kỳ lúc nào."
+    "message": "Tích hợp 50 ngôn ngữ dịch, popup mặc định chỉ hiện danh sách gọn: • Hiện trong popup (trái): Bấm × để bỏ bớt ngôn ngữ ít dùng. • Ngôn ngữ khác (phải): Bấm + để thêm vào popup. • Khôi phục mặc định: Nút dưới cùng đưa về danh sách ban đầu."
   },
   "otourS5Title": {
-    "message": "Xem thử phông chữ, lọc theo ngôn ngữ & nhập tệp"
+    "message": "Xem thử phông, lọc ngôn ngữ & nạp tệp"
   },
   "otourS5Body": {
-    "message": "Ba tính năng dễ bỏ sót: bấm tên phông để xem thử đúng cỡ phụ đề ở khung trên; chọn ngôn ngữ (gồm cả ngôn ngữ video vừa xem) rồi lọc chỉ phông hiển thị được chữ; hoặc nhập trực tiếp tệp .ttf/.otf/.woff/.woff2 từ máy. Cỡ chữ và màu nằm trong «Kiểu dòng» của popup."
+    "message": "• Xem thử trực tiếp: Bấm tên phông để xem ngay cỡ phụ đề thật ở phía trên. • Lọc thiếu chữ: Chọn ngôn ngữ (gồm video vừa xem) và tích 'Chỉ hiện phông hỗ trợ'. • Nạp phông máy: Bấm 'Nhập tệp phông chữ…' để thêm .ttf/.otf/.woff/.woff2. • Cỡ và màu: Trang này chỉ chọn danh sách phông; chỉnh cỡ và màu tại 'Kiểu dòng' trong popup."
   },
   "otourS6Title": {
-    "message": "Đọc to: Giọng miễn phí, nghe thử & tải danh sách"
+    "message": "Đọc to: giọng miễn phí, nghe thử & đám mây"
   },
   "otourS6Body": {
-    "message": "Giọng tích hợp của trình duyệt miễn phí, không cần khóa. Muốn giọng tự nhiên hơn, chọn dịch vụ đám mây hoặc máy chủ cục bộ (như Kokoro, openai-edge-tts) ở bên trái. Bấm «Nghe thử» trước khi lưu và tải trọn bộ giọng của ngôn ngữ đó với các hãng hỗ trợ."
+    "message": "• Giọng trình duyệt: Dùng miễn phí ngay không cần khóa API. • Đám mây & cục bộ: Chọn dịch vụ đám mây hoặc máy chủ cục bộ (Kokoro, openai-edge-tts) bên trái. • Nghe thử trước: Bấm 'Nghe thử' không làm đổi giọng đang dùng; nhà cung cấp hỗ trợ có thể tải đủ danh sách giọng theo ngôn ngữ."
   },
   "otourS7Title": {
-    "message": "Phát giọng đọc & «Cố đọc hết từng câu»"
+    "message": "Âm lượng & 'Đọc trọn từng câu'"
   },
   "otourS7Body": {
-    "message": "Phía dưới bật đọc bản dịch và chỉnh cân bằng âm lượng giọng đọc với âm thanh gốc. Công tắc cực hữu ích dễ bỏ qua là «Cố đọc hết từng câu»: khi xem tốc độ nhanh câu dài hay bị ngắt giữa chừng — bật lên video sẽ tự chậm vừa đủ để đọc hết rồi bắt kịp ở đoạn nghỉ."
+    "message": "• Cân bằng âm thanh: Bật đọc tại đây và chỉnh riêng âm lượng đọc với âm thanh gốc. • Đọc trọn từng câu: Tua nhanh hay bị câu sau cắt ngang — bật mục này để video tự chậm vừa đủ đọc hết câu rồi tăng lại ở khoảng trống. • Hạ âm gốc thêm: Khi chậm sâu, tiếng gốc sẽ tự giảm thấp hơn."
   },
   "otourS8Title": {
-    "message": "Giao diện, 6 phím tắt & giữ phím → để tăng tốc"
+    "message": "Giao diện, 6 phím tắt & giữ → tăng tốc"
   },
   "otourS8Body": {
-    "message": "Bốn tiện ích nằm trên cùng mục «Giới thiệu»: đổi ngôn ngữ giao diện và 6 chủ đề màu tức thì; mở trang phím tắt Chrome để gán tối đa 6 lệnh (mặc định chưa gán: bật/tắt phụ đề, đọc to, dòng dịch và nghe lại/câu trước/câu sau); bật giữ → để tăng tốc tạm 2×/3× (bấm nhanh vẫn tua 5 giây); và mở lại hướng dẫn."
+    "message": "• Ngôn ngữ & 6 giao diện: Đổi ngôn ngữ hiển thị và màu giao diện tức thì, tách riêng ngôn ngữ dịch. • 6 phím tắt Chrome: Mặc định chưa gán — bấm 'Đặt phím tắt' để gán bật/tắt phụ đề, đọc, dịch và nghe lại/câu trước/câu sau. • Giữ → tăng tốc: Giữ mũi tên phải để tạm chạy 2×/3×, thả ra về tốc độ cũ (bấm ngắn vẫn tua 5 giây). • Xem lại hướng dẫn: Mở lại cả hai hướng dẫn ngay đây."
   },
   "otourS9Title": {
-    "message": "Chẩn đoán lỗi & «Tùy chọn nâng cao» đang gập"
+    "message": "Chẩn đoán & 'Tùy chọn nâng cao' ẩn"
   },
   "otourS9Body": {
-    "message": "Ở cuối mục «Giới thiệu»: dùng nút «Sao chép thông tin chẩn đoán» ngay phía trên khi phụ đề trục trặc, và mở «Tùy chọn nâng cao» (đã mở sẵn ở đây) để sao lưu/khôi phục cài đặt JSON (mặc định không kèm khóa API) hoặc tùy chỉnh prompt dịch theo 2 lớp kèm nút đặt lại một chạm."
+    "message": "Cuối mục Giới thiệu có 3 công cụ nâng cao (đã mở sẵn để xem trước): • Sao chép chẩn đoán: Bấm nút phía trên tạo báo cáo lỗi khi phụ đề trục trặc. • Sao lưu JSON: Xuất hoặc nhập cài đặt đồng bộ (mặc định không kèm khóa API). • Prompt dịch tùy chỉnh: Thêm thuật ngữ/văn phong an toàn ở ô trên, hoặc xác nhận để ghi đè toàn bộ prompt hệ thống kèm nút đặt lại một bấm."
   },
   "optReplaySelfTour": {
     "message": "Xem lại hướng dẫn cài đặt"

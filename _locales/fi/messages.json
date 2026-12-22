@@ -1488,34 +1488,34 @@
     "message": "Sulje opas"
   },
   "tourS1Title": {
-    "message": "Kaksikieliset tekstitykset ja vapaa siirtely"
+    "message": "Kaksikielinen tekstitys ja vapaa siirto"
   },
   "tourS1Body": {
-    "message": "Tekstitetty YouTube-video näyttää kaksi riviä automaattisesti. Vie osoitin tekstityksen päälle ja vedä kahvasta mihin tahansa — sijainti tallentuu."
+    "message": "• Kaksi riviä automaattisesti: Tekstitetyt YouTube-videot näyttävät molemmat rivit heti. • Siirrä mihin vain: Vie hiiri laatikon päälle ja vedä kahvasta — paikka tallentuu."
   },
   "tourS2Title": {
-    "message": "Pikavalikko soittimessa"
+    "message": "Pikatoiminnot soittimen palkissa"
   },
   "tourS2Body": {
-    "message": "Oikean alakulman kuvake kytkee tekstitykset päälle tai pois; sen vieressä oleva nuoli ▾ avaa pikavalikon toiminnoille «Tekstin valinta», «Toista lause uudelleen» ja «Tiivistelmä»."
+    "message": "• Tekstityskuvake: Kytkee kaksikielisen tekstityksen päälle tai pois yhdellä klikkauksella. • ▾-nuoli: Pikavalikko toiminnoille ”Valitse teksti”, ”Toista lause” ja ”Tiivistelmä”."
   },
   "tourS3Title": {
-    "message": "Säädä «Rivityyli» ja «Asettelu» ponnahdusikkunassa"
+    "message": "”Rivin tyyli” ja ”Asettelu” ponnahdusikkunassa"
   },
   "tourS3Body": {
-    "message": "Avaa ponnahdusikkuna työkalupalkista: muokkaa fonttia, kokoa, väriä ja taustaa erikseen riveille «Käännös» ja «Alkuperäinen» kohdassa «Rivityyli» ja järjestystä kohdassa «Asettelu»."
+    "message": "• Rivin tyyli: Säädä ponnahdusikkunassa kummankin rivin fontti, koko, väri ja tausta. • Asettelu: Järjestys, sijainti, riviväli ja ikkunaskaalaus."
   },
   "tourS4Title": {
-    "message": "Ilmainen käännös ja «Oma avain»"
+    "message": "Ilmainen käännös ja ”Oma avain”"
   },
   "tourS4Body": {
-    "message": "Oletus-«Moottori» toimii ilmaiseksi ilman avainta. Luontevampaa tekoälykäännöstä, yhteenvetoja tai pilvipuhetta «Lue ääneen» varten klikkaa ratasta ja määritä «Oma avain» kohdassa «Käännöspalvelu»."
+    "message": "• Oletuksena ilmainen: ”Moottori” toimii heti ilman asetuksia. • Oma avain: Avaa rattaasta ”Käännöspalvelu” tekoälykäännöstä, tiivistelmiä ja pilvipuhetta varten."
   },
   "tourS5Title": {
-    "message": "«Vie», pikanäppäimet ja oppaan toisto"
+    "message": "SRT-vienti, pikanäppäimet ja oppaan toisto"
   },
   "tourS5Body": {
-    "message": "Lataa SRT-tiedostoja ponnahdusikkunan alaosan kohdasta «Vie», tai määritä pikanäppäimet ja →-pikaheitto kohdassa «Tietoja». Klikkaa ? ponnahdusikkunan yläkulmassa katsoaksesi oppaan uudelleen."
+    "message": "• Vie SRT: Lataa kaksi- tai yksikieliset SRT-tiedostot ponnahdusikkunan alaosasta. • Pikanäppäimet & nopeus: Aseta 6 pikanäppäintä tai pidä → kohdassa Asetukset → Tietoja. • Avaa uudelleen: Klikkaa ? ylhäällä."
   },
   "toggleMoreTitle": {
     "message": "Tekstityksen pikavalikko"
@@ -1572,91 +1572,91 @@
     "message": "Skaalaus- ja vetoasetukset"
   },
   "ptourS1Title": {
-    "message": "Virta, asetukset ja opas"
+    "message": "Virtakytkin, asetukset ja opas"
   },
   "ptourS1Body": {
-    "message": "Yläosan kytkin ottaa kaksikieliset tekstitykset käyttöön tai pois. Ratas avaa Asetukset ja ? näyttää tämän oppaan uudelleen milloin vain."
+    "message": "• Yläkytkin: Kytkee kaksikieliset tekstitykset päälle tai tauolle. • Rataskuvake: Avaa kaikki asetukset (palvelut, fontit, luku, pikanäppäimet). • ?-painike: Avaa tämän oppaan uudelleen milloin vain."
   },
   "ptourS2Title": {
-    "message": "Kieli, moottori ja yhteenveto"
+    "message": "Kieli, moottori ja tiivistelmä"
   },
   "ptourS2Body": {
-    "message": "Valitse käännöskieli ja vaihda ilmaisten moottorien tai oman avaimen välillä. YouTube-videolla Yhteenveto näkyy heti alapuolella."
+    "message": "• Kohdekieli: Vaihda nykyisen videon käännöskieli. • Moottori: Vaihda ilmaisten moottorien ja oman AI-avaimesi välillä. • Tiivistä: YouTube-videossa AI-tiivistelmä näkyy heti alla."
   },
   "ptourS3Title": {
-    "message": "Sijainti, väli ja kytkimet"
+    "message": "Sijainti, väli ja valinnat"
   },
   "ptourS3Body": {
-    "message": "Säädä rivijärjestys, sijainti, riviväli 160px asti ja tekstin valinta. Avaa «Skaalaus- ja vetoasetukset» ikkunaskaalaukseen, keskitykseen tai kahvan piilotukseen."
+    "message": "• Sijoittelu: Rivijärjestys, sijainti, enintään 160px riviväli ja tekstin valinta. • Skaalaus & veto: Avaa osio ikkunaskaalausta, keskityslukkoa tai kahvan piilotusta varten."
   },
   "ptourS4Title": {
     "message": "Rivin tyyli: fontti, koko ja väri"
   },
   "ptourS4Body": {
-    "message": "Vaihda Käännös- ja Alkuperäinen-välilehtien välillä säätääksesi fonttia, kokoa, tekstin väriä, taustaa ja reunusta reaaliajassa."
+    "message": "• Erillinen tyyli: Vaihda Käännös- ja Alkuperäinen-välilehtiä fontin, koon, värien ja reunan säätöön. • Live-esikatselu: Muutokset näkyvät heti ylhäällä ja videossa."
   },
   "ptourS5Title": {
     "message": "SRT-vienti ja video-opas"
   },
   "ptourS5Body": {
-    "message": "Lataa täältä kaksikieliset, alkuperäiset tai käännetyt SRT-tiedostot. Soittimen oppaan saat auki alhaalta «Video-opas»-painikkeesta tai Asetuksista."
+    "message": "• Vie SRT: Lataa kaksikielinen, alkuperäinen tai käännetty SRT yhdellä klikkauksella. • Video-opas: Klikkaa alta ”Video-opas” soittimen ohjeeseen."
   },
   "ptourVideoBtn": {
     "message": "Video-opas"
   },
   "otourS1Title": {
-    "message": "Sivuvalikko ja Aloitus"
+    "message": "Sivupalkki ja Aloitus"
   },
   "otourS1Body": {
-    "message": "Napsauta ”Seuraava”, niin sivu vaihtaa osiota automaattisesti ja korostaa tärkeät asetukset. ”Aloitus”-osiossa voit vaihtaa ylhäällä oletetun käännöskielen, toistaa kumman tahansa oppaan tai katsoa 5 perusvaihetta."
+    "message": "Jokainen vaihe vaihtaa osion automaattisesti ja korostaa säätimen: • Kohdekieli: Korjaa ylhäällä asennuksessa arvattu käännöskieli. • Toista oppaat: Avaa asetus- tai video-opas milloin haluat. • 5 kuvitettua vaihetta: Selaa perusohjeet alta tarvittaessa."
   },
   "otourS2Title": {
-    "message": "Käännöspalvelu: oma avain, mallit ja paikallinen AI"
+    "message": "Käännöspalvelu: oma avain ja paikallinen AI"
   },
   "otourS2Body": {
-    "message": "Ilmaismoottorit toimivat ilman asetuksia. Sujuvampaan AI-käännökseen tai tiivistelmiin valitse vasemmalta pilvipalvelu, paikallinen Ollama tai oma osoite (listan selaaminen ei vaihda aktiivista palvelua; osa erottaa Kiinan ja kansainväliset tilit). Hae mallit avaimellasi tai syötä itse ja paina «Tallenna ja testaa» — avaimet pysyvät vain tällä laitteella."
+    "message": "Ilmaiset moottorit riittävät arkeen; määritä avain täällä AI-käännöstä tai tiivistelmiä varten: • Valitse palvelu: Pilvi, paikallinen Ollama tai oma API vasemmalta (selaus ei vaihda aktiivista moottoria). • Mallit: Hae avaimella tai valitse ”Mukautettu…”. • Alue & yksityisyys: Osa erottaa Kiinan ja globaalit tilit; ”Tallenna ja testaa” aktivoi — avaimet pysyvät laitteella."
   },
   "otourS3Title": {
-    "message": "Piilotettu säästövalinta: Ennakkoluku"
+    "message": "Piilotettu säästö: ”Ennakkoluku”"
   },
   "otourS3Body": {
-    "message": "Löytyy ”Käännöspalvelun” alareunasta ja koskee kaikkia oman avaimen palveluita. ”Vakio” kääntää nopeudella pidemmälle eteenpäin; ”Säästävä” kääntää vain seuraavat kaksi lausetta vähentäen pyyntöjä ja kuluja (kelatessa voi tulla lyhyt tauko)."
+    "message": "Käännöspalvelun alalaidassa, koskee kaikkia oman avaimen palveluita: • Vakio: Kääntää pidemmälle suuremmalla nopeudella sujuvan toiston vuoksi. • Säästävä: Kääntää vain kaksi seuraavaa lausetta ja vähentää pyyntöjä ja kuluja. • Ilmaiset moottorit: Säilyttävät oletustoimintansa."
   },
   "otourS4Title": {
     "message": "Muokkaa ponnahdusikkunan kielilistaa"
   },
   "otourS4Body": {
-    "message": "Kymmeniä käännöskieliä on mukana, mutta ponnahdusikkuna näyttää aluksi vain tavallisimmat. Poista turhat vasemmalta ×-napilla, lisää uusia oikealta +-napilla tai palauta oletukset alhaalta milloin tahansa."
+    "message": "50 käännöskieltä on mukana, mutta ponnahdusikkuna näyttää lyhyen listan: • Ponnahdusikkunassa (vasen): Poista tarpeettomat klikkaamalla ×. • Muut kielet (oikea): Lisää klikkaamalla +. • Palauta oletus: Alhaalta palautat aloituslistan milloin vain."
   },
   "otourS5Title": {
-    "message": "Fonttiesikatselu, kielisuodatin ja omat tiedostot"
+    "message": "Fonttiesikatselu, kielisuodatin ja tuonti"
   },
   "otourS5Body": {
-    "message": "Kolme helposti huomaamatonta työkalua: napsauta fonttia nähdäksesi sen ylhäällä oikeassa tekstityskoossa; valitse kieli (myös viimeksi katsotut videot) ja suodata pois puutteelliset fontit; tai tuo paikallisia .ttf/.otf/.woff/.woff2-tiedostoja. Koko ja värit ovat ponnahdusikkunan ”Rivin tyyli” -osiossa."
+    "message": "• Live-esikatselu: Klikkaa fonttia nähdäksesi sen ylhäällä oikeassa tekstityskoossa. • Merkkisuodatin: Valitse kieli (myös viime videoiden) ja ruksaa ”Vain tukevat”. • Paikalliset fontit: ”Tuo fonttitiedosto…” lisää .ttf/.otf/.woff/.woff2. • Koko & väri: Täällä hallitaan vain listaa; koko ja värit ovat ponnahdusikkunan ”Rivin tyyli” -osiossa."
   },
   "otourS6Title": {
-    "message": "Ääneenluku: ilmaiset äänet, koekuuntelu ja listat"
+    "message": "Ääneenluku: ilmaiset äänet, kokeilu & pilvi"
   },
   "otourS6Body": {
-    "message": "Selaimen omat äänet toimivat ilmaiseksi ilman avainta. Luonnollisempaan puheeseen valitse vasemmalta pilvipalvelu tai paikallinen puhepalvelin (kuten Kokoro tai openai-edge-tts). Kokeile ”Esikuuntele”-napilla ennen tallennusta ja hae kielen täysi äänilista tuetuista palveluista."
+    "message": "• Selaimen äänet: Valmiina ilmaiseksi ilman API-avainta. • Pilvi & paikallinen: Valitse pilvipalvelu tai paikallinen palvelin (Kokoro, openai-edge-tts) vasemmalta. • Kuuntele ensin: ”Esikatselu” testaa vaihtamatta aktiivista ääntä; tuetut palvelut hakevat koko äänilistan."
   },
   "otourS7Title": {
-    "message": "Toisto ja ”Lue jokainen lause loppuun”"
+    "message": "Äänenvoimakkuus ja ”Lue jokainen lause loppuun”"
   },
   "otourS7Body": {
-    "message": "Alhaalla otat ääneenluvun käyttöön ja säädät sen sekä alkuperäisäänen voimakkuuden. Huomaa erityisesti ”Lue jokainen lause loppuun”: nopeutetussa katselussa pitkät lauseet katkeavat helposti — tämä hidastaa videota sen verran että lause ehtii loppuun ja kiri tauoissa kiinni."
+    "message": "• Äänitasapaino: Ota luku käyttöön tässä ja tasapainota puhe ja alkuperäinen ääni. • Lue jokainen lause loppuun: Nopeutettuna pitkät rivit katkeavat — asetus hidastaa videota tarpeen mukaan ja kirii tauoissa. • Lisävaimennus: Voimakkaassa hidastuksessa alkuperäinen ääni vaimenee lisää."
   },
   "otourS8Title": {
-    "message": "Teemat, 6 pikanäppäintä ja →-pohjassa pikakelaus"
+    "message": "Teemat, 6 pikanäppäintä ja →-pito"
   },
   "otourS8Body": {
-    "message": "”Tietoja”-osion yläosassa on neljä kätevää säädintä: vaihda käyttöliittymän kieli ja 6 teemaa heti; avaa Chromen pikanäppäimet jopa 6 toiminnolle (ei oletusnäppäimiä: tekstitys/ääneenluku/käännös sekä toista/edellinen/seuraava lause); ota käyttöön → pohjassa 2×/3× (lyhyt painallus pysyy +5 s); ja katso oppaat uudelleen."
+    "message": "• Kieli & 6 teemaa: Vaihda käyttöliittymäkieli ja teema heti, erillään käännöskielestä. • 6 Chrome-pikanäppäintä: Oletuksena tyhjät — ”Aseta pikanäppäimet” sitoo tekstityksen/luvun/käännöksen sekä toiston/edellisen/seuraavan. • Pidä →: Pidä oikea nuoli pohjassa 2×/3×-nopeuteen, vapauta palauttaaksesi (lyhyt painallus +5 s). • Oppaat: Avaa molemmat oppaat tästä."
   },
   "otourS9Title": {
     "message": "Diagnostiikka ja piilotetut ”Lisäasetukset”"
   },
   "otourS9Body": {
-    "message": "”Tietoja”-osion pohjalla: ongelmatilanteissa kopioi yläpuolelta ”Kopioi diagnostiikkatiedot” ja avaa ”Lisäasetukset” (avattu tähän esikatseluun) JSON-varmuuskopiointiin/palautukseen (ilman API-avaimia) sekä mukautettuun käännöskehotteeseen — turvallinen lisäys tai täysi korvaus yhdellä klikkauksella palautettavissa."
+    "message": "Tietoja-sivun alhaalla on kolme edistynyttä työkalua (avattu esikatseluun): • Kopioi diagnostiikka: Yllä oleva painike luo vikailmoituksen ongelmatilanteessa. • JSON-varmuuskopio: Vie tai tuo synkronoidut asetukset (API-avaimet poissa oletuksena). • Oma kehote: Lisää turvallisesti sanasto/sävy tai avaa täysi järjestelmäkehotteen korvaus yhden klikkauksen nollauksella."
   },
   "optReplaySelfTour": {
     "message": "Toista asetusopas"

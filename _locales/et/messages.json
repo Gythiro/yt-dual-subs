@@ -1488,34 +1488,34 @@
     "message": "Sulge"
   },
   "tourS1Title": {
-    "message": "Kakskeelsed subtiitrid ja vaba lohistamine"
+    "message": "Kakskeelsed subtiitrid ja vaba nihutamine"
   },
   "tourS1Body": {
-    "message": "Subtiitritega YouTube'i videod näitavad automaatselt kahte rida. Liiguta kursor kasti kohale ja lohista sang ükskõik kuhu ekraanil — asukoht jääb meelde."
+    "message": "• Kaks rida automaatselt: Subtiitritega YouTube'i videod näitavad kohe mõlemat rida. • Paiguta vabalt: Liiguta hiir kastile ja lohista sangast — asukoht salvestub."
   },
   "tourS2Title": {
-    "message": "Kiirmenüü videopleieris"
+    "message": "Kiirnupud pleieri ribal"
   },
   "tourS2Body": {
-    "message": "All paremal olev ikoon lülitab subtiitrid sisse ja välja; selle kõrval olev nool ▾ avab valikud «Teksti valimine», «Kuula lause uuesti» ja «Kokkuvõte»."
+    "message": "• Subtiitrite ikoon: Lülitab kakskeelsed subtiitrid ühe klõpsuga sisse või välja. • ▾ nool: Kiirmenüü valikutega „Vali tekst”, „Korda lauset” ja „Kokkuvõte”."
   },
   "tourS3Title": {
-    "message": "«Rea stiil» ja «Paigutus» hüpikaknas"
+    "message": "„Reastiil” ja „Paigutus” hüpikaknas"
   },
   "tourS3Body": {
-    "message": "Ava tööriistaribalt hüpikaken: muuda fonti, suurust, värvi ja tausta eraldi ridade «Tõlge» ja «Originaal» jaoks jaotises «Rea stiil» ning järjestust jaotises «Paigutus»."
+    "message": "• Reastiil: Ava hüpikaken, et muuta iga rea fonti, suurust, värvi ja tausta eraldi. • Paigutus: Järjekord, asukoht, reavahe ja akna skaleerimine."
   },
   "tourS4Title": {
-    "message": "Tasuta tõlge ja «Oma võti»"
+    "message": "Tasuta tõlge ja „Oma võti”"
   },
   "tourS4Body": {
-    "message": "Vaikimisi «Mootor» töötab tasuta ilma võtmeta. Sujuvama AI-tõlke, kokkuvõtete või pilvehääle «Loe ette» jaoks klõpsa hammasrattal ja seadista «Oma võti» jaotises «Tõlketeenus»."
+    "message": "• Vaikimisi tasuta: „Mootor” töötab kohe ilma seadistuseta. • Oma võti: Ava hammasrattast „Tõlketeenus” sujuvama AI-tõlke, kokkuvõtete ja pilvehääle jaoks."
   },
   "tourS5Title": {
-    "message": "«Eksport», kiirklahvid ja juhendi kordamine"
+    "message": "SRT eksport, otseteed ja juhendi kordus"
   },
   "tourS5Body": {
-    "message": "Laadi SRT-failid alla alt jaotisest «Eksport» ning määra kiirklahvid või → hoidmise kiirus jaotises «Teave». Klõpsa hüpikakna ülaosas ?, et juhendit uuesti näha."
+    "message": "• Ekspordi SRT: Laadi alla kaks- või ükskeelne SRT hüpikakna alt. • Otseteed ja kiirus: Seadista 6 otseteed või hoia → all Seaded → Teave all. • Vaata uuesti: Klõpsa ? ülal."
   },
   "toggleMoreTitle": {
     "message": "Subtiitrite kiirmenüü"
@@ -1572,34 +1572,34 @@
     "message": "Skaleerimise ja lohistamise valikud"
   },
   "ptourS1Title": {
-    "message": "Lüliti, sätted ja juhend"
+    "message": "Lüliti, seaded ja juhend"
   },
   "ptourS1Body": {
-    "message": "Ülemine lüliti lülitab kakskeelsed subtiitrid sisse või välja. Hammasratas avab Sätted ja ? näitab seda juhendit igal ajal uuesti."
+    "message": "• Ülemine lüliti: Lülitab kakskeelsed subtiitrid sisse või pausile. • Hammasratas: Avab kõik seaded (teenused, fondid, ettelugemine, otseteed). • ? nupp: Avab selle juhendi uuesti igal ajal."
   },
   "ptourS2Title": {
     "message": "Keel, mootor ja kokkuvõte"
   },
   "ptourS2Body": {
-    "message": "Vali tõlkekeel ja lülitu tasuta mootorite või oma võtme vahel. YouTube'i videol ilmub allapoole ka Kokkuvõte."
+    "message": "• Sihtkeel: Muudab praeguse video tõlkekeelt. • Mootor: Vahetab tasuta mootorite ja oma AI-võtme vahel. • Kokkuvõte: YouTube'i videol ilmub AI-kokkuvõte kohe alla."
   },
   "ptourS3Title": {
     "message": "Asukoht, vahe ja lülitid"
   },
   "ptourS3Body": {
-    "message": "Määra ridade järjekord, asukoht, vahe kuni 160px ja teksti valik. Ava «Skaleerimise ja lohistamise valikud» akna skaleerimiseks, keskele lukustamiseks või käepideme peitmiseks."
+    "message": "• Paigutus: Ridade järjekord, asukoht, reavahe kuni 160px ja teksti valik. • Skaleerimine ja lohistamine: Ava aknaskaleerimise, keskluku või sanga peitmise jaoks."
   },
   "ptourS4Title": {
-    "message": "Rea stiil: font, suurus ja värv"
+    "message": "Reastiil: font, suurus ja värv"
   },
   "ptourS4Body": {
-    "message": "Lülitu Tõlke ja Originaali vahelehtede vahel, et muuta fonti, suurust, värvi, tausta ja äärist reaalajas eelvaatega."
+    "message": "• Eraldi stiil: Vaheta Tõlge ja Originaal vahekaarte fondi, suuruse, värvide ja kontuuri jaoks. • Reaalajas eelvaade: Muudatused ilmuvad kohe ülal ja videol."
   },
   "ptourS5Title": {
     "message": "SRT eksport ja videojuhend"
   },
   "ptourS5Body": {
-    "message": "Laadi siit alla kakskeelsed, originaal- või tõlgitud SRT-failid. Pleieri juhendi saad avada alt «Videojuhend» nupust või Sätetest."
+    "message": "• Ekspordi SRT: Laadi kakskeelne, originaal- või tõlke-SRT ühe klõpsuga. • Videojuhend: Klõpsa all „Videojuhend” pleieri juhiste vaatamiseks."
   },
   "ptourVideoBtn": {
     "message": "Videojuhend"
@@ -1608,55 +1608,55 @@
     "message": "Külgmenüü ja Alustamine"
   },
   "otourS1Body": {
-    "message": "Klõpsa „Edasi“ ja see leht vahetab jaotisi automaatselt, tõstes esile olulised seaded. Jaotises „Alustamine“ saad ülal parandada arvatud tõlkekeele, käivitada juhendid uuesti või sirvida 5 põhisammu."
+    "message": "Iga samm lülitab automaatselt õigele jaotisele ja tõstab juhtelemendi esile: • Sihtkeel: Paranda ülal paigaldusel arvatud tõlkekeel. • Korda juhendeid: Ava seadete või videojuhend uuesti millal soovid. • 5 pildisammu: Vaata all põhitõed üle igal ajal."
   },
   "otourS2Title": {
-    "message": "Tõlketeenus: oma võti, mudelid ja kohalik AI"
+    "message": "Tõlketeenus: oma võti ja kohalik AI"
   },
   "otourS2Body": {
-    "message": "Tasuta mootorid töötavad kohe. Sujuvama AI-tõlke või kokkuvõtete jaoks vali vasakult pilveteenus, kohalik Ollama või oma aadress (loendi sirvimine ei vaheta aktiivset teenust; mõnel on Hiina ja globaalne konto eraldi). Laadi mudelid võtmega või sisesta käsitsi ja klõpsa «Salvesta ja testi» — võtmed jäävad ainult siia seadmesse."
+    "message": "Igapäevaseks vaatamiseks piisab tasuta mootorist; AI-tõlke või kokkuvõtete jaoks lisa võti siia: • Vali teenus: Pilv, kohalik Ollama või oma API vasakult (sirvimine ei muuda aktiivset mootorit). • Mudelid: Too võtmega või vali „Kohandatud…”. • Regioon ja privaatsus: Mõned eraldavad Hiina ja globaalsed kontod; „Salvesta ja testi” aktiveerib — võtmed jäävad seadmesse."
   },
   "otourS3Title": {
-    "message": "Peidetud kokkuhoid: Eellugemine"
+    "message": "Peidetud säästulüliti: „Eeltõlge”"
   },
   "otourS3Body": {
-    "message": "Asub „Tõlketeenuse“ allosas ja kehtib kõigile oma võtmega teenustele. „Standardne“ tõlgib suuremal kiirusel kaugemale ette; „Säästlik“ tõlgib vaid kaks järgmist lauset, vähendades päringuid ja kulu (hüppamisel võib tekkida lühike ootehetk)."
+    "message": "Tõlketeenuse kõige all, kehtib kõigile oma võtmega teenustele: • Standard: Tõlgib suuremal kiirusel kaugemale ette sujuvuse nimel. • Säästlik: Tõlgib vaid kaks järgmist lauset, vähendades päringuid ja kulu. • Tasuta mootorid: Jäävad vaikekäitumise juurde."
   },
   "otourS4Title": {
-    "message": "Kohanda hüpikakna keelte loendit"
+    "message": "Kohanda hüpikakna keelemenüüd"
   },
   "otourS4Body": {
-    "message": "Sisseehitatud on kümneid keeli, kuid hüpikmenüü näitab vaikimisi vaid valikut. Eemalda vasakult mittevajalikud ×-ga, lisa paremalt +-ga ja taasta all vaikevalik igal ajal."
+    "message": "Kaasas on 50 tõlkekeelt, hüpikaken näitab lühikest algloendit: • Hüpikaknas (vasakul): Eemalda mittevajalikud × nupuga. • Muud keeled (paremal): Lisa + nupuga. • Taasta vaikeväärtus: Alt taastad algnimekirja igal ajal."
   },
   "otourS5Title": {
-    "message": "Fondi eelvaade, keelefilter ja kohalikud failid"
+    "message": "Fondieelvaade, keelefilter ja kohalikud failid"
   },
   "otourS5Body": {
-    "message": "Kolm kergesti märkamatuks jäävat tööriista: klõpsa fondil, et näha ülal päris subtiitrisuurust; vali keel (sh hiljutised videod) ja filtreeri sobivad fondid; või impordi kohalikud .ttf/.otf/.woff/.woff2 failid. Suurus ja värvid on hüpikakna „Reastiilis“."
+    "message": "• Reaalajas eelvaade: Klõpsa fondil, et näha seda ülal päris subtiitrisuuruses. • Filtreeri puuduvad märgid: Vali keel (sh hiljutised videod) ja märgi „Ainult sobivad”. • Kohalikud fondid: „Impordi fondifail…” lisab .ttf/.otf/.woff/.woff2. • Suurus ja värv: Siin haldad vaid loendit; suurus ja värvid on hüpikakna „Reastiili” all."
   },
   "otourS6Title": {
-    "message": "Ettelugemine: tasuta hääled, proov ja loendid"
+    "message": "Ettelugemine: tasuta hääled, proov ja pilv"
   },
   "otourS6Body": {
-    "message": "Brauseri enda hääled töötavad tasuta ilma võtmeta. Loomulikuma kõne jaoks vali vasakult pilveteenus või kohalik kõneserver (nt Kokoro, openai-edge-tts). Kuula enne salvestamist „Eelvaatega“ ja laadi toetatud teenustes selle keele täielik häälte loend."
+    "message": "• Brauseri hääled: Valmis tasuta ilma API-võtmeta. • Pilv ja kohalik: Vali pilveteenus või kohalik server (Kokoro, openai-edge-tts) vasakult. • Kuula enne: „Eelvaade” proovib häält aktiivset muutmata; toetatud teenused laadivad täisloendi."
   },
   "otourS7Title": {
-    "message": "Taasesitus ja „Loe iga lause lõpuni“"
+    "message": "Helitugevus ja „Lõpeta iga lause”"
   },
   "otourS7Body": {
-    "message": "Allpool lülitad ettelugemise sisse ja tasakaalustad selle helitugevuse originaalheliga. Ära jäta märkamata „Loe iga lause lõpuni“: kiirendamisel katkevad pikad laused sageli — sisselülitatult aeglustab video hetkeks lugemise lõpuni ja püüab pausides järele."
+    "message": "• Helitasakaal: Lülita ettelugemine siin sisse ja tasakaalusta kõne ning video heli. • Lõpeta iga lause: Kiirendusel lõigatakse pikad laused ära — see aeglustab videot vajadusel ja võtab pausides järele. • Lisasummutus: Suurel aeglustusel vaigistatakse originaalheli veelgi."
   },
   "otourS8Title": {
-    "message": "Teemad, 6 otseteed ja → allhoidmine kiirendamiseks"
+    "message": "Teemad, 6 otseteed ja hoia →"
   },
   "otourS8Body": {
-    "message": "Neli käepärast seadet „Teave“ ülaosas: vaheta kohe liidese keelt ja 6 teemat; ava Chrome'i otseteed kuni 6 toiminguks (vaikimisi sidumata: subtiitrid/ettelugemine/tõlge ning korda/eelmine/järgmine lause); lülita sisse → allhoidmine 2×/3× kiiruseks (lühike vajutus jääb +5 s); ja korda juhendeid."
+    "message": "• Keel ja 6 teemat: Vaheta kasutajaliidese keelt ja teemat kohe, tõlkekeelest sõltumatult. • 6 Chrome'i otseteed: Vaikimisi tühjad — „Määra otseteed” seob subtiitrid/lugemise/tõlke ning korda/eelmine/järgmine. • Hoia →: Parem nool all annab 2×/3×, vabastamisel taastub (lühike vajutus +5 s). • Juhendid: Ava mõlemad juhendid siit."
   },
   "otourS9Title": {
-    "message": "Diagnostika ja peidetud „Lisavalikud“"
+    "message": "Diagnostika ja peidetud „Täpsemad valikud”"
   },
   "otourS9Body": {
-    "message": "„Teave“ kõige all: tõrgete korral kasuta ülalpool „Kopeeri diagnostika“ ja ava „Lisavalikud“ (siin eelvaateks avatud), et eksportida/importida seaded JSON-ina (ilma API-võtmeteta) või seadistada kohandatud tõlkeprompt — turvaline lisandus või täielik ülekirjutus ühe klõpsuga lähtestamisega."
+    "message": "Teave allosas on kolm täpsemat tööriista (eelvaateks avatud): • Kopeeri diagnostika: Ülal olev nupp loob vea korral raporti. • JSON varukoopia: Ekspordi või impordi sünkroonitud seaded (API-võtmed vaikimisi väljas). • Kohandatud prompt: Lisa turvaliselt sõnastik/toon või ava täielik süsteemiprompti asendamine ühe klõpsuga lähtestusega."
   },
   "optReplaySelfTour": {
     "message": "Korda sätete juhendit"

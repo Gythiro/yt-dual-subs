@@ -535,6 +535,9 @@
     <div class="ptour-scrim" id="popupTourScrim" aria-hidden="true"></div>
     <div class="ptour-card" id="popupTourCard" role="dialog" aria-modal="true"
          aria-labelledby="popupTourTitle" tabindex="-1">
+      <div class="ptour-progress" aria-hidden="true">
+        <div class="ptour-progress-fill" id="popupTourProgressFill"></div>
+      </div>
       <div class="ptour-head">
         <span class="ptour-badge" id="popupTourBadge" data-i18n="tourBadge">新手引导</span>
         <span class="ptour-step" id="popupTourStep">1 / 5</span>
@@ -542,7 +545,7 @@
                 title="关闭引导" data-i18n-title="tourClose" data-i18n-aria="tourClose">×</button>
       </div>
       <h2 class="ptour-title" id="popupTourTitle"></h2>
-      <p class="ptour-body" id="popupTourBody"></p>
+      <div class="ptour-body" id="popupTourBody"></div>
       <div class="ptour-meta">
         <div class="ptour-dots" id="popupTourDots" aria-hidden="true"></div>
         <button type="button" class="link ptour-video" id="popupTourVideo" data-i18n="ptourVideoBtn">视频页引导</button>

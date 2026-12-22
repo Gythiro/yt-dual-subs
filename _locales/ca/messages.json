@@ -1492,34 +1492,34 @@
     "message": "Tanca la guia"
   },
   "tourS1Title": {
-    "message": "Subtítols bilingües i posició lliure"
+    "message": "Subtítols bilingües i arrossegament lliure"
   },
   "tourS1Body": {
-    "message": "Els vídeos de YouTube amb subtítols mostren dues línies automàticament. Passa el cursor per sobre i arrossega la nansa on vulguis: la posició es desa."
+    "message": "• Dues línies automàtiques: Els vídeos de YouTube amb subtítols mostren totes dues línies de seguida. • Mou on vulguis: Passa el ratolí i arrossega la nansa — la posició es desa."
   },
   "tourS2Title": {
-    "message": "Menú ràpid al reproductor"
+    "message": "Controls ràpids a la barra del reproductor"
   },
   "tourS2Body": {
-    "message": "La icona de sota a la dreta activa o desactiva els subtítols; la fletxa ▾ del costat obre \"Selecciona text\", \"Torna a escoltar la frase\" i \"Resum\"."
+    "message": "• Icona de subtítols: Activa o desactiva els subtítols bilingües amb un clic. • Fletxa ▾: Obre el menú ràpid per a «Selecciona text», «Repeteix frase» i «Resum»."
   },
   "tourS3Title": {
-    "message": "Ajusta \"Estil de línia\" i \"Disposició\" al menú emergent"
+    "message": "«Estil de línia» i «Disseny» al popup"
   },
   "tourS3Body": {
-    "message": "Obre la finestra des de la barra del navegador: ajusta tipus de lletra, mida, color i fons per a \"Traducció\" i \"Original\" a \"Estil de línia\" i l'ordre a \"Disposició\"."
+    "message": "• Estil de línia: Obre el popup per ajustar tipus de lletra, mida, color i fons de cada línia. • Disseny: Ordre, posició, espaiat i escala de finestra."
   },
   "tourS4Title": {
-    "message": "Traducció gratuïta i \"Clau pròpia\""
+    "message": "Traducció gratuïta i «La teva clau»"
   },
   "tourS4Body": {
-    "message": "El motor predeterminat funciona debades sense clau. Per a traducció amb IA, resums o lectura al núvol \"Lectura en veu alta\", obre l'engranatge i configura \"Clau pròpia\" a \"Servei de traducció\"."
+    "message": "• Gratuït per defecte: «Motor» funciona a l'instant sense configurar res. • La teva clau: Prem la roda dentada cap a «Servei de traducció» per a IA fluida, resums i lectura al núvol."
   },
   "tourS5Title": {
-    "message": "\"Exportació\", dreceres i repetir la guia"
+    "message": "Exportar SRT, dreceres i repetir guia"
   },
   "tourS5Body": {
-    "message": "Baixa fitxers SRT a \"Exportació\" al peu de la finestra o configura dreceres i mantenir → a \"Quant a\". Prem ? a la capçalera per tornar a veure aquesta guia."
+    "message": "• Exporta SRT: Baixa fitxers SRT bilingües o d'un idioma al peu del popup. • Dreceres i velocitat: Configura 6 dreceres o mantenir → a Configuració → Quant a. • Torna a veure: Prem ? a dalt."
   },
   "toggleMoreTitle": {
     "message": "Menú ràpid de subtítols"
@@ -1576,91 +1576,91 @@
     "message": "Opcions d'escala i arrossegament"
   },
   "ptourS1Title": {
-    "message": "Activació, configuració i guia"
+    "message": "Interruptor, configuració i guia"
   },
   "ptourS1Body": {
-    "message": "L'interruptor superior activa o desactiva els subtítols bilingües. L'engranatge obre Configuració i ? torna a mostrar aquesta guia en qualsevol moment."
+    "message": "• Interruptor superior: Activa o pausa els subtítols bilingües. • Roda dentada: Obre tota la configuració (proveïdors, tipus de lletra, lectura, dreceres). • Botó ?: Reobre aquesta guia en qualsevol moment."
   },
   "ptourS2Title": {
     "message": "Idioma, motor i resum"
   },
   "ptourS2Body": {
-    "message": "Tria l'idioma de traducció i canvia entre motors gratuïts o la teva clau. En un vídeo de YouTube, Resumir apareix just a sota."
+    "message": "• Idioma destí: Canvia l'idioma de traducció del vídeo actual. • Motor: Alterna entre motors gratuïts i la teva clau d'IA. • Resumir: En vídeos de YouTube apareix a sota el resum amb IA."
   },
   "ptourS3Title": {
     "message": "Posició, espaiat i interruptors"
   },
   "ptourS3Body": {
-    "message": "Ajusta l'ordre, la posició, l'espaiat fins a 160px i la selecció de text. Obre «Opcions d'escala i arrossegament» per escalar amb la finestra, centrar o amagar la nansa."
+    "message": "• Col·locació: Ordre de línies, posició, separació fins a 160px i selecció de text. • Escala i arrossegament: Desplega per escalar amb la finestra, centrar o amagar la nansa."
   },
   "ptourS4Title": {
-    "message": "Estil de línia: font, mida i color"
+    "message": "Estil de línia: lletra, mida i color"
   },
   "ptourS4Body": {
-    "message": "Alterna entre Traducció i Original per personalitzar font, mida, color, fons i contorn amb previsualització en directe."
+    "message": "• Estil independent: Alterna Traducció i Original per a tipus de lletra, mida, colors i contorn. • Vista prèvia en viu: Els canvis es veuen de seguida a dalt i al vídeo."
   },
   "ptourS5Title": {
-    "message": "Exporta SRT i guia del vídeo"
+    "message": "Exportar SRT i guia del vídeo"
   },
   "ptourS5Body": {
-    "message": "Descarrega fitxers SRT bilingües, originals o traduïts aquí. Per veure la guia del reproductor, prem «Guia de vídeo» a sota o entra a Configuració."
+    "message": "• Exporta SRT: Baixa subtítols bilingües, originals o traduïts en un clic. • Guia del vídeo: Prem «Guia de vídeo» a sota per veure els controls al reproductor."
   },
   "ptourVideoBtn": {
     "message": "Guia de vídeo"
   },
   "otourS1Title": {
-    "message": "Menú lateral i Primers passos"
+    "message": "Seccions laterals i Primers passos"
   },
   "otourS1Body": {
-    "message": "Fes clic a «Següent» i la pàgina canviarà automàticament de secció tot destacant les opcions clau. A «Primers passos» pots corregir dalt l'idioma de traducció detectat, repetir qualsevol guia o repassar els 5 passos visuals."
+    "message": "Cada pas canvia automàticament de secció i destaca el control: • Idioma destí: Corregeix a dalt l'idioma endevinat en instal·lar. • Repetir guies: Torna a obrir la guia de configuració o de vídeo quan vulguis. • 5 passos visuals: Consulta a sota els diagrames bàsics."
   },
   "otourS2Title": {
-    "message": "Servei de traducció: clau pròpia, models i IA local"
+    "message": "Servei de traducció: clau pròpia i IA local"
   },
   "otourS2Body": {
-    "message": "Els motors gratuïts funcionen sense configurar res. Per a traducció IA més natural o resums, tria a l'esquerra un proveïdor al núvol, Ollama local o un punt final propi (navegar la llista no canvia el servei actiu; alguns separen comptes de la Xina i globals). Obtén models amb la clau o escriu-ne un i prem \"Desa i prova\" — les claus es queden en aquest dispositiu."
+    "message": "Els motors gratuïts basten cada dia; posa una clau aquí per a IA o resums: • Tria proveïdor: Núvol, Ollama local o API pròpia a l'esquerra (explorar no canvia el motor actiu). • Models: Obtingues la llista amb la clau o tria «Personalitzat…». • Regions i privadesa: Alguns separen comptes de la Xina i globals; «Desa i prova» activa — claus només locals."
   },
   "otourS3Title": {
-    "message": "Estalvi ocult: Lectura anticipada"
+    "message": "Estalvi ocult: «Prelectura»"
   },
   "otourS3Body": {
-    "message": "Al final de «Servei de traducció», s'aplica a tots els proveïdors amb clau pròpia. «Estàndard» tradueix més endavant a velocitats altes; «Econòmic» només tradueix les dues frases següents, reduint molt peticions i cost (amb una breu espera en saltar)."
+    "message": "Al fons de Servei de traducció, aplica a tots els proveïdors amb clau pròpia: • Estàndard: Tradueix més endavant a alta velocitat per a fluïdesa. • Estalvi: Tradueix només les dues frases següents reduint peticions i cost. • Motors gratuïts: Mantenen el comportament predeterminat."
   },
   "otourS4Title": {
-    "message": "Personalitza la llista d'idiomes del popup"
+    "message": "Personalitza el menú d'idiomes del popup"
   },
   "otourS4Body": {
-    "message": "Hi ha desenes d'idiomes inclosos, però el popup mostra inicialment només els habituals. A l'esquerra treu els que no facis servir amb ×, a la dreta afegeix-ne amb + i a baix restaura la llista quan vulguis."
+    "message": "Inclou 50 idiomes de traducció, mentre que el popup mostra una llista curta: • Al popup (esquerra): Prem × per treure idiomes que no fas servir. • Altres idiomes (dreta): Prem + per afegir-ne. • Restableix: A baix recuperes la llista inicial quan vulguis."
   },
   "otourS5Title": {
-    "message": "Previsualització, filtre d'idioma i tipus de lletra locals"
+    "message": "Vista prèvia de lletres, filtre i importació"
   },
   "otourS5Body": {
-    "message": "Tres eines fàcils de passar per alt: fes clic a una lletra per provar-la dalt a mida real de subtítol; tria un idioma (inclosos vídeos recents) i filtra les compatibles; o importa fitxers locals .ttf/.otf/.woff/.woff2. Mida i colors són a «Estil de línia» del popup."
+    "message": "• Vista en viu: Fes clic a un tipus de lletra per provar-lo a dalt a mida real. • Filtra glifs: Tria un idioma (inclosos vídeos recents) i marca «Només compatibles». • Fitxers locals: «Importa fitxer de lletra…» afegeix .ttf/.otf/.woff/.woff2. • Mida i color: Aquí només gestiones la llista; mida i colors són a «Estil de línia»."
   },
   "otourS6Title": {
-    "message": "Lectura en veu alta: veus gratuïtes, prova i llistes"
+    "message": "Lectura en veu alta: gratuït, prova i núvol"
   },
   "otourS6Body": {
-    "message": "Les veus del navegador són gratuïtes i sense clau. Per a una veu més natural tria a l'esquerra un proveïdor al núvol o un servidor local (com Kokoro o openai-edge-tts). Usa «Previsualitza» abans de desar i baixa la llista completa de veus d'aquell idioma on sigui compatible."
+    "message": "• Veus del navegador: Llestes gratuïtament sense clau API. • Núvol i local: Tria proveïdor cloud o servidor local (Kokoro, openai-edge-tts) a l'esquerra. • Escolta primer: «Prova» reprodueix sense canviar la veu activa; els serveis compatibles carreguen la llista completa."
   },
   "otourS7Title": {
-    "message": "Reproducció i «Acabar cada frase»"
+    "message": "Volum i «Acaba cada frase»"
   },
   "otourS7Body": {
-    "message": "A sota actives la lectura i equilibres el volum amb l'àudio original. No et perdis «Acabar cada frase»: a velocitats altes les frases llargues sovint es tallen — aquesta opció alenteix breument el vídeo fins acabar-la i recupera en les pauses."
+    "message": "• Mescla d'àudio: Activa la lectura aquí i equilibra la veu amb l'àudio original. • Acaba cada frase: A gran velocitat les frases llargues es tallen — activa-ho per frenar el just i recuperar a les pauses. • Atenuació extra: En frenar molt, l'àudio original baixa encara més."
   },
   "otourS8Title": {
-    "message": "Temes, 6 dreceres i mantenir → per accelerar"
+    "message": "Temes, 6 dreceres i mantenir →"
   },
   "otourS8Body": {
-    "message": "Quatre opcions pràctiques a dalt de «Quant a»: canvia idioma d'interfície i 6 temes a l'instant; obre les dreceres de Chrome per assignar fins a 6 accions (cap d'assignada per defecte: subtítols/lectura/traducció i repetir/anterior/següent frase); activa mantenir → per 2×/3× temporal (toc curt segueix avançant 5 s); i repeteix les guies."
+    "message": "• Idioma i 6 temes: Canvia l'idioma de la interfície i el tema al moment, separat de la traducció. • 6 dreceres de Chrome: Buides per defecte — «Configura dreceres» vincula subtítols/lectura/traducció i repetir/anterior/següent. • Mantén →: Fletxa dreta per 2×/3× temporal, deixa anar per tornar (toc curt +5 s). • Guies: Reobre totes dues guies aquí."
   },
   "otourS9Title": {
-    "message": "Diagnòstic i «Opcions avançades» plegades"
+    "message": "Diagnòstic i «Opcions avançades» ocultes"
   },
   "otourS9Body": {
-    "message": "Al fons de «Quant a»: usa «Copia el diagnòstic» just a sobre si alguna cosa falla, i desplega «Opcions avançades» (obert aquí de mostra) per exportar/importar ajustos en JSON (sense claus API) o personalitzar el prompt de traducció — afegit segur o substitució completa amb restabliment d'un clic."
+    "message": "Al fons de Quant a hi ha tres eines avançades (obertes per a vista prèvia): • Copia diagnòstic: Genera un informe a dalt si els subtítols fallen. • Còpia JSON: Exporta o importa configuracions sincronitzades (claus API excloses per defecte). • Prompt personalitzat: Afegeix glossari/to de forma segura o desbloqueja el reemplaçament complet amb restabliment d'un clic."
   },
   "optReplaySelfTour": {
     "message": "Torna a veure la guia"

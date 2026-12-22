@@ -3011,31 +3011,31 @@ const POPUP_TOUR_STEPS = [
     sel: ".hd",
     top: false,
     title: () => t("ptourS1Title", "总开关、设置与引导"),
-    body: () => t("ptourS1Body", "顶栏开关控制双语字幕总启停；点齿轮打开完整设置页；点 ? 可随时重看这份引导。")
+    body: () => t("ptourS1Body", "• 顶栏开关：一键开启或暂停双语字幕。 • 齿轮图标：进入完整设置页（服务商、字体、朗读、快捷键）。 • 问号 ?：随时重看这份引导。")
   },
   {
     sel: "#transCard",
     top: false,
     title: () => t("ptourS2Title", "译文语言、引擎与总结"),
-    body: () => t("ptourS2Body", "在这里选译文语言，并在免费引擎或自带 Key 之间切换；打开 YouTube 视频时，下方还会出现「总结此视频」。")
+    body: () => t("ptourS2Body", "• 译文语言：随时切换当前视频的翻译目标语言。 • 翻译引擎：在免费引擎与「自带 Key」AI 引擎间一键切换。 • 总结此视频：打开 YouTube 视频时，下方会出现一键 AI 总结。")
   },
   {
     sel: "#layoutCard",
     top: false,
     title: () => t("ptourS3Title", "位置、间距与行为开关"),
-    body: () => t("ptourS3Body", "调节译文上下顺序、位置、最大 160px 行间距与选中复制；展开「缩放与拖动选项」可开窗口缩放、水平居中或隐藏手柄。")
+    body: () => t("ptourS3Body", "• 位置与间距：调译文上下顺序、位置、最大 160px 行间距与选中复制。 • 缩放与拖动选项：展开折叠区可开窗口等比缩放、水平居中或隐藏手柄。")
   },
   {
     sel: "#lineCard",
     top: false,
-    title: () => t("ptourS4Title", "行样式：字号、字体与颜色"),
-    body: () => t("ptourS4Body", "切换「译文」和「原文」标签，分别调整字体、字号、文字、背景和描边，顶部预览与视频画面实时同步。")
+    title: () => t("ptourS4Title", "行样式：字体、字号与颜色"),
+    body: () => t("ptourS4Body", "• 双行独立调：切「译文」与「原文」标签，分别设字体、字号、颜色、背景和描边。 • 实时预览：改动即时同步到顶部预览卡与视频画面。")
   },
   {
     sel: "#exportCard",
     top: true,
     title: () => t("ptourS5Title", "导出 SRT 与视频页引导"),
-    body: () => t("ptourS5Body", "底部可一键下载双语、原文或译文 SRT 字幕；想看播放器操作演示，点下方「视频页引导」或去设置页重看。")
+    body: () => t("ptourS5Body", "• 导出字幕：一键下载双语、原文或译文 SRT 文件。 • 视频页引导：点下方「视频页引导」查看播放器内的快捷操作演示。")
   }
 ];
 
@@ -3059,6 +3059,48 @@ function completePopupTour() {
   try { chrome.storage.sync.set({ popupTourDoneVer: POPUP_TOUR_VER }); } catch (_e) { /* ignore */ }
 }
 
+function renderPopupTourBody(box, raw) {
+  if (!box) return;
+  box.textContent = "";
+  const text = String(raw || "").trim();
+  if (!text) return;
+  const parts = text.split(/\s*•\s+/);
+  const lead = parts[0].trim();
+  const items = parts.slice(1).map((s) => s.trim()).filter(Boolean);
+  if (lead) {
+    const p = document.createElement("p");
+    p.className = "ptour-lead";
+    p.textContent = lead;
+    box.appendChild(p);
+  }
+  if (items.length) {
+    const ul = document.createElement("ul");
+    ul.className = "ptour-list";
+    for (const item of items) {
+      const li = document.createElement("li");
+      li.className = "ptour-item";
+      const m = /^([^:\uFF1A\n]{1,64}?)(\s*[:\uFF1A]\s*)(.+)$/.exec(item);
+      if (m) {
+        const key = document.createElement("strong");
+        key.className = "ptour-key";
+        key.textContent = m[1].trim();
+        const desc = document.createElement("span");
+        desc.className = "ptour-desc";
+        desc.textContent = m[2] + m[3];
+        li.appendChild(key);
+        li.appendChild(desc);
+      } else {
+        const desc = document.createElement("span");
+        desc.className = "ptour-desc";
+        desc.textContent = item;
+        li.appendChild(desc);
+      }
+      ul.appendChild(li);
+    }
+    box.appendChild(ul);
+  }
+}
+
 function renderPopupTour() {
   const root = $("popupTour");
   const card = $("popupTourCard");
@@ -3076,11 +3118,13 @@ function renderPopupTour() {
     } catch (_e) { /* ignore */ }
   }
   card.classList.toggle("ptour-top", !!(step && step.top));
+  const prog = $("popupTourProgressFill");
+  if (prog) prog.style.width = (((popupTourStep + 1) / total) * 100).toFixed(2) + "%";
   $("popupTourBadge").textContent = t("tourBadge", "新手引导");
   $("popupTourStep").textContent = tsub("tourStepNum", [String(popupTourStep + 1), String(total)], "$1$ / $2$");
   $("popupTourClose").hidden = !popupTourReplay;
   $("popupTourTitle").textContent = step.title();
-  $("popupTourBody").textContent = step.body();
+  renderPopupTourBody($("popupTourBody"), step.body());
   const dots = $("popupTourDots");
   dots.textContent = "";
   for (let i = 0; i < total; i++) {
@@ -3095,6 +3139,14 @@ function renderPopupTour() {
   next.textContent = isLast
     ? (popupTourReplay && popupTourDone ? t("tourDone", "完成") : t("tourFinish", "开始使用"))
     : t("tourNext", "下一步");
+  if (target && step && step.top) {
+    try {
+      const cr = card.getBoundingClientRect();
+      const tr = target.getBoundingClientRect();
+      const need = Math.ceil(cr.bottom + 12 - tr.top);
+      if (need > 0 && window.scrollY > 0) window.scrollBy(0, -Math.min(need, window.scrollY));
+    } catch (_e) { /* ignore */ }
+  }
 }
 
 function openPopupTour(replay) {
@@ -3104,7 +3156,7 @@ function openPopupTour(replay) {
   popupTourStep = 0;
   root.hidden = false;
   renderPopupTour();
-  try { $("popupTourNext").focus({ preventScroll: true }); } catch (_e) { /* ignore */ }
+  try { $("popupTourCard").focus({ preventScroll: true }); } catch (_e) { /* ignore */ }
 }
 
 function wirePopupTour() {
@@ -3149,7 +3201,8 @@ function wirePopupTour() {
       const focusables = [...root.querySelectorAll("button:not(:disabled)")].filter((b) => !b.hidden);
       if (focusables.length) {
         const first = focusables[0], last = focusables[focusables.length - 1];
-        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        if (!focusables.includes(document.activeElement)) { e.preventDefault(); (e.shiftKey ? last : first).focus(); }
+        else if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
         else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
       }
     }

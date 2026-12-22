@@ -1492,34 +1492,34 @@
     "message": "Bezárás"
   },
   "tourS1Title": {
-    "message": "Kétnyelvű felirat és szabad áthelyezés"
+    "message": "Kétnyelvű felirat és szabad mozgatás"
   },
   "tourS1Body": {
-    "message": "A feliratos YouTube-videókon automatikusan két sor jelenik meg. Vidd az egeret a felirat fölé, és húzd a fogantyút bárhová a képernyőn — a rendszer megjegyzi a helyét."
+    "message": "• Automatikus két sor: A feliratos YouTube-videókon azonnal megjelenik mindkét sor. • Bárhová húzható: Vidd fölé az egeret és húzd a fogantyút — a hely elmentődik."
   },
   "tourS2Title": {
-    "message": "Gyorsmenü a lejátszóban"
+    "message": "Gyorsgombok a lejátszó sávjában"
   },
   "tourS2Body": {
-    "message": "A jobb alsó ikonnal ki- és bekapcsolhatod a feliratot; a mellette lévő ▾ nyíl megnyitja a «Szövegkijelölés», «Mondat újrajátszása» és «Összefoglaló» menüt."
+    "message": "• Felirat ikon: Egy kattintással ki- és bekapcsolja a kétnyelvű feliratot. • ▾ nyíl: Gyorsmenü a „Szöveg kijelölése”, „Mondat ismétlése” és „Összefoglaló” funkciókhoz."
   },
   "tourS3Title": {
-    "message": "«Sorstílus» és «Elrendezés» a felugró ablakban"
+    "message": "„Sorstílus” és „Elrendezés” a felugróban"
   },
   "tourS3Body": {
-    "message": "Nyisd meg a felugró ablakot az eszköztárról: állítsd külön a betűtípust, méretet, színt és hátteret a «Fordítás» és «Eredeti» soroknál a «Sorstílus» alatt, a sorrendet pedig a «Elrendezés» alatt."
+    "message": "• Sorstílus: A felugróban soronként állítsd a betűtípust, méretet, színt és hátteret. • Elrendezés: Sorrend, pozíció, sorköz és ablakméretezés."
   },
   "tourS4Title": {
-    "message": "Ingyenes fordítás és «Saját kulcs»"
+    "message": "Ingyenes fordítás és „Saját kulcs”"
   },
   "tourS4Body": {
-    "message": "Az alapértelmezett «Motor» kulcs nélkül is ingyen működik. Gördülékenyebb AI-fordításhoz, összefoglalóhoz vagy felhős «Felolvasás» hanghoz kattints a fogaskerékre a «Fordítószolgáltatás» részhez."
+    "message": "• Alapból ingyenes: A „Motor” beállítás nélkül működik. • Saját kulcs: A fogaskerékkel nyisd meg a „Fordítási szolgáltatás” részt AI-fordításhoz, összefoglalóhoz és felhős felolvasáshoz."
   },
   "tourS5Title": {
-    "message": "«Export», gyorsbillentyűk és útmutató ismétlése"
+    "message": "SRT-export, gyorsbillentyűk és útmutató"
   },
   "tourS5Body": {
-    "message": "Az ablak alján töltheted le az SRT fájlt («Export»), a «Névjegy» alatt állíthatsz gyorsbillentyűket vagy → nyomva tartásos gyorsítást. Az ablak tetején a ? gombbal bármikor újranézheted."
+    "message": "• SRT letöltése: Két- vagy egynyelvű SRT mentése a felugró alján. • Gyorsbillentyűk és sebesség: Beállítások → Névjegy alatt 6 billentyű vagy → nyomva tartása. • Újranyitás: Kattints a ? gombra felül."
   },
   "toggleMoreTitle": {
     "message": "Felirat gyorsmenü"
@@ -1579,31 +1579,31 @@
     "message": "Kapcsoló, beállítások és útmutató"
   },
   "ptourS1Body": {
-    "message": "A felső kapcsoló ki- vagy bekapcsolja a kétnyelvű feliratot. A fogaskerék megnyitja a Beállításokat, a ? pedig bármikor újraindítja ezt az útmutatót."
+    "message": "• Felső kapcsoló: Kétnyelvű feliratok bekapcsolása vagy szüneteltetése. • Fogaskerék: Teljes beállítások (szolgáltatók, betűk, felolvasás, gyorsbillentyűk). • ? gomb: Bármikor újranyitja ezt az útmutatót."
   },
   "ptourS2Title": {
     "message": "Nyelv, motor és összefoglaló"
   },
   "ptourS2Body": {
-    "message": "Válassz fordítási nyelvet, és válts az ingyenes motorok vagy saját kulcs között. YouTube-videón az Összefoglaló gomb közvetlenül alatta jelenik meg."
+    "message": "• Célnyelv: Az aktuális videó fordítási nyelvének váltása. • Motor: Váltás ingyenes motorok és saját AI-kulcs között. • Összefoglalás: YouTube-videón alul megjelenik az AI-összefoglaló."
   },
   "ptourS3Title": {
     "message": "Pozíció, térköz és kapcsolók"
   },
   "ptourS3Body": {
-    "message": "Állítsd be a sorrendet, pozíciót, sortávolságot 160px-ig és a szövegkijelölést. A «Méretezés és húzás beállításai» alatt van az ablakméretezés, középre rögzítés és fogantyú elrejtése."
+    "message": "• Elhelyezés: Sorsorrend, pozíció, akár 160px sorköz és szövegkijelölés. • Méretezés és húzás: Nyisd le az ablakskálázáshoz, középre záráshoz vagy fogantyú elrejtéséhez."
   },
   "ptourS4Title": {
     "message": "Sorstílus: betűtípus, méret és szín"
   },
   "ptourS4Body": {
-    "message": "A Fordítás és Eredeti fülek között váltva élő előnézettel szabhatod testre a betűtípust, méretet, színt, hátteret és körvonalat."
+    "message": "• Külön stílus: A Fordítás és Eredeti fülön külön állítható betűtípus, méret, szín és körvonal. • Élő előnézet: A módosítás azonnal látszik felül és a videón."
   },
   "ptourS5Title": {
-    "message": "SRT export és videó útmutató"
+    "message": "SRT-export és videós útmutató"
   },
   "ptourS5Body": {
-    "message": "Itt tölthetsz le kétnyelvű, eredeti vagy fordított SRT fájlokat. A lejátszó útmutatóját az alábbi «Videó útmutató» gombbal vagy a Beállításokban nyithatod meg."
+    "message": "• SRT letöltése: Kétnyelvű, eredeti vagy fordított SRT egy kattintással. • Videós útmutató: Kattints alul a „Videós útmutató” gombra a lejátszó bemutatójához."
   },
   "ptourVideoBtn": {
     "message": "Videó útmutató"
@@ -1612,55 +1612,55 @@
     "message": "Oldalsáv és Első lépések"
   },
   "otourS1Body": {
-    "message": "Kattints a „Tovább” gombra, és az oldal automatikusan vált a szekciók között, kiemelve a fontos opciókat. Az „Első lépések” tetején javíthatod az automatikusan felismert nyelvet, újranézheted az útmutatókat vagy átfuthatod az 5 alaplépést."
+    "message": "Minden lépés automatikusan a megfelelő részre vált és kiemeli a vezérlőt: • Célnyelv: Felül javítsd a telepítéskor tippelt fordítási nyelvet. • Útmutatók: Bármikor újraindítható a beállítás- vagy videóútmutató. • 5 képes lépés: Lent gyorsan átnézheted az alapokat."
   },
   "otourS2Title": {
-    "message": "Fordítási szolgáltatás: saját kulcs, modellek és helyi AI"
+    "message": "Fordítási szolgáltatás: saját kulcs és helyi AI"
   },
   "otourS2Body": {
-    "message": "Az ingyenes motorok beállítás nélkül működnek. Gördülékenyebb AI-fordításhoz vagy összefoglalóhoz válassz balról felhős szolgáltatót, helyi Ollamát vagy egyéni végpontot (a böngészés nem váltja át az aktív motort; némelyik külön kezeli a kínai és globális fiókokat). Tölts le modelleket a kulcsoddal vagy adj meg egyénit, majd kattints a «Mentés és teszt» gombra — a kulcsok ezen az eszközön maradnak."
+    "message": "Mindennapi nézéshez elég az ingyenes motor; AI-fordításhoz vagy összefoglalóhoz itt állíts kulcsot: • Szolgáltató: Balra felhő, helyi Ollama vagy egyéni API (böngészés nem vált aktív motort). • Modellek: Lista lekérése kulccsal vagy „Egyéni…” kézi megadás. • Régió és adatvédelem: Néhány helyen külön kínai/globális fiók van; „Mentés és teszt” aktivál — a kulcs helyben marad."
   },
   "otourS3Title": {
-    "message": "Rejtett költségkímélő: Előreolvasás"
+    "message": "Rejtett spórolás: „Előreolvasás”"
   },
   "otourS3Body": {
-    "message": "A „Fordítási szolgáltatás” legalján található, és minden saját kulcsos szolgáltatóra hat. A „Normál” nagyobb sebességnél messzebbre fordít előre; a „Takarékos” csak a következő két mondatot kéri le, csökkentve a kéréseket és költséget (tekerésnél néha rövid várakozással)."
+    "message": "A Fordítási szolgáltatás legalján található, minden saját kulcsos szolgáltatóra érvényes: • Normál: Gyors lejátszásnál előrébb fordít a sima váltásért. • Takarékos: Csak a következő két mondatot fordítja, csökkentve a kéréseket és költséget. • Ingyenes motorok: Megtartják alap működésüket."
   },
   "otourS4Title": {
-    "message": "A felugró ablak nyelvi listájának testreszabása"
+    "message": "Felugró nyelvlistájának testreszabása"
   },
   "otourS4Body": {
-    "message": "Több tucat fordítási nyelv elérhető, de a felugró menü alapból csak a gyakoribbakat mutatja. Bal oldalon × gombbal rejtsd el a feleslegeseket, jobb oldalon + gombbal adj hozzá újakat, alul pedig bármikor visszaállíthatod."
+    "message": "50 fordítási nyelv érhető el, a felugró alapból rövid listát mutat: • Felugróban (balra): Kattints az ×-re a feleslegesek eltávolításához. • További nyelvek (jobbra): Kattints a +-ra hozzáadáshoz. • Alaphelyzet: Alul bármikor visszaállíthatod a kezdőlistát."
   },
   "otourS5Title": {
-    "message": "Betűtípus-próba, nyelvszűrő és helyi fájlok"
+    "message": "Betűelőnézet, nyelvszűrő és helyi fájlok"
   },
   "otourS5Body": {
-    "message": "Három könnyen elnézhető eszköz: kattints bármely betűtípusra a valódi feliratméretű előnézethez felül; válassz nyelvet (akár nemrég nézett videóét) és szűrd ki a hiányos karakterűeket; vagy importálj helyi .ttf/.otf/.woff/.woff2 fájlokat. A méret és színek a felugró „Sorstílus” részében vannak."
+    "message": "• Élő előnézet: Kattints bármely betűtípusra a valódi feliratméretű mintához felül. • Hiányzó karakterek szűrése: Válassz nyelvet (utóbbi videókkal együtt) és pipáld be a „Csak támogatottak” opciót. • Helyi betűk: „Betűfájl importálása…” — .ttf/.otf/.woff/.woff2 hozzáadása. • Méret és szín: Itt csak a lista kezelhető; a méret és színek a felugró „Sorstílus” részében vannak."
   },
   "otourS6Title": {
-    "message": "Felolvasás: ingyenes hangok, próba és listák"
+    "message": "Felolvasás: ingyenes hangok, próba és felhő"
   },
   "otourS6Body": {
-    "message": "A böngésző beépített hangjai kulcs nélkül ingyenesek. Természetesebb beszédhez válassz balról felhős szolgáltatót vagy helyi szervert (pl. Kokoro, openai-edge-tts). Mentés előtt hallgasd meg a „Minta” gombbal, a támogatott szolgáltatóknál pedig lekérheted a nyelv teljes hanglistáját."
+    "message": "• Böngésző hangjai: API-kulcs nélkül azonnal használható. • Felhő és helyi TTS: Balra felhős szolgáltató vagy helyi szerver (Kokoro, openai-edge-tts). • Próba előbb: Az „Előnézet” az aktív hang módosítása nélkül szólal meg; a támogatott szolgáltatók teljes hanglistát töltenek le."
   },
   "otourS7Title": {
-    "message": "Lejátszás és „Minden mondat végigolvasása”"
+    "message": "Hangerő és „Minden mondat befejezése”"
   },
   "otourS7Body": {
-    "message": "Alább bekapcsolhatod a felolvasást és beállíthatod a felolvasás és az eredeti hang arányát. Ne hagyd ki a „Minden mondat végigolvasása” kapcsolót: gyorsításkor a hosszú mondatok vége gyakran levágódik — bekapcsolva a videó annyira lassít, hogy befejezze, majd a szünetekben behozza."
+    "message": "• Hangegyensúly: Itt kapcsold be a felolvasást, állítsd a beszéd és eredeti hang arányát. • Minden mondat befejezése: Gyorsítva a hosszú sorok félbeszakadnak — bekapcsolva a videó lassít a mondat végéig, majd szünetben behozza. • Extra halkítás: Erős lassításnál az eredeti hang tovább halkul."
   },
   "otourS8Title": {
-    "message": "Témák, 6 gyorsbillentyű és → nyomva tartása"
+    "message": "Témák, 6 gyorsbillentyű és → tartása"
   },
   "otourS8Body": {
-    "message": "A „Névjegy” tetején négy hasznos beállítás rejlik: felületnyelv és 6 téma azonnali váltása; Chrome-gyorsbillentyűk akár 6 művelethez (alapból nincs kiosztva: felirat/felolvasás/fordítás és mondat ismétlése/előző/következő); → nyomva tartása ideiglenes 2×/3× gyorsításhoz (rövid nyomás marad +5 mp); valamint útmutatók újranézése."
+    "message": "• Nyelv és 6 téma: Felület nyelve és megjelenése azonnal váltható, a fordítási nyelvtől függetlenül. • 6 Chrome-gyorsbillentyű: Alapból üres — a „Gyorsbillentyűk” gombbal állítható felirat/felolvasás/fordítás és ismétlés/előző/következő. • → nyomva tartása: Jobb nyíl tartásával ideiglenes 2×/3×, elengedve visszatér (rövid nyomás +5 mp). • Útmutatók: Mindkettő innen indítható."
   },
   "otourS9Title": {
-    "message": "Diagnosztika és összecsukott „Haladó beállítások”"
+    "message": "Diagnosztika és rejtett „Haladó beállítások”"
   },
   "otourS9Body": {
-    "message": "A „Névjegy” legalján: hiba esetén használd feljebb a „Diagnosztika másolása” gombot, és nyisd ki a „Haladó beállítások” kártyát (itt előnézetként kinyitva) JSON mentéshez/visszaállításhoz (API-kulcsok nélkül) vagy kétlépcsős egyéni fordítási promptokhoz egykattintásos visszaállítással."
+    "message": "A Névjegy alján három haladó eszköz van (előnézethez kinyitva): • Diagnosztika másolása: Hiba esetén a fenti gombbal egy kattintással jelentés készül. • JSON mentés: Szinkronizált beállítások exportja/importja (API-kulcsok alapból kizárva). • Egyéni prompt: Felül biztonságosan bővítsd szószedettel/stílussal, vagy megerősítés után írd felül a teljes rendszerpromptot egykattintásos visszaállítással."
   },
   "optReplaySelfTour": {
     "message": "Beállítási útmutató újra"

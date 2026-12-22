@@ -774,21 +774,33 @@ input[type="color"]::-webkit-color-swatch { border: 0; border-radius: 4px; }
 }
 .ptour-card {
   position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 60;
-  padding: 13px 14px 12px;
+  padding: 15px 15px 12px;
+  overflow: hidden;
   background: var(--surface); color: var(--txt);
   border: 1px solid var(--line-hi); border-radius: 12px;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, .65);
-  display: flex; flex-direction: column; gap: 8px;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, .68), inset 0 1px 0 rgba(255, 255, 255, .04);
+  display: flex; flex-direction: column; gap: 7px;
 }
+.ptour-card:focus { outline: none; }
 .ptour-card.ptour-top { top: 12px; bottom: auto; }
+.ptour-progress {
+  position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: var(--line);
+}
+.ptour-progress-fill {
+  height: 100%; width: 0;
+  background: var(--accent);
+  transition: width .22s cubic-bezier(.22, 1, .36, 1);
+}
 .ptour-head { display: flex; align-items: center; gap: 8px; }
 .ptour-badge {
   padding: 2px 8px; border-radius: 999px;
-  background: var(--accent); color: #06121f;
-  font-size: 11px; font-weight: 700; line-height: 1.35;
+  background: var(--accent-dim); color: var(--txt);
+  box-shadow: inset 0 0 0 1px var(--accent);
+  font-size: 11px; font-weight: 600; line-height: 1.35;
 }
 .ptour-step {
-  font-size: 12px; color: var(--muted);
+  font-size: 12px; font-weight: 500; color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
 .ptour-close {
@@ -800,9 +812,32 @@ input[type="color"]::-webkit-color-swatch { border: 0; border-radius: 4px; }
 }
 .ptour-close[hidden] { display: none; }
 .ptour-close:hover { color: var(--txt); border-color: var(--muted); background: var(--surface-2); }
-.ptour-title { margin: 0; font-size: 14.5px; font-weight: 600; line-height: 1.3; color: var(--txt); }
-.ptour-body { margin: 0; font-size: 13px; line-height: 1.5; color: var(--muted); }
-.ptour-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 2px; }
+.ptour-title {
+  margin: 2px 0 0; font-size: 14.5px; font-weight: 650; line-height: 1.32;
+  letter-spacing: -.01em; color: var(--txt); text-wrap: balance;
+}
+.ptour-body { margin: 1px 0 0; display: flex; flex-direction: column; gap: 6px; }
+.ptour-lead { margin: 0; font-size: 12.5px; line-height: 1.48; color: var(--muted); }
+.ptour-list {
+  list-style: none; margin: 0; padding: 0;
+  display: flex; flex-direction: column; gap: 5px;
+}
+.ptour-item {
+  position: relative; padding-left: 13px;
+  font-size: 12.5px; line-height: 1.48; color: var(--muted);
+}
+.ptour-item::before {
+  content: ""; position: absolute; left: 2px; top: .56em;
+  width: 5px; height: 5px; border-radius: 50%;
+  background: var(--accent);
+}
+.ptour-key { color: var(--txt); font-weight: 600; }
+.ptour-desc { color: var(--muted); }
+.ptour-meta {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  margin-top: 4px; padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
 .ptour-dots { display: flex; align-items: center; gap: 5px; }
 .ptour-dot {
   width: 6px; height: 6px; border-radius: 50%;
@@ -815,11 +850,18 @@ input[type="color"]::-webkit-color-swatch { border: 0; border-radius: 4px; }
   padding: 6px 12px; font-size: 13px; font-weight: 600; line-height: 1.3;
   border-radius: 7px; border: 1px solid var(--line);
   background: var(--surface-2); color: var(--txt); cursor: pointer;
-  transition: filter .12s, border-color .12s, opacity .12s;
+  transition: filter .12s, border-color .12s, opacity .12s, transform .1s;
 }
 .ptour-btn:hover:not(:disabled) { border-color: var(--muted); }
+.ptour-btn:active:not(:disabled) { transform: scale(.98); }
 .ptour-btn:disabled { opacity: .45; cursor: default; }
+.ptour-btn:focus-visible,
+.ptour-close:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .ptour-btn.primary {
   background: var(--accent); color: #06121f; border-color: var(--accent);
 }
 .ptour-btn.primary:hover { filter: brightness(1.08); }
+@media (prefers-reduced-motion: reduce) {
+  .ptour-progress-fill, .ptour-dot, .ptour-btn { transition: none; }
+  .ptour-btn:active:not(:disabled) { transform: none; }
+}

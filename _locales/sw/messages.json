@@ -1492,34 +1492,34 @@
     "message": "Funga"
   },
   "tourS1Title": {
-    "message": "Manukuu ya lugha mbili na kusogeza popote"
+    "message": "Manukuu ya lugha mbili na kusogeza huru"
   },
   "tourS1Body": {
-    "message": "Video za YouTube zenye manukuu huonyesha mistari miwili moja kwa moja. Elekeza kipanya kisha buruta mpini popote kwenye skrini — nafasi itahifadhiwa."
+    "message": "• Mistari miwili kiotomatiki: Video za YouTube zenye manukuu huonyesha mistari yote miwili mara moja. • Buruta popote: Weka kishale na buruta kishikio — nafasi huhifadhiwa."
   },
   "tourS2Title": {
-    "message": "Menyu ya haraka kwenye kichezaji"
+    "message": "Vidhibiti vya haraka kwenye upau wa kichezaji"
   },
   "tourS2Body": {
-    "message": "Aikoni chini kulia huwasha au kuzima manukuu; mshale ▾ kando yake hufungua \"Chagua maandishi\", \"Sikiliza sentensi tena\" na \"Muhtasari\"."
+    "message": "• Ikoni ya manukuu: Washa au zima manukuu ya lugha mbili kwa kubofya mara moja. • Mshale ▾: Menyu ya haraka ya 'Chagua maandishi', 'Rudia sentensi', na 'Muhtasari'."
   },
   "tourS3Title": {
-    "message": "Rekebisha \"Mtindo wa mstari\" na \"Muundo\" kwenye dirisha ibukizi"
+    "message": "'Mtindo wa mstari' na 'Mpangilio' kwenye popup"
   },
   "tourS3Body": {
-    "message": "Fungua dirisha ibukizi kutoka upau wa zana: weka fonti, ukubwa, rangi na usuli kando kwa \"Tafsiri\" na \"Asili\" chini ya \"Mtindo wa mstari\", na mpangilio chini ya \"Muundo\"."
+    "message": "• Mtindo wa mstari: Fungua popup kurekebisha fonti, ukubwa, rangi na mandharinyuma kwa kila mstari. • Mpangilio: Weka mpangilio, nafasi, mwanya na kukuza kwa dirisha."
   },
   "tourS4Title": {
-    "message": "Tafsiri ya bure na \"Ufunguo wako\""
+    "message": "Tafsiri bure na 'Ufunguo wako'"
   },
   "tourS4Body": {
-    "message": "\"Injini\" chaguomsingi hufanya kazi bure bila ufunguo. Kwa tafsiri bora ya AI, muhtasari au sauti ya wingu \"Soma kwa sauti\", bofya gia na usanidi \"Ufunguo wako\" chini ya \"Huduma ya tafsiri\"."
+    "message": "• Bure kwa chaguomsingi: 'Injini' hufanya kazi mara moja bila mipangilio. • Ufunguo wako: Bofya gia kwenda 'Huduma ya tafsiri' kwa tafsiri bora ya AI, muhtasari na sauti ya wingu."
   },
   "tourS5Title": {
-    "message": "\"Hamisha\", mikato na kurudia mwongozo"
+    "message": "Hamisha SRT, njia za mkato na mwongozo"
   },
   "tourS5Body": {
-    "message": "Pakua faili za SRT chini ya \"Hamisha\" chini ya dirisha, au weka mikato ya kibodi na kushikilia → kwenye \"Kuhusu\". Bofya ? juu ya dirisha muda wowote."
+    "message": "• Hamisha SRT: Pakua faili za SRT za lugha mbili au moja chini ya popup. • Njia za mkato & kasi: Weka njia 6 au shikilia → kwenye Mipangilio → Kuhusu. • Tazama tena: Bofya ? juu."
   },
   "toggleMoreTitle": {
     "message": "Menyu ya haraka ya manukuu"
@@ -1576,91 +1576,91 @@
     "message": "Chaguo za ukubwa na kuburuta"
   },
   "ptourS1Title": {
-    "message": "Washa/zima, mipangilio na mwongozo"
+    "message": "Swichi, mipangilio na mwongozo"
   },
   "ptourS1Body": {
-    "message": "Swichi ya juu huwasha au kuzima manukuu ya lugha mbili. Ikoni ya gia hufungua Mipangilio, na ? hurudia mwongozo huu wakati wowote."
+    "message": "• Swichi ya juu: Washa au simamisha manukuu ya lugha mbili. • Ikoni ya gia: Fungua mipangilio kamili (watoa huduma, fonti, usomaji, njia za mkato). • Kitufe cha ?: Fungua tena mwongozo huu wakati wowote."
   },
   "ptourS2Title": {
     "message": "Lugha, injini na muhtasari"
   },
   "ptourS2Body": {
-    "message": "Chagua lugha ya tafsiri na ubadilishe kati ya injini za bure au ufunguo wako mwenyewe. Kwenye video ya YouTube, Fupisha huonekana hapo chini."
+    "message": "• Lugha lengwa: Badilisha lugha ya tafsiri kwa video ya sasa. • Injini: Badilisha kati ya injini za bure na ufunguo wako wa AI. • Muhtasari: Kwenye video ya YouTube, kitufe cha muhtasari wa AI huonekana chini."
   },
   "ptourS3Title": {
-    "message": "Nafasi, nafasi ya mistari na swichi"
+    "message": "Nafasi, mwanya na swichi"
   },
   "ptourS3Body": {
-    "message": "Weka mpangilio wa mistari, nafasi, pengo hadi 160px, na uteuzi wa maandishi. Fungua «Chaguo za ukubwa na kuburuta» kwa ukubwa wa dirisha, kati au kuficha kishikio."
+    "message": "• Mpangilio: Weka mpangilio wa mistari, nafasi, mwanya hadi 160px na kuchagua maandishi. • Kukuza & kuburuta: Panua kwa ukubwa wa dirisha, kufuli katikati au kuficha kishikio."
   },
   "ptourS4Title": {
     "message": "Mtindo wa mstari: fonti, ukubwa na rangi"
   },
   "ptourS4Body": {
-    "message": "Badilisha kati ya vichupo vya Tafsiri na Asili ili kurekebisha fonti, ukubwa, rangi, mandharinyuma na mpaka kwa mwonekano wa papo hapo."
+    "message": "• Mtindo tofauti: Badilisha vichupo vya Tafsiri na Asili kwa fonti, ukubwa, rangi na mpaka. • Hakikisho la moja kwa moja: Mabadiliko huonekana mara moja juu na kwenye video."
   },
   "ptourS5Title": {
     "message": "Hamisha SRT na mwongozo wa video"
   },
   "ptourS5Body": {
-    "message": "Pakua faili za SRT za lugha mbili, asili au zilizotafsiriwa hapa. Unataka mwongozo wa kichezaji pia? Bofya «Mwongozo wa video» chini au kupitia Mipangilio."
+    "message": "• Hamisha SRT: Pakua SRT ya lugha mbili, asili au tafsiri kwa kubofya mara moja. • Mwongozo wa video: Bofya 'Mwongozo wa video' chini kuona maelekezo kwenye kichezaji."
   },
   "ptourVideoBtn": {
     "message": "Mwongozo wa video"
   },
   "otourS1Title": {
-    "message": "Menyu ya pembeni na Kuanza"
+    "message": "Sehemu za pembeni na Kuanza"
   },
   "otourS1Body": {
-    "message": "Bofya «Inayofuata» na ukurasa huu utabadilisha sehemu kiotomatiki huku ukiangazia mipangilio muhimu. Katika «Kuanza», rekebisha lugha ya tafsiri iliyokisiwa juu, rudia mwongozo wowote au tazama hatua 5 za msingi."
+    "message": "Kila hatua hubadilisha sehemu kiotomatiki na kuangazia kidhibiti: • Lugha lengwa: Rekebisha juu lugha iliyokisiwa wakati wa usakinishaji. • Rudia miongozo: Fungua tena mwongozo wa mipangilio au video wakati wowote. • Hatua 5 za picha: Pitia misingi chini unapohitaji."
   },
   "otourS2Title": {
-    "message": "Huduma ya tafsiri: ufunguo wako, modeli na AI ya ndani"
+    "message": "Huduma ya tafsiri: ufunguo wako na AI ya ndani"
   },
   "otourS2Body": {
-    "message": "Injini za bure hufanya kazi bila usanidi. Kwa tafsiri laini zaidi ya AI au muhtasari, chagua kushoto mtoa huduma wa wingu, Ollama ya ndani au anwani maalum (kubofya orodha hakubadilishi huduma inayotumika; baadhi hutenganisha akaunti za China na za kimataifa). Pakia modeli kwa ufunguo au andika mwenyewe kisha bofya \"Hifadhi na ujaribu\" — funguo hubaki kwenye kifaa hiki pekee."
+    "message": "Injini za bure zinatosha kila siku; weka ufunguo hapa kwa AI laini au muhtasari: • Chagua mtoa huduma: Wingu, Ollama ya ndani au API maalum kushoto (kutazama hakubadilishi injini inayotumika). • Mifumo: Pata orodha kwa ufunguo au chagua 'Maalum…'. • Maeneo & faragha: Baadhi hutenganisha akaunti za China na kimataifa; bofya 'Hifadhi na ujaribu' — funguo hukaa kwenye kifaa hiki pekee."
   },
   "otourS3Title": {
-    "message": "Hifadhi gharama iliyofichwa: Kusoma mbele"
+    "message": "Swichi ya kuokoa iliyofichwa: 'Tafsiri mapema'"
   },
   "otourS3Body": {
-    "message": "Chini kabisa ya «Huduma ya tafsiri», chaguo hili linatumika kwa watoa huduma wote wa ufunguo wako. «Kawaida» hutafsiri mbali zaidi kwa kasi ya juu; «Bana matumizi» hutafsiri sentensi mbili tu zinazofuata na kupunguza maombi na gharama (kuna kusubiri kifupi mara chache ukiruka)."
+    "message": "Iko chini kabisa ya Huduma ya tafsiri kwa watoa huduma wote wa ufunguo wako: • Kawaida: Hutafsiri mbali zaidi kwa kasi ya juu ili mtiririko uwe laini. • Kiuchumi: Hutafsiri sentensi mbili zijazo tu ili kupunguza maombi na gharama. • Injini za bure: Hubaki na utaratibu wa kawaida."
   },
   "otourS4Title": {
-    "message": "Panga orodha ya lugha kwenye dirisha ibukizi"
+    "message": "Rekebisha orodha ya lugha za popup"
   },
   "otourS4Body": {
-    "message": "Lugha nyingi za tafsiri zimo, lakini dirisha ibukizi huonyesha chache za kawaida mwanzoni. Kushoto ondoa zisizotumika kwa ×, kulia ongeza nyingine kwa +, au rejesha orodha ya awali chini wakati wowote."
+    "message": "Lugha 50 za tafsiri zimejengwa ndani, huku popup ikionyesha orodha fupi: • Kwenye popup (kushoto): Bofya × kuondoa lugha usizotumia. • Lugha nyingine (kulia): Bofya + kuongeza. • Rejesha chaguomsingi: Chini rejesha orodha ya awali wakati wowote."
   },
   "otourS5Title": {
-    "message": "Hakiki fonti, kichujio cha lugha na faili za ndani"
+    "message": "Hakikisho la fonti, kichujio cha lugha na faili za ndani"
   },
   "otourS5Body": {
-    "message": "Zana tatu rahisi kukosa: bofya fonti yoyote kuiona juu kwa ukubwa halisi wa manukuu; chagua lugha (hata za video za hivi karibuni) na chujia fonti zisizoonyesha herufi; au leta faili za ndani .ttf/.otf/.woff/.woff2. Ukubwa na rangi ziko kwenye «Mtindo wa mstari» ndani ya dirisha ibukizi."
+    "message": "• Hakikisho la moja kwa moja: Bofya fonti yoyote kuiona juu kwa ukubwa halisi wa manukuu. • Chuja herufi zinazokosekana: Chagua lugha (ikiwemo video za hivi karibuni) na tiki 'Zinazoweza kuonyesha tu'. • Fonti za ndani: 'Ingiza faili ya fonti…' huongeza .ttf/.otf/.woff/.woff2. • Ukubwa & rangi: Ukurasa huu unasimamia orodha tu; ukubwa na rangi ziko kwenye 'Mtindo wa mstari'."
   },
   "otourS6Title": {
-    "message": "Kusoma kwa sauti: sauti za bure, jaribu na orodha"
+    "message": "Soma kwa sauti: sauti za bure, jaribio na wingu"
   },
   "otourS6Body": {
-    "message": "Sauti za kivinjari ni bure bila ufunguo. Kwa sauti asilia zaidi chagua kushoto huduma ya wingu au seva ya ndani (kama Kokoro au openai-edge-tts). Tumia «Sikiliza» kabla ya kuhifadhi na pakia orodha kamili ya sauti za lugha hiyo kwa watoa huduma wanaounga mkono."
+    "message": "• Sauti za kivinjari: Tayari bure bila ufunguo wa API. • Wingu & ndani: Chagua mtoa huduma wa wingu au seva ya ndani (Kokoro, openai-edge-tts) kushoto. • Sikiliza kwanza: 'Hakikisho' hujaribu bila kubadilisha sauti inayotumika; watoa huduma wanaounga mkono hupakua orodha kamili."
   },
   "otourS7Title": {
-    "message": "Uchezaji na «Maliza kila sentensi»"
+    "message": "Sauti na 'Maliza kila sentensi'"
   },
   "otourS7Body": {
-    "message": "Chini washa usomaji na sawazisha sauti ya msomaji na sauti asili. Usikose «Maliza kila sentensi»: kwa kasi kubwa sentensi ndefu hukatwa — ikifunguliwa hupunguza kasi ya video kidogo hadi imalize kisha huwahi kwenye mapengo."
+    "message": "• Uwiano wa sauti: Washa usomaji hapa na ulinganishe sauti ya kusoma na sauti asili. • Maliza kila sentensi: Kwa kasi kubwa sentensi ndefu hukatwa — chaguo hili hupunguza kasi ya video kiasi na kufidia kwenye mapengo. • Kupunguza zaidi: Video ikipungua sana, sauti asili hushuka zaidi."
   },
   "otourS8Title": {
-    "message": "Mandhari, njia mkato 6 na kushikilia → kuongeza kasi"
+    "message": "Mandhari, njia 6 za mkato na shikilia →"
   },
   "otourS8Body": {
-    "message": "Vidhibiti vinne muhimu juu ya «Kuhusu»: badili lugha ya kiolesura na mandhari 6 papo hapo; fungua njia mkato za Chrome kuweka hadi amri 6 (hakuna iliyowekwa awali: manukuu/usomaji/tafsiri na rudia/iliyopita/inayofuata); washa kushikilia → kwa 2×/3× ya muda (bonyezo fupi bado ni +5s); na rudia miongozo."
+    "message": "• Lugha & mandhari 6: Badilisha lugha ya kiolesura na mandhari mara moja, tofauti na lugha ya tafsiri. • Njia 6 za Chrome: Hazijawekwa awali — 'Weka njia za mkato' huunganisha manukuu/usomaji/tafsiri na rudia/iliyotangulia/inayofuata. • Shikilia →: Shikilia mshale wa kulia kwa 2×/3× ya muda, achia kurudi (bonyeza fupi +5 s). • Miongozo: Fungua miongozo yote miwili hapa."
   },
   "otourS9Title": {
-    "message": "Uchunguzi na «Chaguo za juu» zilizokunjwa"
+    "message": "Uchunguzi na 'Chaguo za juu' zilizofichwa"
   },
   "otourS9Body": {
-    "message": "Chini kabisa ya «Kuhusu»: tumia «Nakili taarifa za uchunguzi» juu yake kukitokea hitilafu, na fungua «Chaguo za juu» (imefunguliwa hapa) kuhifadhi/kurejesha mipangilio kama JSON (bila funguo za API) au kurekebisha agizo la tafsiri — nyongeza salama au kubadilisha kikamilifu na kurejesha kwa bofyo moja."
+    "message": "Chini ya Kuhusu kuna zana tatu za juu (zimefunguliwa kwa hakikisho): • Nakili uchunguzi: Kitufe juu hutengeneza ripoti manukuu yakikwama. • Hifadhi ya JSON: Hamisha au ingiza mipangilio iliyosawazishwa (funguo za API zimetengwa kwa chaguomsingi). • Prompt maalum: Ongeza kamusi/mtindo kwa usalama, au thibitisha kubadilisha prompt yote ya mfumo na kurejesha kwa mbofyo mmoja."
   },
   "optReplaySelfTour": {
     "message": "Rudia mwongozo wa mipangilio"

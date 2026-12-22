@@ -3922,7 +3922,7 @@ const OPTIONS_TOUR_STEPS = [
     scroll: "top",
     cardPos: "bottom",
     title: () => t("otourS1Title", "左侧分区与新手入门"),
-    body: () => t("otourS1Body", "点击「下一步」，页面会自动切到每个分区并高亮重点控件。当前在「新手入门」：顶部可修改装好时自动猜出的「译文语言」，也能随时重看设置页或视频页引导，下方还有 5 步图文速览。")
+    body: () => t("otourS1Body", "点「下一步」时页面会自动切到对应分区并高亮控件： • 译文语言：顶部可改装好时自动猜出的默认译文语言。 • 重看引导：随时可在这里重看设置页或视频页引导。 • 5 步速览：下方保留了图文步骤，忘记入口时随时回看。")
   },
   {
     sec: "setup",
@@ -3931,8 +3931,8 @@ const OPTIONS_TOUR_STEPS = [
     pinNav: true,
     scroll: "top",
     cardPos: "bottom",
-    title: () => t("otourS2Title", "翻译服务：自带 Key、拉取模型与本机服务"),
-    body: () => t("otourS2Body", "日常看视频用免费引擎即可。需要更连贯的 AI 整句翻译或「总结」时，在左侧选云端服务商、本机 Ollama 或自定义接口（点左侧只切换配置界面，不影响当前使用；部分服务商分中国大陆与国际站，Key 不通用）。填好 Key 可点「用我的 Key 拉取模型」或选「自定义…」手填模型，再点「保存并测通」；Key 仅存本机。")
+    title: () => t("otourS2Title", "翻译服务：自带 Key 与本机模型"),
+    body: () => t("otourS2Body", "日常看视频用免费引擎即可；需要更连贯的 AI 翻译或「总结」时在这里配 Key： • 左侧挑服务商：支持多家云服务商、本机 Ollama 与自定义接口；点击左侧只切配置页，不会改变当前使用。 • 拉取或手填模型：贴好 Key 可点「用我的 Key 拉取模型」，或选「自定义…」手填模型名。 • 站点与隐私：部分服务商分中国大陆与国际站，Key 不通用；点「保存并测通」后启用，Key 仅存本机。")
   },
   {
     sec: "setup",
@@ -3941,7 +3941,7 @@ const OPTIONS_TOUR_STEPS = [
     scroll: "bottom",
     cardPos: "top",
     title: () => t("otourS3Title", "隐藏省钱开关：「往前预读」"),
-    body: () => t("otourS3Body", "这个开关藏在「翻译服务」最底部，对所有「自带 Key」服务商生效。默认「标准：倍速越快翻得越远」倍速高时预翻更多，衔接流畅；改为「省流：只翻下两句」能显著减少请求与额度消耗（跳着看时偶尔稍等一下），免费引擎仍走默认策略。")
+    body: () => t("otourS3Body", "藏在「翻译服务」最底部，对所有「自带 Key」服务商生效： • 标准模式：倍速越高往前预翻越远，连续观看衔接更稳。 • 省流模式：只预翻下两句，明显减少请求与额度消耗，跳着看时偶尔稍等。 • 免费引擎：仍走默认策略。")
   },
   {
     sec: "langs",
@@ -3949,8 +3949,8 @@ const OPTIONS_TOUR_STEPS = [
     pinNav: true,
     scroll: "top",
     cardPos: "bottom",
-    title: () => t("otourS4Title", "自定义弹窗里的「译文语言列表」"),
-    body: () => t("otourS4Body", "扩展支持数十种译文语言，弹窗下拉默认只放常用项。这里左侧是「弹窗里显示的」，点 × 移除不用的精简菜单；右侧是「其他语言」，点 + 即可加入常用；底部点「恢复默认」可随时还原。")
+    title: () => t("otourS4Title", "精简弹窗里的「译文语言列表」"),
+    body: () => t("otourS4Body", "扩展内置 50 种译文语言，弹窗默认只放常用项： • 左侧「弹窗里显示的」：点 × 去掉用不到的语言，让下拉更短。 • 右侧「其他语言」：点 + 加入弹窗常用列表。 • 恢复默认：底部一键还原初始常用名单。")
   },
   {
     sec: "fonts",
@@ -3958,8 +3958,8 @@ const OPTIONS_TOUR_STEPS = [
     pinNav: true,
     scroll: "top",
     cardPos: "bottom",
-    title: () => t("otourS5Title", "字体试衣镜、按语言筛选与本地导入"),
-    body: () => t("otourS5Body", "这里藏着三个实用功能：① 点任意字体名可在顶部按真实字幕字号预览；② 在「按语言看」（含最近看过的视频语言）勾选「只看能显示的」，自动筛掉缺字字体；③ 点「导入字体文件…」可将本地 .ttf / .otf / .woff / .woff2 字体存进浏览器。想调字幕字号与颜色，请回弹窗「行样式」。")
+    title: () => t("otourS5Title", "字体预览、按语言筛选与本地导入"),
+    body: () => t("otourS5Body", "• 实时预览：点任意字体名，顶部按真实字幕字号直接试看。 • 按语言筛缺字：选「按语言看」（含最近看过的视频语言）并勾「只看能显示的」。 • 导入本地字体：点「导入字体文件…」添加 .ttf / .otf / .woff / .woff2 字体。 • 调字号颜色：这里只管可选名单，字号、颜色与底色请回弹窗「行样式」。")
   },
   {
     sec: "readaloud",
@@ -3968,8 +3968,8 @@ const OPTIONS_TOUR_STEPS = [
     pinNav: true,
     scroll: "top",
     cardPos: "bottom",
-    title: () => t("otourS6Title", "朗读配音：免费音色、试听与拉取清单"),
-    body: () => t("otourS6Body", "左侧默认的「浏览器内置音色」免 Key 即用；想换更自然的人声，可选云端服务商或本机语音服务（如 Kokoro、openai-edge-tts）。选中音色后可先点「试听」听效果，不会立即改动当前配音；部分云服务商还支持拉取当前语言的完整音色清单。")
+    title: () => t("otourS6Title", "朗读配音：免费音色、试听与云端服务"),
+    body: () => t("otourS6Body", "• 浏览器内置音色：默认免 Key 直接可用。 • 云端与本机语音：左侧可换云服务商，或接本机语音服务（如 Kokoro、openai-edge-tts）。 • 先试听再启用：点「试听」只预览效果，不会马上改动当前配音；部分云服务商支持拉取完整音色清单。")
   },
   {
     sec: "readaloud",
@@ -3977,17 +3977,17 @@ const OPTIONS_TOUR_STEPS = [
     pinNav: true,
     scroll: "bottom",
     cardPos: "top",
-    title: () => t("otourS7Title", "倍速救星：「尽量每句读完」与音量压低"),
-    body: () => t("otourS7Body", "在「朗读」下方可开启译文朗读，并分别调节「朗读音量」和「朗读时的原声音量」。容易错过的实用开关是「尽量每句读完」：开倍速时长句常被下一句顶掉结尾，勾上后画面会按需自动放慢到念完为止，空隙处再追回原速，极慢时还会进一步压低原声。")
+    title: () => t("otourS7Title", "倍速救星：「尽量每句读完」与音量调节"),
+    body: () => t("otourS7Body", "• 音量平衡：在这里开启朗读，分别调「朗读音量」与「朗读时的原声音量」。 • 尽量每句读完：倍速时长句常被下一句截断；勾选后画面会按需自动放慢到念完，空隙处再追回原速。 • 自动压低原声：画面放得很慢时，原声会自动压得更低，避免干扰听感。")
   },
   {
     sec: "about",
     sel: "#secAbout .osettings",
     pinNav: true,
-    scroll: "top",
+    scroll: "target-top",
     cardPos: "bottom",
     title: () => t("otourS8Title", "皮肤、6 项快捷键与「按住 → 键倍速」"),
-    body: () => t("otourS8Body", "「关于」顶部这张卡里藏了四件高频好物：① 独立切换「界面语言」与 6 套「界面外观」皮肤（点击即生效）；② 「键盘快捷键」由 Chrome 管理、默认全未绑，点「设置快捷键」可绑定 6 项（开关字幕/朗读/译文行，以及重听/上一句/下一句）；③ 开启「按住 → 键倍速」可按住右方向键临时 2×/3× 加速、松手恢复（短按仍快进 5 秒）；④ 随时在这里重看引导。")
+    body: () => t("otourS8Body", "• 界面语言与 6 套皮肤：独立于译文语言，点选即刻换肤。 • 6 项键盘快捷键：由 Chrome 管理、默认未绑，点「设置快捷键」可绑开关字幕/朗读/译文，及重听/上下句。 • 按住 → 键倍速：按住右方向键临时 2× 或 3× 加速，松手恢复（短按仍快进 5 秒）。 • 重看引导：随时可在这里重看设置页或视频页引导。")
   },
   {
     sec: "about",
@@ -3997,7 +3997,7 @@ const OPTIONS_TOUR_STEPS = [
     scroll: "bottom",
     cardPos: "top",
     title: () => t("otourS9Title", "排错诊断与折叠的「高级选项」"),
-    body: () => t("otourS9Body", "滑到「关于」最底部还有两处实用入口：① 遇到字幕异常可点上方「复制诊断信息」一键生成排错报告；② 默认折叠的「高级选项」（已为你展开预览）提供 JSON 配置导出与还原（默认不含 API Key，安全换机），以及两层「自定义翻译提示词」——上栏安全追加术语/风格，勾选确认后可解锁完整系统提示词覆盖，并可一键恢复默认。")
+    body: () => t("otourS9Body", "滑到「关于」底部还有三项进阶入口（已为你展开预览）： • 复制诊断信息：字幕异常时点上方按钮，一键生成排错报告。 • JSON 配置备份：导出或还原同步设置，默认不含 API Key，换机更安心。 • 自定义翻译提示词：上栏安全追加术语风格；勾选确认后解锁完整系统提示词覆盖，支持一键恢复默认。")
   }
 ];
 
@@ -4056,6 +4056,48 @@ function completeOptionsTour() {
   try { chrome.storage.sync.set({ optionsTourDoneVer: OPTIONS_TOUR_VER }); } catch (_e) { /* ignore */ }
 }
 
+function renderOptionsTourBody(box, raw) {
+  if (!box) return;
+  box.textContent = "";
+  const text = String(raw || "").trim();
+  if (!text) return;
+  const parts = text.split(/\s*•\s+/);
+  const lead = parts[0].trim();
+  const items = parts.slice(1).map((s) => s.trim()).filter(Boolean);
+  if (lead) {
+    const p = document.createElement("p");
+    p.className = "otour-lead";
+    p.textContent = lead;
+    box.appendChild(p);
+  }
+  if (items.length) {
+    const ul = document.createElement("ul");
+    ul.className = "otour-list";
+    for (const item of items) {
+      const li = document.createElement("li");
+      li.className = "otour-item";
+      const m = /^([^:\uFF1A\n]{1,64}?)(\s*[:\uFF1A]\s*)(.+)$/.exec(item);
+      if (m) {
+        const key = document.createElement("strong");
+        key.className = "otour-key";
+        key.textContent = m[1].trim();
+        const desc = document.createElement("span");
+        desc.className = "otour-desc";
+        desc.textContent = m[2] + m[3];
+        li.appendChild(key);
+        li.appendChild(desc);
+      } else {
+        const desc = document.createElement("span");
+        desc.className = "otour-desc";
+        desc.textContent = item;
+        li.appendChild(desc);
+      }
+      ul.appendChild(li);
+    }
+    box.appendChild(ul);
+  }
+}
+
 function renderOptionsTour() {
   const root = $("optTour");
   if (!root) return;
@@ -4080,11 +4122,13 @@ function renderOptionsTour() {
   if (step && step.pinNav && step.sec) {
     mark(document.querySelector('#onav .onav-item[data-sec="' + step.sec + '"]'), "otour-nav-pin");
   }
+  const prog = $("optTourProgressFill");
+  if (prog) prog.style.width = (((optTourStep + 1) / total) * 100).toFixed(2) + "%";
   $("optTourBadge").textContent = t("tourBadge", "新手引导");
   $("optTourStep").textContent = tsub("tourStepNum", [String(optTourStep + 1), String(total)], "$1$ / $2$");
   $("optTourClose").hidden = !optTourReplay;
   $("optTourTitle").textContent = step.title();
-  $("optTourBody").textContent = step.body();
+  renderOptionsTourBody($("optTourBody"), step.body());
   const dots = $("optTourDots");
   dots.textContent = "";
   for (let i = 0; i < total; i++) {
@@ -4101,10 +4145,27 @@ function renderOptionsTour() {
     : t("tourNext", "下一步");
   try {
     if (step && step.scroll === "top") window.scrollTo(0, 0);
-    else if (target && step && step.scroll === "bottom") target.scrollIntoView({ block: "end", behavior: "instant" });
+    else if (target && step && step.scroll === "target-top") {
+      const tr0 = target.getBoundingClientRect();
+      window.scrollTo(0, Math.max(0, (window.scrollY || 0) + tr0.top - 18));
+    } else if (target && step && step.scroll === "bottom") target.scrollIntoView({ block: "end", behavior: "instant" });
     else if (target) target.scrollIntoView({ block: "center", behavior: "instant" });
   } catch (_e) { /* ignore */ }
   positionOptionsTourCard(target, step);
+  try {
+    const card = $("optTourCard");
+    if (card && target && step && step.cardPos === "top") {
+      const cr = card.getBoundingClientRect();
+      const tr = target.getBoundingClientRect();
+      const need = Math.ceil(cr.bottom + 12 - tr.top);
+      if (need > 0 && window.scrollY > 0) window.scrollBy(0, -Math.min(need, window.scrollY));
+    } else if (card && target && step && step.cardPos === "bottom" && step.scroll === "target-top") {
+      const cr = card.getBoundingClientRect();
+      const tr = target.getBoundingClientRect();
+      const need = Math.ceil(tr.bottom + 12 - cr.top);
+      if (need > 0) window.scrollBy(0, need);
+    }
+  } catch (_e) { /* ignore */ }
 }
 
 function openOptionsTour(replay) {
@@ -4120,7 +4181,7 @@ function openOptionsTour(replay) {
   optTourStep = 0;
   root.hidden = false;
   renderOptionsTour();
-  try { $("optTourNext").focus({ preventScroll: true }); } catch (_e) { /* ignore */ }
+  try { $("optTourCard").focus({ preventScroll: true }); } catch (_e) { /* ignore */ }
 }
 
 function wireOptionsTour() {
@@ -4164,7 +4225,8 @@ function wireOptionsTour() {
       const focusables = [...root.querySelectorAll("button:not(:disabled)")].filter((b) => !b.hidden);
       if (focusables.length) {
         const first = focusables[0], last = focusables[focusables.length - 1];
-        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        if (!focusables.includes(document.activeElement)) { e.preventDefault(); (e.shiftKey ? last : first).focus(); }
+        else if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
         else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
       }
     }

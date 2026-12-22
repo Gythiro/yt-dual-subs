@@ -464,25 +464,35 @@ button.ytds-toggle:focus-visible {
 .ytds-tour-card {
   position: relative; z-index: 1;
   box-sizing: border-box;
-  width: min(440px, 100%);
-  max-height: 100%; overflow-y: auto;
+  width: min(456px, 100%);
+  max-height: 100%; overflow-y: auto; overflow-x: hidden;
   padding: 18px 20px 16px;
   background: #17181b; color: #f1f1f1;
-  border: 1px solid #27292c; border-radius: 14px;
-  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.62);
+  border: 1px solid #2e3136; border-radius: 14px;
+  box-shadow: 0 20px 52px rgba(0, 0, 0, 0.66), inset 0 1px 0 rgba(255, 255, 255, 0.04);
 }
 .ytds-tour-card:focus { outline: none; }
+.ytds-tour-progress {
+  position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: #27292c;
+}
+.ytds-tour-progress-fill {
+  height: 100%; width: 0;
+  background: #3ea6ff;
+  transition: width .22s cubic-bezier(.22, 1, .36, 1);
+}
 .ytds-tour-head {
   display: flex; align-items: center; gap: 10px;
   margin-bottom: 10px;
 }
 .ytds-tour-badge {
   padding: 2px 9px; border-radius: 999px;
-  background: rgba(62, 166, 255, 0.16); color: #3ea6ff;
-  font-size: 12px; font-weight: 600; line-height: 1.4;
+  background: rgba(62, 166, 255, 0.16); color: #f1f1f1;
+  box-shadow: inset 0 0 0 1px rgba(62, 166, 255, 0.65);
+  font-size: 11.5px; font-weight: 600; line-height: 1.4;
 }
 .ytds-tour-step {
-  font-size: 12.5px; color: #b6b9be; font-variant-numeric: tabular-nums;
+  font-size: 12px; font-weight: 500; color: #b6b9be; font-variant-numeric: tabular-nums;
 }
 .ytds-tour-close {
   margin-left: auto;
@@ -495,15 +505,35 @@ button.ytds-toggle:focus-visible {
 .ytds-tour-close:hover { color: #f1f1f1; border-color: #4a4e53; background: #1f2124; }
 .ytds-tour-close[hidden] { display: none; }
 .ytds-tour-title {
-  margin: 0 0 8px;
-  font-size: 17px; font-weight: 600; line-height: 1.35; color: #f1f1f1;
+  margin: 0 0 10px;
+  font-size: 16.5px; font-weight: 650; line-height: 1.35;
+  letter-spacing: -.01em; color: #f1f1f1; text-wrap: balance;
 }
 .ytds-tour-body {
   margin: 0 0 16px;
-  font-size: 13.5px; line-height: 1.6; color: #d4d7dc;
+  display: flex; flex-direction: column; gap: 7px;
 }
+.ytds-tour-lead {
+  margin: 0; font-size: 13.5px; line-height: 1.55; color: #b6b9be;
+}
+.ytds-tour-list {
+  list-style: none; margin: 0; padding: 0;
+  display: flex; flex-direction: column; gap: 7px;
+}
+.ytds-tour-item {
+  position: relative; padding-left: 14px;
+  font-size: 13.5px; line-height: 1.55; color: #b6b9be;
+}
+.ytds-tour-item::before {
+  content: ""; position: absolute; left: 2px; top: .58em;
+  width: 5px; height: 5px; border-radius: 50%;
+  background: #3ea6ff;
+}
+.ytds-tour-key { color: #f1f1f1; font-weight: 600; }
+.ytds-tour-desc { color: #b6b9be; }
 .ytds-tour-foot {
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding-top: 12px; border-top: 1px solid #27292c;
 }
 .ytds-tour-dots { display: flex; align-items: center; gap: 6px; }
 .ytds-tour-dot {
@@ -517,8 +547,10 @@ button.ytds-toggle:focus-visible {
   border: 1px solid #33363a; border-radius: 8px;
   background: #1f2124; color: #f1f1f1;
   font: 500 13px/1 inherit; cursor: pointer;
+  transition: background-color .12s, border-color .12s, transform .1s;
 }
 .ytds-tour-btn:hover:not(:disabled) { border-color: #4a4e53; background: #27292c; }
+.ytds-tour-btn:active:not(:disabled) { transform: scale(.98); }
 .ytds-tour-btn:disabled { opacity: .42; cursor: default; }
 .ytds-tour-btn:focus-visible,
 .ytds-tour-close:focus-visible { outline: 2px solid #3ea6ff; outline-offset: 2px; }
@@ -527,3 +559,7 @@ button.ytds-toggle:focus-visible {
   color: #06121f; font-weight: 600;
 }
 .ytds-tour-primary:hover:not(:disabled) { background: #64b8ff; border-color: #64b8ff; }
+@media (prefers-reduced-motion: reduce) {
+  .ytds-tour-progress-fill, .ytds-tour-dot, .ytds-tour-btn { transition: none; }
+  .ytds-tour-btn:active:not(:disabled) { transform: none; }
+}

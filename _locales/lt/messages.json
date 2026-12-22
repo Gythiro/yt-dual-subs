@@ -1495,31 +1495,31 @@
     "message": "Dvikalbiai subtitrai ir laisvas perkėlimas"
   },
   "tourS1Body": {
-    "message": "YouTube vaizdo įrašuose su subtitrais automatiškai rodomos dvi eilutės. Užveskite pelę ir vilkite rankenėlę bet kur ekrane — vieta bus išsaugota."
+    "message": "• Dvi eilutės automatiškai: YouTube vaizdo įrašai su subtitrais iškart rodo abi eilutes. • Tempimas bet kur: Užveskite pelę ir vilkite rankenėlę — vieta išsaugoma."
   },
   "tourS2Title": {
-    "message": "Greitasis meniu grotuve"
+    "message": "Greiti mygtukai grotuvo juostoje"
   },
   "tourS2Body": {
-    "message": "Piktograma apačioje dešinėje įjungia/išjungia subtitrus, o rodyklė ▾ šalia jos atidaro «Žymėti tekstą», «Pakartoti sakinį» ir «Santrauka»."
+    "message": "• Subtitrų piktograma: Vienu spustelėjimu įjungia arba išjungia dvikalbius subtitrus. • ▾ rodyklė: Greitas meniu „Žymėti tekstą“, „Kartoti sakinį“ ir „Santrauka“."
   },
   "tourS3Title": {
-    "message": "«Eilutės stilius» ir «Išdėstymas» iššokančiame lange"
+    "message": "„Eilutės stilius“ ir „Išdėstymas“ lange"
   },
   "tourS3Body": {
-    "message": "Atverkite iššokantį langą iš įrankių juostos: atskirai keiskite šriftą, dydį, spalvą ir foną eilutėms «Vertimas» ir «Originalas» skiltyje «Eilutės stilius» bei išdėstymą skiltyje «Išdėstymas»."
+    "message": "• Eilutės stilius: Lange atskirai keiskite kiekvienos eilutės šriftą, dydį, spalvą ir foną. • Išdėstymas: Tvarka, vieta, tarpas ir lango mastelis."
   },
   "tourS4Title": {
-    "message": "Nemokamas vertimas ir «Savas raktas»"
+    "message": "Nemokamas vertimas ir „Savas raktas“"
   },
   "tourS4Body": {
-    "message": "Numatytasis «Engine» veikia nemokamai be rakto. Sklandesniam DI vertimui, santraukoms ar debesijos «Skaityti garsiai» spustelėkite krumpliaratį ir nustatykite «Savas raktas» skiltyje «Vertimo paslauga»."
+    "message": "• Numatytai nemokama: „Variklis“ veikia iškart be nustatymų. • Savas raktas: Spauskite krumpliaratį į „Vertimo paslauga“ DI vertimui, santraukoms ir debesies balsui."
   },
   "tourS5Title": {
-    "message": "«Eksportas», spartieji klavišai ir gido kartojimas"
+    "message": "SRT eksportas, spartieji klavišai ir gidas"
   },
   "tourS5Body": {
-    "message": "Atsisiųskite SRT failus skiltyje «Eksportas» apačioje arba nustatykite klavišus bei greitinimą laikant → skiltyje «Apie». Spustelėkite ? lango viršuje, kad peržiūrėtumėte gidą dar kartą."
+    "message": "• Eksportuoti SRT: Atsisiųskite dvikalbius ar vienkalbius SRT failus lango apačioje. • Klavišai ir greitis: Nustatymai → Apie skiltyje priskirkite 6 klavišus arba → laikymą. • Peržiūrėti vėl: Spauskite ? viršuje."
   },
   "toggleMoreTitle": {
     "message": "Greitasis subtitrų meniu"
@@ -1576,91 +1576,91 @@
     "message": "Mastelio ir vilkimo parinktys"
   },
   "ptourS1Title": {
-    "message": "Įjungimas, nustatymai ir gidas"
+    "message": "Jungiklis, nustatymai ir gidas"
   },
   "ptourS1Body": {
-    "message": "Viršutinis jungiklis įjungia arba išjungia dvikalbius subtitrus. Krumpliaratis atveria Nustatymus, o ? leidžia bet kada pakartoti šį gidą."
+    "message": "• Viršutinis jungiklis: Įjungia arba pristabdo dvikalbius subtitrus. • Krumpliaratis: Atveria visus nustatymus (teikėjai, šriftai, skaitymas, klavišai). • ? mygtukas: Vėl atveria šį gidą bet kada."
   },
   "ptourS2Title": {
     "message": "Kalba, variklis ir santrauka"
   },
   "ptourS2Body": {
-    "message": "Pasirinkite vertimo kalbą ir perjunkite tarp nemokamų variklių arba savo rakto. „YouTube“ vaizdo įraše žemiau pasirodys mygtukas Santrauka."
+    "message": "• Tikslinė kalba: Keičia dabartinio vaizdo įrašo vertimo kalbą. • Variklis: Perjungia tarp nemokamų variklių ir jūsų DI rakto. • Santrauka: YouTube vaizdo įraše DI santrauka pasirodo iškart žemiau."
   },
   "ptourS3Title": {
     "message": "Vieta, tarpas ir jungikliai"
   },
   "ptourS3Body": {
-    "message": "Nustatykite eilučių tvarką, vietą, tarpą iki 160px ir teksto žymėjimą. Atverkite «Mastelio ir vilkimo parinktys» lango masteliui, centravimui ar rankenėlės slėpimui."
+    "message": "• Išdėstymas: Eilučių tvarka, vieta, tarpas iki 160px ir teksto žymėjimas. • Mastelis ir vilkimas: Išskleiskite lango masteliui, centravimui ar rankenėlės slėpimui."
   },
   "ptourS4Title": {
     "message": "Eilutės stilius: šriftas, dydis ir spalva"
   },
   "ptourS4Body": {
-    "message": "Perjunkite tarp Vertimo ir Originalo kortelių, kad gyvai pritaikytumėte šriftą, dydį, spalvą, foną ir kontūrą."
+    "message": "• Atskiras stilius: Perjunkite Vertimo ir Originalo korteles šriftui, dydžiui, spalvoms ir apvadui. • Tiesioginė peržiūra: Pokyčiai iškart matomi viršuje ir vaizdo įraše."
   },
   "ptourS5Title": {
     "message": "SRT eksportas ir vaizdo gidas"
   },
   "ptourS5Body": {
-    "message": "Čia atsisiųskite dvikalbius, originalius arba išverstus SRT failus. Grotuvo gidą atverkite paspaudę «Vaizdo gidas» žemiau arba Nustatymuose."
+    "message": "• Eksportuoti SRT: Atsisiųskite dvikalbį, originalų ar išverstą SRT vienu paspaudimu. • Vaizdo gidas: Spauskite „Vaizdo gidas“ apačioje grotuvo paaiškinimui."
   },
   "ptourVideoBtn": {
     "message": "Vaizdo gidas"
   },
   "otourS1Title": {
-    "message": "Šoninis meniu ir Pradžia"
+    "message": "Šoninės skiltys ir Pradžia"
   },
   "otourS1Body": {
-    "message": "Spauskite „Toliau“ — puslapis pats perjungs skiltis ir paryškins svarbiausius nustatymus. Skiltyje „Pradžia“ viršuje pakeisite atspėtą vertimo kalbą, bet kada paleisite gidus iš naujo arba peržiūrėsite 5 pagrindinius žingsnius."
+    "message": "Kiekvienas žingsnis automatiškai perjungia skiltį ir paryškina valdiklį: • Tikslinė kalba: Viršuje pataisykite diegimo metu parinktą kalbą. • Kartoti gidus: Atverkite nustatymų ar vaizdo gidą bet kada. • 5 vaizdiniai žingsniai: Apačioje rasite iliustruotus pagrindus."
   },
   "otourS2Title": {
-    "message": "Vertimo paslauga: savas raktas, modeliai ir vietinis AI"
+    "message": "Vertimo paslauga: savas raktas ir vietinis DI"
   },
   "otourS2Body": {
-    "message": "Nemokami varikliai veikia be nustatymų. Sklandesniam AI vertimui ar santraukoms kairėje pasirinkite debesies tiekėją, vietinį Ollama ar savą adresą (sąrašo naršymas nekeičia aktyvios paslaugos; kai kurie atskiria Kinijos ir pasaulines paskyras). Atsisiųskite modelius su raktu arba įrašykite patys ir spustelėkite «Išsaugoti ir išbandyti» — raktai lieka tik šiame įrenginyje."
+    "message": "Kasdieniam žiūrėjimui užtenka nemokamų variklių; DI vertimui ar santraukoms įveskite raktą čia: • Teikėjas: Kairėje debesies, vietinis Ollama ar savas API (peržiūra nekeičia aktyvaus variklio). • Modeliai: Gaukite su raktu arba pasirinkite „Pasirinktinis…“. • Regionas ir privatumas: Kai kurie atskiria Kinijos ir globalias paskyras; „Išsaugoti ir išbandyti“ įjungia — raktai lieka įrenginyje."
   },
   "otourS3Title": {
-    "message": "Paslėptas taupymas: Skaitymas į priekį"
+    "message": "Paslėptas taupymas: „Išankstinis vertimas“"
   },
   "otourS3Body": {
-    "message": "„Vertimo paslaugos“ apačioje ši parinktis galioja visiems tiekėjams su savu raktu. „Standartinis“ verčia toliau esant didesniam greičiui; „Taupus“ verčia tik dvi kitas frazes ir gerokai sumažina užklausas bei išlaidas (peršokus galima trumpa pauzė)."
+    "message": "Vertimo paslaugos apačioje, galioja visiems savo rakto teikėjams: • Standartinis: Didesniu greičiu verčia toliau į priekį sklandžiai peržiūrai. • Taupus: Verčia tik du kitus sakinius, mažindamas užklausas ir išlaidas. • Nemokami varikliai: Išlaiko numatytą veikimą."
   },
   "otourS4Title": {
-    "message": "Tinkinkite kalbų sąrašą iššokančiame lange"
+    "message": "Tvarkykite lango kalbų sąrašą"
   },
   "otourS4Body": {
-    "message": "Įdiegtos dešimtys vertimo kalbų, bet iššokantis langas pradžioje rodo tik populiariausias. Kairėje pašalinkite nereikalingas su ×, dešinėje pridėkite su +, o apačioje bet kada atkurkite numatytąjį sąrašą."
+    "message": "Įdiegtos 50 vertimo kalbų, o lange rodomas trumpas pradinis sąrašas: • Lange (kairėje): Spauskite ×, kad paslėptumėte nenaudojamas. • Kitos kalbos (dešinėje): Spauskite +, kad pridėtumėte. • Atstatyti: Apačioje bet kada grąžinsite pradinį sąrašą."
   },
   "otourS5Title": {
     "message": "Šriftų peržiūra, kalbos filtras ir vietiniai failai"
   },
   "otourS5Body": {
-    "message": "Trys naudingos priemonės: spustelėkite šriftą, kad viršuje pamatytumėte tikro dydžio subtitrus; pasirinkite kalbą (įskaitant neseniai žiūrėtus vaizdo įrašus) ir paslėpkite netinkamus šriftus; arba importuokite vietinius .ttf/.otf/.woff/.woff2 failus. Dydis ir spalvos yra iššokančio lango „Eilutės stiliuje“."
+    "message": "• Tiesioginė peržiūra: Spustelėkite šriftą ir matykite jį viršuje tikru subtitrų dydžiu. • Trūkstamų ženklų filtras: Pasirinkite kalbą (įsk. nesenus įrašus) ir pažymėkite „Tik tinkami“. • Vietiniai šriftai: „Importuoti šrifto failą…“ prideda .ttf/.otf/.woff/.woff2. • Dydis ir spalva: Čia valdomas tik sąrašas; dydis ir spalvos yra lango „Eilutės stiliuje“."
   },
   "otourS6Title": {
-    "message": "Įgarsinimas: nemokami balsai, perklausa ir sąrašai"
+    "message": "Skaitymas garsiai: nemokami balsai, bandymas ir debesis"
   },
   "otourS6Body": {
-    "message": "Naršyklės balsai nemokami ir nereikalauja rakto. Natūralesnei kalbai kairėje pasirinkite debesies tiekėją arba vietinį serverį (pvz., Kokoro, openai-edge-tts). Prieš išsaugodami išbandykite mygtuku „Peržiūra“, o palaikomuose servisuose atsisiųskite visą tos kalbos balsų sąrašą."
+    "message": "• Naršyklės balsai: Paruošti nemokamai be API rakto. • Debesis ir vietinis TTS: Kairėje rinkitės debesies paslaugą arba vietinį serverį (Kokoro, openai-edge-tts). • Paklausykite pirma: „Peržiūra“ leidžia išgirsti nekeičiant aktyvaus balso; palaikomi teikėjai įkelia visą sąrašą."
   },
   "otourS7Title": {
-    "message": "Atkūrimas ir „Užbaigti kiekvieną sakinį“"
+    "message": "Garsumas ir „Užbaigti kiekvieną sakinį“"
   },
   "otourS7Body": {
-    "message": "Žemiau įjungsite įgarsinimą ir subalansuosite jo garsą su originaliu garsu. Nepražiopsokite „Užbaigti kiekvieną sakinį“: pagreitinus ilgos frazės dažnai nutrūksta — įjungus vaizdas trumpam sulėtėja iki sakinio pabaigos ir pasiveja pauzėse."
+    "message": "• Garso balansas: Įjunkite skaitymą čia ir suderinkite balso bei originalaus garso lygį. • Užbaigti kiekvieną sakinį: Greitinant ilgi sakiniai nukerpami — parinktis kiek sulėtina vaizdą ir pasiveja pauzėse. • Papildomas prislopinimas: Labai sulėtinus originalus garsas dar labiau pritildomas."
   },
   "otourS8Title": {
-    "message": "Temos, 6 spartieji klavišai ir laikymas →"
+    "message": "Temos, 6 klavišai ir → laikymas"
   },
   "otourS8Body": {
-    "message": "Keturios patogios funkcijos „Apie“ viršuje: akimirksniu keiskite sąsajos kalbą ir 6 temas; atidarykite „Chrome“ sparčiuosius klavišus iki 6 veiksmų (pagal numatymą nepriskirti: subtitrai/garsas/vertimas bei kartoti/ankstesnis/kitas sakinys); įjunkite laikymą → laikinam 2×/3× (trumpas paspaudimas lieka +5 s); ir pakartokite gidus."
+    "message": "• Kalba ir 6 temos: Keiskite sąsajos kalbą ir temą iškart, atskirai nuo vertimo kalbos. • 6 Chrome klavišai: Numatytai tušti — „Nustatyti klavišus“ priskiria subtitrus/skaitymą/vertimą ir kartoti/ankstesnį/kitą. • Laikyti →: Dešinė rodyklė suteikia laikiną 2×/3×, atleidus grįžta (trumpas paspaudimas +5 s). • Gidai: Abu atverkite čia."
   },
   "otourS9Title": {
-    "message": "Diagnostika ir sutrauktos „Išplėstinės parinktys“"
+    "message": "Diagnostika ir paslėptos „Išplėstinės parinktys“"
   },
   "otourS9Body": {
-    "message": "Pačioje „Apie“ apačioje: iškilus klaidoms viršuje spustelėkite „Kopijuoti diagnostiką“, o išskleidę „Išplėstines parinktis“ (čia atvertas peržiūrai) eksportuokite/importuokite nustatymus JSON formatu (be API raktų) arba koreguokite vertimo užklausą — saugus papildymas ar visiškas pakeitimas su atkūrimu vienu paspaudimu."
+    "message": "Apie skilties apačioje yra trys išplėstiniai įrankiai (atverta peržiūrai): • Kopijuoti diagnostiką: Mygtukas viršuje sukuria ataskaitą sutrikus subtitrams. • JSON atsarginė kopija: Eksportuokite arba importuokite sinchronizuotus nustatymus (API raktai neįtraukiami). • Pasirinktinis promptas: Saugiai pridėkite žodyną/stilių arba patvirtinę pakeiskite visą sisteminį promptą su atstatymu vienu paspaudimu."
   },
   "optReplaySelfTour": {
     "message": "Kartoti nustatymų gidą"

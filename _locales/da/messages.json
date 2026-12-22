@@ -1495,31 +1495,31 @@
     "message": "Tosprogede undertekster og fri placering"
   },
   "tourS1Body": {
-    "message": "YouTube-videoer med undertekster viser automatisk to linjer. Hold markøren over boksen, og træk håndtaget derhen på skærmen, hvor du vil — placeringen gemmes."
+    "message": "• Automatisk to linjer: YouTube-videoer med undertekster viser begge linjer med det samme. • Træk frit: Hold over boksen og træk i grebet — placeringen gemmes."
   },
   "tourS2Title": {
-    "message": "Hurtigmenu i afspilleren"
+    "message": "Genveje i afspillerens bjælke"
   },
   "tourS2Body": {
-    "message": "Ikonet nederst til højre slår undertekster til/fra, og pilen ▾ ved siden af åbner hurtigmenuen med «Markér tekst», «Afspil sætningen igen» og «Resumé»."
+    "message": "• Undertekst-ikon: Slår tosprogede undertekster til eller fra med ét klik. • ▾-pil: Hurtigmenu til ”Markér tekst”, ”Gentag sætning” og ”Resumé”."
   },
   "tourS3Title": {
-    "message": "Tilpas «Linjestil» og «Opstilling» i popuppen"
+    "message": "”Linjestil” og ”Layout” i popup"
   },
   "tourS3Body": {
-    "message": "Åbn popuppen fra værktøjslinjen: juster skrift, størrelse, farve og baggrund særskilt for «Oversættelse» og «Original» under «Linjestil» og rækkefølgen under «Opstilling»."
+    "message": "• Linjestil: Åbn popupen for skrifttype, størrelse, farve og baggrund pr. linje. • Layout: Rækkefølge, placering, afstand og vinduesskalering."
   },
   "tourS4Title": {
-    "message": "Gratis oversættelse og «Egen nøgle»"
+    "message": "Gratis oversættelse og ”Egen nøgle”"
   },
   "tourS4Body": {
-    "message": "Standard-«Motor» virker gratis uden nøgle. For bedre AI-oversættelse, resuméer eller cloud-«Læs op» klikker du på tandhjulet og sætter «Egen nøgle» op under «Oversættelsestjeneste»."
+    "message": "• Gratis som standard: ”Motor” virker med det samme uden opsætning. • Egen nøgle: Klik tandhjulet til ”Oversættelsestjeneste” for AI-oversættelse, resuméer og sky-oplæsning."
   },
   "tourS5Title": {
-    "message": "«Eksport», genveje og gentag guiden"
+    "message": "SRT-eksport, genveje og gentag guide"
   },
   "tourS5Body": {
-    "message": "Hent SRT-filer under «Eksport» nederst i popuppen, eller indstil genveje og hold-→-hastighed under «Om». Klik på ? øverst i popuppen for at se guiden igen."
+    "message": "• Eksporter SRT: Hent to- eller etsprogede SRT-filer nederst i popupen. • Genveje & fart: Sæt 6 genveje eller hold → under Indstillinger → Om. • Se igen: Klik ? øverst i popupen."
   },
   "toggleMoreTitle": {
     "message": "Hurtigmenu til undertekster"
@@ -1576,91 +1576,91 @@
     "message": "Skalering og træk-indstillinger"
   },
   "ptourS1Title": {
-    "message": "Tænd/sluk, indstillinger og guide"
+    "message": "Afbryder, indstillinger og guide"
   },
   "ptourS1Body": {
-    "message": "Kontakten øverst slår dobbelte undertekster til eller fra. Tandhjulet åbner Indstillinger, og ? viser denne guide igen når som helst."
+    "message": "• Øverste kontakt: Slår tosprogede undertekster til eller på pause. • Tandhjul: Åbner alle indstillinger (udbydere, skrifttyper, oplæsning, genveje). • ?-knap: Genåbner denne guide når som helst."
   },
   "ptourS2Title": {
     "message": "Sprog, motor og resumé"
   },
   "ptourS2Body": {
-    "message": "Vælg oversættelsessprog og skift mellem gratis motorer eller din egen nøgle. På en YouTube-video vises Resumé lige nedenfor."
+    "message": "• Målsprog: Skift oversættelsessprog for den aktuelle video. • Motor: Skift mellem gratis motorer og din egen AI-nøgle. • Resumé: På YouTube-videoer vises AI-resumé lige nedenfor."
   },
   "ptourS3Title": {
     "message": "Placering, afstand og kontakter"
   },
   "ptourS3Body": {
-    "message": "Indstil rækkefølge, placering, linjeafstand op til 160px og tekstmarkering. Åbn «Skalering og træk-indstillinger» for vinduesskalering, midterlås eller skjul greb."
+    "message": "• Placering: Linjerækkefølge, position, linjeafstand op til 160px og tekstmarkering. • Skala & træk: Fold ud for vinduesskalering, midterlås eller skjul greb."
   },
   "ptourS4Title": {
-    "message": "Linjestil: skrift, størrelse og farve"
+    "message": "Linjestil: skrifttype, størrelse og farve"
   },
   "ptourS4Body": {
-    "message": "Skift mellem Oversættelse og Original for at tilpasse skrifttype, størrelse, tekstfarve, baggrund og kontur med live forhåndsvisning."
+    "message": "• Separat stil: Skift mellem Oversættelse og Original for skrifttype, størrelse, farver og kant. • Live forhåndsvisning: Ændringer vises straks øverst og i videoen."
   },
   "ptourS5Title": {
-    "message": "Eksportér SRT og videoguide"
+    "message": "SRT-eksport og videoguide"
   },
   "ptourS5Body": {
-    "message": "Download tosprogede, originale eller oversatte SRT-filer her. Vil du se afspillerguiden igen? Klik på «Videoguide» nedenfor eller åbn Indstillinger."
+    "message": "• Eksporter SRT: Hent tosproget, original eller oversat SRT med ét klik. • Videoguide: Klik på ”Videoguide” nedenfor for guiden i afspilleren."
   },
   "ptourVideoBtn": {
     "message": "Videoguide"
   },
   "otourS1Title": {
-    "message": "Sidepanel & Kom i gang"
+    "message": "Sidepanel og Kom i gang"
   },
   "otourS1Body": {
-    "message": "Klik på »Næste«, så skifter siden automatisk afsnit og fremhæver vigtige indstillinger. I »Kom i gang« kan du rette det gættede oversættelsessprog øverst, genspille begge guider eller se de 5 grundtrin."
+    "message": "Hvert trin skifter automatisk sektion og fremhæver indstillingen: • Målsprog: Ret øverst det sprog der blev gættet ved installation. • Genspil guider: Åbn indstillings- eller videoguiden igen når som helst. • 5 billedtrin: Kig grundlæggende trin igennem nedenfor ved behov."
   },
   "otourS2Title": {
-    "message": "Oversættelse: egen nøgle, modeller & lokal AI"
+    "message": "Oversættelsestjeneste: egen nøgle & lokal AI"
   },
   "otourS2Body": {
-    "message": "Gratis motorer virker uden opsætning. Til mere flydende AI-oversættelse eller opsummeringer vælger du en cloud-udbyder, lokal Ollama eller eget endpoint til venstre (at klikke i listen skifter ikke aktiv tjeneste; nogle adskiller Kina- og globale konti). Hent modeller med nøglen eller indtast selv og klik på «Gem og test» — nøgler bliver på denne enhed."
+    "message": "Gratis motorer rækker til hverdag; opsæt nøgle her til AI eller resuméer: • Vælg udbyder: Sky, lokal Ollama eller eget API til venstre (at kigge skifter ikke aktiv motor). • Modeller: Hent med nøgle eller vælg ”Brugerdefineret…”. • Region & privatliv: Nogle adskiller Kina og globale konti; ”Gem og test” aktiverer — nøgler bliver lokalt."
   },
   "otourS3Title": {
-    "message": "Skjult besparelse: Forudlæsning"
+    "message": "Skjult spareknap: ”Forudlæsning”"
   },
   "otourS3Body": {
-    "message": "Nederst i »Oversættelsestjeneste« gælder dette alle udbydere med egen nøgle. »Standard« oversætter længere frem ved høj hastighed; »Sparsom« oversætter kun de næste to sætninger og skærer klart i kald og forbrug (med kort ventetid ved spring)."
+    "message": "Nederst i Oversættelsestjeneste, gælder alle udbydere med egen nøgle: • Standard: Oversætter længere frem ved høj fart for jævnt flow. • Sparsom: Oversætter kun de næste to sætninger og sparer kald og udgifter. • Gratis motorer: Beholder standardadfærd."
   },
   "otourS4Title": {
-    "message": "Tilpas sprogmenuen i popuppen"
+    "message": "Tilpas sproglisten i popupen"
   },
   "otourS4Body": {
-    "message": "Snesevis af sprog er indbygget, men popuppen viser kun et udvalg som standard. Fjern ubrugte til venstre med ×, tilføj flere til højre med +, eller nulstil listen nederst når som helst."
+    "message": "50 oversættelsessprog er indbygget, mens popupen viser en kort startliste: • I popup (venstre): Klik × for at fjerne ubrugte sprog. • Andre sprog (højre): Klik + for at tilføje. • Nulstil: Nederst gendanner du startlisten når som helst."
   },
   "otourS5Title": {
-    "message": "Skrifteksempel, sprogfilter & lokale filer"
+    "message": "Skrifttypevisning, sprogfilter og import"
   },
   "otourS5Body": {
-    "message": "Tre nemt oversete værktøjer: klik på en skrifttype for eksempel i ægte undertekststørrelse øverst; vælg sprog (også nylige videoer) og filtrér skrifter uden tegnstøtte væk; eller importér lokale .ttf/.otf/.woff/.woff2-filer. Størrelse og farver ligger i popuppens »Linjestil«."
+    "message": "• Live visning: Klik en skrifttype for at se den i rigtig undertekststørrelse foroven. • Filtrer tegn: Vælg sprog (inkl. nylige videoer) og afkryds ”Kun kompatible”. • Lokale filer: ”Importer skrifttypefil…” tilføjer .ttf/.otf/.woff/.woff2. • Størrelse & farve: Her styres kun listen; størrelse og farver er i ”Linjestil” i popupen."
   },
   "otourS6Title": {
-    "message": "Oplæsning: gratis stemmer, forhåndslyt & lister"
+    "message": "Oplæsning: gratis stemmer, prøve og sky"
   },
   "otourS6Body": {
-    "message": "Browserens egne stemmer er gratis uden nøgle. For mere naturlig tale vælger du en cloud-tjeneste eller lokal taleserver (som Kokoro eller openai-edge-tts) til venstre. Brug »Forhåndslyt« før du gemmer, og hent hele sprogets stemmeliste hos understøttede udbydere."
+    "message": "• Browserstemmer: Klar gratis uden API-nøgle. • Sky & lokalt: Vælg skyudbyder eller lokal server (Kokoro, openai-edge-tts) til venstre. • Lyt først: ”Forhåndsvis” tester uden at ændre aktiv stemme; støttede tjenester henter hele stemmelisten."
   },
   "otourS7Title": {
-    "message": "Afspilning & »Læs hver sætning færdig«"
+    "message": "Lydstyrke og ”Læs hver sætning færdig”"
   },
   "otourS7Body": {
-    "message": "Nedenfor tænder du oplæsning og justerer volumen i forhold til originallyden. Gå ikke glip af »Læs hver sætning færdig«: ved højere fart afbrydes lange sætninger ofte — slået til sænker den videoen lige nok til at læse færdig og indhenter i pauserne."
+    "message": "• Lydbalance: Slå oplæsning til her og afstem tale mod originallyd. • Læs hver sætning færdig: Ved høj fart klippes lange sætninger — aktiver for at sænke farten nok og indhente i pauser. • Ekstra dæmpning: Ved kraftig nedsættelse dæmpes originallyden yderligere."
   },
   "otourS8Title": {
-    "message": "Temaer, 6 genveje & hold → for hastighed"
+    "message": "Temaer, 6 genveje og hold →"
   },
   "otourS8Body": {
-    "message": "Fire nyttige valg øverst i »Om«: skift grænsefladesprog og 6 temaer med det samme; åbn Chrome-genveje for op til 6 handlinger (ingen bundet som standard: undertekster/oplæsning/oversættelse samt gentag/forrige/næste sætning); aktivér hold → for 2×/3× (kort tryk er stadig +5 s); og genspil guiderne."
+    "message": "• Sprog & 6 temaer: Skift brugerfladesprog og tema live, adskilt fra oversættelsessprog. • 6 Chrome-genveje: Tomme som standard — ”Angiv genveje” binder undertekster/oplæsning/oversættelse og gentag/forrige/næste. • Hold →: Hold højre pil for midlertidig 2×/3×, slip for at vende tilbage (kort tryk +5 s). • Guider: Åbn begge guider her."
   },
   "otourS9Title": {
-    "message": "Diagnostik & skjulte »Avancerede indstillinger«"
+    "message": "Diagnostik og skjulte ”Avancerede valg”"
   },
   "otourS9Body": {
-    "message": "Nederst i »Om«: brug »Kopiér diagnostik« lige over ved fejl, og fold »Avancerede indstillinger« ud (åbnet her som forhåndsvisning) for JSON-backup/gendannelse (uden API-nøgler) eller tilpasset oversættelsesprompt — sikker tilføjelse eller fuld tilsidesættelse med ét-kliks nulstilling."
+    "message": "Nederst under Om ligger tre avancerede værktøjer (åbnet til visning): • Kopiér diagnostik: Knappen ovenfor laver fejlrapport ved problemer. • JSON-sikkerhedskopi: Eksportér eller importér synkroniserede indstillinger (API-nøgler udelades). • Egen prompt: Tilføj trygt ordliste/tone eller lås op for fuld erstatning med ét-kliks nulstilling."
   },
   "optReplaySelfTour": {
     "message": "Genafspil indstillingsguide"

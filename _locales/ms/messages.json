@@ -1492,34 +1492,34 @@
     "message": "Tutup"
   },
   "tourS1Title": {
-    "message": "Sari kata dwibahasa & seret secara bebas"
+    "message": "Sarikata dwibahasa & seret bebas"
   },
   "tourS1Body": {
-    "message": "Video YouTube bersari kata memaparkan dua baris secara automatik. Tuding pada kotak dan seret pemegang ke mana-mana pada skrin — kedudukan akan disimpan."
+    "message": "• Dua baris automatik: Video YouTube bersarikata memaparkan kedua-dua baris secara automatik. • Seret ke mana saja: Halakan tetikus dan seret pemegang — kedudukan disimpan."
   },
   "tourS2Title": {
-    "message": "Menu pantas dalam pemain"
+    "message": "Kawalan pantas pada bar pemain"
   },
   "tourS2Body": {
-    "message": "Ikon di kanan bawah pemain menghidup/mematikan sari kata; anak panah ▾ di sebelahnya membuka \"Pilih teks\", \"Main semula ayat ini\" dan \"Rumusan\"."
+    "message": "• Ikon sarikata: Klik untuk hidup atau matikan sarikata dwibahasa. • Anak panah ▾: Buka menu pantas untuk 'Pilih teks', 'Ulang ayat ini', dan 'Ringkasan'."
   },
   "tourS3Title": {
-    "message": "Laraskan \"Gaya baris\" & \"Susun atur\" dalam pop timbul"
+    "message": "Laraskan 'Gaya baris' & 'Susun atur' di popup"
   },
   "tourS3Body": {
-    "message": "Buka pop timbul dari bar alat pelayar: ubah fon, saiz, warna dan latar secara berasingan untuk \"Terjemahan\" dan \"Asal\" di \"Gaya baris\" serta susunan di \"Susun atur\"."
+    "message": "• Gaya baris: Buka popup untuk laras fon, saiz, warna dan latar setiap baris. • Susun atur: Tetapkan susunan, kedudukan, jarak dan skala tetingkap."
   },
   "tourS4Title": {
-    "message": "Terjemahan percuma & \"Kunci sendiri\""
+    "message": "Terjemahan percuma & 'Kunci sendiri'"
   },
   "tourS4Body": {
-    "message": "\"Enjin\" lalai percuma tanpa kunci. Untuk terjemahan AI lebih lancar, ringkasan atau suara awan \"Baca kuat\", klik gear dan tetapkan \"Kunci sendiri\" di \"Perkhidmatan terjemahan\"."
+    "message": "• Percuma secara lalai: 'Enjin' berfungsi terus tanpa tetapan. • Kunci sendiri: Klik ikon gear ke 'Perkhidmatan terjemahan' untuk AI lancar, ringkasan dan suara awan."
   },
   "tourS5Title": {
-    "message": "\"Eksport\", pintasan & ulang panduan"
+    "message": "Eksport SRT, pintasan & ulang panduan"
   },
   "tourS5Body": {
-    "message": "Muat turun fail SRT di \"Eksport\" bahagian bawah pop timbul, atau tetapkan pintasan dan tahan → untuk laju di \"Perihal\". Klik ? di atas pop timbul bila-bila masa."
+    "message": "• Eksport SRT: Muat turun fail SRT dwibahasa atau satu bahasa di bawah popup. • Pintasan & kelajuan: Tetapkan 6 pintasan atau tahan → di Tetapan → Perihal. • Lihat semula: Klik ? di atas popup bila-bila masa."
   },
   "toggleMoreTitle": {
     "message": "Menu pantas sari kata"
@@ -1576,91 +1576,91 @@
     "message": "Pilihan skala & seret"
   },
   "ptourS1Title": {
-    "message": "Suis, tetapan & panduan"
+    "message": "Suis utama, tetapan & panduan"
   },
   "ptourS1Body": {
-    "message": "Suis di atas menghidupkan atau mematikan sari kata dwibahasa. Ikon gear membuka Tetapan, dan ? memainkan semula panduan ini pada bila-bila masa."
+    "message": "• Suis atas: Hidupkan atau jeda sarikata dwibahasa. • Ikon gear: Buka tetapan penuh (penyedia, fon, bacaan, pintasan). • Butang ?: Buka semula panduan ini bila-bila masa."
   },
   "ptourS2Title": {
     "message": "Bahasa, enjin & ringkasan"
   },
   "ptourS2Body": {
-    "message": "Pilih bahasa terjemahan dan tukar antara enjin percuma atau kunci sendiri. Pada video YouTube, butang Ringkaskan muncul di bawahnya."
+    "message": "• Bahasa sasaran: Tukar bahasa terjemahan untuk video semasa. • Enjin: Bertukar antara enjin percuma dan AI kunci sendiri. • Ringkaskan: Pada video YouTube, butang ringkasan AI muncul di bawah."
   },
   "ptourS3Title": {
     "message": "Kedudukan, jarak & suis"
   },
   "ptourS3Body": {
-    "message": "Tetapkan susunan baris, kedudukan, jarak hingga 160px, dan pilihan teks. Buka «Pilihan skala & seret» untuk skala tetingkap, kunci tengah, atau sembunyikan pemegang."
+    "message": "• Penempatan: Tetapkan susunan baris, kedudukan, jarak hingga 160px dan pilihan teks. • Pilihan skala & seret: Kembangkan untuk skala tetingkap, kunci tengah atau sembunyi pemegang."
   },
   "ptourS4Title": {
     "message": "Gaya baris: fon, saiz & warna"
   },
   "ptourS4Body": {
-    "message": "Tukar antara tab Terjemahan dan Asal untuk melaras fon, saiz, warna teks, latar belakang dan garis luar dengan pratonton langsung."
+    "message": "• Gaya berasingan: Tukar tab Terjemahan dan Asal untuk fon, saiz, warna, latar dan garisan luar. • Pratonton langsung: Perubahan muncul serta-merta di atas dan pada video."
   },
   "ptourS5Title": {
     "message": "Eksport SRT & panduan video"
   },
   "ptourS5Body": {
-    "message": "Muat turun fail SRT dwibahasa, asal atau terjemahan di sini. Mahu lihat panduan pemain juga? Klik «Panduan video» di bawah atau melalui Tetapan."
+    "message": "• Eksport SRT: Muat turun SRT dwibahasa, asal atau terjemahan dengan satu klik. • Panduan video: Klik 'Panduan video' di bawah untuk melihat panduan dalam pemain."
   },
   "ptourVideoBtn": {
     "message": "Panduan video"
   },
   "otourS1Title": {
-    "message": "Menu sisi & Mula pantas"
+    "message": "Bahagian sisi & Bermula"
   },
   "otourS1Body": {
-    "message": "Klik «Seterusnya» dan halaman ini akan menukar bahagian secara automatik sambil menyerlahkan tetapan penting. Di «Mula pantas», tukar bahasa terjemahan tekaan di atas, ulang mana-mana panduan atau lihat 5 asas bergambar di bawah."
+    "message": "Setiap langkah bertukar bahagian secara automatik dan menyerlahkan kawalan: • Bahasa sasaran: Betulkan bahasa tekaan semasa pemasangan di bahagian atas. • Ulang panduan: Buka semula panduan tetapan atau video bila-bila masa. • 5 asas visual: Lihat langkah bergambar di bawah apabila perlu."
   },
   "otourS2Title": {
-    "message": "Perkhidmatan terjemahan: kunci sendiri, model & AI tempatan"
+    "message": "Perkhidmatan terjemahan: kunci sendiri & AI tempatan"
   },
   "otourS2Body": {
-    "message": "Enjin percuma sedia digunakan tanpa tetapan. Untuk terjemahan AI lebih lancar atau ringkasan, pilih pembekal awan, Ollama tempatan atau titik akhir tersuai di kiri (mengklik senarai tidak menukar perkhidmatan aktif; sesetengah memisahkan akaun China dan global). Ambil model dengan kunci anda atau isi sendiri lalu klik \"Simpan dan uji\" — kunci kekal pada peranti ini."
+    "message": "Enjin percuma memadai untuk harian; tetapkan kunci di sini untuk AI lancar atau ringkasan: • Pilih penyedia: Pilih awan, Ollama tempatan atau API tersuai di kiri (melihat tidak menukar enjin aktif). • Model: Ambil senarai dengan kunci atau pilih 'Tersuai…'. • Wilayah & privasi: Sesetengah penyedia mengasingkan akaun China dan global; klik 'Simpan dan uji' — kunci disimpan setempat sahaja."
   },
   "otourS3Title": {
-    "message": "Penjimatan tersembunyi: Prabaca ke hadapan"
+    "message": "Penjimat tersembunyi: 'Pra-baca'"
   },
   "otourS3Body": {
-    "message": "Terletak di bawah sekali «Perkhidmatan terjemahan» untuk semua pembekal berkunci sendiri. «Standard» menterjemah lebih jauh pada kelajuan tinggi; «Jimat» hanya menterjemah dua ayat seterusnya bagi mengurangkan permintaan dan kos (jeda ringkas kadang kala selepas melompat)."
+    "message": "Di bahagian paling bawah Perkhidmatan terjemahan untuk semua penyedia kunci sendiri: • Standard: Menterjemah lebih jauh pada kelajuan tinggi agar lancar. • Jimat: Hanya menterjemah dua ayat seterusnya untuk kurangkan permintaan dan kos. • Enjin percuma: Kekalkan kelakuan lalai."
   },
   "otourS4Title": {
-    "message": "Sesuaikan senarai bahasa dalam popup"
+    "message": "Sesuaikan menu bahasa popup"
   },
   "otourS4Body": {
-    "message": "Berpuluh bahasa terjemahan terbina dalam, tetapi popup hanya memaparkan pilihan asas dahulu. Di kiri buang yang jarang guna dengan ×, di kanan tambah lagi dengan +, dan tetapkan semula di bawah bila-bila masa."
+    "message": "50 bahasa terbina dalam, manakala popup memaparkan senarai ringkas: • Dipapar di popup (kiri): Klik × untuk buang bahasa tidak digunakan. • Bahasa lain (kanan): Klik + untuk tambah ke popup. • Tetap semula: Pulihkan senarai awal di bahagian bawah bila-bila masa."
   },
   "otourS5Title": {
     "message": "Pratonton fon, penapis bahasa & fail tempatan"
   },
   "otourS5Body": {
-    "message": "Tiga alat berguna yang mudah terlepas: klik mana-mana fon untuk pratonton saiz sarikata sebenar di atas; pilih bahasa (termasuk video terkini) dan tapis fon yang menyokong aksaranya; atau import fail .ttf/.otf/.woff/.woff2 tempatan. Saiz dan warna berada dalam «Gaya baris» di popup."
+    "message": "• Pratonton langsung: Klik mana-mana fon untuk lihat saiz sarikata sebenar di atas. • Tapis aksara hilang: Pilih bahasa (termasuk video terkini) dan tanda 'Hanya fon yang menyokong'. • Import fon tempatan: Klik 'Import fail fon…' untuk tambah .ttf/.otf/.woff/.woff2. • Saiz & warna: Halaman ini hanya mengurus senarai fon; saiz dan warna berada di 'Gaya baris' popup."
   },
   "otourS6Title": {
-    "message": "Baca kuat: suara percuma, pratonton & senarai penuh"
+    "message": "Baca lantang: suara percuma, pratonton & awan"
   },
   "otourS6Body": {
-    "message": "Suara terbina pelayar percuma tanpa kunci. Untuk suara lebih semula jadi, pilih perkhidmatan awan atau pelayan suara tempatan (seperti Kokoro atau openai-edge-tts) di kiri. Gunakan «Pratonton» sebelum menyimpan dan ambil senarai penuh suara bahasa tersebut bagi pembekal yang menyokong."
+    "message": "• Suara pelayar: Sedia percuma tanpa kunci API. • Awan & tempatan: Pilih penyedia awan atau pelayan tempatan (Kokoro, openai-edge-tts) di kiri. • Dengar dahulu: 'Pratonton' mencuba suara tanpa mengubah suara aktif; penyedia disokong boleh memuat senarai suara penuh."
   },
   "otourS7Title": {
-    "message": "Main balik & «Habiskan setiap ayat»"
+    "message": "Kelantangan & 'Habiskan setiap ayat'"
   },
   "otourS7Body": {
-    "message": "Di bawah anda hidupkan bacaan dan seimbangkan kelantangan suara dengan audio asal. Jangan terlepas «Habiskan setiap ayat»: pada kelajuan pantas ayat panjang mudah terpotong — pilihan ini memperlahankan video secukupnya sehingga habis dibaca lalu mengejar semula di ruang senyap."
+    "message": "• Imbangan audio: Hidupkan bacaan di sini dan laras suara bacaan dengan audio asal. • Habiskan setiap ayat: Pada kelajuan tinggi ayat panjang terpotong — aktifkan untuk perlahankan video secukupnya lalu kejar semula semasa jeda. • Redam tambahan: Apabila sangat perlahan, audio asal direndahkan lagi."
   },
   "otourS8Title": {
-    "message": "Tema, 6 pintasan & tahan → untuk lajukan"
+    "message": "Tema, 6 pintasan & tahan → untuk laju"
   },
   "otourS8Body": {
-    "message": "Empat kawalan praktikal di atas «Perihal»: tukar bahasa antara muka dan 6 tema serta-merta; buka pintasan Chrome untuk tetapkan hingga 6 tindakan (tiada ditetapkan secara lalai: sarikata/bacaan/terjemahan serta ulang/sebelum/seterusnya); hidupkan tahan → untuk 2×/3× sementara (tekan singkat kekal +5 saat); dan ulang panduan."
+    "message": "• Bahasa & 6 tema: Tukar bahasa antaramuka dan tema serta-merta, berasingan daripada bahasa terjemahan. • 6 pintasan Chrome: Kosong secara lalai — klik 'Tetapkan pintasan' untuk sarikata/bacaan/terjemahan serta ulang/sebelum/seterusnya. • Tahan →: Tahan anak panah kanan untuk 2×/3× sementara, lepas untuk kembali (tekan singkat +5 saat). • Ulang panduan: Buka semula kedua-dua panduan di sini."
   },
   "otourS9Title": {
-    "message": "Diagnostik & «Pilihan lanjutan» yang terlipat"
+    "message": "Diagnostik & 'Pilihan lanjutan' terlipat"
   },
   "otourS9Body": {
-    "message": "Di paling bawah «Perihal»: gunakan «Salin maklumat diagnostik» di atasnya jika sarikata bermasalah, dan buka «Pilihan lanjutan» (dibuka di sini untuk pratonton) bagi sandaran/pulih tetapan JSON (tanpa kunci API) serta gesaan terjemahan tersuai dua tahap dengan set semula satu klik."
+    "message": "Di bawah sekali Perihal terdapat tiga alat lanjutan (dibuka untuk pratonton): • Salin diagnostik: Jana laporan masalah di atas jika sarikata bermasalah. • Sandaran JSON: Eksport atau import tetapan disegerak (kunci API dikecualikan secara lalai). • Prompt tersuai: Tambah glosari atau gaya dengan selamat, atau buka ganti prompt sistem penuh dengan tetapan semula satu klik."
   },
   "optReplaySelfTour": {
     "message": "Main semula panduan tetapan"

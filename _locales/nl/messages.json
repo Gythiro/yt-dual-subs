@@ -1495,31 +1495,31 @@
     "message": "Tweetalige ondertitels & vrij slepen"
   },
   "tourS1Body": {
-    "message": "YouTube-video's met ondertiteling tonen automatisch twee regels. Beweeg over het vak en sleep het handvat naar elke plek op het scherm — de positie wordt onthouden."
+    "message": "• Automatisch twee regels: YouTube-video's met ondertitels tonen direct beide regels. • Vrij plaatsen: Ga over het vak en sleep aan de greep — je positie wordt onthouden."
   },
   "tourS2Title": {
-    "message": "Snelmenu in de videospeler"
+    "message": "Snelle knoppen in de spelerbalk"
   },
   "tourS2Body": {
-    "message": "Het pictogram rechtsonder zet ondertitels aan of uit; de pijl ▾ ernaast opent het snelmenu voor \"Tekst selecteren\", \"Zin opnieuw afspelen\" en \"Samenvatting\"."
+    "message": "• Ondertitel-icoon: Schakelt tweetalige ondertitels met één klik aan of uit. • Pijl ▾: Opent het snelmenu voor 'Tekst selecteren', 'Zin herhalen' en 'Samenvatting'."
   },
   "tourS3Title": {
-    "message": "\"Regelstijl\" & \"Layout\" in de pop-up"
+    "message": "'Regelstijl' & 'Indeling' in de pop-up"
   },
   "tourS3Body": {
-    "message": "Open de pop-up via de werkbalk: stel lettertype, grootte, kleur en achtergrond apart in voor \"Vertaling\" en \"Origineel\" onder \"Regelstijl\", en de volgorde onder \"Layout\"."
+    "message": "• Regelstijl: Open de pop-up om lettertype, grootte, kleur en achtergrond per regel in te stellen. • Indeling: Regel volgorde, positie, afstand en vensterschaling."
   },
   "tourS4Title": {
-    "message": "Gratis vertaling & \"Je eigen sleutel\""
+    "message": "Gratis vertaling & 'Eigen sleutel'"
   },
   "tourS4Body": {
-    "message": "De standaard \"Engine\" werkt gratis zonder sleutel. Voor vloeiendere AI-vertaling, samenvattingen of cloud-\"Voorlezen\" klik je op het tandwiel en stel je \"Je eigen sleutel\" in bij \"Vertaaldienst\"."
+    "message": "• Standaard gratis: 'Engine' werkt direct zonder instellen. • Eigen sleutel: Klik op het tandwiel naar 'Vertaalservice' voor AI-vertaling, samenvattingen en cloud-voorlezen."
   },
   "tourS5Title": {
-    "message": "\"Export\", sneltoetsen & gids opnieuw bekijken"
+    "message": "SRT-export, sneltoetsen & opnieuw bekijken"
   },
   "tourS5Body": {
-    "message": "Download SRT-bestanden onder \"Export\" onderaan de pop-up, of stel sneltoetsen en vasthouden-→ in bij \"Over\". Klik bovenaan de pop-up op ? om de gids te herhalen."
+    "message": "• SRT exporteren: Download tweetalige of eentalige SRT-bestanden onderin de pop-up. • Sneltoetsen & snelheid: Stel 6 sneltoetsen of → vasthouden in onder Instellingen → Over. • Opnieuw bekijken: Klik op ? bovenin de pop-up."
   },
   "toggleMoreTitle": {
     "message": "Ondertitel-snelmenu"
@@ -1576,34 +1576,34 @@
     "message": "Schaal- en sleepopties"
   },
   "ptourS1Title": {
-    "message": "Aan/uit, instellingen en gids"
+    "message": "Aan/uit, instellingen & gids"
   },
   "ptourS1Body": {
-    "message": "Met de schakelaar bovenin zet je dubbele ondertitels aan of uit. Het tandwiel opent Instellingen en met ? herhaal je deze gids wanneer je wilt."
+    "message": "• Bovenste schakelaar: Zet tweetalige ondertitels aan of op pauze. • Tandwiel: Opent alle instellingen (aanbieders, lettertypen, voorlezen, sneltoetsen). • ?-knop: Heropent deze gids op elk moment."
   },
   "ptourS2Title": {
-    "message": "Taal, engine en samenvatting"
+    "message": "Taal, engine & samenvatting"
   },
   "ptourS2Body": {
-    "message": "Kies de vertaaltaal en wissel tussen gratis engines of je eigen sleutel. Op een YouTube-video verschijnt Samenvatten direct eronder."
+    "message": "• Doeltaal: Wisselt de vertaaltaal voor de huidige video. • Engine: Schakel tussen gratis engines en je eigen AI-sleutel. • Samenvatten: Bij een YouTube-video verschijnt hieronder de AI-samenvatting."
   },
   "ptourS3Title": {
-    "message": "Positie, afstand en schakelaars"
+    "message": "Positie, afstand & schakelaars"
   },
   "ptourS3Body": {
-    "message": "Stel volgorde, positie, regelafstand tot 160px en tekstselectie in. Open «Schaal- en sleepopties» voor vensterschaling, centreren of greep verbergen."
+    "message": "• Plaatsing: Stel regelvolgorde, positie, regelafstand tot 160px en tekstselectie in. • Schalen & slepen: Klap open voor vensterschaling, middenvergrendeling of greep verbergen."
   },
   "ptourS4Title": {
-    "message": "Regelstijl: lettertype, grootte en kleur"
+    "message": "Regelstijl: lettertype, grootte & kleur"
   },
   "ptourS4Body": {
-    "message": "Wissel tussen Vertaling en Origineel om lettertype, grootte, tekstkleur, achtergrond en omtrek met live voorbeeld aan te passen."
+    "message": "• Apart opmaken: Wissel tussen Vertaling en Origineel voor lettertype, grootte, kleuren en omlijning. • Live voorbeeld: Wijzigingen zijn direct bovenin en op de video zichtbaar."
   },
   "ptourS5Title": {
-    "message": "SRT exporteren en videogids"
+    "message": "SRT-export & videogids"
   },
   "ptourS5Body": {
-    "message": "Download hier tweetalige, originele of vertaalde SRT-bestanden. De spelergids open je via «Videogids» hieronder of via Instellingen."
+    "message": "• SRT exporteren: Download tweetalige, originele of vertaalde SRT met één klik. • Videogids: Klik onderaan op 'Videogids' voor de rondleiding in de speler."
   },
   "ptourVideoBtn": {
     "message": "Videogids"
@@ -1612,55 +1612,55 @@
     "message": "Zijbalk & Aan de slag"
   },
   "otourS1Body": {
-    "message": "Klik op \"Volgende\" en deze pagina schakelt automatisch mee per stap. In \"Aan de slag\" pas je bovenaan de automatisch gekozen doeltaal aan, start je beide gidsen opnieuw of bekijk je de 5 visuele basisstappen."
+    "message": "Elke stap wisselt automatisch naar het juiste onderdeel en licht de optie uit: • Doeltaal: Pas bovenaan de automatisch gekozen vertaaltaal aan. • Gidsen heropenen: Start de instellingen- of videogids wanneer je wilt. • 5 visuele stappen: Bekijk hieronder de geïllustreerde basis."
   },
   "otourS2Title": {
-    "message": "Vertaaldienst: eigen sleutel, modellen & lokale AI"
+    "message": "Vertaalservice: eigen sleutel & lokale AI"
   },
   "otourS2Body": {
-    "message": "Gratis engines werken zonder instellen. Voor vloeiendere AI-vertaling of samenvattingen kies je links een clouddienst, lokale Ollama of eigen endpoint (aanklikken wisselt je actieve dienst niet; sommige scheiden China- en globale accounts). Haal modellen op met je sleutel of typ er zelf een en klik op \"Opslaan en testen\" — sleutels blijven op dit apparaat."
+    "message": "Gratis engines volstaan dagelijks; stel hier een sleutel in voor AI-vertaling of samenvattingen: • Aanbieder kiezen: Links cloud-aanbieder, lokale Ollama of eigen API (bekijken wijzigt de actieve engine niet). • Modellen: Haal modellen op met je sleutel of kies 'Aangepast…'. • Regio & privacy: Sommige diensten scheiden China en globaal; 'Opslaan en testen' activeert — sleutels blijven lokaal."
   },
   "otourS3Title": {
-    "message": "Verborgen bespaartip: Vooruit lezen"
+    "message": "Verborgen bespaarknop: 'Vooruit vertalen'"
   },
   "otourS3Body": {
-    "message": "Onderaan \"Vertaaldienst\" geldt dit voor alle providers met een eigen sleutel. \"Standaard\" vertaalt verder vooruit bij hogere snelheid; \"Zuinig\" vertaalt alleen de volgende twee zinnen en bespaart aanvragen en kosten (met soms een korte pauze na doorspoelen)."
+    "message": "Onderaan Vertaalservice, geldt voor elke aanbieder met eigen sleutel: • Standaard: Vertaalt verder vooruit bij hogere snelheid voor vloeiende weergave. • Zuinig: Vertaalt alleen de volgende twee zinnen en bespaart verzoeken en kosten. • Gratis engines: Behouden hun standaardgedrag."
   },
   "otourS4Title": {
-    "message": "Taalmenu in de pop-up aanpassen"
+    "message": "Taalmenu van de pop-up aanpassen"
   },
   "otourS4Body": {
-    "message": "Tientallen talen zijn ingebouwd, terwijl de pop-up standaard maar een selectie toont. Verwijder links ongebruikte talen met ×, voeg rechts extra talen toe met + of herstel onderaan de standaardlijst."
+    "message": "50 vertaaltalen zijn ingebouwd; de pop-up toont standaard een korte selectie: • In pop-up (links): Klik op × om ongebruikte talen weg te halen. • Overige talen (rechts): Klik op + om toe te voegen. • Standaard herstellen: Herstel onderaan de startlijst wanneer je wilt."
   },
   "otourS5Title": {
-    "message": "Lettertypevoorbeeld, taalfilter & eigen bestanden"
+    "message": "Lettertypevoorbeeld, taalfilter & importeren"
   },
   "otourS5Body": {
-    "message": "Drie handige extra's: klik op een lettertype voor een voorbeeld op echte ondertitelgrootte; kies een taal (ook recente video's) en filter op ondersteunde tekens; of importeer lokale .ttf/.otf/.woff/.woff2-bestanden. Grootte en kleuren staan in \"Regelstijl\" in de pop-up."
+    "message": "• Live voorbeeld: Klik op een lettertype om het bovenin op ware ondertitelgrootte te zien. • Ontbrekende tekens filteren: Kies een taal (incl. recente video's) en vink 'Alleen geschikte' aan. • Lokale bestanden: Klik 'Lettertypebestand importeren…' voor .ttf/.otf/.woff/.woff2. • Grootte & kleur: Hier kies je alleen de lijst; grootte en kleuren staan in 'Regelstijl' in de pop-up."
   },
   "otourS6Title": {
-    "message": "Voorlezen: gratis stemmen, voorbeeld & lijsten"
+    "message": "Voorlezen: gratis stemmen, proef & cloud"
   },
   "otourS6Body": {
-    "message": "Browserstemmen werken gratis zonder sleutel. Voor natuurlijkere spraak kies je links een clouddienst of lokale spraakserver (zoals Kokoro of openai-edge-tts). Luister eerst met \"Voorbeeld\" zonder op te slaan en haal bij ondersteunde diensten de volledige stemmenlijst op."
+    "message": "• Browserstemmen: Direct gratis zonder API-sleutel. • Cloud & lokaal: Kies links een cloudaanbieder of lokale server (Kokoro, openai-edge-tts). • Eerst luisteren: 'Voorbeeld' test zonder je actieve stem te wijzigen; ondersteunde diensten laden de volledige stemmenlijst."
   },
   "otourS7Title": {
-    "message": "Afspelen & \"Elke zin zoveel mogelijk uitspreken\""
+    "message": "Volume & 'Elke zin afmaken'"
   },
   "otourS7Body": {
-    "message": "Hieronder schakel je voorlezen in en stel je het stem- en videovolume af. Mis \"Elke zin zoveel mogelijk uitspreken\" niet: op hoge snelheid worden lange zinnen vaak afgekapt — hiermee vertraagt de video kort tot de zin klaar is en haalt daarna weer in."
+    "message": "• Geluidsbalans: Zet voorlezen hier aan en stem spraak- en video-volume op elkaar af. • Elke zin afmaken: Bij hogere snelheid worden lange zinnen afgekapt — schakel in om tijdelijk te vertragen en in pauzes in te halen. • Extra demping: Bij sterk vertragen wordt het originele geluid verder gedempt."
   },
   "otourS8Title": {
-    "message": "Thema's, 6 sneltoetsen & → ingedrukt houden"
+    "message": "Thema's, 6 sneltoetsen & → vasthouden"
   },
   "otourS8Body": {
-    "message": "Vier handige opties bovenaan \"Over\": wissel direct van interfacetaal en 6 thema's; open Chrome-sneltoetsen om tot 6 acties toe te wijzen (standaard leeg: ondertitels/voorlezen/vertaling en herhaal/vorige/volgende zin); schakel \"→ ingedrukt houden\" in voor 2×/3× snelheid (kort tikken blijft +5 s); en herhaal de gidsen."
+    "message": "• Taal & 6 thema's: Wissel interfacetaal en thema direct, los van de vertaaltaal. • 6 Chrome-sneltoetsen: Standaard leeg — 'Sneltoetsen instellen' koppelt ondertitels/voorlezen/vertaling en herhaal/vorige/volgende zin. • → vasthouden: Houd pijl-rechts vast voor 2×/3× snelheid, laat los om terug te keren (kort = +5 s). • Gidsen heropenen: Start beide gidsen hier opnieuw."
   },
   "otourS9Title": {
-    "message": "Diagnose & ingeklapte \"Geavanceerde opties\""
+    "message": "Diagnostiek & 'Geavanceerde opties'"
   },
   "otourS9Body": {
-    "message": "Onderaan \"Over\": gebruik \"Diagnosegegevens kopiëren\" erboven bij problemen, en open \"Geavanceerde opties\" (nu uitgeklapt) voor JSON-back-up/herstel (zonder API-sleutels) of aangepaste vertaalprompts — veilig aanvullen of volledig overschrijven met één-klik-reset."
+    "message": "Onderaan Over staan drie geavanceerde functies (uitgeklapt als voorbeeld): • Diagnostiek kopiëren: Maak hierboven direct een rapport bij problemen. • JSON-back-up: Exporteer of importeer gesynchroniseerde instellingen (API-sleutels standaard uitgesloten). • Aangepaste prompt: Voeg veilig woordenlijst of toon toe, of ontgrendel volledige vervanging met één-klik-reset."
   },
   "optReplaySelfTour": {
     "message": "Instellingengids opnieuw openen"

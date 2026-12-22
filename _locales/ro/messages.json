@@ -1491,31 +1491,31 @@
     "message": "Subtitrări bilingve și mutare liberă"
   },
   "tourS1Body": {
-    "message": "Videoclipurile YouTube cu subtitrare afișează automat două rânduri. Treceți cu mouse-ul peste casetă și trageți mânerul oriunde pe ecran — poziția rămâne salvată."
+    "message": "• Două rânduri automat: Videoclipurile YouTube cu subtitrări afișează ambele rânduri imediat. • Mută oriunde: Trece cursorul și trage mânerul — poziția se salvează."
   },
   "tourS2Title": {
-    "message": "Meniu rapid în player"
+    "message": "Comenzi rapide în bara playerului"
   },
   "tourS2Body": {
-    "message": "Pictograma din dreapta jos activează/dezactivează subtitrările, iar săgeata ▾ de lângă ea deschide «Selectare text», «Redă din nou propoziția» și «Rezumat»."
+    "message": "• Pictograma subtitrări: Pornește sau oprește subtitrările bilingve cu un clic. • Săgeata ▾: Meniul rapid pentru „Selectează text”, „Repetă propoziția” și „Rezumat”."
   },
   "tourS3Title": {
-    "message": "Reglați «Stil linie» și «Aspect» din popup"
+    "message": "„Stil rând” și „Aspect” în popup"
   },
   "tourS3Body": {
-    "message": "Deschideți fereastra popup din bara de instrumente: reglați fontul, dimensiunea, culoarea și fundalul separat pentru «Traducere» și «Original» în «Stil linie» și ordinea în «Aspect»."
+    "message": "• Stil rând: Deschide popup-ul pentru font, mărime, culoare și fundal pe fiecare rând. • Aspect: Ordine, poziție, spațiere și scalare cu fereastra."
   },
   "tourS4Title": {
-    "message": "Traducere gratuită și «Cheia ta»"
+    "message": "Traducere gratuită și „Cheia ta”"
   },
   "tourS4Body": {
-    "message": "Motorul implicit funcționează gratuit fără cheie. Pentru traducere AI mai fluentă, rezumate sau citire în cloud «Citire cu voce», apăsați rotița și configurați «Cheia ta» în «Serviciu de traducere»."
+    "message": "• Gratuit implicit: „Motor” merge imediat fără setări. • Cheia ta: Apasă rotița spre „Serviciu traducere” pentru AI mai natural, rezumate și citire cloud."
   },
   "tourS5Title": {
-    "message": "«Exportare», scurtături și reluarea ghidului"
+    "message": "Export SRT, scurtături și reluare ghid"
   },
   "tourS5Body": {
-    "message": "Descărcați fișiere SRT din «Exportare» jos în popup, sau setați taste rapide și accelerare ținând → în «Despre». Apăsați ? în antetul popup-ului oricând doriți."
+    "message": "• Export SRT: Descarcă fișiere SRT bilingve sau într-o limbă jos în popup. • Scurtături și viteză: Setează 6 scurtături sau ține apăsat → în Setări → Despre. • Revezi ghidul: Apasă ? sus în popup."
   },
   "toggleMoreTitle": {
     "message": "Meniu rapid subtitrări"
@@ -1572,91 +1572,91 @@
     "message": "Opțiuni de scalare și tragere"
   },
   "ptourS1Title": {
-    "message": "Pornire, setări și ghid"
+    "message": "Comutator, setări și ghid"
   },
   "ptourS1Body": {
-    "message": "Comutatorul de sus pornește sau oprește subtitrările bilingve. Rotița deschide Setările, iar ? redeschide acest ghid oricând."
+    "message": "• Comutator sus: Pornește sau pune pe pauză subtitrările bilingve. • Rotiță: Deschide toate setările (furnizori, fonturi, citire, scurtături). • Butonul ?: Redeschide acest ghid oricând."
   },
   "ptourS2Title": {
     "message": "Limbă, motor și rezumat"
   },
   "ptourS2Body": {
-    "message": "Alege limba de traducere și comută între motoarele gratuite sau cheia ta. Pe un videoclip YouTube, Rezumat apare chiar dedesubt."
+    "message": "• Limbă țintă: Schimbă limba traducerii pentru videoclipul curent. • Motor: Comută între motoare gratuite și cheia ta AI. • Rezumat: Pe YouTube apare butonul de rezumat AI chiar dedesubt."
   },
   "ptourS3Title": {
     "message": "Poziție, spațiere și comutatoare"
   },
   "ptourS3Body": {
-    "message": "Setează ordinea, poziția, spațierea până la 160px și selecția textului. Deschide «Opțiuni de scalare și tragere» pentru scalare, centrare sau ascunderea mânerului."
+    "message": "• Așezare: Setează ordinea, poziția, spațierea până la 160px și selecția textului. • Scalare și tragere: Extinde pentru scalare cu fereastra, centrare sau ascundere mâner."
   },
   "ptourS4Title": {
-    "message": "Stil linie: font, mărime și culoare"
+    "message": "Stil rând: font, mărime și culoare"
   },
   "ptourS4Body": {
-    "message": "Comută între filele Traducere și Original pentru a personaliza fontul, mărimea, culoarea, fundalul și conturul cu previzualizare live."
+    "message": "• Stil separat: Comută Traducere și Original pentru font, mărime, culori și contur. • Previzualizare live: Schimbările apar imediat sus și pe video."
   },
   "ptourS5Title": {
     "message": "Export SRT și ghid video"
   },
   "ptourS5Body": {
-    "message": "Descarcă de aici fișiere SRT bilingve, originale sau traduse. Pentru ghidul playerului, apasă «Ghid video» mai jos sau intră în Setări."
+    "message": "• Export SRT: Descarcă SRT bilingv, original sau tradus dintr-un clic. • Ghid video: Apasă „Ghid video” jos pentru prezentarea din player."
   },
   "ptourVideoBtn": {
     "message": "Ghid video"
   },
   "otourS1Title": {
-    "message": "Meniul lateral și Primii pași"
+    "message": "Secțiuni laterale și Început"
   },
   "otourS1Body": {
-    "message": "Apasă «Următorul» și pagina va schimba automat secțiunile, evidențiind opțiunile cheie. În «Primii pași» poți corecta sus limba de traducere ghicită, poți relua oricare ghid sau poți vedea cei 5 pași vizuali."
+    "message": "Fiecare pas trece automat la secțiunea sa și evidențiază opțiunea: • Limbă țintă: Corectează sus limba aleasă automat la instalare. • Reluare ghiduri: Redeschide ghidul de setări sau video oricând. • 5 pași vizuali: Parcurge ilustrațiile de jos oricând ai nevoie."
   },
   "otourS2Title": {
-    "message": "Serviciu de traducere: cheie proprie, modele și AI local"
+    "message": "Serviciu traducere: cheie proprie și AI local"
   },
   "otourS2Body": {
-    "message": "Motoarele gratuite merg fără configurare. Pentru traduceri AI mai naturale sau rezumate, alege din stânga un furnizor cloud, Ollama local sau un endpoint propriu (răsfoirea listei nu schimbă serviciul activ; unii separă conturile China și globale). Preia modelele cu cheia ta sau introdu manual și apasă «Salvează și testează» — cheile rămân pe acest dispozitiv."
+    "message": "Motoarele gratuite ajung zilnic; pune o cheie aici pentru AI fluid sau rezumate: • Alege furnizor: Cloud, Ollama local sau API propriu în stânga (răsfoirea nu schimbă motorul activ). • Modele: Încarcă lista cu cheia sau alege „Personalizat…”. • Regiuni și confidențialitate: Unii separă conturi China/global; „Salvează și testează” activează — cheile rămân local."
   },
   "otourS3Title": {
-    "message": "Economie ascunsă: Citire în avans"
+    "message": "Economie ascunsă: „Traducere în avans”"
   },
   "otourS3Body": {
-    "message": "În josul «Serviciului de traducere», această opțiune se aplică tuturor furnizorilor cu cheie proprie. «Standard» traduce mai departe la viteze mari; «Economic» traduce doar următoarele două propoziții, reducând cererile și costul (cu o scurtă așteptare la derulare)."
+    "message": "Aflat jos în Serviciu traducere, valabil pentru toți furnizorii cu cheie proprie: • Standard: Traduce mai departe la viteză mare pentru cursivitate. • Econom: Traduce doar următoarele două propoziții, reducând cererile și costul. • Motoare gratuite: Păstrează modul implicit."
   },
   "otourS4Title": {
-    "message": "Personalizează lista de limbi din popup"
+    "message": "Personalizează lista de limbi"
   },
   "otourS4Body": {
-    "message": "Zeci de limbi sunt incluse, dar popupul afișează inițial doar câteva uzuale. În stânga elimină cu × ce nu folosești, în dreapta adaugă cu +, iar jos poți reseta lista oricând."
+    "message": "50 de limbi sunt incluse, iar popup-ul afișează o listă scurtă: • În popup (stânga): Apasă × pentru a scoate limbile nefolosite. • Alte limbi (dreapta): Apasă + pentru a adăuga. • Resetare: Jos revii oricând la lista inițială."
   },
   "otourS5Title": {
-    "message": "Previzualizare fonturi, filtru de limbă și fișiere locale"
+    "message": "Previzualizare font, filtru și fișiere locale"
   },
   "otourS5Body": {
-    "message": "Trei unelte ușor de ratat: apasă pe un font pentru previzualizare sus la mărimea reală a subtitrării; alege o limbă (inclusiv videoclipuri recente) și filtrează fonturile fără caractere; sau importă fișiere locale .ttf/.otf/.woff/.woff2. Mărimea și culorile sunt în «Stil rând» din popup."
+    "message": "• Previzualizare live: Apasă un font pentru a-l vedea sus la mărimea reală. • Filtrează caractere lipsă: Alege o limbă (inclusiv videouri recente) și bifează „Doar compatibile”. • Fonturi locale: „Importă fișier font…” adaugă .ttf/.otf/.woff/.woff2. • Mărime și culoare: Aici alegi doar lista; mărimea și culorile sunt în „Stil rând” din popup."
   },
   "otourS6Title": {
-    "message": "Citire cu voce: voci gratuite, probă și liste"
+    "message": "Citire cu voce: gratuit, probă și cloud"
   },
   "otourS6Body": {
-    "message": "Vocile browserului sunt gratuite fără cheie. Pentru voci mai naturale alege din stânga un serviciu cloud sau un server local (ex. Kokoro, openai-edge-tts). Folosește «Previzualizare» înainte de salvare și descarcă lista completă de voci a limbii la furnizorii compatibili."
+    "message": "• Voci de browser: Gata gratuit fără cheie API. • Cloud și local: Alege un furnizor cloud sau server local (Kokoro, openai-edge-tts) în stânga. • Ascultă întâi: „Previzualizare” testează fără a schimba vocea activă; serviciile compatibile aduc lista completă."
   },
   "otourS7Title": {
-    "message": "Redare și «Termină fiecare propoziție»"
+    "message": "Volum și „Termină fiecare propoziție”"
   },
   "otourS7Body": {
-    "message": "Mai jos pornești citirea și reglezi volumul vocii față de sunetul original. Nu rata «Termină fiecare propoziție»: la viteze mari frazele lungi sunt tăiate — opțiunea încetinește ușor videoclipul până termină și recuperează în pauze."
+    "message": "• Echilibru audio: Pornește citirea aici și reglează vocea față de sunetul original. • Termină fiecare propoziție: La viteză mare frazele lungi se taie — opțiunea încetinește video-ul cât trebuie și recuperează în pauze. • Reducere extra: La încetinire mare, sunetul original scade și mai mult."
   },
   "otourS8Title": {
-    "message": "Teme, 6 scurtături și menținere → pentru viteză"
+    "message": "Teme, 6 scurtături și ține apăsat →"
   },
   "otourS8Body": {
-    "message": "Patru opțiuni practice sus în «Despre»: schimbă instant limba interfeței și 6 teme; deschide scurtăturile Chrome pentru până la 6 acțiuni (niciuna setată implicit: subtitrări/citire/traducere și repetă/anterioara/următoarea frază); activează menținerea → pentru 2×/3× temporar (apăsarea scurtă rămâne +5 s); și reia ghidurile."
+    "message": "• Limbă și 6 teme: Schimbă interfața și tema instant, separat de limba tradusă. • 6 scurtături Chrome: Goale implicit — „Setează scurtături” leagă subtitrări/citire/traducere și repetare/anterioară/următoare. • Ține →: Ține săgeata dreapta pentru 2×/3× temporar, eliberează pentru revenire (apăsare scurtă +5 s). • Ghiduri: Relansează ambele ghiduri aici."
   },
   "otourS9Title": {
-    "message": "Diagnostic și «Opțiuni avansate» ascunse"
+    "message": "Diagnostic și „Opțiuni avansate” ascunse"
   },
   "otourS9Body": {
-    "message": "Chiar jos în «Despre»: folosește «Copiază diagnosticul» de mai sus dacă apar probleme și deschide «Opțiuni avansate» (deschis aici pentru previzualizare) pentru export/import JSON (fără chei API) sau prompt personalizat de traducere — adăugare sigură ori înlocuire completă cu resetare dintr-un clic."
+    "message": "Jos în Despre sunt trei instrumente avansate (deschise pentru previzualizare): • Copiază diagnosticul: Generează raportul de sus dacă subtitrările au probleme. • Backup JSON: Exportă sau importă setările sincronizate (cheile API excluse implicit). • Prompt personalizat: Adaugă sigur glosar/ton sau, după confirmare, înlocuiește promptul complet cu resetare dintr-un clic."
   },
   "optReplaySelfTour": {
     "message": "Reia ghidul setărilor"

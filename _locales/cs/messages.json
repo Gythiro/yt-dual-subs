@@ -1488,34 +1488,34 @@
     "message": "Zavřít"
   },
   "tourS1Title": {
-    "message": "Dvojjazyčné titulky a volné přesouvání"
+    "message": "Dvojjazyčné titulky a volný přesun"
   },
   "tourS1Body": {
-    "message": "U videí na YouTube s titulky se oba řádky zobrazí automaticky. Najeďte na ně a přetáhněte úchyt kamkoli na obrazovku — poloha se uloží."
+    "message": "• Automaticky dva řádky: U videí YouTube s titulky se ihned zobrazí oba řádky. • Přesun kamkoli: Najeďte na rámeček a táhněte za úchyt — poloha se uloží."
   },
   "tourS2Title": {
-    "message": "Rychlá nabídka v přehrávači"
+    "message": "Rychlé ovládání v liště přehrávače"
   },
   "tourS2Body": {
-    "message": "Ikona vpravo dole titulky zapíná a vypíná; šipka ▾ vedle ní otevírá nabídku pro «Výběr textu», «Přehrát větu znovu» a «Shrnutí»."
+    "message": "• Ikona titulků: Jedním kliknutím zapne nebo vypne dvojjazyčné titulky. • Šipka ▾: Rychlá nabídka pro „Vybrat text“, „Zopakovat větu“ a „Shrnutí“."
   },
   "tourS3Title": {
-    "message": "Úprava «Styl řádku» a «Rozložení» ve vyskakovacím okně"
+    "message": "„Styl řádku“ a „Rozvržení“ v okně"
   },
   "tourS3Body": {
-    "message": "Klikněte na ikonu rozšíření na liště: v «Styl řádku» zvlášť upravte písmo, velikost, barvu a pozadí pro «Překlad» i «Originál» a v «Rozložení» pořadí či rozestup."
+    "message": "• Styl řádku: V okně rozšíření nastavte písmo, velikost, barvu a pozadí pro každý řádek zvlášť. • Rozvržení: Pořadí, pozice, rozestup a měřítko okna."
   },
   "tourS4Title": {
-    "message": "Bezplatný překlad a «Vlastní klíč»"
+    "message": "Bezplatný překlad a „Vlastní klíč“"
   },
   "tourS4Body": {
-    "message": "Výchozí «Překladač» funguje zdarma bez klíče. Pro plynulejší AI překlad, shrnutí nebo cloudové «Číst nahlas» klikněte na ozubené kolečko a nastavte «Vlastní klíč» v «Překladová služba»."
+    "message": "• Zdarma v základu: „Engine“ funguje ihned bez nastavení. • Vlastní klíč: Přes ozubené kolo otevřete „Překladová služba“ pro AI překlad, shrnutí a cloudové čtení."
   },
   "tourS5Title": {
-    "message": "«Exportovat», zkratky a opakování průvodce"
+    "message": "Export SRT, zkratky a opakování průvodce"
   },
   "tourS5Body": {
-    "message": "V dolní části okna najdete «Exportovat» (SRT), v «O rozšíření» nastavíte klávesové zkratky nebo zrychlení podržením →. Tlačítko ? v záhlaví okna průvodce kdykoli znovu otevře."
+    "message": "• Export SRT: Stáhněte dvojjazyčné nebo jednojazyčné SRT dole v okně. • Zkratky a rychlost: V Nastavení → O rozšíření nastavte 6 zkratek nebo podržení →. • Znovu otevřít: Klikněte na ? nahoře v okně."
   },
   "toggleMoreTitle": {
     "message": "Rychlá nabídka titulků"
@@ -1572,91 +1572,91 @@
     "message": "Možnosti měřítka a přetažení"
   },
   "ptourS1Title": {
-    "message": "Zapnutí, nastavení a průvodce"
+    "message": "Vypínač, nastavení a průvodce"
   },
   "ptourS1Body": {
-    "message": "Horní přepínač zapíná nebo vypíná dvojjazyčné titulky. Ozubené kolo otevře Nastavení a tlačítko ? kdykoli znovu spustí tohoto průvodce."
+    "message": "• Horní přepínač: Zapíná nebo pozastavuje dvojjazyčné titulky. • Ozubené kolo: Otevře úplné nastavení (poskytovatelé, písma, čtení, zkratky). • Tlačítko ?: Kdykoli znovu otevře tohoto průvodce."
   },
   "ptourS2Title": {
     "message": "Jazyk, engine a shrnutí"
   },
   "ptourS2Body": {
-    "message": "Vyberte jazyk překladu a přepínejte mezi bezplatnými enginy nebo vlastním klíčem. Na videu YouTube se níže zobrazí i Shrnutí."
+    "message": "• Cílový jazyk: Změní jazyk překladu pro aktuální video. • Engine: Přepíná mezi bezplatnými enginy a vaším AI klíčem. • Shrnout: Na videu YouTube se níže zobrazí tlačítko AI shrnutí."
   },
   "ptourS3Title": {
-    "message": "Pozice, mezera a přepínače"
+    "message": "Pozice, rozestup a přepínače"
   },
   "ptourS3Body": {
-    "message": "Nastavte pořadí řádků, pozici, mezeru až 160px a výběr textu. V «Možnosti měřítka a přetažení» najdete škálování podle okna, střed a skrytí úchytu."
+    "message": "• Umístění: Pořadí řádků, pozice, rozestup až 160px a výběr textu. • Měřítko a přesun: Rozbalte pro škálování okna, zamčení středu nebo skrytí úchytu."
   },
   "ptourS4Title": {
     "message": "Styl řádku: písmo, velikost a barva"
   },
   "ptourS4Body": {
-    "message": "Přepínejte mezi kartami Překlad a Originál pro úpravu písma, velikosti, barvy, pozadí a obrysu s živým náhledem."
+    "message": "• Samostatný styl: Přepínejte Překlad a Originál pro písmo, velikost, barvy a obrys. • Živý náhled: Změny se projeví okamžitě nahoře i ve videu."
   },
   "ptourS5Title": {
     "message": "Export SRT a průvodce videem"
   },
   "ptourS5Body": {
-    "message": "Stáhněte dvojjazyčné, originální nebo přeložené soubory SRT. Průvodce přehrávačem otevřete dole přes «Průvodce videem» nebo v Nastavení."
+    "message": "• Export SRT: Stáhněte dvojjazyčný, originální nebo přeložený SRT jedním klikem. • Průvodce videem: Klikněte dole na „Průvodce videem“ pro ukázku v přehrávači."
   },
   "ptourVideoBtn": {
     "message": "Průvodce videem"
   },
   "otourS1Title": {
-    "message": "Boční navigace a Začínáme"
+    "message": "Boční sekce a Začínáme"
   },
   "otourS1Body": {
-    "message": "Klikněte na „Další“ a stránka bude sama přepínat sekce a zvýrazňovat klíčové volby. V „Začínáme“ nahoře upravíte odhadnutý jazyk překladu, kdykoli znovu spustíte průvodce nebo projdete 5 základních kroků."
+    "message": "Každý krok automaticky přepne na příslušnou sekci a zvýrazní prvek: • Cílový jazyk: Nahoře upravte jazyk odhadnutý při instalaci. • Znovu spustit průvodce: Otevřete průvodce nastavení nebo videa kdykoli. • 5 vizuálních kroků: Níže najdete obrázkový přehled základů."
   },
   "otourS2Title": {
-    "message": "Překladová služba: vlastní klíč, modely a lokální AI"
+    "message": "Překladová služba: vlastní klíč a lokální AI"
   },
   "otourS2Body": {
-    "message": "Bezplatné enginy fungují bez nastavování. Pro plynulejší AI překlad či shrnutí vyberte vlevo cloud, lokální Ollamu nebo vlastní adresu (procházení seznamu nepřepne aktivní službu; někteří oddělují čínské a globální účty). Načtěte modely klíčem nebo zadejte vlastní a klikněte na «Uložit a otestovat» — klíče zůstávají jen v tomto zařízení."
+    "message": "Na běžné sledování stačí bezplatné enginy; klíč pro AI a shrnutí nastavíte zde: • Výběr poskytovatele: Vlevo cloud, lokální Ollama nebo vlastní API (prohlížení nemění aktivní engine). • Modely: Načtěte seznam klíčem nebo zvolte „Vlastní…“. • Region a soukromí: Někteří oddělují čínské a globální účty; „Uložit a otestovat“ aktivuje — klíče zůstávají lokálně."
   },
   "otourS3Title": {
-    "message": "Skrytá úspora: Předčítání dopředu"
+    "message": "Skrytá úspora: „Předběžný překlad“"
   },
   "otourS3Body": {
-    "message": "Úplně dole v „Překladové službě“ platí pro všechny služby s vlastním klíčem. „Standardní“ překládá při vyšší rychlosti dále dopředu; „Úsporný“ bere jen dvě další věty a výrazně šetří požadavky i kredit (po přeskočení může chvilku počkat)."
+    "message": "Úplně dole v Překladové službě, platí pro všechny poskytovatele s vlastním klíčem: • Standardní: Při vyšší rychlosti překládá dál dopředu pro plynulost. • Úsporný: Překládá jen dvě další věty, šetří požadavky i náklady. • Bezplatné enginy: Zachovávají výchozí chování."
   },
   "otourS4Title": {
-    "message": "Úprava nabídky jazyků v okně rozšíření"
+    "message": "Úprava seznamu jazyků v okně"
   },
   "otourS4Body": {
-    "message": "Vestavěny jsou desítky jazyků, ale vyskakovací okno nejprve ukazuje jen základní výběr. Vlevo nepotřebné odeberte křížkem ×, vpravo přidejte další přes + a dole se kdykoli vrátíte k výchozímu seznamu."
+    "message": "Vestavěno je 50 jazyků překladu, v okně se zobrazuje stručný výběr: • V okně (vlevo): Kliknutím na × odeberte nepoužívané jazyky. • Ostatní jazyky (vpravo): Kliknutím na + přidejte do okna. • Obnovit výchozí: Tlačítko dole vrátí původní seznam."
   },
   "otourS5Title": {
-    "message": "Náhled písem, filtr jazyka a vlastní soubory"
+    "message": "Náhled písem, filtr jazyků a lokální soubory"
   },
   "otourS5Body": {
-    "message": "Tři snadno přehlédnutelné nástroje: kliknutím na písmo zobrazíte nahoře náhled v reálné velikosti titulků; vyberte jazyk (včetně nedávných videí) a vyfiltrujte nepodporovaná písma; nebo naimportujte lokální .ttf/.otf/.woff/.woff2. Velikost a barvy jsou ve „Stylu řádku“ v okně rozšíření."
+    "message": "• Živý náhled: Klikněte na písmo pro ukázku nahoře v reálné velikosti titulků. • Filtr chybějících znaků: Vyberte jazyk (včetně nedávných videí) a zaškrtněte „Jen podporující“. • Lokální písma: „Importovat soubor písma…“ přidá .ttf/.otf/.woff/.woff2. • Velikost a barva: Zde spravujete jen seznam; velikost a barvy jsou v okně „Styl řádku“."
   },
   "otourS6Title": {
-    "message": "Předčítání: zdarma, ukázka a plné seznamy"
+    "message": "Předčítání: bezplatné hlasy, náhled a cloud"
   },
   "otourS6Body": {
-    "message": "Hlasy prohlížeče jsou zdarma bez klíče. Pro přirozenější hlas vyberte vlevo cloudovou službu nebo lokální server (např. Kokoro či openai-edge-tts). Tlačítkem „Ukázka“ si hlas před uložením poslechnete a u podporovaných služeb stáhnete kompletní seznam hlasů daného jazyka."
+    "message": "• Hlasy prohlížeče: Připraveny zdarma bez API klíče. • Cloud a lokální TTS: Vlevo zvolte cloud nebo lokální server (Kokoro, openai-edge-tts). • Nejprve poslechnout: „Náhled“ přehraje hlas bez změny aktivního; podporované služby načtou celý seznam."
   },
   "otourS7Title": {
-    "message": "Přehrávání a „Dočíst každou větu“"
+    "message": "Hlasitost a „Dočíst každou větu“"
   },
   "otourS7Body": {
-    "message": "Níže zapnete předčítání a vyvážíte jeho hlasitost s původním zvukem. Nepřehlédněte „Dočíst každou větu“: při zrychlení se dlouhé věty často utnou — volba video lehce zpomalí do konce věty a v mezerách ztrátu dožene."
+    "message": "• Vyvážení zvuku: Zapněte zde předčítání a slaďte hlasitost řeči i originálu. • Dočíst každou větu: Při zrychlení se dlouhé věty useknou — tato volba video lehce zpomalí a v pauzách dožene. • Extra ztišení: Při silném zpomalení se originál ztiší ještě víc."
   },
   "otourS8Title": {
-    "message": "Vzhledy, 6 zkratek a podržení → pro zrychlení"
+    "message": "Vzhledy, 6 zkratek a podržení →"
   },
   "otourS8Body": {
-    "message": "Nahoře v „O rozšíření“ jsou čtyři šikovné volby: okamžitá změna jazyka rozhraní a 6 vzhledů; otevření zkratek Chrome až pro 6 akcí (ve výchozím stavu nenastaveny: titulky/čtení/překlad a opakovat/předchozí/další věta); podržení → pro dočasné 2×/3× (krátký stisk zůstává +5 s); a zopakování průvodců."
+    "message": "• Jazyk a 6 vzhledů: Změna jazyka rozhraní i tématu okamžitě, nezávisle na jazyku překladu. • 6 zkratek Chrome: Výchozí prázdné — „Nastavit zkratky“ přiřadí titulky/čtení/překlad a zopakování/předchozí/další větu. • Podržet →: Podržením šipky vpravo dočasně 2×/3×, puštěním zpět (krátký stisk +5 s). • Průvodci: Oba průvodce spustíte zde."
   },
   "otourS9Title": {
-    "message": "Diagnostika a sbalené „Pokročilé možnosti“"
+    "message": "Diagnostika a skryté „Pokročilé možnosti“"
   },
   "otourS9Body": {
-    "message": "Úplně dole v „O rozšíření“: hned nad tím je „Kopírovat diagnostiku“ pro řešení potíží a po rozbalení „Pokročilých možností“ (zde rozbaleno k náhledu) můžete zálohovat/obnovit nastavení jako JSON (bez API klíčů) nebo upravit vlastní prompt překladu — bezpečným doplněním či plným přepsáním s resetem jedním klikem."
+    "message": "Dole v sekci O rozšíření jsou tři pokročilé nástroje (otevřeno pro náhled): • Kopírovat diagnostiku: Tlačítko výše vytvoří hlášení při potížích s titulky. • Záloha JSON: Export a import synchronizovaných nastavení (API klíče výchozím nastavením vynechány). • Vlastní prompt: Bezpečně přidejte slovník či tón, nebo po potvrzení přepište celý systémový prompt s resetem jedním klikem."
   },
   "optReplaySelfTour": {
     "message": "Zopakovat průvodce nastavením"

@@ -1488,34 +1488,34 @@
     "message": "Anleitung schließen"
   },
   "tourS1Title": {
-    "message": "Zweisprachige Untertitel & frei verschieben"
+    "message": "Zweisprachige Untertitel & freies Verschieben"
   },
   "tourS1Body": {
-    "message": "YouTube-Videos mit Untertiteln zeigen automatisch zwei Zeilen an. Fahre über die Box und ziehe den Griff an jede beliebige Stelle – deine Position wird gespeichert."
+    "message": "• Automatisch zweizeilig: YouTube-Videos mit Untertiteln zeigen sofort beide Zeilen. • Frei platzieren: Über die Box fahren und am Griff verschieben — die Position wird gespeichert."
   },
   "tourS2Title": {
-    "message": "Schnellzugriff direkt im Player"
+    "message": "Schnellzugriff in der Player-Leiste"
   },
   "tourS2Body": {
-    "message": "Über das Untertitel-Symbol unten rechts schaltest du Untertitel ein/aus; der kleine Pfeil ▾ daneben öffnet \"Textauswahl\", \"Satz noch einmal abspielen\" und \"Zusammenfassung\"."
+    "message": "• Untertitel-Symbol: Schaltet zweisprachige Untertitel direkt ein oder aus. • ▾-Pfeil: Öffnet das Schnellmenü für „Text auswählen“, „Satz wiederholen“ und „Zusammenfassung“."
   },
   "tourS3Title": {
-    "message": "\"Zeilenstil\" & \"Layout\" im Popup anpassen"
+    "message": "„Zeilenstil“ & „Layout“ im Popup"
   },
   "tourS3Body": {
-    "message": "Öffne das Popup über das Erweiterungssymbol: Passe Schrift, Größe, Farbe und Hintergrund für \"Übersetzung\" und \"Original\" getrennt unter \"Zeilenstil\" an und ordne alles unter \"Layout\"."
+    "message": "• Zeilenstil: Über das Symbol in der Symbolleiste Schrift, Größe, Farbe und Hintergrund je Zeile anpassen. • Layout: Reihenfolge, Position, Abstand und Fensterskalierung steuern."
   },
   "tourS4Title": {
-    "message": "Kostenlose Übersetzung & \"Eigener Schlüssel\""
+    "message": "Kostenlose Übersetzung & „Eigener Schlüssel“"
   },
   "tourS4Body": {
-    "message": "Die Standard-\"Engine\" funktioniert kostenlos ohne Schlüssel. Für flüssigere KI-Übersetzungen, Zusammenfassungen oder Cloud-\"Vorlesen\" konfiguriere \"Eigener Schlüssel\" über das Zahnrad unter \"Übersetzungsdienst\"."
+    "message": "• Standardmäßig kostenlos: „Engine“ funktioniert direkt ohne Einrichtung. • Eigener Schlüssel: Über das Zahnrad unter „Übersetzungsdienst“ für KI-Übersetzung, Zusammenfassung und Cloud-Vorlesen."
   },
   "tourS5Title": {
-    "message": "\"Export\", Tastenkürzel & Anleitung wiederholen"
+    "message": "SRT-Export, Tastenkürzel & Anleitung"
   },
   "tourS5Body": {
-    "message": "Unter \"Export\" lädst du SRT-Dateien herunter; unter \"Über\" richtest du Tastenkürzel und Halten-für-Tempo ein. Über das ? oben im Popup startest du diese Anleitung jederzeit neu."
+    "message": "• SRT exportieren: Unten im Popup zweisprachige oder einsprachige SRT-Dateien laden. • Kürzel & Tempo: Unter Einstellungen → Über 6 Kürzel oder →-Halten-Tempo aktivieren. • Erneut ansehen: Über ? oben im Popup jederzeit wieder öffnen."
   },
   "toggleMoreTitle": {
     "message": "Untertitel-Schnellmenü (Textauswahl, Wiederholen, Zusammenfassung)"
@@ -1572,34 +1572,34 @@
     "message": "Skalierungs- und Ziehoptionen"
   },
   "ptourS1Title": {
-    "message": "Ein/Aus, Einstellungen & Anleitung"
+    "message": "Hauptschalter, Einstellungen & Anleitung"
   },
   "ptourS1Body": {
-    "message": "Der obere Schalter aktiviert zweisprachige Untertitel. Das Zahnrad öffnet die Einstellungen, und ? startet diese Anleitung jederzeit erneut."
+    "message": "• Oberer Schalter: Schaltet zweisprachige Untertitel ein oder aus. • Zahnrad: Öffnet alle Einstellungen (Anbieter, Schriften, Vorlesen, Kürzel). • ?-Taste: Öffnet diese Anleitung jederzeit erneut."
   },
   "ptourS2Title": {
     "message": "Sprache, Engine & Zusammenfassung"
   },
   "ptourS2Body": {
-    "message": "Wähle die Zielsprache und wechsle zwischen kostenlosen Engines oder eigenem Schlüssel. Auf YouTube-Videos erscheint darunter die Zusammenfassung."
+    "message": "• Zielsprache: Wechselt die Übersetzungssprache für das aktuelle Video. • Engine: Zwischen kostenlosen Engines und eigenem KI-Schlüssel umschalten. • Zusammenfassen: Bei YouTube-Videos erscheint darunter die KI-Zusammenfassung."
   },
   "ptourS3Title": {
     "message": "Position, Abstand & Schalter"
   },
   "ptourS3Body": {
-    "message": "Stelle Reihenfolge, Position, Zeilenabstand bis 160px und Textauswahl ein. Unter „Skalierungs- und Ziehoptionen“ findest du Fensterskalierung, Zentriersperre und Griff ausblenden."
+    "message": "• Platzierung: Zeilenfolge, Position, bis zu 160px Zeilenabstand und Textauswahl einstellen. • Skalierung & Ziehen: Ausklappen für Fensterskalierung, Mittenfixierung oder Griff ausblenden."
   },
   "ptourS4Title": {
     "message": "Zeilenstil: Schrift, Größe & Farbe"
   },
   "ptourS4Body": {
-    "message": "Wechsle zwischen Übersetzung und Original, um Schriftart, Größe, Textfarbe, Hintergrund und Kontur mit Live-Vorschau anzupassen."
+    "message": "• Getrennt stylen: Zwischen Übersetzung und Original wechseln für eigene Schrift, Größe, Farbe und Umrandung. • Live-Vorschau: Änderungen erscheinen sofort oben und im Video."
   },
   "ptourS5Title": {
     "message": "SRT-Export & Video-Anleitung"
   },
   "ptourS5Body": {
-    "message": "Lade zweisprachige, originale oder übersetzte SRT-Dateien herunter. Die Player-Anleitung öffnest du über „Video-Anleitung“ unten oder in den Einstellungen."
+    "message": "• SRT exportieren: Zweisprachige, Original- oder Übersetzungs-SRT mit einem Klick laden. • Video-Anleitung: Unten auf „Video-Anleitung“ klicken für die Player-Führung."
   },
   "ptourVideoBtn": {
     "message": "Video-Anleitung"
@@ -1608,55 +1608,55 @@
     "message": "Seitenleiste & Erste Schritte"
   },
   "otourS1Body": {
-    "message": "Mit „Weiter“ wechselt diese Seite automatisch durch alle Bereiche und hebt wichtige Optionen hervor. Unter „Erste Schritte“ kannst du oben die Zielsprache korrigieren, beide Einführungen erneut starten oder unten die 5 Grundlagen ansehen."
+    "message": "Bei jedem Schritt wechselt die Seite automatisch zum passenden Bereich: • Zielsprache: Oben die automatisch erkannte Zielsprache anpassen. • Anleitungen: Einstellungs- oder Video-Anleitung jederzeit neu starten. • 5 Grundlagen: Unten die bebilderten Schritte jederzeit nachschlagen."
   },
   "otourS2Title": {
-    "message": "Übersetzungsdienst: Eigener Key, Modelle & lokal"
+    "message": "Übersetzungsdienst: Eigene Schlüssel & lokales KI"
   },
   "otourS2Body": {
-    "message": "Kostenlose Engines laufen ohne Einrichtung. Für flüssigere KI-Übersetzungen oder Zusammenfassungen wähle links einen Cloud-Anbieter, lokales Ollama oder einen eigenen Endpunkt (Anklicken wechselt noch nicht den aktiven Dienst; manche Anbieter trennen China- und globale Konten). Lade Modelle mit deinem Key oder wähle „Benutzerdefiniert…“ und klicke auf „Speichern und testen“ — Keys bleiben lokal."
+    "message": "Für den Alltag reichen kostenlose Engines; für KI-Übersetzung oder Zusammenfassungen hier konfigurieren: • Anbieter wählen: Links Cloud-Anbieter, lokales Ollama oder eigene API wählen (Ansehen ändert die aktive Engine nicht). • Modelle: Mit Schlüssel abrufen oder „Benutzerdefiniert…“ manuell eintragen. • Region & Schutz: Manche Anbieter trennen China- und Global-Konten; „Speichern und testen“ aktiviert — Schlüssel bleiben lokal."
   },
   "otourS3Title": {
-    "message": "Versteckter Kostensparer: Vorauslesen"
+    "message": "Versteckter Sparmodus: „Vorauslesen“"
   },
   "otourS3Body": {
-    "message": "Ganz unten im Übersetzungsdienst gilt diese Option für alle Dienste mit eigenem Key. „Standard“ übersetzt bei höherem Tempo weiter voraus; „Sparsam“ übersetzt nur die nächsten zwei Sätze und spart deutlich Anfragen und Guthaben (mit kurzer Pause nach Sprüngen)."
+    "message": "Ganz unten im Übersetzungsdienst, gilt für alle Anbieter mit eigenem Schlüssel: • Standard: Übersetzt bei höherem Tempo weiter voraus für flüssige Wiedergabe. • Sparsam: Übersetzt nur die nächsten zwei Sätze und spart Anfragen sowie Kosten. • Kostenlose Engines: Behalten ihr Standardverhalten."
   },
   "otourS4Title": {
     "message": "Sprachmenü im Popup anpassen"
   },
   "otourS4Body": {
-    "message": "Dutzende Zielsprachen sind eingebaut, im Popup erscheint zunächst nur eine Auswahl. Links verwaltest du deine Favoriten (× entfernt ungenutzte), rechts fügst du per + weitere hinzu und unten setzt du alles jederzeit zurück."
+    "message": "50 Zielsprachen sind enthalten, das Popup zeigt standardmäßig eine kompakte Auswahl: • Im Popup angezeigt (links): Mit × ungenutzte Sprachen entfernen. • Weitere Sprachen (rechts): Mit + ins Popup aufnehmen. • Zurücksetzen: Unten jederzeit die Standardliste wiederherstellen."
   },
   "otourS5Title": {
-    "message": "Schriftvorschau, Sprachfilter & eigene Dateien"
+    "message": "Schriftvorschau, Sprachfilter & lokale Dateien"
   },
   "otourS5Body": {
-    "message": "Drei oft übersehene Werkzeuge: Klicke eine Schrift für die Echtgrößen-Vorschau oben; wähle eine Sprache (auch kürzlich gesehene) und aktiviere „Nur Schriften, die sie darstellen können“ gegen fehlende Zeichen; oder importiere lokale .ttf/.otf/.woff/.woff2-Dateien. Größe und Farben liegen im Popup unter „Zeilenstil“."
+    "message": "• Live-Vorschau: Schrift anklicken, um sie oben in echter Untertitelgröße zu testen. • Fehlende Glyphen filtern: Sprache (inkl. kürzlich gesehener Videos) wählen und „Nur passende Schriften“ aktivieren. • Eigene Schriften: Über „Schriftdatei importieren…“ .ttf/.otf/.woff/.woff2 hinzufügen. • Größe & Farbe: Hier nur die Auswahl; Größe und Farben liegen im Popup unter „Zeilenstil“."
   },
   "otourS6Title": {
-    "message": "Vorlesen: Gratis-Stimmen, Probehören & Listen"
+    "message": "Vorlesen: Kostenlose Stimmen, Probe & Cloud-TTS"
   },
   "otourS6Body": {
-    "message": "Die Browser-Stimmen funktionieren kostenlos ohne Key. Für natürlichere Sprache wähle links einen Cloud-Anbieter oder lokalen Sprachserver (z. B. Kokoro oder openai-edge-tts). Mit „Probehören“ testest du Stimmen vor dem Speichern; bei unterstützten Cloud-Diensten lässt sich die komplette Sprach-Stimmenliste abrufen."
+    "message": "• Browser-Stimmen: Sofort kostenlos ohne Schlüssel nutzbar. • Cloud & lokal: Links Cloud-Anbieter oder lokalen Sprachserver (Kokoro, openai-edge-tts) wählen. • Erst anhören: „Probehören“ testet Stimmen ohne die aktive zu ändern; unterstützte Dienste laden volle Stimmlisten."
   },
   "otourS7Title": {
-    "message": "Wiedergabe & „Jeden Satz möglichst aussprechen“"
+    "message": "Lautstärke & „Jeden Satz zu Ende lesen“"
   },
   "otourS7Body": {
-    "message": "Unten schaltest du das Vorlesen ein und regelst Vorlese- sowie Originalton-Lautstärke. Wichtig bei höherem Tempo: „Jeden Satz möglichst aussprechen“ verhindert abgeschnittene lange Sätze, indem das Video kurz verlangsamt wird, bis der Satz endet, und in Pausen wieder aufholt."
+    "message": "• Lautstärkemix: Hier Vorlesen einschalten und Vorlese- gegen Originalton abstimmen. • Jeden Satz zu Ende lesen: Bei hohem Tempo werden lange Sätze abgeschnitten — aktiviert bremst das Video kurz ab und holt in Pausen auf. • Extra-Absenkung: Bei starkem Abbremsen wird der Originalton weiter abgesenkt."
   },
   "otourS8Title": {
-    "message": "Designs, 6 Tastenkürzel & → gedrückt halten"
+    "message": "Designs, 6 Kürzel & →-Taste für Tempo"
   },
   "otourS8Body": {
-    "message": "Oben unter „Über“ warten vier Extras: Wechsle Sprache und 6 Designs sofort; öffne Chromes „Tastenkürzel festlegen“ für bis zu 6 Aktionen (standardmäßig unbelegt: Untertitel/Vorlesen/Übersetzung sowie Satz wiederholen/vor/zurück); aktiviere „→ gedrückt halten“ für temporäres 2×/3×-Tempo (kurzes Tippen bleibt +5 s); und starte Einführungen neu."
+    "message": "• Sprache & 6 Designs: Oberflächensprache und 6 Themes live wechseln, unabhängig von der Zielsprache. • 6 Chrome-Kürzel: Standardmäßig frei — über „Tastenkürzel festlegen“ für Untertitel/Vorlesen/Übersetzung sowie Satz wiederholen/vor/zurück. • →-Taste halten: Rechts-Pfeil halten für 2×/3× Tempo, loslassen stellt wieder her (kurz tippen springt 5 s). • Anleitungen: Beide Führungen hier jederzeit öffnen."
   },
   "otourS9Title": {
     "message": "Diagnose & eingeklappte „Erweiterte Optionen“"
   },
   "otourS9Body": {
-    "message": "Ganz unten unter „Über“: Kopiere bei Problemen direkt darüber „Diagnoseinfos kopieren“ und klappe „Erweiterte Optionen“ auf (hier für dich geöffnet) für JSON-Backup/Import (ohne API-Keys) sowie „Benutzerdefinierter Übersetzungs-Prompt“ — sichere Zusatzregeln oder vollständige Überschreibung mit Ein-Klick-Reset."
+    "message": "Ganz unten unter „Über“ warten drei Profi-Werkzeuge (hier zur Vorschau geöffnet): • Diagnose kopieren: Oben per Klick einen Fehlerbericht erzeugen. • JSON-Backup: Synchronisierte Einstellungen sichern oder einspielen (API-Schlüssel standardmäßig ausgeschlossen). • Eigener Prompt: Oben Glossar/Ton sicher anhängen oder nach Bestätigung das volle System-Prompt überschreiben und zurücksetzen."
   },
   "optReplaySelfTour": {
     "message": "Einstellungs-Anleitung öffnen"

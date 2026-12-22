@@ -1488,34 +1488,34 @@
     "message": "Fechar"
   },
   "tourS1Title": {
-    "message": "Legendas bilingues e arraste livre"
+    "message": "Legendas bilingues e arrasto livre"
   },
   "tourS1Body": {
-    "message": "Vídeos do YouTube com legendas mostram duas linhas automaticamente. Passe o rato sobre a caixa e arraste a pega para qualquer local do ecrã — a posição é guardada."
+    "message": "• Duas linhas automáticas: Vídeos do YouTube com legendas mostram ambas as linhas automaticamente. • Arrasto livre: Passe o rato e arraste a pega para qualquer local — a posição fica guardada."
   },
   "tourS2Title": {
-    "message": "Menu rápido no leitor"
+    "message": "Atalhos rápidos na barra do leitor"
   },
   "tourS2Body": {
-    "message": "O ícone no canto inferior direito ativa/desativa as legendas; a seta ▾ ao lado abre \"Seleção de texto\", \"Ouvir a frase outra vez\" e \"Resumo\"."
+    "message": "• Ícone de legendas: Clique para ativar ou desativar as legendas bilingues. • Seta ▾: Abre o menu rápido para «Selecionar texto», «Repetir frase» e «Resumo»."
   },
   "tourS3Title": {
-    "message": "Ajuste \"Estilo da linha\" e \"Disposição\" no popup"
+    "message": "«Estilo da linha» e «Esquema» no popup"
   },
   "tourS3Body": {
-    "message": "Abra o popup na barra de ferramentas: defina tipo de letra, tamanho, cor e fundo em separado para \"Tradução\" e \"Original\" em \"Estilo da linha\" e a ordem em \"Disposição\"."
+    "message": "• Estilo da linha: Abra o popup para ajustar tipo de letra, tamanho, cor e fundo por linha. • Esquema: Ajuste ordem, posição, espaçamento e escala com a janela."
   },
   "tourS4Title": {
-    "message": "Tradução gratuita e \"A sua chave\""
+    "message": "Tradução gratuita e «A sua chave»"
   },
   "tourS4Body": {
-    "message": "O \"Motor\" predefinido funciona gratuitamente sem chave. Para tradução por IA mais fluida, resumos ou voz na nuvem \"Ler em voz alta\", clique na engrenagem e configure \"A sua chave\" em \"Serviço de tradução\"."
+    "message": "• Grátis por predefinição: «Motor» funciona logo sem configuração. • A sua chave: Clique na engrenagem para «Serviço de tradução» para IA fluida, resumos e leitura na nuvem."
   },
   "tourS5Title": {
-    "message": "\"Exportar\", atalhos e rever este guia"
+    "message": "Exportar SRT, atalhos e rever guia"
   },
   "tourS5Body": {
-    "message": "Descarregue ficheiros SRT em \"Exportar\" no fundo do popup, ou configure atalhos e avanço ao premir → em \"Acerca de\". Clique em ? no topo do popup para rever o guia."
+    "message": "• Exportar SRT: Transfira ficheiros bilingues ou de um idioma no fundo do popup. • Atalhos e velocidade: Configure 6 atalhos ou manter → em Definições → Acerca. • Rever guia: Clique em ? no topo do popup quando quiser."
   },
   "toggleMoreTitle": {
     "message": "Menu rápido de legendas"
@@ -1572,91 +1572,91 @@
     "message": "Opções de escala e arrasto"
   },
   "ptourS1Title": {
-    "message": "Ativar, definições e guia"
+    "message": "Interruptor, definições e guia"
   },
   "ptourS1Body": {
-    "message": "O interruptor no topo liga ou desliga as legendas duplas. A roda dentada abre as Definições e ? reabre este guia quando quiser."
+    "message": "• Interruptor superior: Ativa ou pausa as legendas bilingues. • Engrenagem: Abre todas as definições (fornecedores, tipos de letra, leitura, atalhos). • Botão ?: Reabre este guia a qualquer momento."
   },
   "ptourS2Title": {
     "message": "Idioma, motor e resumo"
   },
   "ptourS2Body": {
-    "message": "Escolha o idioma da tradução e alterne entre motores gratuitos ou a sua própria chave. Num vídeo do YouTube, Resumir aparece logo abaixo."
+    "message": "• Idioma de destino: Muda o idioma traduzido do vídeo atual. • Motor: Alterna entre motores gratuitos e a sua chave de IA. • Resumir: Num vídeo do YouTube, o resumo por IA surge logo abaixo."
   },
   "ptourS3Title": {
-    "message": "Posição, espaço e opções"
+    "message": "Posição, espaçamento e opções"
   },
   "ptourS3Body": {
-    "message": "Defina a ordem, posição, espaço até 160px e seleção de texto. Abra «Opções de escala e arrasto» para escalar com a janela, centrar ou ocultar a pega."
+    "message": "• Disposição: Ajuste ordem, posição, espaçamento até 160px e seleção de texto. • Escala e arrasto: Expanda para escala da janela, centragem horizontal ou ocultar a pega."
   },
   "ptourS4Title": {
     "message": "Estilo da linha: letra, tamanho e cor"
   },
   "ptourS4Body": {
-    "message": "Alterne entre Tradução e Original para ajustar tipo de letra, tamanho, cor, fundo e contorno com pré-visualização imediata."
+    "message": "• Estilo separado: Alterne entre Tradução e Original para tipo de letra, tamanho, cores e contorno. • Pré-visualização: As alterações aplicam-se de imediato no topo e no vídeo."
   },
   "ptourS5Title": {
-    "message": "Exportar SRT e guia de vídeo"
+    "message": "Exportar SRT e guia do vídeo"
   },
   "ptourS5Body": {
-    "message": "Transfira ficheiros SRT bilingues, originais ou traduzidos aqui. Para rever o guia do leitor, clique em «Guia de vídeo» abaixo ou nas Definições."
+    "message": "• Exportar SRT: Transfira legendas bilingues, originais ou traduzidas num clique. • Guia do vídeo: Clique em «Guia do vídeo» abaixo para rever o guia no leitor."
   },
   "ptourVideoBtn": {
     "message": "Guia de vídeo"
   },
   "otourS1Title": {
-    "message": "Menu lateral e Primeiros passos"
+    "message": "Secções laterais e Primeiros passos"
   },
   "otourS1Body": {
-    "message": "Clique em «Seguinte» e a página mudará automaticamente de secção em cada passo. Em «Primeiros passos», corrija no topo o idioma de tradução detetado, reveja qualquer guia ou veja os 5 passos visuais abaixo."
+    "message": "Cada passo muda automaticamente de secção e destaca o controlo: • Idioma de destino: Corrija no topo o idioma estimado ao instalar. • Rever guias: Reabra o guia de definições ou do vídeo quando quiser. • 5 passos visuais: Consulte abaixo os diagramas básicos sempre que precisar."
   },
   "otourS2Title": {
-    "message": "Serviço de tradução: chave própria, modelos e IA local"
+    "message": "Serviço de tradução: chave própria e IA local"
   },
   "otourS2Body": {
-    "message": "Os motores gratuitos funcionam sem configuração. Para tradução de IA mais fluida ou resumos, escolha à esquerda um fornecedor na nuvem, Ollama local ou endereço personalizado (explorar a lista não muda o serviço ativo; alguns separam contas China e globais). Obtenha modelos com a sua chave ou use «Personalizado…» e clique em \"Guardar e testar\" — as chaves ficam só neste dispositivo."
+    "message": "Os motores gratuitos chegam no dia a dia; configure aqui a sua chave para IA ou resumos: • Escolher fornecedor: Nuvem, Ollama local ou API personalizada à esquerda (explorar não altera o motor ativo). • Modelos: Obtenha modelos com a sua chave ou escolha «Personalizado…». • Regiões e privacidade: Alguns separam contas da China e globais; clique em «Guardar e testar» — chaves ficam só neste dispositivo."
   },
   "otourS3Title": {
-    "message": "Poupança oculta: Pré-leitura antecipada"
+    "message": "Poupança oculta: «Pré-leitura»"
   },
   "otourS3Body": {
-    "message": "No fundo de «Serviço de tradução», esta opção aplica-se a todos os fornecedores com chave própria. «Padrão» traduz mais à frente em velocidades altas; «Económico» traduz apenas as duas frases seguintes, reduzindo pedidos e custos (com breve pausa após saltar)."
+    "message": "No fundo de Serviço de tradução, aplica-se a todos os fornecedores com chave própria: • Padrão: Traduz mais à frente em velocidades altas para reprodução fluida. • Poupança: Traduz apenas as duas frases seguintes, reduzindo pedidos e custos. • Motores gratuitos: Mantêm o comportamento predefinido."
   },
   "otourS4Title": {
-    "message": "Personalize a lista de idiomas do popup"
+    "message": "Personalize o menu de idiomas do popup"
   },
   "otourS4Body": {
-    "message": "Estão incluídas dezenas de idiomas, mas o popup mostra apenas uma seleção inicial. À esquerda remova com × os que não usa, à direita adicione mais com + e em baixo reponha o padrão quando quiser."
+    "message": "50 idiomas incluídos, mas o popup mostra uma lista inicial reduzida: • No popup (esquerda): Clique em × para retirar idiomas sem uso. • Outros idiomas (direita): Clique em + para juntar ao popup. • Repor predefinições: Recupere a lista inicial em baixo quando quiser."
   },
   "otourS5Title": {
-    "message": "Pré-visualização, filtro por idioma e tipos de letra locais"
+    "message": "Pré-visualização, filtro e ficheiros locais"
   },
   "otourS5Body": {
-    "message": "Três ferramentas discretas: clique num tipo de letra para o testar acima em tamanho real de legenda; escolha um idioma (incluindo vídeos recentes) e filtre apenas os compatíveis; ou importe ficheiros .ttf/.otf/.woff/.woff2 locais. Tamanho e cores ajustam-se em «Estilo da linha» no popup."
+    "message": "• Pré-visualização: Clique num tipo de letra para o testar acima em tamanho real. • Filtrar glifos: Escolha um idioma (incluindo vídeos recentes) e marque «Só compatíveis». • Importar locais: Clique em «Importar ficheiro…» para juntar .ttf/.otf/.woff/.woff2. • Tamanho e cor: Aqui gere só a lista; tamanho e cores estão em «Estilo da linha» no popup."
   },
   "otourS6Title": {
-    "message": "Leitura em voz alta: vozes grátis, prévia e listas"
+    "message": "Leitura em voz alta: grátis, prova e nuvem"
   },
   "otourS6Body": {
-    "message": "As vozes do navegador são gratuitas e sem chave. Para vozes mais naturais, escolha à esquerda um fornecedor cloud ou servidor local (como Kokoro ou openai-edge-tts). Use «Pré-visualizar» antes de guardar e obtenha a lista completa de vozes do idioma nos serviços suportados."
+    "message": "• Vozes do navegador: Prontas grátis sem chave API. • Nuvem e local: Escolha fornecedor cloud ou servidor local (Kokoro, openai-edge-tts) à esquerda. • Ouvir antes: «Pré-visualizar» testa sem mudar a voz ativa; serviços compatíveis carregam a lista completa por idioma."
   },
   "otourS7Title": {
-    "message": "Reprodução e «Terminar cada frase»"
+    "message": "Volumes e «Concluir cada frase»"
   },
   "otourS7Body": {
-    "message": "Abaixo ativa a leitura e equilibra o volume da voz com o som original. Não perca «Terminar cada frase»: a velocidades elevadas as frases longas podem ser cortadas; com esta opção o vídeo abranda o necessário para concluir a frase e recupera nas pausas."
+    "message": "• Equilíbrio de som: Ative a leitura aqui e ajuste voz e som original. • Concluir cada frase: A alta velocidade frases longas cortam; ative para abrandar o necessário e recuperar nas pausas. • Redução extra: Ao abrandar muito, o som original baixa ainda mais."
   },
   "otourS8Title": {
-    "message": "Temas, 6 atalhos e manter → para acelerar"
+    "message": "Temas, 6 atalhos e manter →"
   },
   "otourS8Body": {
-    "message": "Quatro controlos práticos no topo de «Acerca»: mude o idioma da interface e 6 temas imediatamente; abra os atalhos do Chrome para associar até 6 ações (nenhuma definida por predefinição: legendas/leitura/tradução e repetir/anterior/seguinte frase); ative manter → para 2×/3× temporário (toque curto continua a avançar 5 s); e reveja os guias."
+    "message": "• Idioma e 6 temas: Mude idioma da interface e tema em direto, à parte do idioma traduzido. • 6 atalhos do Chrome: Livres por predefinição; em «Definir atalhos» associe legendas/leitura/tradução e repetir/anterior/seguinte. • Manter →: Mantenha seta direita para 2×/3× temporário e solte para voltar (toque curto avança 5 s). • Rever guias: Reabra ambos os guias aqui."
   },
   "otourS9Title": {
-    "message": "Diagnóstico e «Opções avançadas» recolhidas"
+    "message": "Diagnóstico e «Opções avançadas»"
   },
   "otourS9Body": {
-    "message": "No fundo de «Acerca»: use «Copiar diagnóstico» logo acima se surgir algum erro, e expanda «Opções avançadas» (aberto aqui como prévia) para exportar/importar definições em JSON (sem chaves API) ou ajustar o prompt de tradução — acréscimo seguro ou substituição total com reposição num clique."
+    "message": "No fundo de Acerca existem três ferramentas avançadas (abertas para pré-visualização): • Copiar diagnóstico: Crie um relatório logo acima se as legendas falharem. • Cópia JSON: Exporte ou importe definições sincronizadas (chaves API excluídas por predefinição). • Prompt personalizado: Junte glossário ou tom em segurança, ou desbloqueie a substituição total com reposição num clique."
   },
   "optReplaySelfTour": {
     "message": "Rever guia das definições"

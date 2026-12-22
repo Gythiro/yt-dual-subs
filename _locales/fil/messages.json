@@ -1492,34 +1492,34 @@
     "message": "Isara"
   },
   "tourS1Title": {
-    "message": "Dalawang wika sa subtitle at malayang paglipat"
+    "message": "Dalawahang subtitle at malayang pag-drag"
   },
   "tourS1Body": {
-    "message": "Kusang lumalabas ang dalawang linya sa mga video sa YouTube na may subtitle. Itutok ang cursor at hilahin ang hawakan kahit saan sa screen — tatandaan ang posisyon."
+    "message": "• Awtomatikong dalawang linya: Agad na lumalabas ang dalawang linya sa mga YouTube video na may subtitle. • I-drag kahit saan: Itutok ang mouse at hilahin ang hawakan — nase-save ang puwesto."
   },
   "tourS2Title": {
-    "message": "Mabilisang menu sa player"
+    "message": "Mabilisang kontrol sa player bar"
   },
   "tourS2Body": {
-    "message": "Pinapatay o binubuhay ng icon sa ibaba-kanan ang subtitle; ang ▾ arrow sa tabi nito ay nagbubukas ng \"Pumili ng teksto\", \"Ulitin ang pangungusap\" at \"Buod\"."
+    "message": "• Icon ng subtitle: I-click para i-on o i-off agad ang dalawahang subtitle. • Arrow ▾: Buksan ang mabilisang menu para sa 'Piliin ang teksto', 'Ulitin ang pangungusap', at 'Buod'."
   },
   "tourS3Title": {
-    "message": "Ayusin ang \"Istilo ng linya\" at \"Pagkakaayos\" sa popup"
+    "message": "Ayusin ang 'Istilo ng linya' at 'Layout'"
   },
   "tourS3Body": {
-    "message": "Buksan ang popup mula sa toolbar: itakda ang font, laki, kulay at background nang hiwalay para sa \"Pagsasalin\" at \"Orihinal\" sa \"Istilo ng linya\", at ang ayos sa \"Pagkakaayos\"."
+    "message": "• Istilo ng linya: Buksan ang popup para ayusin ang font, laki, kulay, at background ng bawat linya. • Layout: Itakda ang ayos, puwesto, pagitan, at pag-scale sa window."
   },
   "tourS4Title": {
-    "message": "Libreng salin at \"Sarili mong key\""
+    "message": "Libreng salin at 'Sariling key'"
   },
   "tourS4Body": {
-    "message": "Gumagana nang libre ang default na \"Engine\" kahit walang key. Para sa mas natural na salin ng AI, buod o cloud \"Basahin nang malakas\", i-click ang gear at i-setup ang \"Sarili mong key\" sa \"Serbisyo ng pagsasalin\"."
+    "message": "• Libre bilang default: Gumagana agad ang 'Engine' nang walang setup. • Sariling key: Pindutin ang gear papuntang 'Serbisyo sa pagsasalin' para sa mas natural na AI, buod, at cloud TTS."
   },
   "tourS5Title": {
-    "message": "\"I-export\", mga shortcut at ulitin ang gabay"
+    "message": "I-export ang SRT, shortcut at gabay"
   },
   "tourS5Body": {
-    "message": "Mag-download ng SRT sa \"I-export\" sa ibaba ng popup, o magtakda ng mga shortcut at pabilis kapag hawak ang → sa \"Tungkol\". I-click ang ? sa itaas ng popup anumang oras para ulitin ito."
+    "message": "• I-export ang SRT: Mag-download ng dalawahan o isang wikang SRT sa ibaba ng popup. • Mga shortcut at bilis: Magtakda ng 6 na shortcut o pindutin nang matagal ang → sa Mga Setting → Tungkol. • Ulitin ang gabay: I-click ang ? sa itaas ng popup."
   },
   "toggleMoreTitle": {
     "message": "Mabilisang menu ng subtitle"
@@ -1576,91 +1576,91 @@
     "message": "Mga opsyon sa laki at pag-drag"
   },
   "ptourS1Title": {
-    "message": "Power, mga setting at gabay"
+    "message": "Switch, mga setting at gabay"
   },
   "ptourS1Body": {
-    "message": "Binubuksan o isinasara ng switch sa itaas ang dalawang subtitle. Bubuksan ng gear ang Mga Setting, at maaari mong pindutin ang ? anumang oras para ulitin ang gabay."
+    "message": "• Itaas na switch: I-on o i-pause ang dalawahang subtitle. • Icon ng gear: Buksan ang buong setting (provider, font, pagbasa, shortcut). • Button na ?: Buksan muli ang gabay na ito anumang oras."
   },
   "ptourS2Title": {
     "message": "Wika, engine at buod"
   },
   "ptourS2Body": {
-    "message": "Piliin ang wika ng salin at lumipat sa libreng engine o sarili mong key. Sa video sa YouTube, lalabas din ang Ibuod sa ibaba."
+    "message": "• Target na wika: Palitan ang wika ng salin para sa kasalukuyang video. • Engine: Lumipat sa pagitan ng libreng engine at sariling AI key. • Ibuod: Sa YouTube video, lalabas sa ibaba ang AI summary."
   },
   "ptourS3Title": {
-    "message": "Posisyon, pagitan at mga switch"
+    "message": "Puwesto, pagitan at mga switch"
   },
   "ptourS3Body": {
-    "message": "Itakda ang ayos ng linya, posisyon, pagitan hanggang 160px, at pagpili ng teksto. Buksan ang «Mga opsyon sa laki at pag-drag» para sa window scaling, center lock, o pagtago ng hawakan."
+    "message": "• Paglalagay: Itakda ang ayos ng linya, puwesto, pagitan hanggang 160px, at pagpili ng teksto. • Pag-scale at pag-drag: Buksan para sa window scaling, gitnang lock, o pagtago ng hawakan."
   },
   "ptourS4Title": {
-    "message": "Estilo ng linya: font, laki at kulay"
+    "message": "Istilo ng linya: font, laki at kulay"
   },
   "ptourS4Body": {
-    "message": "Lumipat sa tab na Salin at Orihinal para i-adjust ang font, laki, kulay ng teksto, background, at outline na may live preview."
+    "message": "• Hiwalay na istilo: Lumipat sa tab na Salin at Orihinal para sa sariling font, laki, kulay, at balangkas. • Live na preview: Agad makikita ang pagbabago sa itaas at sa video."
   },
   "ptourS5Title": {
     "message": "I-export ang SRT at gabay sa video"
   },
   "ptourS5Body": {
-    "message": "Mag-download ng bilingguwal, orihinal, o isinaling SRT dito. Gusto mo ring makita ang gabay sa player? Pindutin ang «Gabay sa video» sa ibaba o sa Mga Setting."
+    "message": "• I-export ang SRT: I-download ang bilingual, orihinal, o salin na SRT sa isang click. • Gabay sa video: I-click ang 'Gabay sa video' sa ibaba para sa gabay sa player."
   },
   "ptourVideoBtn": {
     "message": "Gabay sa video"
   },
   "otourS1Title": {
-    "message": "Sidebar at Pagsisimula"
+    "message": "Mga seksyon sa gilid at Simula"
   },
   "otourS1Body": {
-    "message": "I-click ang «Susunod» at kusa nang lilipat ang pahina sa bawat seksyon habang itinatampok ang mahahalagang opsyon. Sa «Pagsisimula», maaari mong baguhin sa itaas ang nahulang wika ng salin, ulitin ang mga gabay, o tingnan ang 5 pangunahing hakbang."
+    "message": "Awtomatikong lilipat ang pahina at i-highlight ang kontrol sa bawat hakbang: • Target na wika: Ayusin sa itaas ang wikang hinulaan pagkainstall. • Ulitin ang gabay: Buksan muli ang gabay sa setting o video kahit kailan. • 5 gabay na may larawan: Tingnan sa ibaba ang mabilisang buod kapag kailangan."
   },
   "otourS2Title": {
-    "message": "Serbisyo ng salin: sariling key, modelo at lokal na AI"
+    "message": "Serbisyo sa pagsasalin: sariling key at lokal na AI"
   },
   "otourS2Body": {
-    "message": "Gumagana agad ang libreng engine nang walang setup. Para sa mas natural na AI na salin o buod, pumili sa kaliwa ng cloud provider, lokal na Ollama, o custom endpoint (hindi agad nagbabago ang aktibong serbisyo sa pagtingin sa listahan; hiwalay ang China at global account ng ilan). Kunin ang mga modelo gamit ang key o ilagay nang mano-mano at pindutin ang \"I-save at i-test\" — sa device lang nakatago ang key."
+    "message": "Sapat ang libreng engine araw-araw; maglagay ng key dito para sa mas natural na AI o buod: • Pumili ng provider: Cloud, lokal na Ollama, o custom API sa kaliwa (hindi magpapalit ng aktibong engine ang pagtingin). • Mga modelo: Kunin ang listahan gamit ang key o piliin ang 'Custom…'. • Rehiyon at privacy: May ilan na hiwalay ang China at global account; pindutin ang 'I-save at i-test' — nasa device mo lang ang key."
   },
   "otourS3Title": {
-    "message": "Nakatagong tipid-gastos: Paunang pagbasa"
+    "message": "Nakatagong tipid-mode: 'Paunang pagbasa'"
   },
   "otourS3Body": {
-    "message": "Nasa pinakababa ng «Serbisyo ng salin» at gumagana sa lahat ng provider na may sariling key. Mas malayo ang isinasalin ng «Standard» sa mabilis na play; dalawang kasunod na pangungusap lang sa «Tipid», kaya mas kaunti ang request at gastos (may sandaling hintay minsan kapag tumalon)."
+    "message": "Nasa pinakababa ng Serbisyo sa pagsasalin para sa lahat ng sariling key: • Standard: Mas malayo ang paunang salin sa mas mabilis na playback para tuloy-tuloy. • Tipid: Susunod na dalawang pangungusap lang ang isasalin para mabawasan ang request at gastos. • Libreng engine: Nananatili sa default na kilos."
   },
   "otourS4Title": {
     "message": "Ayusin ang listahan ng wika sa popup"
   },
   "otourS4Body": {
-    "message": "Dose-dosenang wika ang nakapaloob, ngunit mga pangunahing wika lang muna ang nasa popup. Sa kaliwa pindutin ang × para alisin ang di ginagamit, sa kanan + para magdagdag, at i-reset sa ibaba anumang oras."
+    "message": "May 50 wikang kasama, ngunit maikling listahan lang ang nasa popup: • Ipinapakita sa popup (kaliwa): I-click ang × para alisin ang hindi ginagamit. • Ibang wika (kanan): I-click ang + para idagdag sa popup. • I-reset: Ibalik ang panimulang listahan sa ibaba anumang oras."
   },
   "otourS5Title": {
     "message": "Preview ng font, filter ng wika at lokal na file"
   },
   "otourS5Body": {
-    "message": "Tatlong madaling makaligtaang gamit: i-click ang font para makita sa itaas sa totoong laki ng subtitle; pumili ng wika (pati kamakailang video) at salain ang mga font na nakakaguhit nito; o mag-import ng lokal na .ttf/.otf/.woff/.woff2 file. Nasa «Estilo ng linya» ng popup ang laki at kulay."
+    "message": "• Live na preview: I-click ang anumang font para makita sa itaas sa totoong laki ng subtitle. • Salain ang kulang na letra: Pumili ng wika (kasama ang kamakailang video) at lagyan ng tsek ang 'Mga kaya lang ipakita'. • Lokal na font: I-click ang 'Mag-import ng font…' para magdagdag ng .ttf/.otf/.woff/.woff2. • Laki at kulay: Listahan lang ng font dito; nasa 'Istilo ng linya' sa popup ang laki at kulay."
   },
   "otourS6Title": {
-    "message": "Pagbasa nang malakas: libreng boses, preview at listahan"
+    "message": "Pagbasa nang malakas: libreng boses, preview at cloud"
   },
   "otourS6Body": {
-    "message": "Libre at walang key ang mga boses ng browser. Para sa mas natural na boses, pumili sa kaliwa ng cloud service o lokal na speech server (gaya ng Kokoro o openai-edge-tts). Gamitin ang «Preview» bago mag-save at kunin ang buong listahan ng boses ng wika sa mga suportadong provider."
+    "message": "• Boses ng browser: Handang gamitin nang libre at walang API key. • Cloud at lokal: Pumili ng cloud provider o lokal na server (Kokoro, openai-edge-tts) sa kaliwa. • Pakinggan muna: Sinusubok ng 'Preview' ang boses nang hindi pinapalitan ang aktibo; nakakakuha ng buong listahan ang suportadong serbisyo."
   },
   "otourS7Title": {
-    "message": "Pag-play at «Tapusin bawat pangungusap»"
+    "message": "Balanse ng tunog at 'Tapusin bawat pangungusap'"
   },
   "otourS7Body": {
-    "message": "Sa ibaba bubuksan ang pagbasa at ititimpla ang lakas ng boses laban sa orihinal na tunog. Huwag palampasin ang «Tapusin bawat pangungusap»: sa mabilis na play madalas maputol ang mahahabang linya — pinapabagal nito nang bahagya ang video hanggang matapos at humahabol sa mga puwang."
+    "message": "• Timpla ng volume: I-on ang pagbasa rito at balansehin ang boses at orihinal na tunog. • Tapusin bawat pangungusap: Sa mabilis na playback napuputol ang mahabang linya — babagalan nito nang sapat ang video at hahabol sa pagitan. • Dagdag na paghina: Kapag bumagal nang husto, mas hihina pa ang orihinal na tunog."
   },
   "otourS8Title": {
-    "message": "Tema, 6 na shortcut at pagdiin sa → para bumilis"
+    "message": "Mga tema, 6 shortcut at pindutin nang matagal ang →"
   },
   "otourS8Body": {
-    "message": "Apat na kapaki-pakinabang na kontrol sa itaas ng «Tungkol sa»: palitan agad ang wika ng interface at 6 na tema; buksan ang Chrome shortcuts para sa hanggang 6 na utos (walang nakatakda sa simula: subtitle/basa/salin at ulitin/nakaraan/susunod na linya); buksan ang pagdiin sa → para sa pansamantalang 2×/3× (5 segundo pa rin ang maikling pindot); at ulitin ang mga gabay."
+    "message": "• Wika at 6 na tema: Palitan agad ang wika ng UI at tema, hiwalay sa wika ng salin. • 6 na shortcut ng Chrome: Walang nakatakda sa simula — i-click ang 'Itakda ang shortcut' para sa subtitle/pagbasa/salin at ulit/nakaraan/susunod. • Matagal na →: Hawakan ang kanang arrow para sa 2×/3×, bitawan para bumalik (maikling pindot +5s). • Ulitin ang gabay: Buksan muli ang dalawang gabay dito."
   },
   "otourS9Title": {
-    "message": "Diagnostiko at nakatiklop na «Advanced na opsyon»"
+    "message": "Diagnostics at nakatagong 'Advanced'"
   },
   "otourS9Body": {
-    "message": "Sa pinakababa ng «Tungkol sa»: gamitin ang «Kopyahin ang diagnostiko» sa itaas nito kapag may problema sa subtitle, at buksan ang «Advanced na opsyon» (binuksan na rito para makita) para sa JSON backup/restore (walang API key) o 2-antas na custom na prompt ng salin na may isang-click na reset."
+    "message": "May tatlong advanced na tool sa ibaba ng Tungkol (binuksan para sa preview): • Kopyahin ang diagnostics: Gumawa agad ng ulat sa itaas kung may problema sa subtitle. • JSON backup: I-export o i-import ang naka-sync na setting (walang API key bilang default). • Custom na prompt: Ligtas na magdagdag ng tono o glosaryo, o i-unlock ang buong system prompt na may isang-click na reset."
   },
   "optReplaySelfTour": {
     "message": "Ulitin ang gabay sa setting"
