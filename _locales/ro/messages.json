@@ -92,7 +92,7 @@
     "message": "Cheia ta (LLM / DeepL)"
   },
   "backendTipHtml": {
-    "message": "<b>Automat</b>: folosește traducerea pe pistă întreagă de la YouTube când videoclipul o suportă și trece la propoziții inteligente când nu.<br><b>Pistă întreagă</b>: traducerea proprie YouTube, aliniată linie cu linie. Folosirea intensă poate face ca YouTube să o limiteze temporar — extensia așteaptă și reîncearcă.<br><b>Propoziții inteligente</b>: reconstituie subtitrările fragmentate în propoziții complete, apoi le traduce prin endpointul gratuit Google — formulare mai bună decât pista întreagă pe piste dezordonate, dar folosirea intensă poate fi limitată și aici; extensia încetinește și reîncearcă.<br><b>Cheia ta</b>: trimite propoziția asamblată către furnizorul configurat."
+    "message": "<b>Auto</b>: folosește traducerea întregii piste YouTube când e disponibilă, altfel trece la Propoziții inteligente.<br><b>Pista completă</b>: traducerea integrată YouTube, aliniată linie cu linie; reîncearcă automat la limitare temporară.<br><b>Propoziții inteligente</b>: reface subtitrările fragmentate în propoziții complete pentru Google Traducere gratuit; încetinește și reîncearcă la limitare.<br><b>Cheie proprie</b>: trimite propoziții întregi furnizorului AI ales sau DeepL. Calitatea modului gratuit depinde de YouTube / Google — folosește propria cheie pentru traduceri mai naturale."
   },
   "backendGtxHint": {
     "message": "Folosește endpointul gratuit Google — folosirea intensă poate fi limitată temporar; extensia își reglează ritmul și reîncearcă automat."
@@ -537,7 +537,7 @@
     "message": "Vrei traduceri mai bune"
   },
   "startS3Body": {
-    "message": "Adaugă propria cheie API: traducere de propoziții complete și traducere a întregului video la export."
+    "message": "Gratuit folosește YouTube / Google; adaugă cheia API pentru traducere AI mai bună și export complet."
   },
   "startGoSetup": {
     "message": "Configurează un serviciu de traducere"
@@ -1509,7 +1509,7 @@
     "message": "Traducere gratuită și „Cheia ta”"
   },
   "tourS4Body": {
-    "message": "• Gratuit implicit: „Motor” merge imediat fără setări. • Cheia ta: Apasă rotița spre „Serviciu traducere” pentru AI mai natural, rezumate și citire cloud."
+    "message": "• Mod gratuit: Motorul folosește implicit YouTube / Google Traducere (calitatea depinde de ele). • Cheie proprie: Pentru traduceri AI mai naturale, rezumate sau voci cloud, deschide Setările din rotiță și adaugă propria cheie API."
   },
   "tourS5Title": {
     "message": "Export SRT, scurtături și reluare ghid"
@@ -1554,7 +1554,7 @@
     "message": "Aici gestionați doar lista de fonturi afișată în popup. Pentru a schimba fontul, dimensiunea, culoarea sau fundalul subtitrărilor din video, deschideți popup-ul la «Stil linie»."
   },
   "setupGuide": {
-    "message": "Pentru vizionarea zilnică este suficient motorul gratuit fără cheie. Pentru traducere AI sau «Rezumat» video, alegeți un furnizor în stânga, lipiți cheia și apăsați «Salvează și testează»."
+    "message": "Modurile gratuite folosesc YouTube sau Google Traducere, deci calitatea depinde de aceste servicii. Pentru traducere AI mai naturală, prompturi proprii sau rezumat video, alege un furnizor, lipește cheia și apasă Salvează și testează."
   },
   "langsGuide": {
     "message": "Stabiliți ce limbi apar în lista «Limba de traducere» din popup — păstrați preferatele în stânga și adăugați din dreapta."
@@ -1581,7 +1581,7 @@
     "message": "Limbă, motor și rezumat"
   },
   "ptourS2Body": {
-    "message": "• Limbă țintă: Schimbă limba traducerii pentru videoclipul curent. • Motor: Comută între motoare gratuite și cheia ta AI. • Rezumat: Pe YouTube apare butonul de rezumat AI chiar dedesubt."
+    "message": "• Limba traducerii: Schimbă imediat limba pentru videoclipul curent. • Motor: Modurile gratuite folosesc YouTube / Google Traducere (calitatea depinde de ele); treci pe Cheie proprie pentru AI mai bun. • Rezumat: Pe un videoclip YouTube, rezumatul AI apare mai jos."
   },
   "ptourS3Title": {
     "message": "Poziție, spațiere și comutatoare"
@@ -1605,16 +1605,16 @@
     "message": "Ghid video"
   },
   "otourS1Title": {
-    "message": "Secțiuni laterale și Început"
+    "message": "Navigare și căutare rapidă"
   },
   "otourS1Body": {
-    "message": "Fiecare pas trece automat la secțiunea sa și evidențiază opțiunea: • Limbă țintă: Corectează sus limba aleasă automat la instalare. • Reluare ghiduri: Redeschide ghidul de setări sau video oricând. • 5 pași vizuali: Parcurge ilustrațiile de jos oricând ai nevoie."
+    "message": "Fiecare pas deschide secțiunea potrivită și evidențiază controalele: • Căutare Ctrl K: Dă clic stânga sus sau apasă Ctrl+K pentru a sări direct la orice setare sau furnizor. • Limbă și ghiduri: Schimbă sus limba ghicită sau revede ghidurile oricând. • 5 pași vizuali: Consultă jos pașii ilustrați oricând ai nevoie."
   },
   "otourS2Title": {
     "message": "Serviciu traducere: cheie proprie și AI local"
   },
   "otourS2Body": {
-    "message": "Motoarele gratuite ajung zilnic; pune o cheie aici pentru AI fluid sau rezumate: • Alege furnizor: Cloud, Ollama local sau API propriu în stânga (răsfoirea nu schimbă motorul activ). • Modele: Încarcă lista cu cheia sau alege „Personalizat…”. • Regiuni și confidențialitate: Unii separă conturi China/global; „Salvează și testează” activează — cheile rămân local."
+    "message": "Modurile gratuite folosesc direct YouTube sau Google Traducere (calitatea depinde de ele); configurează aici cheia ta pentru traducere AI mai bună sau rezumate: • Filtrează furnizorii: Caută după nume sau filtrează cei configurați în coloana din mijloc — navigarea nu schimbă motorul activ. • Modele: Preia modelele cu cheia ta sau introdu manual. • Regiuni și confidențialitate: Unele servicii separă conturile China și globale; apasă Salvează și testează pentru activare — cheile rămân doar pe acest dispozitiv."
   },
   "otourS3Title": {
     "message": "Economie ascunsă: „Traducere în avans”"
@@ -1660,5 +1660,32 @@
   },
   "optReplaySelfTour": {
     "message": "Reia ghidul setărilor"
+  },
+  "optCmdTrigger": {
+    "message": "Caută…"
+  },
+  "optCmdPh": {
+    "message": "Sari la o setare sau furnizor…"
+  },
+  "optCmdEmpty": {
+    "message": "Nicio setare potrivită"
+  },
+  "optProvSearchPh": {
+    "message": "Filtrează…"
+  },
+  "optFilterAll": {
+    "message": "Toți"
+  },
+  "optProvEmpty": {
+    "message": "Niciun furnizor potrivit"
+  },
+  "optLiveFree": {
+    "message": "Gratuit (YouTube / Google)"
+  },
+  "backendFreeNote": {
+    "message": "Modurile gratuite folosesc YouTube / Google Traducere — pentru calitate mai bună,"
+  },
+  "backendFreeCta": {
+    "message": "folosește propria API"
   }
 }

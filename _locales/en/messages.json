@@ -95,7 +95,7 @@
     "message": "Your own key (LLM / DeepL)"
   },
   "backendTipHtml": {
-    "message": "<b>Auto</b>: uses YouTube's whole-track translation whenever the video supports it, and switches to smart sentences when it doesn't.<br><b>Whole-track</b>: YouTube's own translation; aligned cue for cue. Heavy use can make YouTube rate-limit it briefly — the extension waits and asks again.<br><b>Smart sentences</b>: rebuilds fragmented captions into whole sentences, then translates them through Google's free endpoint — better wording than whole-track on messy tracks, but heavy use can be rate-limited there too; the extension slows down and retries.<br><b>Own key</b>: sends the assembled sentence to the provider you configured."
+    "message": "<b>Auto</b>: uses YouTube's whole-track translation whenever supported, and switches to smart sentences when it isn't.<br><b>Whole-track</b>: uses YouTube's built-in translation, aligned cue for cue; heavy use may be briefly rate-limited and retried automatically.<br><b>Smart sentences</b>: rebuilds fragmented captions into full sentences and sends them to Google Translate's free endpoint; heavy use may be briefly rate-limited and paced automatically.<br><b>Own key</b>: sends whole sentences to your chosen AI provider or DeepL. Free-mode translation quality is determined by YouTube / Google — choose Own key for more natural results."
   },
   "backendGtxHint": {
     "message": "Uses Google's free endpoint — heavy use may be briefly rate-limited; the extension paces itself and retries automatically."
@@ -573,7 +573,7 @@
     "message": "Want better translations"
   },
   "startS3Body": {
-    "message": "Add your own API key: whole-sentence translation, and whole-video translation when you export."
+    "message": "Free mode uses YouTube / Google Translate; add your API key for better AI translation and full export."
   },
   "startGoSetup": {
     "message": "Set up a translation service"
@@ -1513,7 +1513,7 @@
     "message": "Free translation & \"Your own key\""
   },
   "tourS4Body": {
-    "message": "• Free by default: \"Engine\" works right away with no setup. • Your own key: Open Settings via the gear icon for smoother AI translation, summaries, and cloud \"Read aloud\"."
+    "message": "• Free mode: \"Engine\" uses YouTube / Google Translate out of the box (translation quality depends on them). • Your own key: For more natural AI translation, summaries, or cloud \"Read aloud\", open Settings via the gear icon to add your own API key."
   },
   "tourS5Title": {
     "message": "Export, shortcuts & replaying this guide"
@@ -1558,7 +1558,7 @@
     "message": "This page only manages which fonts appear in the popup picker. To change subtitle font, size, color, or background, open the extension popup under \"Line style\"."
   },
   "setupGuide": {
-    "message": "The default free engine works without any API key. If you want smoother AI translation or video \"Summary\", pick a provider on the left, paste your key, and click \"Save and test\"."
+    "message": "Free modes use YouTube or Google Translate, so their translation quality depends on those services. For more natural AI translation, custom prompts, or video \"Summary\", pick a provider, paste your key, and click \"Save and test\"."
   },
   "langsGuide": {
     "message": "Choose which languages appear in the popup's \"Translation language\" dropdown — keep favorites on the left and add more from the right."
@@ -1585,7 +1585,7 @@
     "message": "Language, engine & summary"
   },
   "ptourS2Body": {
-    "message": "• Target language: Switch the translation language for the current video. • Engine: Switch between free engines and your own-key AI provider. • Summarize: On a YouTube video, one-click AI summary appears below."
+    "message": "• Target language: Switch the translation language for the current video. • Engine: Free modes use YouTube / Google Translate (quality depends on them); switch to \"Your own key\" for higher-quality AI translation. • Summarize: On a YouTube video, one-click AI summary appears below."
   },
   "ptourS3Title": {
     "message": "Position, spacing & switches"
@@ -1609,16 +1609,16 @@
     "message": "Video guide"
   },
   "otourS1Title": {
-    "message": "Sidebar sections & Getting started"
+    "message": "Workspace navigation & quick search"
   },
   "otourS1Body": {
-    "message": "Each step switches to its section and highlights the control: • Translation language: Fix the language guessed on install at the top. • Replay guides: Reopen the settings or video-page walkthrough anytime. • Visual basics: Skim the 5 illustrated steps below whenever needed."
+    "message": "Each step switches sections and spotlights key controls: • Ctrl K quick search: Click the top-left search bar or press Ctrl+K to jump straight to any setting or provider. • Language & replay: Fix the auto-guessed translation language at the top or replay either walkthrough anytime. • Visual basics: Skim the 5 illustrated steps below whenever needed."
   },
   "otourS2Title": {
     "message": "Translation service: own keys & local AI"
   },
   "otourS2Body": {
-    "message": "Free engines work out of the box; configure a key here for smoother AI translation or summaries: • Pick a provider: Choose a cloud provider, local Ollama, or custom endpoint on the left — browsing won't switch your active engine. • Models: Click \"Fetch models with my key\" or pick \"Custom…\" to enter a model ID manually. • Regions & privacy: Some providers separate China and global accounts; click \"Save and test\" to activate — keys stay on this device."
+    "message": "Free modes use YouTube or Google Translate directly (quality depends on them); add your own key here for higher-quality AI translation or summaries: • Filter providers: Search by name or filter by \"Configured\" in the middle column — browsing never switches your active engine. • Models: Click \"Fetch models with my key\" or pick \"Custom…\" to enter a model ID manually. • Regions & privacy: Some providers separate China and global sites; click \"Save and test\" to activate — keys stay on this device."
   },
   "otourS3Title": {
     "message": "Hidden cost saver: Look-ahead prefetch"
@@ -1664,5 +1664,32 @@
   },
   "optReplaySelfTour": {
     "message": "Replay settings guide"
+  },
+  "optCmdTrigger": {
+    "message": "Search settings…"
+  },
+  "optCmdPh": {
+    "message": "Jump to a setting or provider…"
+  },
+  "optCmdEmpty": {
+    "message": "No matching settings"
+  },
+  "optProvSearchPh": {
+    "message": "Filter providers…"
+  },
+  "optFilterAll": {
+    "message": "All"
+  },
+  "optProvEmpty": {
+    "message": "No matching providers"
+  },
+  "optLiveFree": {
+    "message": "Free (YouTube / Google)"
+  },
+  "backendFreeNote": {
+    "message": "Free modes use YouTube / Google Translate — for higher quality,"
+  },
+  "backendFreeCta": {
+    "message": "use your own API"
   }
 }

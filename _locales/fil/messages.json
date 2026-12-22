@@ -95,7 +95,7 @@
     "message": "Sarili mong key (LLM / DeepL)"
   },
   "backendTipHtml": {
-    "message": "<b>Auto</b>: ginagamit ang buong-track na pagsasalin ng YouTube kapag sinusuportahan ng video, at lumilipat sa matalinong pangungusap kapag hindi.<br><b>Buong track</b>: sariling pagsasalin ng YouTube; naka-align ang bawat cue. Sa mabigat na gamit, puwedeng limitahan ito sandali ng YouTube — maghihintay ang extension at tatanong ulit.<br><b>Matalinong pangungusap</b>: tinitipon ang pira-pirasong caption para maging buong pangungusap, tapos isinasalin sa libreng endpoint ng Google — mas maayos ang salita kaysa buong-track sa magulong track, pero sa mabigat na gamit puwede ring limitahan doon; bumabagal ang extension at sinusubukan ulit.<br><b>Sarili mong key</b>: ipinapadala ang nabuong pangungusap sa provider na naka-set mo."
+    "message": "<b>Auto</b>: ginagamit ang buong-track na salin ng YouTube kung suportado, at lumilipat sa Matalinong pangungusap kung hindi.<br><b>Buong track</b>: built-in na salin ng YouTube, nakahanay bawat linya; awtomatikong susubok muli kung ma-limitahan.<br><b>Matalinong pangungusap</b>: binubuo muli ang putol-putol na subtitle bago isalin sa libreng Google Translate; bumabagal at sumusubok muli kung ma-limitahan.<br><b>Sariling key</b>: ipinapadala ang buong pangungusap sa napili mong AI provider o DeepL. Nakadepende sa YouTube / Google ang kalidad ng libreng mode — gamitin ang sariling key para sa mas natural na salin."
   },
   "backendGtxHint": {
     "message": "Ginagamit ang libreng endpoint ng Google — sa mabigat na gamit puwedeng limitahan sandali; inaayos ng extension ang bilis at sinusubukan ulit nang kusa."
@@ -573,7 +573,7 @@
     "message": "Gusto ng mas magandang pagsasalin"
   },
   "startS3Body": {
-    "message": "Magdagdag ng sarili mong API key: pagsasalin ng buong pangungusap, at pagsasalin ng buong video kapag nag-export ka."
+    "message": "Libreng mode ay YouTube / Google; idagdag ang API key mo para sa mas mahusay na AI at buong export."
   },
   "startGoSetup": {
     "message": "Mag-set up ng serbisyo ng pagsasalin"
@@ -1513,7 +1513,7 @@
     "message": "Libreng salin at 'Sariling key'"
   },
   "tourS4Body": {
-    "message": "• Libre bilang default: Gumagana agad ang 'Engine' nang walang setup. • Sariling key: Pindutin ang gear papuntang 'Serbisyo sa pagsasalin' para sa mas natural na AI, buod, at cloud TTS."
+    "message": "• Libreng mode: Gumagamit ng YouTube / Google Translate bilang default (sa kanila nakadepende ang kalidad). • Sariling key: Para sa mas natural na AI translation, buod o cloud na pagbasa, buksan ang Mga Setting sa gear icon at ilagay ang iyong API key."
   },
   "tourS5Title": {
     "message": "I-export ang SRT, shortcut at gabay"
@@ -1558,7 +1558,7 @@
     "message": "Dito lang pinamamahalaan ang listahan ng mga font na lalabas sa popup. Para baguhin ang font, laki, kulay o background ng subtitle sa video, buksan ang popup sa \"Istilo ng linya\"."
   },
   "setupGuide": {
-    "message": "Sapat na ang libreng default engine sa araw-araw nang walang key. Kung gusto ng AI translation o \"Buod\", pumili ng provider sa kaliwa, i-paste ang key at pindutin ang \"I-save at i-test\"."
+    "message": "Gumagamit ng YouTube o Google Translate ang libreng mode, kaya doon nakadepende ang kalidad. Para sa mas natural na AI translation, custom prompt o buod ng video, pumili ng provider, i-paste ang key, at pindutin ang I-save at i-test."
   },
   "langsGuide": {
     "message": "Piliin kung aling mga wika ang lalabas sa \"Wika ng pagsasalin\" ng popup — itabi ang madalas gamitin sa kaliwa at magdagdag mula sa kanan."
@@ -1585,7 +1585,7 @@
     "message": "Wika, engine at buod"
   },
   "ptourS2Body": {
-    "message": "• Target na wika: Palitan ang wika ng salin para sa kasalukuyang video. • Engine: Lumipat sa pagitan ng libreng engine at sariling AI key. • Ibuod: Sa YouTube video, lalabas sa ibaba ang AI summary."
+    "message": "• Wika ng salin: Palitan agad ang wika ng salin para sa kasalukuyang video. • Engine: Libreng YouTube / Google Translate ang gamit (sa kanila ang kalidad); lumipat sa Sariling key para sa mas mahusay na AI. • Ibuod: Sa YouTube video, lalabas sa ibaba ang one-click AI summary."
   },
   "ptourS3Title": {
     "message": "Puwesto, pagitan at mga switch"
@@ -1609,16 +1609,16 @@
     "message": "Gabay sa video"
   },
   "otourS1Title": {
-    "message": "Mga seksyon sa gilid at Simula"
+    "message": "Nabigasyon at mabilisang hanap"
   },
   "otourS1Body": {
-    "message": "Awtomatikong lilipat ang pahina at i-highlight ang kontrol sa bawat hakbang: • Target na wika: Ayusin sa itaas ang wikang hinulaan pagkainstall. • Ulitin ang gabay: Buksan muli ang gabay sa setting o video kahit kailan. • 5 gabay na may larawan: Tingnan sa ibaba ang mabilisang buod kapag kailangan."
+    "message": "Awtomatikong lumilipat ng seksyon at nagha-highlight ang bawat hakbang: • Ctrl K quick search: I-click sa itaas-kaliwa o pindutin ang Ctrl+K upang direktang pumunta sa kahit anong setting o provider. • Wika at gabay: Palitan sa itaas ang nahulang wika o ulitin ang gabay anumang oras. • 5 biswal na hakbang: Tingnan sa ibaba ang may-larawang gabay kapag kailangan."
   },
   "otourS2Title": {
     "message": "Serbisyo sa pagsasalin: sariling key at lokal na AI"
   },
   "otourS2Body": {
-    "message": "Sapat ang libreng engine araw-araw; maglagay ng key dito para sa mas natural na AI o buod: • Pumili ng provider: Cloud, lokal na Ollama, o custom API sa kaliwa (hindi magpapalit ng aktibong engine ang pagtingin). • Mga modelo: Kunin ang listahan gamit ang key o piliin ang 'Custom…'. • Rehiyon at privacy: May ilan na hiwalay ang China at global account; pindutin ang 'I-save at i-test' — nasa device mo lang ang key."
+    "message": "Direktang YouTube o Google Translate ang libreng mode (sa kanila ang kalidad); ilagay dito ang sariling key para sa mas mahusay na AI translation o buod: • Salain ang provider: Maghanap sa pangalan o salain ang Naka-set up sa gitnang kolum — hindi mababago ang aktibong engine sa pagtingin lang. • Mga modelo: Kunin ang listahan gamit ang key o pumili ng Custom. • Rehiyon at privacy: May ilang provider na magkahiwalay ang China at global account; pindutin ang I-save at i-test — mananatili lang sa device na ito ang key."
   },
   "otourS3Title": {
     "message": "Nakatagong tipid-mode: 'Paunang pagbasa'"
@@ -1664,5 +1664,32 @@
   },
   "optReplaySelfTour": {
     "message": "Ulitin ang gabay sa setting"
+  },
+  "optCmdTrigger": {
+    "message": "Maghanap…"
+  },
+  "optCmdPh": {
+    "message": "Pumunta sa setting o provider…"
+  },
+  "optCmdEmpty": {
+    "message": "Walang tugmang setting"
+  },
+  "optProvSearchPh": {
+    "message": "Salain…"
+  },
+  "optFilterAll": {
+    "message": "Lahat"
+  },
+  "optProvEmpty": {
+    "message": "Walang tugmang provider"
+  },
+  "optLiveFree": {
+    "message": "Libre (YouTube / Google)"
+  },
+  "backendFreeNote": {
+    "message": "Gumagamit ng YouTube / Google Translate ang libreng mode — para sa mas mahusay na salin,"
+  },
+  "backendFreeCta": {
+    "message": "gamitin ang sariling API"
   }
 }

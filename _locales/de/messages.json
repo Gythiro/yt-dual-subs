@@ -92,7 +92,7 @@
     "message": "Eigener Schlüssel (LLM / DeepL)"
   },
   "backendTipHtml": {
-    "message": "<b>Auto</b>: nutzt YouTubes Übersetzung der ganzen Spur, wenn das Video das unterstützt, und wechselt sonst zu intelligenten Sätzen.<br><b>Ganze Spur</b>: YouTubes eigene Übersetzung; Untertitel für Untertitel ausgerichtet. Starke Nutzung kann YouTube kurz drosseln — die Erweiterung wartet und fragt erneut.<br><b>Intelligente Sätze</b>: setzt fragmentierte Untertitel zu ganzen Sätzen zusammen und übersetzt sie über Googles kostenlosen Endpunkt — bessere Formulierung als die ganze Spur bei unordentlichen Spuren, aber starke Nutzung kann auch dort gedrosselt werden; die Erweiterung verlangsamt und versucht es erneut.<br><b>Eigener Schlüssel</b>: sendet den zusammengesetzten Satz an den konfigurierten Anbieter."
+    "message": "<b>Automatisch</b>: nutzt YouTubes Spurübersetzung, sobald verfügbar, und wechselt sonst zu Kluge Sätze.<br><b>Ganze Spur</b>: YouTubes eigene Übersetzung, zeilengenau ausgerichtet; bei starker Nutzung wird nach kurzer Pause automatisch erneut versucht.<br><b>Kluge Sätze</b>: setzt zerstückelte Untertitel zu ganzen Sätzen zusammen und nutzt Googles kostenlosen Dienst; bei Drosselung wird automatisch verlangsamt und wiederholt.<br><b>Eigener Schlüssel</b>: sendet ganze Sätze an deinen KI-Anbieter oder DeepL. Die Qualität der Gratis-Modi bestimmen YouTube bzw. Google — für natürlichere Übersetzungen nutze deinen eigenen Schlüssel."
   },
   "backendGtxHint": {
     "message": "Nutzt Googles kostenlosen Endpunkt — starke Nutzung kann kurz gedrosselt werden; die Erweiterung passt das Tempo an und versucht es automatisch erneut."
@@ -537,7 +537,7 @@
     "message": "Bessere Übersetzungen"
   },
   "startS3Body": {
-    "message": "Eigenen API-Key hinzufügen: Übersetzung ganzer Sätze und ganzer Videos beim Export."
+    "message": "Gratis nutzt YouTube / Google Übersetzer; eigener API-Key bietet bessere KI-Übersetzung und Export."
   },
   "startGoSetup": {
     "message": "Übersetzungsdienst einrichten"
@@ -1509,7 +1509,7 @@
     "message": "Kostenlose Übersetzung & „Eigener Schlüssel“"
   },
   "tourS4Body": {
-    "message": "• Standardmäßig kostenlos: „Engine“ funktioniert direkt ohne Einrichtung. • Eigener Schlüssel: Über das Zahnrad unter „Übersetzungsdienst“ für KI-Übersetzung, Zusammenfassung und Cloud-Vorlesen."
+    "message": "• Gratis-Modus: Die Engine nutzt standardmäßig YouTube / Google Übersetzer (Qualität hängt von diesen Diensten ab). • Eigener Schlüssel: Für natürlichere KI-Übersetzungen, Zusammenfassungen oder Cloud-Vorlesen klicke auf das Zahnrad und hinterlege deinen API-Schlüssel."
   },
   "tourS5Title": {
     "message": "SRT-Export, Tastenkürzel & Anleitung"
@@ -1554,7 +1554,7 @@
     "message": "Hier verwaltest du nur die Schriftartenauswahl für das Popup. Schriftart, Größe, Farbe und Hintergrund der Videountertitel änderst du im Popup unter \"Zeilenstil\"."
   },
   "setupGuide": {
-    "message": "Für den Alltag reicht die kostenlose Standard-Engine ohne Key. Für flüssigere KI-Übersetzung oder Video-\"Zusammenfassung\" wähle links einen Anbieter, füge deinen Key ein und klicke auf \"Speichern und testen\"."
+    "message": "Gratis-Modi nutzen YouTube oder Google Übersetzer, deren Qualität nicht von dieser Erweiterung bestimmt wird. Für natürlichere KI-Übersetzungen, eigene Prompts oder Video-Zusammenfassungen wähle links einen Anbieter, füge deinen Schlüssel ein und klicke auf „Speichern und testen“."
   },
   "langsGuide": {
     "message": "Hier legst du fest, welche Sprachen im Popup-Menü \"Übersetzungssprache\" erscheinen – Favoriten links behalten, weitere rechts hinzufügen."
@@ -1581,7 +1581,7 @@
     "message": "Sprache, Engine & Zusammenfassung"
   },
   "ptourS2Body": {
-    "message": "• Zielsprache: Wechselt die Übersetzungssprache für das aktuelle Video. • Engine: Zwischen kostenlosen Engines und eigenem KI-Schlüssel umschalten. • Zusammenfassen: Bei YouTube-Videos erscheint darunter die KI-Zusammenfassung."
+    "message": "• Zielsprache: Übersetzungssprache für das aktuelle Video direkt wechseln. • Engine: Gratis-Modi nutzen YouTube / Google Übersetzer (Qualität hängt von ihnen ab); für bessere KI-Qualität auf „Eigener Schlüssel“ wechseln. • Zusammenfassen: Auf YouTube-Videos erscheint unten die Ein-Klick-KI-Zusammenfassung."
   },
   "ptourS3Title": {
     "message": "Position, Abstand & Schalter"
@@ -1605,16 +1605,16 @@
     "message": "Video-Anleitung"
   },
   "otourS1Title": {
-    "message": "Seitenleiste & Erste Schritte"
+    "message": "Navigation & Schnellsuche"
   },
   "otourS1Body": {
-    "message": "Bei jedem Schritt wechselt die Seite automatisch zum passenden Bereich: • Zielsprache: Oben die automatisch erkannte Zielsprache anpassen. • Anleitungen: Einstellungs- oder Video-Anleitung jederzeit neu starten. • 5 Grundlagen: Unten die bebilderten Schritte jederzeit nachschlagen."
+    "message": "Jeder Schritt wechselt automatisch zum Bereich und hebt Bedienelemente hervor: • Ctrl K Schnellsuche: Klicke oben links oder drücke Ctrl+K, um sofort zu jeder Einstellung oder jedem Anbieter zu springen. • Sprache & Führung: Korrigiere oben die erkannte Zielsprache oder starte beide Führungen erneut. • 5-Schritte-Überblick: Die bebilderten Grundlagen bleiben unten jederzeit griffbereit."
   },
   "otourS2Title": {
     "message": "Übersetzungsdienst: Eigene Schlüssel & lokales KI"
   },
   "otourS2Body": {
-    "message": "Für den Alltag reichen kostenlose Engines; für KI-Übersetzung oder Zusammenfassungen hier konfigurieren: • Anbieter wählen: Links Cloud-Anbieter, lokales Ollama oder eigene API wählen (Ansehen ändert die aktive Engine nicht). • Modelle: Mit Schlüssel abrufen oder „Benutzerdefiniert…“ manuell eintragen. • Region & Schutz: Manche Anbieter trennen China- und Global-Konten; „Speichern und testen“ aktiviert — Schlüssel bleiben lokal."
+    "message": "Gratis-Modi nutzen YouTube oder Google Übersetzer direkt (Qualität liegt bei ihnen); für bessere KI-Übersetzungen oder Zusammenfassungen hinterlege hier deinen Schlüssel: • Anbieter filtern: Suche per Namen oder filtere nach „Eingerichtet“ in der mittleren Spalte — Anklicken wechselt deine aktive Engine noch nicht. • Modelle: Liste Modelle per Schlüssel abrufen oder über „Eigene…“ manuell eintragen. • Regionen & Datenschutz: Manche Anbieter trennen China- und globale Konten; „Speichern und testen“ aktiviert den Dienst — Schlüssel bleiben lokal."
   },
   "otourS3Title": {
     "message": "Versteckter Sparmodus: „Vorauslesen“"
@@ -1660,5 +1660,32 @@
   },
   "optReplaySelfTour": {
     "message": "Einstellungs-Anleitung öffnen"
+  },
+  "optCmdTrigger": {
+    "message": "Suche…"
+  },
+  "optCmdPh": {
+    "message": "Einstellung oder Anbieter suchen…"
+  },
+  "optCmdEmpty": {
+    "message": "Keine passenden Einstellungen"
+  },
+  "optProvSearchPh": {
+    "message": "Anbieter filtern…"
+  },
+  "optFilterAll": {
+    "message": "Alle"
+  },
+  "optProvEmpty": {
+    "message": "Keine passenden Anbieter"
+  },
+  "optLiveFree": {
+    "message": "Gratis (YouTube / Google)"
+  },
+  "backendFreeNote": {
+    "message": "Gratis-Modi nutzen YouTube / Google Übersetzer — für bessere Qualität:"
+  },
+  "backendFreeCta": {
+    "message": "Eigene API"
   }
 }

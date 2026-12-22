@@ -95,7 +95,7 @@
     "message": "Ufunguo wako (LLM / DeepL)"
   },
   "backendTipHtml": {
-    "message": "<b>Otomatiki</b>: hutumia tafsiri ya mkondo wa manukuu ya YouTube video inapoweza, na inabadilisha kwenda sentensi mahiri isipoweza.<br><b>Mkondo mzima</b>: tafsiri ya YouTube yenyewe; inalingana kipande kwa kipande. Matumizi mengi yanaweza kufanya YouTube uzuie kwa muda — kiendelezi husubiri na kuomba tena.<br><b>Sentensi mahiri</b>: huunda manukuu yaliyokatakata kuwa sentensi kamili, kisha huyatafsiri kupitia kiungo cha bure cha Google — maneno bora kuliko mkondo wa manukuu kwenye mikondo iliyochafuka, lakini matumizi mengi yanaweza kuzuiliwa huko pia; kiendelezi hupunguza kasi na kujaribu tena.<br><b>Ufunguo wako</b>: hutuma sentensi iliyokusanywa kwa mtoa huduma uliyemweka."
+    "message": "<b>Otomatiki</b>: hutumia tafsiri ya wimbo mzima wa YouTube inapopatikana, vinginevyo hubadilika kuwa Sentensi mahiri.<br><b>Wimbo mzima</b>: tafsiri ya ndani ya YouTube, mstari kwa mstari; hujaribu tena kiotomatiki ikizuiwa kwa muda.<br><b>Sentensi mahiri</b>: huunganisha manukuu yaliyokatika kuwa sentensi kamili kwa Google Tafsiri ya bure; hupunguza kasi na kujaribu tena ikizuiwa.<br><b>Ufunguo wako</b>: hutuma sentensi kamili kwa mtoa huduma wa AI au DeepL uliyemchagua. Ubora wa hali ya bure huamuliwa na YouTube / Google — tumia ufunguo wako kwa tafsiri asilia zaidi."
   },
   "backendGtxHint": {
     "message": "Hutumia kiungo cha bure cha Google — matumizi mengi yanaweza kuzuiliwa kwa muda; kiendelezi hupunguza kasi na kujaribu tena chenyewe."
@@ -573,7 +573,7 @@
     "message": "Unataka tafsiri bora"
   },
   "startS3Body": {
-    "message": "Ongeza ufunguo wako wa API: tafsiri ya sentensi kamili, na tafsiri ya video nzima unapohamisha."
+    "message": "Bure hutumia YouTube / Google; ongeza ufunguo wako wa API kwa tafsiri bora za AI na uhamishaji."
   },
   "startGoSetup": {
     "message": "Sanidi huduma ya tafsiri"
@@ -1513,7 +1513,7 @@
     "message": "Tafsiri bure na 'Ufunguo wako'"
   },
   "tourS4Body": {
-    "message": "• Bure kwa chaguomsingi: 'Injini' hufanya kazi mara moja bila mipangilio. • Ufunguo wako: Bofya gia kwenda 'Huduma ya tafsiri' kwa tafsiri bora ya AI, muhtasari na sauti ya wingu."
+    "message": "• Hali ya bure: Injini hutumia YouTube / Google Tafsiri kwa chaguo-msingi (ubora unategemea wao). • Ufunguo wako: Kwa tafsiri asilia zaidi za AI, muhtasari au sauti za wingu, fungua Mipangilio kupitia ikoni ya gia na uweke ufunguo wako wa API."
   },
   "tourS5Title": {
     "message": "Hamisha SRT, njia za mkato na mwongozo"
@@ -1558,7 +1558,7 @@
     "message": "Hapa unasimamia orodha ya fonti zinazoonekana kwenye dirisha ibukizi pekee. Ili kubadili fonti, ukubwa, rangi au usuli wa manukuu, fungua dirisha ibukizi chini ya \"Mtindo wa mstari\"."
   },
   "setupGuide": {
-    "message": "Kwa matumizi ya kawaida injini ya bure inatosha bila ufunguo. Kwa tafsiri ya AI au \"Muhtasari\" ya video, chagua mtoa huduma kushoto, bandika ufunguo na bofya \"Hifadhi na ujaribu\"."
+    "message": "Hali za bure hutumia YouTube au Google Tafsiri, hivyo ubora hutegemea huduma hizo. Kwa tafsiri bora za AI, maelekezo maalum au muhtasari wa video, chagua mtoa huduma, bandika ufunguo na ubofye Hifadhi na ujaribu."
   },
   "langsGuide": {
     "message": "Chagua lugha zinazoonekana kwenye menyu ya \"Lugha ya tafsiri\" — hifadhi unazopenda kushoto na ongeza kutoka kulia."
@@ -1585,7 +1585,7 @@
     "message": "Lugha, injini na muhtasari"
   },
   "ptourS2Body": {
-    "message": "• Lugha lengwa: Badilisha lugha ya tafsiri kwa video ya sasa. • Injini: Badilisha kati ya injini za bure na ufunguo wako wa AI. • Muhtasari: Kwenye video ya YouTube, kitufe cha muhtasari wa AI huonekana chini."
+    "message": "• Lugha ya tafsiri: Badilisha lugha ya video ya sasa papo hapo. • Injini: Hali za bure hutumia YouTube / Google Tafsiri (ubora unategemea wao); badili kwenda Ufunguo wako kwa AI bora. • Muhtasari: Kwenye video ya YouTube, kitufe cha muhtasari wa AI huonekana chini."
   },
   "ptourS3Title": {
     "message": "Nafasi, mwanya na swichi"
@@ -1609,16 +1609,16 @@
     "message": "Mwongozo wa video"
   },
   "otourS1Title": {
-    "message": "Sehemu za pembeni na Kuanza"
+    "message": "Urambazaji na utafutaji wa haraka"
   },
   "otourS1Body": {
-    "message": "Kila hatua hubadilisha sehemu kiotomatiki na kuangazia kidhibiti: • Lugha lengwa: Rekebisha juu lugha iliyokisiwa wakati wa usakinishaji. • Rudia miongozo: Fungua tena mwongozo wa mipangilio au video wakati wowote. • Hatua 5 za picha: Pitia misingi chini unapohitaji."
+    "message": "Kila hatua hufungua sehemu husika na kuangazia vidhibiti muhimu: • Utafutaji Ctrl K: Bofya juu kushoto au bonyeza Ctrl+K kuruka moja kwa moja kwenye mpangilio au mtoa huduma yeyote. • Lugha na miongozo: Rekebisha lugha iliyokisiwa juu au rudia miongozo wakati wowote. • Hatua 5 za picha: Tazama misingi iliyoonyeshwa hapa chini unapohitaji."
   },
   "otourS2Title": {
     "message": "Huduma ya tafsiri: ufunguo wako na AI ya ndani"
   },
   "otourS2Body": {
-    "message": "Injini za bure zinatosha kila siku; weka ufunguo hapa kwa AI laini au muhtasari: • Chagua mtoa huduma: Wingu, Ollama ya ndani au API maalum kushoto (kutazama hakubadilishi injini inayotumika). • Mifumo: Pata orodha kwa ufunguo au chagua 'Maalum…'. • Maeneo & faragha: Baadhi hutenganisha akaunti za China na kimataifa; bofya 'Hifadhi na ujaribu' — funguo hukaa kwenye kifaa hiki pekee."
+    "message": "Hali za bure hutumia YouTube au Google Tafsiri moja kwa moja (ubora unategemea wao); weka ufunguo wako hapa kwa tafsiri bora za AI au muhtasari: • Chuja watoa huduma: Tafuta kwa jina au chuja waliosanidiwa kwenye safu ya kati — kutazama hakubadilishi injini inayotumika. • Miundo: Pakua orodha ya miundo kwa ufunguo wako au andika mwenyewe. • Kanda na faragha: Baadhi ya huduma hutenganisha akaunti za China na kimataifa; bofya Hifadhi na ujaribu kuwasha — funguo hubaki kwenye kifaa hiki pekee."
   },
   "otourS3Title": {
     "message": "Swichi ya kuokoa iliyofichwa: 'Tafsiri mapema'"
@@ -1664,5 +1664,32 @@
   },
   "optReplaySelfTour": {
     "message": "Rudia mwongozo wa mipangilio"
+  },
+  "optCmdTrigger": {
+    "message": "Tafuta…"
+  },
+  "optCmdPh": {
+    "message": "Nenda kwenye mpangilio au mtoa huduma…"
+  },
+  "optCmdEmpty": {
+    "message": "Hakuna mipangilio inayolingana"
+  },
+  "optProvSearchPh": {
+    "message": "Chuja…"
+  },
+  "optFilterAll": {
+    "message": "Zote"
+  },
+  "optProvEmpty": {
+    "message": "Hakuna watoa huduma wanaolingana"
+  },
+  "optLiveFree": {
+    "message": "Bure (YouTube / Google)"
+  },
+  "backendFreeNote": {
+    "message": "Hali za bure hutumia YouTube / Google Tafsiri — kwa ubora zaidi,"
+  },
+  "backendFreeCta": {
+    "message": "tumia API yako"
   }
 }

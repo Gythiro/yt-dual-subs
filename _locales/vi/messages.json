@@ -92,7 +92,7 @@
     "message": "Khóa của bạn (LLM / DeepL)"
   },
   "backendTipHtml": {
-    "message": "<b>Tự động</b>: dùng bản dịch toàn phụ đề của YouTube khi video hỗ trợ, và chuyển sang câu thông minh khi không hỗ trợ.<br><b>Toàn phụ đề</b>: bản dịch của chính YouTube; khớp từng dòng. Dùng nhiều có thể khiến YouTube giới hạn tạm thời — tiện ích sẽ chờ rồi thử lại.<br><b>Câu thông minh</b>: ghép phụ đề rời rạc thành câu hoàn chỉnh, rồi dịch qua endpoint miễn phí của Google — lời văn hay hơn toàn phụ đề khi phụ đề gốc lộn xộn, nhưng dùng nhiều cũng có thể bị giới hạn; tiện ích sẽ chậm lại và thử lại.<br><b>Khóa của bạn</b>: gửi câu đã ghép tới nhà cung cấp bạn đã cấu hình."
+    "message": "<b>Tự động</b>: dùng bản dịch toàn bản phụ đề của YouTube khi hỗ trợ, nếu không sẽ chuyển sang Câu thông minh.<br><b>Toàn bản phụ đề</b>: dùng bản dịch sẵn của YouTube, khớp từng dòng; nếu bị giới hạn tạm thời, tiện ích tự thử lại.<br><b>Câu thông minh</b>: ghép phụ đề rời thành câu hoàn chỉnh rồi gửi Google Dịch miễn phí; nếu bị giới hạn sẽ tự chậm lại và thử lại.<br><b>Khóa riêng</b>: gửi cả câu tới AI hoặc DeepL bạn cấu hình. Chất lượng chế độ miễn phí do YouTube / Google quyết định — chọn Khóa riêng để dịch tự nhiên hơn."
   },
   "backendGtxHint": {
     "message": "Dùng endpoint miễn phí của Google — dùng nhiều có thể bị giới hạn tạm thời; tiện ích tự điều tiết và thử lại."
@@ -537,7 +537,7 @@
     "message": "Muốn dịch tốt hơn"
   },
   "startS3Body": {
-    "message": "Thêm khóa API của bạn: dịch cả câu, và dịch cả video khi xuất."
+    "message": "Miễn phí dùng YouTube / Google Dịch; thêm API riêng để dịch AI tự nhiên hơn và xuất trọn video."
   },
   "startGoSetup": {
     "message": "Thiết lập dịch vụ dịch"
@@ -1509,7 +1509,7 @@
     "message": "Dịch miễn phí và 'Khóa riêng'"
   },
   "tourS4Body": {
-    "message": "• Miễn phí mặc định: 'Công cụ dịch' chạy ngay không cần thiết lập. • Khóa riêng: Bấm bánh răng vào 'Dịch vụ dịch' để dùng AI mượt hơn, tóm tắt và đọc giọng đám mây."
+    "message": "• Chế độ miễn phí: Động cơ mặc định dùng YouTube / Google Dịch (chất lượng do họ quyết định). • Khóa riêng: Để dịch AI tự nhiên hơn, tóm tắt hoặc đọc giọng đám mây, bấm bánh răng mở Cài đặt và thêm khóa API riêng."
   },
   "tourS5Title": {
     "message": "Xuất SRT, phím tắt và xem lại hướng dẫn"
@@ -1554,7 +1554,7 @@
     "message": "Trang này chỉ quản lý danh sách phông chữ hiện trong cửa sổ. Để đổi phông, cỡ chữ, màu hoặc nền phụ đề trên video, hãy mở cửa sổ tiện ích và vào \"Kiểu dòng\"."
   },
   "setupGuide": {
-    "message": "Xem thường ngày chỉ cần công cụ miễn phí mặc định, không cần khóa. Khi cần dịch AI mượt hơn hoặc \"Tóm tắt\" video, chọn nhà cung cấp bên trái, dán khóa rồi bấm \"Lưu và kiểm tra\"."
+    "message": "Chế độ miễn phí dùng YouTube hoặc Google Dịch nên chất lượng do các dịch vụ đó quyết định. Để dịch AI tự nhiên hơn, tùy chỉnh prompt hoặc tóm tắt video, chọn nhà cung cấp, dán khóa và bấm Lưu và kiểm tra."
   },
   "langsGuide": {
     "message": "Chọn các ngôn ngữ hiển thị trong mục \"Ngôn ngữ dịch\" của cửa sổ bật lên — giữ ngôn ngữ hay dùng bên trái và thêm từ bên phải."
@@ -1581,7 +1581,7 @@
     "message": "Ngôn ngữ, công cụ và tóm tắt"
   },
   "ptourS2Body": {
-    "message": "• Ngôn ngữ đích: Đổi ngôn ngữ dịch cho video đang xem. • Công cụ dịch: Chuyển giữa công cụ miễn phí và AI dùng khóa riêng. • Tóm tắt: Khi mở video YouTube, nút tóm tắt AI sẽ hiện ngay bên dưới."
+    "message": "• Ngôn ngữ dịch: Đổi nhanh ngôn ngữ dịch cho video đang xem. • Động cơ: Chế độ miễn phí dùng YouTube / Google Dịch (chất lượng do họ quyết định); chuyển sang Khóa riêng để dịch AI tốt hơn. • Tóm tắt: Trên video YouTube, nút tóm tắt AI hiện ngay bên dưới."
   },
   "ptourS3Title": {
     "message": "Vị trí, khoảng cách và tùy chọn"
@@ -1605,16 +1605,16 @@
     "message": "Hướng dẫn video"
   },
   "otourS1Title": {
-    "message": "Thanh mục bên trái và Bắt đầu"
+    "message": "Thanh điều hướng & tìm nhanh"
   },
   "otourS1Body": {
-    "message": "Mỗi bước tự chuyển sang đúng mục và tô sáng điều khiển: • Ngôn ngữ đích: Chỉnh ở trên cùng nếu ngôn ngữ đoán khi cài chưa đúng ý. • Xem lại hướng dẫn: Mở lại hướng dẫn cài đặt hoặc video bất cứ lúc nào. • 5 bước trực quan: Lướt nhanh hình minh họa bên dưới khi cần."
+    "message": "Mỗi bước tự mở đúng mục và làm nổi bật điều khiển: • Tìm nhanh Ctrl K: Bấm góc trên trái hoặc nhấn Ctrl+K để nhảy ngay tới mọi cài đặt hoặc nhà cung cấp. • Ngôn ngữ & hướng dẫn: Đổi ngôn ngữ đoán sẵn ở trên hoặc xem lại hướng dẫn bất kỳ lúc nào. • 5 bước trực quan: Xem nhanh các bước minh họa bên dưới khi cần."
   },
   "otourS2Title": {
     "message": "Dịch vụ dịch: khóa riêng & AI cục bộ"
   },
   "otourS2Body": {
-    "message": "Xem hằng ngày dùng công cụ miễn phí là đủ; cấu hình khóa tại đây khi cần AI hoặc tóm tắt: • Chọn nhà cung cấp: Chọn dịch vụ đám mây, Ollama cục bộ hoặc API tùy chỉnh bên trái (xem thử không đổi công cụ đang dùng). • Mô hình: Bấm lấy danh sách bằng khóa hoặc chọn 'Tùy chỉnh…' để tự nhập. • Vùng & riêng tư: Một số nơi tách tài khoản Trung Quốc/quốc tế; bấm 'Lưu và kiểm tra' để bật — khóa chỉ lưu trên máy này."
+    "message": "Chế độ miễn phí dùng trực tiếp YouTube hoặc Google Dịch (chất lượng do họ quyết định); cấu hình khóa riêng tại đây để dịch AI hay hơn hoặc tóm tắt: • Lọc nhà cung cấp: Tìm theo tên hoặc lọc mục Đã cấu hình ở cột giữa — xem thử không đổi động cơ đang dùng. • Mô hình: Tải danh sách mô hình bằng khóa của bạn hoặc nhập thủ công. • Khu vực & riêng tư: Một số dịch vụ tách tài khoản Trung Quốc và quốc tế; bấm Lưu và kiểm tra để kích hoạt — khóa chỉ lưu trên máy này."
   },
   "otourS3Title": {
     "message": "Công tắc tiết kiệm ẩn: 'Dịch đón trước'"
@@ -1660,5 +1660,32 @@
   },
   "optReplaySelfTour": {
     "message": "Xem lại hướng dẫn cài đặt"
+  },
+  "optCmdTrigger": {
+    "message": "Tìm cài đặt…"
+  },
+  "optCmdPh": {
+    "message": "Đến cài đặt hoặc nhà cung cấp…"
+  },
+  "optCmdEmpty": {
+    "message": "Không có cài đặt phù hợp"
+  },
+  "optProvSearchPh": {
+    "message": "Lọc dịch vụ…"
+  },
+  "optFilterAll": {
+    "message": "Tất cả"
+  },
+  "optProvEmpty": {
+    "message": "Không có dịch vụ phù hợp"
+  },
+  "optLiveFree": {
+    "message": "Miễn phí (YouTube / Google)"
+  },
+  "backendFreeNote": {
+    "message": "Chế độ miễn phí dùng YouTube / Google Dịch — để dịch hay hơn,"
+  },
+  "backendFreeCta": {
+    "message": "dùng API riêng"
   }
 }

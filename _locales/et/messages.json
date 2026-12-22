@@ -92,7 +92,7 @@
     "message": "Oma võti (LLM / DeepL)"
   },
   "backendTipHtml": {
-    "message": "<b>Automaatne</b>: kasutab YouTube'i kogu raja tõlget alati, kui video seda toetab, ja lülitub nutikatele lausetele, kui ei toeta.<br><b>Kogu rada</b>: YouTube'i enda tõlge; joondatud rida rea haaval. Tihe kasutus võib YouTube'il lühidalt päringuid piirata — laiendus ootab ja küsib uuesti.<br><b>Nutikad laused</b>: koondab killustatud subtiitrid terviklikeks lauseteks ja tõlgib need Google'i tasuta otspunkti kaudu — segastel radadel on sõnastus parem kui kogu raja tõlkel, kuid tihe kasutus võib ka seal päringuid piirata; laiendus aeglustab ja proovib uuesti.<br><b>Oma võti</b>: saadab koostatud lause teie seadistatud teenusepakkujale."
+    "message": "<b>Automaatne</b>: kasutab võimalusel YouTube'i kogu raja tõlget, muidu lülitub Nutikatele lausetele.<br><b>Kogu rada</b>: YouTube'i sisseehitatud tõlge, rida-realt joondatud; ajutisel piirangul proovib automaatselt uuesti.<br><b>Nutikad laused</b>: ühendab katkendlikud subtiitrid täislauseteks ja kasutab tasuta Google'i tõlget; piirangul aeglustab ja proovib uuesti.<br><b>Oma võti</b>: saadab terved laused sinu AI-teenusele või DeepL-ile. Tasuta tõlke kvaliteet sõltub YouTube'ist / Google'ist — loomulikuma tõlke jaoks kasuta oma võtit."
   },
   "backendGtxHint": {
     "message": "Kasutab Google'i tasuta otspunkti — tihe kasutus võib lühidalt päringuid piirata; laiendus kohandab tempot ja proovib automaatselt uuesti."
@@ -537,7 +537,7 @@
     "message": "Tahad paremaid tõlkeid"
   },
   "startS3Body": {
-    "message": "Lisa oma API-võti: terve lause tõlge ja terve video tõlge eksportimisel."
+    "message": "Tasuta kasutab YouTube'i / Google'it; lisa oma API-võti parema AI-tõlke ja täisekspordi jaoks."
   },
   "startGoSetup": {
     "message": "Seadista tõlketeenus"
@@ -1509,7 +1509,7 @@
     "message": "Tasuta tõlge ja „Oma võti”"
   },
   "tourS4Body": {
-    "message": "• Vaikimisi tasuta: „Mootor” töötab kohe ilma seadistuseta. • Oma võti: Ava hammasrattast „Tõlketeenus” sujuvama AI-tõlke, kokkuvõtete ja pilvehääle jaoks."
+    "message": "• Tasuta režiim: Vaikimisi kasutab mootor YouTube'i / Google'i tõlget (kvaliteet sõltub neist). • Oma võti: Loomulikuma AI-tõlke, kokkuvõtete või pilvehäälte jaoks ava hammasrattast Sätted ja lisa oma API-võti."
   },
   "tourS5Title": {
     "message": "SRT eksport, otseteed ja juhendi kordus"
@@ -1554,7 +1554,7 @@
     "message": "Siin haldad ainult hüpikaknas pakutavate fontide nimekirja. Videotiitrite fondi, suuruse, värvi või tausta muutmiseks ava hüpikaken ja vali «Rea stiil»."
   },
   "setupGuide": {
-    "message": "Igapäevaseks vaatamiseks piisab tasuta mootorist ilma võtmeta. AI-tõlke või video «Kokkuvõte» jaoks vali vasakult pakkuja, kleebi võti ja klõpsa «Salvesta ja testi»."
+    "message": "Tasuta režiimid kasutavad YouTube'i või Google'i tõlget, mistõttu kvaliteet sõltub neist. Loomulikuma AI-tõlke, kohandatud viipade või kokkuvõtte jaoks vali teenus, kleebi võti ja klõpsa Salvesta ja testi."
   },
   "langsGuide": {
     "message": "Vali keeled, mis kuvatakse hüpikakna rippmenüüs «Tõlkekeel» — jäta lemmikud vasakule ja lisa paremalt."
@@ -1581,7 +1581,7 @@
     "message": "Keel, mootor ja kokkuvõte"
   },
   "ptourS2Body": {
-    "message": "• Sihtkeel: Muudab praeguse video tõlkekeelt. • Mootor: Vahetab tasuta mootorite ja oma AI-võtme vahel. • Kokkuvõte: YouTube'i videol ilmub AI-kokkuvõte kohe alla."
+    "message": "• Tõlkekeel: Vaheta praeguse video tõlkekeelt hetkega. • Mootor: Tasuta režiimid kasutavad YouTube'i / Google'i tõlget (kvaliteet sõltub neist); parema AI jaoks vali Oma võti. • Kokkuvõte: YouTube'i videol ilmub all ühe klõpsuga AI-kokkuvõte."
   },
   "ptourS3Title": {
     "message": "Asukoht, vahe ja lülitid"
@@ -1605,16 +1605,16 @@
     "message": "Videojuhend"
   },
   "otourS1Title": {
-    "message": "Külgmenüü ja Alustamine"
+    "message": "Navigeerimine ja kiirotsing"
   },
   "otourS1Body": {
-    "message": "Iga samm lülitab automaatselt õigele jaotisele ja tõstab juhtelemendi esile: • Sihtkeel: Paranda ülal paigaldusel arvatud tõlkekeel. • Korda juhendeid: Ava seadete või videojuhend uuesti millal soovid. • 5 pildisammu: Vaata all põhitõed üle igal ajal."
+    "message": "Iga samm avab õige jaotise ja tõstab olulise esile: • Ctrl K kiirotsing: Klõpsa üleval vasakul või vajuta Ctrl+K, et hüpata kohe mis tahes sätte või teenuse juurde. • Keel ja juhised: Paranda ülal arvatud keelt või vaata juhiseid uuesti. • 5 piltidega sammu: Vaata all põhitõdesid igal ajal."
   },
   "otourS2Title": {
     "message": "Tõlketeenus: oma võti ja kohalik AI"
   },
   "otourS2Body": {
-    "message": "Igapäevaseks vaatamiseks piisab tasuta mootorist; AI-tõlke või kokkuvõtete jaoks lisa võti siia: • Vali teenus: Pilv, kohalik Ollama või oma API vasakult (sirvimine ei muuda aktiivset mootorit). • Mudelid: Too võtmega või vali „Kohandatud…”. • Regioon ja privaatsus: Mõned eraldavad Hiina ja globaalsed kontod; „Salvesta ja testi” aktiveerib — võtmed jäävad seadmesse."
+    "message": "Tasuta režiimid kasutavad otse YouTube'i või Google'i tõlget (kvaliteet sõltub neist); lisa siin oma võti parema AI-tõlke või kokkuvõtete jaoks: • Teenuste filter: Otsi nime järgi või filtreeri seadistatuid keskmises veerus — sirvimine ei muuda aktiivset mootorit. • Mudelid: Laadi mudelid oma võtmega või sisesta käsitsi. • Piirkonnad ja privaatsus: Mõned teenused eraldavad Hiina ja globaalsed kontod; aktiveerimiseks klõpsa Salvesta ja testi — võtmed jäävad ainult sellesse seadmesse."
   },
   "otourS3Title": {
     "message": "Peidetud säästulüliti: „Eeltõlge”"
@@ -1660,5 +1660,32 @@
   },
   "optReplaySelfTour": {
     "message": "Korda sätete juhendit"
+  },
+  "optCmdTrigger": {
+    "message": "Otsi sätteid…"
+  },
+  "optCmdPh": {
+    "message": "Mine sätte või teenuse juurde…"
+  },
+  "optCmdEmpty": {
+    "message": "Sobivaid sätteid ei leitud"
+  },
+  "optProvSearchPh": {
+    "message": "Filtreeri…"
+  },
+  "optFilterAll": {
+    "message": "Kõik"
+  },
+  "optProvEmpty": {
+    "message": "Sobivaid teenuseid ei leitud"
+  },
+  "optLiveFree": {
+    "message": "Tasuta (YouTube / Google)"
+  },
+  "backendFreeNote": {
+    "message": "Tasuta režiimid kasutavad YouTube'i / Google'i tõlget — parema kvaliteedi jaoks"
+  },
+  "backendFreeCta": {
+    "message": "lisa oma API"
   }
 }

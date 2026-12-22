@@ -286,6 +286,9 @@ select:focus { border-color: var(--accent); }
 
 /* engine hint + status line (translation card; hidden by default) */
 .engine-hint { margin: 0; font-size: 13px; color: var(--muted); }
+.free-note { margin: 0; font-size: 12px; line-height: 1.45; color: var(--muted); }
+.free-note[hidden] { display: none; }
+.free-note .link { font-size: 12px; vertical-align: baseline; }
 .engine-msg { margin: 0; font-size: 13px; line-height: 1.45; color: var(--muted); }
 /* The support hand-rail: copies the state a bug report needs. A quiet text
    button — it must read as an aside, never compete with the controls. */

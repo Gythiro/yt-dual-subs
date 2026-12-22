@@ -95,7 +95,7 @@
     "message": "Saját kulcs (LLM / DeepL)"
   },
   "backendTipHtml": {
-    "message": "<b>Auto</b>: a YouTube teljes sávos fordítását használja, ha a videó támogatja, és okos mondatokra vált, ha nem.<br><b>Teljes sáv</b>: a YouTube saját fordítása; sorra igazítva. Erős használatnál a YouTube rövid ideig korlátozhatja — a bővítmény vár, és újra kérdez.<br><b>Okos mondatok</b>: a darabos feliratokat egész mondatokká rakja össze, majd a Google ingyenes végpontján fordítja — rendezetlen sávokon jobb szöveg, mint a teljes sáv, de ott is korlátozódhat az erős használat; a bővítmény lassít, és újra próbálja.<br><b>Saját kulcs</b>: az összerakott mondatot a beállított szolgáltatóhoz küldi."
+    "message": "<b>Auto</b>: ha elérhető, a YouTube teljes sávfordítását használja, egyébként Okos mondatokra vált.<br><b>Teljes sáv</b>: a YouTube beépített fordítása soronként igazítva; átmeneti korlátnál automatikusan újrapróbálja.<br><b>Okos mondatok</b>: a töredezett feliratokat teljes mondatokká fűzi az ingyenes Google Fordítóhoz; korlátnál lassít és újrapróbálja.<br><b>Saját kulcs</b>: egész mondatokat küld a választott AI-nak vagy a DeepL-nek. Az ingyenes fordítás minőségét a YouTube / Google határozza meg — természetesebb fordításhoz használj saját kulcsot."
   },
   "backendGtxHint": {
     "message": "A Google ingyenes végpontját használja — erős használatnál rövid ideig korlátozódhat; a bővítmény igazítja a tempót, és magától újra próbálja."
@@ -573,7 +573,7 @@
     "message": "Jobb fordítást szeretnél"
   },
   "startS3Body": {
-    "message": "Add hozzá a saját API-kulcsodat: egész mondatos fordítás, és a teljes videó fordítása exportáláskor."
+    "message": "Ingyenesen YouTube / Google fordít; saját API-kulccsal jobb AI-fordítást és teljes exportot kapsz."
   },
   "startGoSetup": {
     "message": "Fordítószolgáltatás beállítása"
@@ -1513,7 +1513,7 @@
     "message": "Ingyenes fordítás és „Saját kulcs”"
   },
   "tourS4Body": {
-    "message": "• Alapból ingyenes: A „Motor” beállítás nélkül működik. • Saját kulcs: A fogaskerékkel nyisd meg a „Fordítási szolgáltatás” részt AI-fordításhoz, összefoglalóhoz és felhős felolvasáshoz."
+    "message": "• Ingyenes mód: A motor alapból a YouTube / Google Fordítót használja (a minőség tőlük függ). • Saját kulcs: Természetesebb AI-fordításhoz, összefoglalókhoz vagy felhős felolvasáshoz nyisd meg a Beállításokat a fogaskerékkel, és add meg saját API-kulcsod."
   },
   "tourS5Title": {
     "message": "SRT-export, gyorsbillentyűk és útmutató"
@@ -1558,7 +1558,7 @@
     "message": "Itt csak a felugró ablakban megjelenő betűtípus-listát kezeled. A videófeliratok betűtípusát, méretét, színét és hátterét a felugró ablak «Sorstílus» részében tudod módosítani."
   },
   "setupGuide": {
-    "message": "Napi használatra az ingyenes motor kulcs nélkül is elég. AI-fordításhoz vagy videó-«Összefoglaló» funkcióhoz válassz balról szolgáltatót, illeszd be a kulcsot, majd kattints a «Mentés és teszt» gombra."
+    "message": "Az ingyenes módok a YouTube vagy a Google Fordítót használják, így a minőség rajtuk múlik. Természetesebb AI-fordításhoz, egyéni promptokhoz vagy videó-összefoglalóhoz válassz szolgáltatót, illeszd be a kulcsot, majd kattints a Mentés és teszt gombra."
   },
   "langsGuide": {
     "message": "Itt döntheted el, mely nyelvek jelenjenek meg a felugró ablak «Fordítás nyelve» listájában — tartsd a kedvenceket bal oldalon, és adj hozzá újakat jobbról."
@@ -1585,7 +1585,7 @@
     "message": "Nyelv, motor és összefoglaló"
   },
   "ptourS2Body": {
-    "message": "• Célnyelv: Az aktuális videó fordítási nyelvének váltása. • Motor: Váltás ingyenes motorok és saját AI-kulcs között. • Összefoglalás: YouTube-videón alul megjelenik az AI-összefoglaló."
+    "message": "• Fordítás nyelve: Azonnal válthatsz nyelvet az aktuális videóhoz. • Motor: Az ingyenes módok a YouTube / Google Fordítót használják (a minőség tőlük függ); jobb AI-hoz válts Saját kulcsra. • Összefoglaló: YouTube-videón alul megjelenik az egykattintásos AI-összefoglaló."
   },
   "ptourS3Title": {
     "message": "Pozíció, térköz és kapcsolók"
@@ -1609,16 +1609,16 @@
     "message": "Videó útmutató"
   },
   "otourS1Title": {
-    "message": "Oldalsáv és Első lépések"
+    "message": "Navigáció és gyorskeresés"
   },
   "otourS1Body": {
-    "message": "Minden lépés automatikusan a megfelelő részre vált és kiemeli a vezérlőt: • Célnyelv: Felül javítsd a telepítéskor tippelt fordítási nyelvet. • Útmutatók: Bármikor újraindítható a beállítás- vagy videóútmutató. • 5 képes lépés: Lent gyorsan átnézheted az alapokat."
+    "message": "Minden lépés megnyitja a megfelelő részt és kiemeli a fő elemeket: • Ctrl K gyorskeresés: Kattints bal felülre vagy nyomj Ctrl+K-t bármely beállítás vagy szolgáltató azonnali eléréséhez. • Nyelv és bemutatók: Felül módosíthatod az ajánlott nyelvet vagy újraindíthatod az útmutatókat. • 5 képes lépés: Alul bármikor átfuthatod az alapokat."
   },
   "otourS2Title": {
     "message": "Fordítási szolgáltatás: saját kulcs és helyi AI"
   },
   "otourS2Body": {
-    "message": "Mindennapi nézéshez elég az ingyenes motor; AI-fordításhoz vagy összefoglalóhoz itt állíts kulcsot: • Szolgáltató: Balra felhő, helyi Ollama vagy egyéni API (böngészés nem vált aktív motort). • Modellek: Lista lekérése kulccsal vagy „Egyéni…” kézi megadás. • Régió és adatvédelem: Néhány helyen külön kínai/globális fiók van; „Mentés és teszt” aktivál — a kulcs helyben marad."
+    "message": "Az ingyenes módok közvetlenül a YouTube vagy a Google Fordítót használják (a minőség tőlük függ); itt add meg a kulcsod a jobb AI-fordításhoz és összefoglalókhoz: • Szolgáltatók szűrése: Keress névre vagy szűrj a beállítottakra a középső oszlopban — a böngészés nem váltja át az aktív motort. • Modellek: Kérd le a modelleket a kulcsoddal vagy adj meg egyéni nevet. • Régiók és adatvédelem: Egyes szolgáltatók külön kínai és globális fiókot használnak; az aktiváláshoz kattints a Mentés és teszt gombra — a kulcsok ezen az eszközön maradnak."
   },
   "otourS3Title": {
     "message": "Rejtett spórolás: „Előreolvasás”"
@@ -1664,5 +1664,32 @@
   },
   "optReplaySelfTour": {
     "message": "Beállítási útmutató újra"
+  },
+  "optCmdTrigger": {
+    "message": "Keresés…"
+  },
+  "optCmdPh": {
+    "message": "Ugrás beállításhoz vagy szolgáltatóhoz…"
+  },
+  "optCmdEmpty": {
+    "message": "Nincs egyező beállítás"
+  },
+  "optProvSearchPh": {
+    "message": "Szűrés…"
+  },
+  "optFilterAll": {
+    "message": "Mind"
+  },
+  "optProvEmpty": {
+    "message": "Nincs egyező szolgáltató"
+  },
+  "optLiveFree": {
+    "message": "Ingyenes (YouTube / Google)"
+  },
+  "backendFreeNote": {
+    "message": "Az ingyenes módok a YouTube / Google Fordítót használják — jobb minőséghez"
+  },
+  "backendFreeCta": {
+    "message": "saját API-kulcs"
   }
 }

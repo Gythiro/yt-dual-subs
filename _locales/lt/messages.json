@@ -95,7 +95,7 @@
     "message": "Savas raktas (LLM / DeepL)"
   },
   "backendTipHtml": {
-    "message": "<b>Automatinis</b>: naudoja YouTube viso takelio vertimą, kai vaizdo įrašas tai palaiko, o kai ne — persijungia į išmaniuosius sakinius.<br><b>Visas takelis</b>: paties YouTube vertimas; sulygiuotas subtitras po subtitru. Intensyviai naudojant YouTube gali trumpam apriboti — plėtinys palaukia ir klausia vėl.<br><b>Išmanūs sakiniai</b>: iš fragmentuotų subtitrų sudėlioja ištisus sakinius ir išverčia per nemokamą Google endpointą — tvarkingesnė kalba nei viso takelio, kai takelis padrikas, bet ir čia intensyvus naudojimas gali būti apribotas; plėtinys sulėtina ir bando iš naujo.<br><b>Savas raktas</b>: sudėtą sakinį siunčia teikėjui, kurį pasirinkai."
+    "message": "<b>Auto</b>: kai galima, naudoja YouTube viso takelio vertimą, kitu atveju persijungia į Išmaniuosius sakinius.<br><b>Visas takelis</b>: integruotas YouTube vertimas eilutė po eilutės; esant laikinam limitui bando dar kartą automatiškai.<br><b>Išmanieji sakiniai</b>: sujungia suskaidytus subtitrus į pilnus sakinius nemokamam Google vertėjui; esant limitui sulėtina ir bando vėl.<br><b>Savas raktas</b>: siunčia pilnus sakinius jūsų DI tiekėjui arba DeepL. Nemokamo režimo kokybė priklauso nuo YouTube / Google — natūralesniam vertimui naudokite savo raktą."
   },
   "backendGtxHint": {
     "message": "Naudoja nemokamą Google endpointą — intensyviai naudojant gali trumpam apriboti užklausas; plėtinys pats sulėtina tempą ir bando iš naujo."
@@ -573,7 +573,7 @@
     "message": "Nori geresnių vertimų"
   },
   "startS3Body": {
-    "message": "Pridėk savą API raktą: visų sakinių vertimas ir viso vaizdo įrašo vertimas eksportuojant."
+    "message": "Nemokamai veikia YouTube / Google; pridėkite API raktą geresniam DI vertimui ir pilnam eksportui."
   },
   "startGoSetup": {
     "message": "Nustatyti vertimo paslaugą"
@@ -1513,7 +1513,7 @@
     "message": "Nemokamas vertimas ir „Savas raktas“"
   },
   "tourS4Body": {
-    "message": "• Numatytai nemokama: „Variklis“ veikia iškart be nustatymų. • Savas raktas: Spauskite krumpliaratį į „Vertimo paslauga“ DI vertimui, santraukoms ir debesies balsui."
+    "message": "• Nemokamas režimas: Numatytasis variklis naudoja YouTube / Google vertėją (kokybė priklauso nuo jų). • Savas raktas: Norėdami natūralesnio DI vertimo, santraukų ar debesies balsų, atverkite Nustatymus per krumpliaratį ir pridėkite savo API raktą."
   },
   "tourS5Title": {
     "message": "SRT eksportas, spartieji klavišai ir gidas"
@@ -1558,7 +1558,7 @@
     "message": "Čia tvarkote tik iššokančiame lange siūlomų šriftų sąrašą. Norėdami pakeisti subtitrų šriftą, dydį, spalvą ar foną, atidarykite plėtinio langą skiltyje «Eilutės stilius»."
   },
   "setupGuide": {
-    "message": "Kasdieniam žiūrėjimui pakanka nemokamo variklio be rakto. Jei norite DI vertimo ar vaizdo įrašo «Santrauka», kairėje pasirinkite tiekėją, įklijuokite raktą ir spustelėkite «Išsaugoti ir išbandyti»."
+    "message": "Nemokami režimai naudoja YouTube arba Google vertėją, todėl kokybė priklauso nuo šių paslaugų. Norėdami natūralesnio DI vertimo, savų užklausų ar santraukos, pasirinkite tiekėją, įklijuokite raktą ir spauskite Išsaugoti ir išbandyti."
   },
   "langsGuide": {
     "message": "Pasirinkite, kurios kalbos bus rodomos lango meniu «Vertimo kalba» — mėgstamas laikykite kairėje, kitas pridėkite iš dešinės."
@@ -1585,7 +1585,7 @@
     "message": "Kalba, variklis ir santrauka"
   },
   "ptourS2Body": {
-    "message": "• Tikslinė kalba: Keičia dabartinio vaizdo įrašo vertimo kalbą. • Variklis: Perjungia tarp nemokamų variklių ir jūsų DI rakto. • Santrauka: YouTube vaizdo įraše DI santrauka pasirodo iškart žemiau."
+    "message": "• Vertimo kalba: Akimirksniu pakeiskite šio vaizdo įrašo vertimo kalbą. • Variklis: Nemokami režimai naudoja YouTube / Google vertėją (kokybė priklauso nuo jų); geresniam DI pasirinkite Savas raktas. • Santrauka: YouTube vaizdo įraše apačioje pasirodo DI santrauka vienu paspaudimu."
   },
   "ptourS3Title": {
     "message": "Vieta, tarpas ir jungikliai"
@@ -1609,16 +1609,16 @@
     "message": "Vaizdo gidas"
   },
   "otourS1Title": {
-    "message": "Šoninės skiltys ir Pradžia"
+    "message": "Navigacija ir greita paieška"
   },
   "otourS1Body": {
-    "message": "Kiekvienas žingsnis automatiškai perjungia skiltį ir paryškina valdiklį: • Tikslinė kalba: Viršuje pataisykite diegimo metu parinktą kalbą. • Kartoti gidus: Atverkite nustatymų ar vaizdo gidą bet kada. • 5 vaizdiniai žingsniai: Apačioje rasite iliustruotus pagrindus."
+    "message": "Kiekvienas žingsnis atveria tinkamą skiltį ir paryškina valdiklius: • Ctrl K paieška: Spustelėkite viršuje kairėje arba spauskite Ctrl+K ir iškart pereikite prie bet kurio nustatymo ar tiekėjo. • Kalba ir gidai: Viršuje pakeiskite parinktą kalbą arba pakartokite gidus bet kada. • 5 vaizdiniai žingsniai: Apačioje visada rasite iliustruotus pagrindus."
   },
   "otourS2Title": {
     "message": "Vertimo paslauga: savas raktas ir vietinis DI"
   },
   "otourS2Body": {
-    "message": "Kasdieniam žiūrėjimui užtenka nemokamų variklių; DI vertimui ar santraukoms įveskite raktą čia: • Teikėjas: Kairėje debesies, vietinis Ollama ar savas API (peržiūra nekeičia aktyvaus variklio). • Modeliai: Gaukite su raktu arba pasirinkite „Pasirinktinis…“. • Regionas ir privatumas: Kai kurie atskiria Kinijos ir globalias paskyras; „Išsaugoti ir išbandyti“ įjungia — raktai lieka įrenginyje."
+    "message": "Nemokami režimai tiesiogiai naudoja YouTube arba Google vertėją (kokybė priklauso nuo jų); čia pridėkite savo raktą geresniam DI vertimui ar santraukoms: • Tiekėjų filtras: Ieškokite pagal pavadinimą arba filtruokite sukonfigūruotus viduriniame stulpelyje — naršymas nekeičia aktyvaus variklio. • Modeliai: Atsisiųskite modelius savo raktu arba įveskite rankiniu būdu. • Regionai ir privatumas: Kai kurios paslaugos skiria Kinijos ir pasaulines paskyras; suaktyvinkite paspaudę Išsaugoti ir išbandyti — raktai lieka tik šiame įrenginyje."
   },
   "otourS3Title": {
     "message": "Paslėptas taupymas: „Išankstinis vertimas“"
@@ -1664,5 +1664,32 @@
   },
   "optReplaySelfTour": {
     "message": "Kartoti nustatymų gidą"
+  },
+  "optCmdTrigger": {
+    "message": "Ieškoti…"
+  },
+  "optCmdPh": {
+    "message": "Eiti į nustatymą ar tiekėją…"
+  },
+  "optCmdEmpty": {
+    "message": "Atitinkančių nustatymų nėra"
+  },
+  "optProvSearchPh": {
+    "message": "Filtruoti…"
+  },
+  "optFilterAll": {
+    "message": "Visi"
+  },
+  "optProvEmpty": {
+    "message": "Atitinkančių tiekėjų nėra"
+  },
+  "optLiveFree": {
+    "message": "Nemokamas (YouTube / Google)"
+  },
+  "backendFreeNote": {
+    "message": "Nemokami režimai naudoja YouTube / Google vertėją — aukštesnei kokybei"
+  },
+  "backendFreeCta": {
+    "message": "pridėkite savo API"
   }
 }

@@ -95,7 +95,7 @@
     "message": "Kunci kamu (LLM / DeepL)"
   },
   "backendTipHtml": {
-    "message": "<b>Otomatis</b>: memakai terjemahan trek utuh milik YouTube kalau videonya mendukung, dan pindah ke kalimat pintar kalau tidak.<br><b>Trek utuh</b>: terjemahan milik YouTube sendiri; cue diselaraskan dengan cue. Pemakaian berat bisa membuat YouTube membatasi permintaan sebentar — ekstensi menunggu lalu bertanya lagi.<br><b>Kalimat pintar</b>: merakit subtitle yang terpotong-potong jadi kalimat utuh, lalu menerjemahkannya lewat endpoint gratis Google — kata-katanya lebih rapi daripada trek utuh di trek yang berantakan, tapi pemakaian berat bisa dibatasi juga di sana; ekstensi memperlambat dan mencoba lagi.<br><b>Kunci kamu</b>: mengirim kalimat yang sudah dirakit ke penyedia yang kamu atur."
+    "message": "<b>Otomatis</b>: memakai terjemahan trek penuh YouTube jika didukung, atau beralih ke Kalimat cerdas.<br><b>Trek penuh</b>: terjemahan bawaan YouTube, selaras baris demi baris; jika dibatasi sementara akan mencoba ulang otomatis.<br><b>Kalimat cerdas</b>: menyatukan subtitel terpotong menjadi kalimat utuh lalu diterjemahkan lewat Google Terjemahan gratis; jika dibatasi akan melambat dan mencoba ulang.<br><b>Kunci sendiri</b>: mengirim kalimat utuh ke penyedia AI atau DeepL pilihan Anda. Kualitas mode gratis ditentukan oleh YouTube / Google — pakai kunci sendiri untuk hasil lebih alami."
   },
   "backendGtxHint": {
     "message": "Memakai endpoint gratis Google — pemakaian berat bisa dibatasi sebentar; ekstensi mengatur temponya sendiri dan mencoba lagi."
@@ -573,7 +573,7 @@
     "message": "Mau terjemahan yang lebih bagus"
   },
   "startS3Body": {
-    "message": "Tambah kunci API kamu: terjemahan per kalimat utuh, dan terjemahan seluruh video saat ekspor."
+    "message": "Mode gratis memakai YouTube / Google; tambahkan kunci API sendiri untuk AI lebih baik dan ekspor penuh."
   },
   "startGoSetup": {
     "message": "Setel layanan terjemahan"
@@ -1513,7 +1513,7 @@
     "message": "Terjemahan gratis & 'Kunci sendiri'"
   },
   "tourS4Body": {
-    "message": "• Gratis bawaan: 'Mesin' langsung berjalan tanpa pengaturan. • Kunci sendiri: Klik ikon gir ke 'Layanan terjemahan' untuk AI lebih halus, ringkasan, dan suara cloud."
+    "message": "• Mode gratis: Mesin bawaan memakai YouTube / Google Terjemahan (kualitas ditentukan oleh mereka). • Kunci sendiri: Untuk terjemahan AI lebih alami, ringkasan, atau suara cloud, buka Pengaturan lewat ikon gir untuk menambahkan kunci API Anda."
   },
   "tourS5Title": {
     "message": "Ekspor SRT, pintasan & ulangi panduan"
@@ -1558,7 +1558,7 @@
     "message": "Halaman ini hanya mengatur daftar font yang tampil di popup. Untuk mengubah font, ukuran, warna, atau latar subtitle video, buka popup ekstensi lalu masuk ke \"Gaya baris\"."
   },
   "setupGuide": {
-    "message": "Untuk tontonan harian cukup mesin gratis tanpa kunci. Jika ingin terjemahan AI atau \"Ringkasan\" video, pilih penyedia di kiri, tempel kunci, lalu klik \"Simpan dan tes\"."
+    "message": "Mode gratis memakai YouTube atau Google Terjemahan, sehingga kualitasnya bergantung pada layanan itu. Untuk terjemahan AI yang lebih alami, prompt kustom, atau ringkasan video, pilih penyedia, tempel kunci, lalu klik Simpan dan tes."
   },
   "langsGuide": {
     "message": "Tentukan bahasa mana saja yang muncul di menu \"Bahasa terjemahan\" pada popup — simpan favorit di kiri dan tambahkan dari kanan."
@@ -1585,7 +1585,7 @@
     "message": "Bahasa, mesin & ringkasan"
   },
   "ptourS2Body": {
-    "message": "• Bahasa tujuan: Ganti bahasa terjemahan untuk video saat ini. • Mesin: Beralih antara mesin gratis dan AI kunci sendiri. • Ringkas: Di video YouTube, tombol ringkasan AI muncul tepat di bawah."
+    "message": "• Bahasa terjemahan: Ubah bahasa terjemahan untuk video saat ini kapan saja. • Mesin: Mode gratis memakai YouTube / Google Terjemahan (kualitas bergantung pada mereka); beralih ke Kunci sendiri untuk AI lebih baik. • Ringkas: Di video YouTube, tombol ringkasan AI muncul di bawah."
   },
   "ptourS3Title": {
     "message": "Posisi, jarak & sakelar"
@@ -1609,16 +1609,16 @@
     "message": "Panduan video"
   },
   "otourS1Title": {
-    "message": "Bagian samping & Mulai"
+    "message": "Navigasi & pencarian cepat"
   },
   "otourS1Body": {
-    "message": "Tiap langkah otomatis berpindah bagian dan menyorot kontrol terkait: • Bahasa tujuan: Perbaiki bahasa terjemahan bawaan hasil tebakan di atas. • Ulangi panduan: Buka ulang panduan pengaturan atau video kapan saja. • 5 dasar visual: Lihat ringkasan bergambar di bawah bila perlu."
+    "message": "Tiap langkah otomatis berpindah bagian dan menyorot kontrol penting: • Pencarian Ctrl K: Klik kiri atas atau tekan Ctrl+K untuk langsung menuju pengaturan atau penyedia mana saja. • Bahasa & panduan: Ubah bahasa tebakan awal di atas atau putar ulang panduan kapan saja. • 5 langkah visual: Lihat ringkasan bergambar di bawah bila perlu."
   },
   "otourS2Title": {
     "message": "Layanan terjemahan: kunci sendiri & AI lokal"
   },
   "otourS2Body": {
-    "message": "Mesin gratis cukup untuk harian; atur kunci di sini untuk AI lebih alami atau ringkasan: • Pilih penyedia: Pilih cloud, Ollama lokal, atau API khusus di kiri (menjelajah tidak mengganti mesin aktif). • Model: Ambil daftar model dengan kunci atau pilih 'Kustom…' untuk ketik manual. • Wilayah & privasi: Sebagian layanan memisahkan akun Tiongkok dan global; klik 'Simpan dan tes' — kunci hanya tersimpan di perangkat ini."
+    "message": "Mode gratis memakai YouTube atau Google Terjemahan langsung (kualitas bergantung pada mereka); atur kunci Anda di sini untuk terjemahan AI lebih baik atau ringkasan: • Filter penyedia: Cari nama atau filter yang sudah dikonfigurasi di kolom tengah — melihat tidak mengubah mesin aktif. • Model: Ambil daftar model dengan kunci Anda atau isi manual. • Wilayah & privasi: Sebagian layanan memisahkan akun Tiongkok dan global; klik Simpan dan tes untuk mengaktifkan — kunci tetap di perangkat ini."
   },
   "otourS3Title": {
     "message": "Penghemat tersembunyi: 'Prabaca'"
@@ -1664,5 +1664,32 @@
   },
   "optReplaySelfTour": {
     "message": "Putar ulang panduan pengaturan"
+  },
+  "optCmdTrigger": {
+    "message": "Cari pengaturan…"
+  },
+  "optCmdPh": {
+    "message": "Lompat ke pengaturan atau penyedia…"
+  },
+  "optCmdEmpty": {
+    "message": "Tidak ada pengaturan yang cocok"
+  },
+  "optProvSearchPh": {
+    "message": "Filter penyedia…"
+  },
+  "optFilterAll": {
+    "message": "Semua"
+  },
+  "optProvEmpty": {
+    "message": "Tidak ada penyedia yang cocok"
+  },
+  "optLiveFree": {
+    "message": "Gratis (YouTube / Google)"
+  },
+  "backendFreeNote": {
+    "message": "Mode gratis memakai YouTube / Google Terjemahan — untuk kualitas lebih baik,"
+  },
+  "backendFreeCta": {
+    "message": "pakai API sendiri"
   }
 }

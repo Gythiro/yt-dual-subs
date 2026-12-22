@@ -92,7 +92,7 @@
     "message": "Kendi anahtarınız (LLM / DeepL)"
   },
   "backendTipHtml": {
-    "message": "<b>Otomatik</b>: video destekliyorsa YouTube'un tüm parça çevirisini kullanır, desteklemiyorsa akıllı cümlelere geçer.<br><b>Tüm parça</b>: YouTube'un kendi çevirisi; satır satır hizalı. Yoğun kullanım YouTube'un kısa süre hız sınırı uygulamasına yol açabilir — uzantı bekler ve yeniden dener.<br><b>Akıllı cümleler</b>: parçalı altyazıları tam cümlelere birleştirir, ardından Google'ın ücretsiz hizmetiyle çevirir — dağınık parçalarda tüm parçadan daha iyi ifade, ama yoğun kullanımda orada da hız sınırı olabilir; uzantı yavaşlar ve yeniden dener.<br><b>Kendi anahtarınız</b>: birleştirilmiş cümleyi yapılandırdığınız sağlayıcıya gönderir."
+    "message": "<b>Otomatik</b>: Desteklenen videolarda YouTube'un tam parça çevirisini kullanır, yoksa akıllı cümle moduna geçer.<br><b>Tüm parça</b>: YouTube'un yerleşik çevirisi, satır satır hizalıdır; yoğun kullanımda geçici sınır olursa otomatik yeniden dener.<br><b>Akıllı cümleler</b>: Kopuk altyazıları tam cümleye birleştirip ücretsiz Google Çeviri'ye gönderir; yoğun kullanımda hızı düşürüp tekrar dener.<br><b>Kendi anahtarınız</b>: Tam cümleleri seçtiğiniz yapay zekâ sağlayıcısına veya DeepL'e gönderir. Ücretsiz modların çeviri kalitesini YouTube / Google belirler; çok daha doğal Türkçe için kendi API anahtarınızı kullanın."
   },
   "backendGtxHint": {
     "message": "Google'ın ücretsiz hizmetini kullanır — yoğun kullanım kısa süre hız sınırına takılabilir; uzantı kendini yavaşlatır ve otomatik yeniden dener."
@@ -537,7 +537,7 @@
     "message": "Daha iyi çeviriler ister misin"
   },
   "startS3Body": {
-    "message": "Kendi API anahtarınızı ekleyin: tam cümle çevirisi ve dışa aktarırken tüm video çevirisi."
+    "message": "Ücretsiz mod YouTube / Google kullanır; daha iyi yapay zekâ çevirisi için kendi API anahtarını ekle."
   },
   "startGoSetup": {
     "message": "Çeviri hizmeti kur"
@@ -1509,7 +1509,7 @@
     "message": "Ücretsiz çeviri ve 'Kendi anahtarın'"
   },
   "tourS4Body": {
-    "message": "• Varsayılan ücretsiz: 'Motor' kurulum gerekmeden hemen çalışır. • Kendi anahtarın: Yapay zeka çevirisi, özet ve bulut seslendirme için dişliden 'Çeviri hizmeti'ne geç."
+    "message": "• Ücretsiz mod: Motor varsayılan olarak YouTube / Google Çeviri kullanır (çeviri kalitesi bu servislere bağlıdır). • Kendi anahtarınız: Çok daha doğal yapay zekâ çevirisi, video özeti veya bulut sesli okuma için dişli simgesinden Ayarlar'ı açıp API anahtarınızı ekleyin."
   },
   "tourS5Title": {
     "message": "SRT dışa aktarma, kısayollar ve rehber"
@@ -1554,7 +1554,7 @@
     "message": "Burada yalnızca açılır pencerede listelenecek yazı tiplerini yönetirsiniz. Video altyazılarının yazı tipini, boyutunu, rengini veya arka planını değiştirmek için uzantı penceresinden \"Satır stili\" açın."
   },
   "setupGuide": {
-    "message": "Günlük izleme için anahtarsız ücretsiz motor yeterlidir. Yapay zeka çevirisi veya video \"Özet\" için soldan sağlayıcı seçin, anahtarı yapıştırın ve \"Kaydet ve dene\" düğmesine basın."
+    "message": "Ücretsiz modlar doğrudan YouTube veya Google Çeviri kullanır; çeviri kalitesini bu servisler belirler. Daha doğal yapay zekâ çevirisi, özel prompt veya video özeti için ortadan bir sağlayıcı seçin, anahtarınızı yapıştırın ve Kaydet ve dene'ye tıklayın."
   },
   "langsGuide": {
     "message": "Açılır pencerenin \"Çeviri dili\" menüsünde hangi dillerin listeleneceğini seçin — sık kullanılanları solda tutup sağdan yenilerini ekleyin."
@@ -1581,7 +1581,7 @@
     "message": "Dil, motor ve özet"
   },
   "ptourS2Body": {
-    "message": "• Hedef dil: Mevcut video için çeviri dilini değiştirir. • Motor: Ücretsiz motorlarla kendi yapay zeka anahtarın arasında geçiş yapar. • Özetle: YouTube videosunda hemen altta yapay zeka özeti görünür."
+    "message": "• Çeviri dili: İzlediğiniz videonun çeviri dilini anında değiştirin. • Motor: Ücretsiz modlar YouTube / Google Çeviri kullanır (kalite onlara bağlıdır); daha doğal yapay zekâ çevirisi için kendi anahtarınıza geçin. • Özetle: Bir YouTube videosunda tek tıkla yapay zekâ özeti aşağıda görünür."
   },
   "ptourS3Title": {
     "message": "Konum, aralık ve seçenekler"
@@ -1605,16 +1605,16 @@
     "message": "Video rehberi"
   },
   "otourS1Title": {
-    "message": "Sol menü ve Başlangıç"
+    "message": "Çalışma alanı ve hızlı arama"
   },
   "otourS1Body": {
-    "message": "Her adımda sayfa otomatik ilgili bölüme geçer ve seçeneği vurgular: • Hedef dil: Kurulumda tahmin edilen çeviri dilini üstten düzelt. • Rehberleri tekrarla: Ayarlar veya video rehberini istediğin zaman aç. • 5 görsel adım: Aşağıdaki resimli özetten temellere göz at."
+    "message": "Her adımda ilgili bölüm otomatik açılır ve vurgulanır: • Ctrl K hızlı arama: Sol üstten veya Ctrl+K ile herhangi bir ayara ya da sağlayıcıya anında gidin. • Dil ve rehberler: Üstten tahmin edilen çeviri dilini değiştirin veya rehberleri yeniden açın. • 5 görsel adım: Temel bilgileri aşağıda istediğiniz zaman inceleyin."
   },
   "otourS2Title": {
     "message": "Çeviri hizmeti: kendi anahtarın ve yerel AI"
   },
   "otourS2Body": {
-    "message": "Günlük izleme için ücretsiz motorlar yeter; akıcı AI çevirisi veya özet için burada ayarla: • Sağlayıcı seç: Soldan bulut, yerel Ollama veya özel uç nokta seç (gezinmek aktif motoru değiştirmez). • Modeller: Anahtarla listeyi çek veya 'Özel…' ile elle gir. • Bölge ve gizlilik: Bazıları Çin ve küresel hesapları ayırır; 'Kaydet ve dene' ile etkinleştir — anahtarlar yalnızca bu cihazda kalır."
+    "message": "Ücretsiz modlar doğrudan YouTube veya Google Çeviri kullanır (kalite onlara bağlıdır); daha doğal yapay zekâ çevirisi ve özetler için anahtarınızı buradan ekleyin: • Sağlayıcıları filtrele: Orta sütunda ada göre arayın veya yapılandırılmışları süzün — gezinmek etkin motoru değiştirmez. • Modeller: Anahtarınızla modelleri çekin veya Özel seçip elle yazın. • Bölgeler ve gizlilik: Bazı servisler Çin ve global hesapları ayırır; etkinleştirmek için Kaydet ve dene'ye tıklayın — anahtarlar yalnızca bu cihazda kalır."
   },
   "otourS3Title": {
     "message": "Gizli tasarruf: 'İleriye dönük çeviri'"
@@ -1660,5 +1660,32 @@
   },
   "optReplaySelfTour": {
     "message": "Ayarlar rehberini tekrar izle"
+  },
+  "optCmdTrigger": {
+    "message": "Ayarlarda ara…"
+  },
+  "optCmdPh": {
+    "message": "Ayar veya sağlayıcıya git…"
+  },
+  "optCmdEmpty": {
+    "message": "Eşleşen ayar yok"
+  },
+  "optProvSearchPh": {
+    "message": "Sağlayıcı filtrele…"
+  },
+  "optFilterAll": {
+    "message": "Tümü"
+  },
+  "optProvEmpty": {
+    "message": "Eşleşen sağlayıcı yok"
+  },
+  "optLiveFree": {
+    "message": "Ücretsiz (YouTube / Google)"
+  },
+  "backendFreeNote": {
+    "message": "Ücretsiz modlar YouTube / Google Çeviri kullanır — daha yüksek kalite için"
+  },
+  "backendFreeCta": {
+    "message": "kendi API'nizi ekleyin"
   }
 }

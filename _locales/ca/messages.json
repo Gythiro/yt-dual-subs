@@ -95,7 +95,7 @@
     "message": "Clau pròpia (LLM / DeepL)"
   },
   "backendTipHtml": {
-    "message": "<b>Auto</b>: fa servir la traducció de pista completa de YouTube sempre que el vídeo ho admet, i passa a frases intel·ligents quan no.<br><b>Pista completa</b>: la traducció del mateix YouTube; alineada fragment a fragment. Un ús intensiu pot fer que YouTube la limiti una estona — l'extensió espera i ho torna a demanar.<br><b>Frases intel·ligents</b>: reconstitueix els subtítols fragmentats en frases senceres i les tradueix per l'endpoint gratuït de Google — millor redacció que la pista completa en pistes desordenades, però un ús intensiu també s'hi pot limitar; l'extensió alenteix el ritme i ho torna a provar.<br><b>Clau pròpia</b>: envia la frase muntada al proveïdor que has configurat."
+    "message": "<b>Auto</b>: usa la traducció de pista completa de YouTube quan està disponible, i sinó passa a Frases intel·ligents.<br><b>Pista completa</b>: traducció integrada de YouTube, alineada línia a línia; si hi ha límit temporal reintenta automàticament.<br><b>Frases intel·ligents</b>: reconstrueix subtítols fragmentats en frases completes amb Google Traductor gratuït; si hi ha límit alenteix i reintenta.<br><b>Clau pròpia</b>: envia frases senceres al teu proveïdor d'IA o DeepL. La qualitat gratuïta depèn de YouTube / Google — usa la teva clau per a un resultat més natural."
   },
   "backendGtxHint": {
     "message": "Fa servir l'endpoint gratuït de Google — un ús intensiu pot limitar-se una estona; l'extensió regula el ritme i ho torna a provar automàticament."
@@ -573,7 +573,7 @@
     "message": "Vols millors traduccions"
   },
   "startS3Body": {
-    "message": "Afegeix la teva clau de l'API: traducció de frases senceres, i de tot el vídeo quan exportes."
+    "message": "El mode gratuït usa YouTube / Google; afegeix la teva clau API per a millor IA i exportació completa."
   },
   "startGoSetup": {
     "message": "Configura un servei de traducció"
@@ -1513,7 +1513,7 @@
     "message": "Traducció gratuïta i «La teva clau»"
   },
   "tourS4Body": {
-    "message": "• Gratuït per defecte: «Motor» funciona a l'instant sense configurar res. • La teva clau: Prem la roda dentada cap a «Servei de traducció» per a IA fluida, resums i lectura al núvol."
+    "message": "• Mode gratuït: El motor usa YouTube / Google Traductor per defecte (la qualitat depèn d'ells). • Clau pròpia: Per a traduccions IA més naturals, resums o veus al núvol, obre Configuració amb l'engranatge i afegeix la teva clau API."
   },
   "tourS5Title": {
     "message": "Exportar SRT, dreceres i repetir guia"
@@ -1558,7 +1558,7 @@
     "message": "Aquí només gestiones les fonts que apareixen al selector del popup. Per canviar lletra, mida, color o fons dels subtítols, obre el popup i ves a \"Estil de línia\"."
   },
   "setupGuide": {
-    "message": "Per mirar vídeos diàriament n'hi ha prou amb el motor gratuït sense clau. Per a traducció amb IA o \"Resum\", tria un proveïdor a l'esquerra, enganxa la clau i prem \"Desa i prova\"."
+    "message": "Els modes gratuïts usen YouTube o Google Traductor, la qualitat dels quals depèn d'aquests serveis. Per a una traducció IA més natural, prompts propis o resums, tria un proveïdor, enganxa la clau i clica Desa i prova."
   },
   "langsGuide": {
     "message": "Tria quins idiomes surten al menú \"Llengua de traducció\" del popup: deixa els habituals a l'esquerra i afegeix-ne des de la dreta."
@@ -1585,7 +1585,7 @@
     "message": "Idioma, motor i resum"
   },
   "ptourS2Body": {
-    "message": "• Idioma destí: Canvia l'idioma de traducció del vídeo actual. • Motor: Alterna entre motors gratuïts i la teva clau d'IA. • Resumir: En vídeos de YouTube apareix a sota el resum amb IA."
+    "message": "• Idioma destí: Canvia l'idioma de traducció del vídeo actual al moment. • Motor: Els modes gratuïts usen YouTube / Google Traductor (qualitat segons ells); canvia a Clau pròpia per a millor IA. • Resumir: En un vídeo de YouTube, el resum IA en un clic apareix a sota."
   },
   "ptourS3Title": {
     "message": "Posició, espaiat i interruptors"
@@ -1609,16 +1609,16 @@
     "message": "Guia de vídeo"
   },
   "otourS1Title": {
-    "message": "Seccions laterals i Primers passos"
+    "message": "Navegació i cerca ràpida"
   },
   "otourS1Body": {
-    "message": "Cada pas canvia automàticament de secció i destaca el control: • Idioma destí: Corregeix a dalt l'idioma endevinat en instal·lar. • Repetir guies: Torna a obrir la guia de configuració o de vídeo quan vulguis. • 5 passos visuals: Consulta a sota els diagrames bàsics."
+    "message": "Cada pas obre la secció corresponent i destaca controls clau: • Cerca Ctrl K: Clica a dalt a l'esquerra o prem Ctrl+K per saltar directament a qualsevol paràmetre o proveïdor. • Idioma i guies: Corregeix a dalt l'idioma endevinat o torna a veure les guies quan vulguis. • 5 passos visuals: Consulta a sota els passos il·lustrats sempre que calgui."
   },
   "otourS2Title": {
     "message": "Servei de traducció: clau pròpia i IA local"
   },
   "otourS2Body": {
-    "message": "Els motors gratuïts basten cada dia; posa una clau aquí per a IA o resums: • Tria proveïdor: Núvol, Ollama local o API pròpia a l'esquerra (explorar no canvia el motor actiu). • Models: Obtingues la llista amb la clau o tria «Personalitzat…». • Regions i privadesa: Alguns separen comptes de la Xina i globals; «Desa i prova» activa — claus només locals."
+    "message": "Els modes gratuïts usen YouTube o Google Traductor (la qualitat depèn d'ells); configura aquí la teva clau per a millor traducció IA o resums: • Filtra proveïdors: Cerca per nom o filtra els configurats a la columna central — explorar no canvia el motor actiu. • Models: Carrega models amb la teva clau o tria Personalitzat. • Regions i privadesa: Alguns serveis separen comptes de la Xina i globals; clica Desa i prova per activar — les claus només es desen en aquest equip."
   },
   "otourS3Title": {
     "message": "Estalvi ocult: «Prelectura»"
@@ -1664,5 +1664,32 @@
   },
   "optReplaySelfTour": {
     "message": "Torna a veure la guia"
+  },
+  "optCmdTrigger": {
+    "message": "Cerca…"
+  },
+  "optCmdPh": {
+    "message": "Vés a un paràmetre o proveïdor…"
+  },
+  "optCmdEmpty": {
+    "message": "Cap paràmetre coincident"
+  },
+  "optProvSearchPh": {
+    "message": "Filtra…"
+  },
+  "optFilterAll": {
+    "message": "Tots"
+  },
+  "optProvEmpty": {
+    "message": "Cap proveïdor coincident"
+  },
+  "optLiveFree": {
+    "message": "Gratis (YouTube / Google)"
+  },
+  "backendFreeNote": {
+    "message": "Els modes gratuïts usen YouTube / Google Traductor — per a més qualitat,"
+  },
+  "backendFreeCta": {
+    "message": "usa la teva API"
   }
 }

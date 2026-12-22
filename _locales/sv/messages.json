@@ -95,7 +95,7 @@
     "message": "Egen nyckel (LLM / DeepL)"
   },
   "backendTipHtml": {
-    "message": "<b>Auto</b>: använder YouTubes översättning av hela spåret när videon stöder det, och byter till smarta meningar när den inte gör det.<br><b>Helspår</b>: YouTubes egen översättning; undertext mot undertext. Intensiv användning kan få YouTube att strypa den en stund — tillägget väntar och frågar igen.<br><b>Smarta meningar</b>: sätter ihop fragmenterade undertexter till hela meningar och översätter dem via Googles gratisslutpunkt — bättre formulering än helspår på röriga spår, men intensiv användning kan strypas där också; tillägget saktar ner och försöker igen.<br><b>Egen nyckel</b>: skickar den sammansatta meningen till leverantören du har ställt in."
+    "message": "<b>Auto</b>: använder YouTubes hela spåröversättning när det stöds, annars byter den till Smarta meningar.<br><b>Hela spåret</b>: YouTubes inbyggda översättning, rad för rad; försöker automatiskt igen vid tillfällig gräns.<br><b>Smarta meningar</b>: sätter ihop fragment till hela meningar för gratis Google Översätt; saktar ned och försöker igen vid gräns.<br><b>Egen nyckel</b>: skickar hela meningar till din valda AI-tjänst eller DeepL. Kvaliteten i gratisläge bestäms av YouTube / Google — använd egen nyckel för mer naturliga översättningar."
   },
   "backendGtxHint": {
     "message": "Använder Googles gratisslutpunkt — intensiv användning kan strypas en stund; tillägget sänker tempot och försöker igen av sig självt."
@@ -573,7 +573,7 @@
     "message": "Vill du ha bättre översättningar"
   },
   "startS3Body": {
-    "message": "Lägg till en egen API-nyckel: översättning av hela meningar, och hela videon när du exporterar."
+    "message": "Gratis använder YouTube / Google; lägg till din API-nyckel för bättre AI-översättning och export."
   },
   "startGoSetup": {
     "message": "Ställ in en översättningstjänst"
@@ -1513,7 +1513,7 @@
     "message": "Gratis översättning och ”Egen nyckel”"
   },
   "tourS4Body": {
-    "message": "• Gratis som standard: ”Motor” fungerar direkt utan inställning. • Egen nyckel: Klicka kugghjulet till ”Översättningstjänst” för AI-översättning, sammanfattning och molnröst."
+    "message": "• Gratisläge: Motorn använder YouTube / Google Översätt som standard (kvaliteten beror på dem). • Egen nyckel: För naturligare AI-översättning, sammanfattningar eller molnröster öppnar du Inställningar via kugghjulet och lägger till din API-nyckel."
   },
   "tourS5Title": {
     "message": "SRT-export, kortkommandon och guide"
@@ -1558,7 +1558,7 @@
     "message": "Här hanterar du bara listan med teckensnitt i popupen. För att ändra teckensnitt, storlek, färg eller bakgrund på undertexter öppnar du popupen under «Radstil»."
   },
   "setupGuide": {
-    "message": "För vardagstittande räcker gratismotorn utan nyckel. För AI-översättning eller «Sammanfattning» väljer du leverantör till vänster, klistrar in nyckeln och klickar på «Spara och testa»."
+    "message": "Gratislägen använder YouTube eller Google Översätt, så kvaliteten beror på dem. För naturligare AI-översättning, egna prompter eller sammanfattning väljer du en tjänst, klistrar in nyckeln och klickar Spara och testa."
   },
   "langsGuide": {
     "message": "Välj vilka språk som visas i popupens «Översättningsspråk»-lista — behåll favoriter till vänster och lägg till från höger."
@@ -1585,7 +1585,7 @@
     "message": "Språk, motor och sammanfattning"
   },
   "ptourS2Body": {
-    "message": "• Målspråk: Byt översättningsspråk för aktuell video. • Motor: Växla mellan gratis motorer och egen AI-nyckel. • Sammanfatta: På YouTube-videor visas AI-sammanfattning direkt nedanför."
+    "message": "• Översättningsspråk: Byt språk för den aktuella videon direkt. • Motor: Gratislägen använder YouTube / Google Översätt (kvaliteten beror på dem); byt till Egen nyckel för bättre AI. • Sammanfatta: På YouTube-videor visas AI-sammanfattning med ett klick nedan."
   },
   "ptourS3Title": {
     "message": "Placering, avstånd och reglage"
@@ -1609,16 +1609,16 @@
     "message": "Videoguide"
   },
   "otourS1Title": {
-    "message": "Sidomeny och Kom igång"
+    "message": "Navigering och snabbsök"
   },
   "otourS1Body": {
-    "message": "Varje steg byter automatiskt avsnitt och lyfter fram kontrollen: • Målspråk: Justera det automatiskt valda språket överst. • Visa guider igen: Öppna inställnings- eller videoguiden när du vill. • 5 bildsteg: Skumma grunderna nedan vid behov."
+    "message": "Varje steg öppnar rätt del och markerar nyckelkontroller: • Ctrl K snabbsök: Klicka uppe till vänster eller tryck Ctrl+K för att hoppa direkt till valfri inställning eller tjänst. • Språk och guider: Ändra det gissade språket upptill eller spela upp guiderna igen. • 5 visuella steg: Kika på de illustrerade grundstegen nedan när som helst."
   },
   "otourS2Title": {
     "message": "Översättningstjänst: egen nyckel & lokal AI"
   },
   "otourS2Body": {
-    "message": "Gratis motorer räcker i vardagen; ställ in nyckel här för AI eller sammanfattningar: • Välj leverantör: Moln, lokal Ollama eller eget API till vänster (att titta ändrar inte aktiv motor). • Modeller: Hämta med nyckel eller välj ”Anpassad…”. • Region & integritet: Vissa skiljer Kina- och globala konton; ”Spara och testa” aktiverar — nycklar stannar lokalt."
+    "message": "Gratislägen använder YouTube eller Google Översätt direkt (kvaliteten beror på dem); lägg till din nyckel här för bättre AI-översättning eller sammanfattningar: • Filtrera tjänster: Sök på namn eller filtrera efter Konfigurerade i mittkolumnen — att bläddra ändrar inte aktiv motor. • Modeller: Hämta modeller med din nyckel eller skriv in manuellt. • Regioner och integritet: Vissa tjänster skiljer på Kina- och globala konton; klicka Spara och testa för att aktivera — nycklar stannar på denna enhet."
   },
   "otourS3Title": {
     "message": "Dold sparväxel: ”Förhandsläsning”"
@@ -1664,5 +1664,32 @@
   },
   "optReplaySelfTour": {
     "message": "Spela om inställningsguiden"
+  },
+  "optCmdTrigger": {
+    "message": "Sök…"
+  },
+  "optCmdPh": {
+    "message": "Gå till inställning eller tjänst…"
+  },
+  "optCmdEmpty": {
+    "message": "Inga matchande inställningar"
+  },
+  "optProvSearchPh": {
+    "message": "Filtrera…"
+  },
+  "optFilterAll": {
+    "message": "Alla"
+  },
+  "optProvEmpty": {
+    "message": "Inga matchande tjänster"
+  },
+  "optLiveFree": {
+    "message": "Gratis (YouTube / Google)"
+  },
+  "backendFreeNote": {
+    "message": "Gratislägen använder YouTube / Google Översätt — för högre kvalitet,"
+  },
+  "backendFreeCta": {
+    "message": "använd egen API"
   }
 }

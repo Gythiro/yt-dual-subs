@@ -95,7 +95,7 @@
     "message": "Vlastný kľúč (LLM / DeepL)"
   },
   "backendTipHtml": {
-    "message": "<b>Auto</b>: použije preklad celej stopy od YouTube, keď to video podporuje, a prepne na chytré vety, keď nie.<br><b>Celá stopa</b>: vlastný preklad YouTube; zarovnaný titulok po titulku. Pri intenzívnom používaní môže YouTube na chvíľu obmedziť požiadavky — rozšírenie počká a spýta sa znova.<br><b>Chytré vety</b>: z útržkovitých titulkov zloží celé vety a preloží ich cez bezplatný endpoint Google — na rozbitých stopách zrozumiteľnejšie ako celá stopa, ale aj tu môže intenzívne používanie naraziť na obmedzenie; rozšírenie spomalí a skúsi to znova.<br><b>Vlastný kľúč</b>: zloženú vetu odošle poskytovateľovi, ktorého si nastavil."
+    "message": "<b>Auto</b>: používa preklad celej stopy YouTube, keď je dostupný, inak prepne na Šikovné vety.<br><b>Celá stopa</b>: vstavaný preklad YouTube zarovnaný riadok po riadku; pri dočasnom limite automaticky skúsi znova.<br><b>Šikovné vety</b>: spája rozkúskované titulky do celých viet pre bezplatný Prekladač Google; pri limite spomalí a skúsi znova.<br><b>Vlastný kľúč</b>: posiela celé vety vášmu AI poskytovateľovi alebo DeepL. Kvalitu bezplatných režimov určuje YouTube / Google — pre prirodzenejší preklad použite vlastný kľúč."
   },
   "backendGtxHint": {
     "message": "Používa bezplatný endpoint Google — pri intenzívnom používaní môže dôjsť ku krátkemu obmedzeniu; rozšírenie samo zvolní tempo a skúsi to znova."
@@ -573,7 +573,7 @@
     "message": "Chceš lepšie preklady"
   },
   "startS3Body": {
-    "message": "Pridaj vlastný API kľúč: preklad celých viet a preklad celého videa pri exporte."
+    "message": "Zadarmo beží YouTube / Google; vlastný API kľúč prináša lepší AI preklad a kompletný export."
   },
   "startGoSetup": {
     "message": "Nastaviť prekladovú službu"
@@ -1513,7 +1513,7 @@
     "message": "Bezplatný preklad a „Vlastný kľúč“"
   },
   "tourS4Body": {
-    "message": "• Zadarmo v základe: „Engine“ funguje ihneď bez nastavovania. • Vlastný kľúč: Cez ozubené koleso otvorte „Prekladová služba“ pre AI preklad, zhrnutia a cloudové čítanie."
+    "message": "• Bezplatný režim: Engine predvolene používa YouTube / Prekladač Google (kvalita závisí od nich). • Vlastný kľúč: Pre prirodzenejší AI preklad, zhrnutia alebo cloudové čítanie otvorte Nastavenia cez ozubené koliesko a pridajte svoj API kľúč."
   },
   "tourS5Title": {
     "message": "Export SRT, skratky a zopakovanie sprievodcu"
@@ -1558,7 +1558,7 @@
     "message": "Tu spravujete iba zoznam písiem pre vyskakovacie okno. Písmo, veľkosť, farbu alebo pozadie titulkov vo videu zmeníte v okne rozšírenia pod «Štýl riadka»."
   },
   "setupGuide": {
-    "message": "Na bežné sledovanie stačí bezplatný engine bez kľúča. Ak chcete AI preklad alebo «Zhrnutie», vyberte vľavo poskytovateľa, vložte kľúč a kliknite na «Uložiť a otestovať»."
+    "message": "Bezplatné režimy používajú YouTube alebo Prekladač Google, takže kvalita závisí od nich. Pre prirodzenejší AI preklad, vlastné prompty či zhrnutie vyberte službu, vložte kľúč a kliknite na Uložiť a otestovať."
   },
   "langsGuide": {
     "message": "Zvoľte jazyky, ktoré sa zobrazia v ponuke «Jazyk prekladu» — obľúbené nechajte vľavo a ďalšie pridajte sprava."
@@ -1585,7 +1585,7 @@
     "message": "Jazyk, engine a zhrnutie"
   },
   "ptourS2Body": {
-    "message": "• Cieľový jazyk: Zmení jazyk prekladu pre aktuálne video. • Engine: Prepína medzi bezplatnými enginmi a vaším AI kľúčom. • Zhrnúť: Na videu YouTube sa nižšie objaví tlačidlo AI zhrnutia."
+    "message": "• Jazyk prekladu: Okamžite prepnite jazyk pre aktuálne video. • Engine: Bezplatné režimy využívajú YouTube / Prekladač Google (kvalita závisí od nich); pre lepšiu AI prepnite na Vlastný kľúč. • Zhrnutie: Pri videu YouTube sa dole zobrazí AI zhrnutie jedným kliknutím."
   },
   "ptourS3Title": {
     "message": "Pozícia, rozostup a prepínače"
@@ -1609,16 +1609,16 @@
     "message": "Video sprievodca"
   },
   "otourS1Title": {
-    "message": "Bočné sekcie a Začíname"
+    "message": "Navigácia a rýchle hľadanie"
   },
   "otourS1Body": {
-    "message": "Každý krok automaticky prepne príslušnú sekciu a zvýrazní prvok: • Cieľový jazyk: Hore upravte jazyk odhadnutý pri inštalácii. • Znovu spustiť sprievodcov: Otvorte sprievodcu nastavení alebo videa kedykoľvek. • 5 vizuálnych krokov: Nižšie nájdete obrázkový prehľad základov."
+    "message": "Každý krok prepne sekciu a zvýrazní dôležité prvky: • Rýchle hľadanie Ctrl K: Kliknite vľavo hore alebo stlačte Ctrl+K a skočte priamo na ľubovoľné nastavenie či službu. • Jazyk a sprievodcovia: Hore upravte odhadnutý jazyk alebo si znova spustite sprievodcu. • 5 vizuálnych krokov: Nižšie máte kedykoľvek ilustrovaný prehľad základov."
   },
   "otourS2Title": {
     "message": "Prekladová služba: vlastný kľúč a lokálne AI"
   },
   "otourS2Body": {
-    "message": "Na bežné sledovanie stačia bezplatné enginy; kľúč pre AI a zhrnutia nastavíte tu: • Výber poskytovateľa: Vľavo cloud, lokálna Ollama alebo vlastné API (prehliadanie nemení aktívny engine). • Modely: Načítajte zoznam kľúčom alebo zvoľte „Vlastný…“. • Región a súkromie: Niektorí oddeľujú čínske a globálne účty; „Uložiť a otestovať“ aktivuje — kľúče zostávajú lokálne."
+    "message": "Bezplatné režimy využívajú priamo YouTube alebo Prekladač Google (kvalita závisí od nich); tu nastavíte vlastný kľúč pre AI preklad a zhrnutia: • Filter služieb: Hľadajte podľa názvu alebo filtrujte nastavené v strednom stĺpci — prehliadanie nemení aktívny engine. • Modely: Načítajte modely vlastným kľúčom alebo zadajte názov ručne. • Regióny a súkromie: Niektoré služby oddeľujú čínske a globálne účty; aktivujte kliknutím na Uložiť a otestovať — kľúče ostávajú len na tomto zariadení."
   },
   "otourS3Title": {
     "message": "Skrytá úspora: „Predbežný preklad“"
@@ -1664,5 +1664,32 @@
   },
   "optReplaySelfTour": {
     "message": "Zopakovať sprievodcu nastaveniami"
+  },
+  "optCmdTrigger": {
+    "message": "Hľadať…"
+  },
+  "optCmdPh": {
+    "message": "Prejsť na nastavenie či službu…"
+  },
+  "optCmdEmpty": {
+    "message": "Žiadne zodpovedajúce nastavenie"
+  },
+  "optProvSearchPh": {
+    "message": "Filtrovať…"
+  },
+  "optFilterAll": {
+    "message": "Všetko"
+  },
+  "optProvEmpty": {
+    "message": "Žiadne zodpovedajúce služby"
+  },
+  "optLiveFree": {
+    "message": "Zadarmo (YouTube / Google)"
+  },
+  "backendFreeNote": {
+    "message": "Bezplatné režimy používajú YouTube / Prekladač Google — pre vyššiu kvalitu"
+  },
+  "backendFreeCta": {
+    "message": "pridajte vlastné API"
   }
 }

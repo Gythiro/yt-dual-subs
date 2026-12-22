@@ -2517,6 +2517,7 @@ function bindUI() {
   paintLangs();
   $("backend").value = state.engine;
   $("backendGtxHint").hidden = state.engine !== "gtx";
+  if ($("backendFreeNote")) $("backendFreeNote").hidden = state.engine === "byo";
   paintExportEngine();
   $("rowGap").value = state.rowGap;
   $("rowGapV").textContent = state.rowGap + "px";
@@ -2581,6 +2582,8 @@ function wire() {
     tip.hidden = !open;
     $("backendInfo").setAttribute("aria-expanded", String(open));
   });
+  const freeCta = $("backendFreeCta");
+  if (freeCta) freeCta.addEventListener("click", () => openOptionsAt("#setup"));
   // Escape closes it too, the way it closes the two inline menus, and gives
   // the button its focus back so the keyboard is not left in a closed box.
   document.addEventListener("keydown", (e) => {
@@ -2602,6 +2605,7 @@ function wire() {
     state.backend = (v === "gtx" || v === "byo") ? "gtx" : "tlang";
     chrome.storage.sync.set({ engine: state.engine, backend: state.backend });
     $("backendGtxHint").hidden = v !== "gtx";
+    if ($("backendFreeNote")) $("backendFreeNote").hidden = v === "byo";
     paintByoPanel();
     // The export card is derived from the engine too, and it was drawn once at
     // boot. Switching engines inside the popup therefore left it describing the
@@ -3017,7 +3021,7 @@ const POPUP_TOUR_STEPS = [
     sel: "#transCard",
     top: false,
     title: () => t("ptourS2Title", "译文语言、引擎与总结"),
-    body: () => t("ptourS2Body", "• 译文语言：随时切换当前视频的翻译目标语言。 • 翻译引擎：在免费引擎与「自带 Key」AI 引擎间一键切换。 • 总结此视频：打开 YouTube 视频时，下方会出现一键 AI 总结。")
+    body: () => t("ptourS2Body", "• 译文语言：随时切换当前视频的翻译目标语言。 • 翻译引擎：免费模式由 YouTube / Google 翻译提供（质量由其决定）；想要更自然的 AI 译文，切到「自带 Key」配置即可。 • 总结此视频：打开 YouTube 视频时，下方会出现一键 AI 总结。")
   },
   {
     sel: "#layoutCard",

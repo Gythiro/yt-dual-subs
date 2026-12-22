@@ -92,7 +92,7 @@
     "message": "A sua chave (LLM / DeepL)"
   },
   "backendTipHtml": {
-    "message": "<b>Automático</b>: usa a tradução da faixa completa do YouTube sempre que o vídeo a suporta e passa para frases inteligentes quando não a suporta.<br><b>Faixa completa</b>: tradução do próprio YouTube; alinhada legenda a legenda. O uso intensivo pode fazer o YouTube limitar temporariamente os pedidos — a extensão espera e volta a pedir.<br><b>Frases inteligentes</b>: recompõe as legendas fragmentadas em frases completas e traduz-as através do endpoint gratuito da Google — melhor formulação do que a faixa completa em faixas desorganizadas, mas o uso intensivo também pode ser limitado; a extensão abranda e tenta novamente.<br><b>A sua chave</b>: envia a frase montada para o fornecedor que configurou."
+    "message": "<b>Automático</b>: usa a tradução de faixa completa do YouTube quando disponível e muda para frases inteligentes quando não.<br><b>Faixa completa</b>: tradução nativa do YouTube, alinhada linha a linha; em utilização intensa volta a tentar automaticamente.<br><b>Frases inteligentes</b>: recompõe legendas fragmentadas em frases completas no Google Tradutor gratuito; em limite temporário abranda e tenta novamente.<br><b>Chave própria</b>: envia frases inteiras ao seu fornecedor de IA ou DeepL. A qualidade gratuita depende do YouTube / Google — use a sua chave para traduções mais naturais."
   },
   "backendGtxHint": {
     "message": "Usa o endpoint gratuito da Google — o uso intensivo pode ser limitado temporariamente; a extensão regula o ritmo e tenta novamente automaticamente."
@@ -537,7 +537,7 @@
     "message": "Quer traduções melhores"
   },
   "startS3Body": {
-    "message": "Adicione a sua própria chave de API: tradução de frases completas e tradução de vídeos inteiros ao exportar."
+    "message": "O modo grátis usa YouTube / Google; adicione a sua chave API para melhor tradução IA e exportação."
   },
   "startGoSetup": {
     "message": "Configurar um serviço de tradução"
@@ -1509,7 +1509,7 @@
     "message": "Tradução gratuita e «A sua chave»"
   },
   "tourS4Body": {
-    "message": "• Grátis por predefinição: «Motor» funciona logo sem configuração. • A sua chave: Clique na engrenagem para «Serviço de tradução» para IA fluida, resumos e leitura na nuvem."
+    "message": "• Modo gratuito: O motor usa YouTube / Google Tradutor por predefinição (qualidade definida por eles). • Chave própria: Para tradução IA mais natural, resumos ou leitura na nuvem, abra as definições pela roda dentada e adicione a sua chave API."
   },
   "tourS5Title": {
     "message": "Exportar SRT, atalhos e rever guia"
@@ -1554,7 +1554,7 @@
     "message": "Aqui gere apenas a lista de tipos de letra do popup. Para mudar letra, tamanho, cor ou fundo das legendas no vídeo, abra o popup em \"Estilo da linha\"."
   },
   "setupGuide": {
-    "message": "Para utilização diária basta o motor gratuito predefinido sem chave. Se quiser tradução IA ou \"Resumo\", escolha um fornecedor à esquerda, cole a chave e clique em \"Guardar e testar\"."
+    "message": "Os modos gratuitos utilizam o YouTube ou o Google Tradutor, cuja qualidade depende desses serviços. Para tradução IA mais natural, prompts personalizados ou resumos, escolha um fornecedor, cole a chave e clique em Guardar e testar."
   },
   "langsGuide": {
     "message": "Defina que idiomas aparecem na lista \"Idioma da tradução\" do popup — mantenha os principais à esquerda e adicione à direita."
@@ -1581,7 +1581,7 @@
     "message": "Idioma, motor e resumo"
   },
   "ptourS2Body": {
-    "message": "• Idioma de destino: Muda o idioma traduzido do vídeo atual. • Motor: Alterna entre motores gratuitos e a sua chave de IA. • Resumir: Num vídeo do YouTube, o resumo por IA surge logo abaixo."
+    "message": "• Idioma de tradução: Altere o idioma do vídeo atual a qualquer momento. • Motor: Os modos grátis usam YouTube / Google Tradutor (qualidade definida por eles); mude para chave própria para IA superior. • Resumir: Num vídeo YouTube, o resumo IA num clique aparece abaixo."
   },
   "ptourS3Title": {
     "message": "Posição, espaçamento e opções"
@@ -1605,16 +1605,16 @@
     "message": "Guia de vídeo"
   },
   "otourS1Title": {
-    "message": "Secções laterais e Primeiros passos"
+    "message": "Navegação e pesquisa rápida"
   },
   "otourS1Body": {
-    "message": "Cada passo muda automaticamente de secção e destaca o controlo: • Idioma de destino: Corrija no topo o idioma estimado ao instalar. • Rever guias: Reabra o guia de definições ou do vídeo quando quiser. • 5 passos visuais: Consulte abaixo os diagramas básicos sempre que precisar."
+    "message": "Cada passo abre a secção correspondente e destaca os controlos: • Pesquisa Ctrl K: Clique no topo esquerdo ou prima Ctrl+K para saltar diretamente para qualquer definição ou fornecedor. • Idioma e guias: Corrija acima o idioma detetado ou reveja os guias quando quiser. • 5 passos visuais: Consulte abaixo os passos ilustrados sempre que precisar."
   },
   "otourS2Title": {
     "message": "Serviço de tradução: chave própria e IA local"
   },
   "otourS2Body": {
-    "message": "Os motores gratuitos chegam no dia a dia; configure aqui a sua chave para IA ou resumos: • Escolher fornecedor: Nuvem, Ollama local ou API personalizada à esquerda (explorar não altera o motor ativo). • Modelos: Obtenha modelos com a sua chave ou escolha «Personalizado…». • Regiões e privacidade: Alguns separam contas da China e globais; clique em «Guardar e testar» — chaves ficam só neste dispositivo."
+    "message": "Os modos grátis usam YouTube ou Google Tradutor (a qualidade depende deles); configure aqui a sua chave para melhor tradução IA ou resumos: • Filtrar fornecedores: Pesquise por nome ou filtre por configurados na coluna central — explorar não muda o motor ativo. • Modelos: Obtenha modelos com a sua chave ou escolha Personalizado. • Regiões e privacidade: Alguns serviços separam contas China e global; clique em Guardar e testar para ativar — as chaves ficam só neste equipamento."
   },
   "otourS3Title": {
     "message": "Poupança oculta: «Pré-leitura»"
@@ -1660,5 +1660,32 @@
   },
   "optReplaySelfTour": {
     "message": "Rever guia das definições"
+  },
+  "optCmdTrigger": {
+    "message": "Pesquisar…"
+  },
+  "optCmdPh": {
+    "message": "Ir para definição ou fornecedor…"
+  },
+  "optCmdEmpty": {
+    "message": "Nenhuma definição encontrada"
+  },
+  "optProvSearchPh": {
+    "message": "Filtrar…"
+  },
+  "optFilterAll": {
+    "message": "Todos"
+  },
+  "optProvEmpty": {
+    "message": "Nenhum fornecedor encontrado"
+  },
+  "optLiveFree": {
+    "message": "Grátis (YouTube / Google)"
+  },
+  "backendFreeNote": {
+    "message": "Os modos grátis usam YouTube / Google Tradutor — para melhor qualidade,"
+  },
+  "backendFreeCta": {
+    "message": "use a sua API"
   }
 }

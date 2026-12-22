@@ -92,7 +92,7 @@
     "message": "Oma avain (LLM / DeepL)"
   },
   "backendTipHtml": {
-    "message": "<b>Automaattinen</b>: käyttää YouTuben koko raidan käännöstä, kun video tukee sitä, ja vaihtaa älykkäisiin lauseisiin, kun ei tue.<br><b>Koko raita</b>: YouTuben oma käännös; kohdistettu ruutu ruudulta. Runsas käyttö voi saada YouTuben rajoittamaan sitä hetkellisesti — laajennus odottaa ja pyytää uudelleen.<br><b>Älykkäät lauseet</b>: kokoaa pirstaleiset tekstitykset kokonaisiksi lauseiksi ja kääntää ne Googlen ilmaisen rajapinnan kautta — selkeämpi kieli kuin koko raidalla sekavilla raidoilla, mutta runsas käyttö voi aiheuttaa käyttörajoituksen sielläkin; laajennus hidastaa ja yrittää uudelleen.<br><b>Oma avain</b>: lähettää kootun lauseen määrittämällesi tarjoajalle."
+    "message": "<b>Auto</b>: käyttää YouTuben koko raidan käännöstä kun mahdollista ja vaihtaa muuten Älykkäisiin lauseisiin.<br><b>Koko raita</b>: YouTuben oma käännös rivi riviltä; yrittää automaattisesti uudelleen rajoituksen jälkeen.<br><b>Älykkäät lauseet</b>: yhdistää katkonaiset tekstitykset kokonaisiksi lauseiksi ilmaista Google-kääntäjää varten; hidastaa ja yrittää uudelleen rajoituksessa.<br><b>Oma avain</b>: lähettää kokonaiset lauseet valitsemallesi tekoälylle tai DeepL:lle. Ilmaistilan laatu riippuu YouTubesta / Googlesta — käytä omaa avainta luonnollisempaan tulokseen."
   },
   "backendGtxHint": {
     "message": "Käyttää Googlen ilmaista rajapintaa — runsas käyttö voi aiheuttaa lyhyen käyttörajoituksen; laajennus säätelee tahtiaan ja yrittää automaattisesti uudelleen."
@@ -537,7 +537,7 @@
     "message": "Haluatko parempia käännöksiä"
   },
   "startS3Body": {
-    "message": "Lisää oma API-avain: käännös kokonaisina lauseina ja koko videon käännös, kun viet."
+    "message": "Ilmainen käyttää YouTubea / Googlea; lisää oma API-avain parempaan AI-käännökseen ja vientiin."
   },
   "startGoSetup": {
     "message": "Määritä käännöspalvelu"
@@ -1509,7 +1509,7 @@
     "message": "Ilmainen käännös ja ”Oma avain”"
   },
   "tourS4Body": {
-    "message": "• Oletuksena ilmainen: ”Moottori” toimii heti ilman asetuksia. • Oma avain: Avaa rattaasta ”Käännöspalvelu” tekoälykäännöstä, tiivistelmiä ja pilvipuhetta varten."
+    "message": "• Ilmaistila: Moottori käyttää oletuksena YouTube- / Google-käännöstä (laatu riippuu niistä). • Oma avain: Luonnollisempaa AI-käännöstä, tiivistelmiä tai pilviääniä varten avaa Asetukset rataskuvakkeesta ja lisää oma API-avain."
   },
   "tourS5Title": {
     "message": "SRT-vienti, pikanäppäimet ja oppaan toisto"
@@ -1554,7 +1554,7 @@
     "message": "Täällä hallitset vain ponnahdusikkunan fonttivalikoimaa. Jos haluat muuttaa videon tekstitysten fonttia, kokoa, väriä tai taustaa, avaa laajennuksen ponnahdusikkuna ja siirry kohtaan «Rivityyli»."
   },
   "setupGuide": {
-    "message": "Päivittäiseen katseluun riittää maksuton oletusmoottori ilman avainta. Jos haluat tekoälykäännöksen tai videon «Tiivistelmä», valitse vasemmalta palvelu, liitä avain ja paina «Tallenna ja testaa»."
+    "message": "Ilmaistilat käyttävät YouTube- tai Google-käännöstä, joten laatu riippuu niistä. Luonnollisempaa AI-käännöstä, omia kehotteita tai tiivistelmiä varten valitse palvelu, liitä avain ja napsauta Tallenna ja testaa."
   },
   "langsGuide": {
     "message": "Valitse mitkä kielet näkyvät ponnahdusikkunan «Käännöskieli»-valikossa — pidä suosikit vasemmalla ja lisää oikealta."
@@ -1581,7 +1581,7 @@
     "message": "Kieli, moottori ja tiivistelmä"
   },
   "ptourS2Body": {
-    "message": "• Kohdekieli: Vaihda nykyisen videon käännöskieli. • Moottori: Vaihda ilmaisten moottorien ja oman AI-avaimesi välillä. • Tiivistä: YouTube-videossa AI-tiivistelmä näkyy heti alla."
+    "message": "• Käännöskieli: Vaihda nykyisen videon käännöskieli heti. • Moottori: Ilmaistilat käyttävät YouTube- / Google-käännöstä (laatu riippuu niistä); vaihda Omaan avaimeen parempaa tekoälyä varten. • Tiivistelmä: YouTube-videolla alla näkyy yhden klikkauksen AI-tiivistelmä."
   },
   "ptourS3Title": {
     "message": "Sijainti, väli ja valinnat"
@@ -1605,16 +1605,16 @@
     "message": "Video-opas"
   },
   "otourS1Title": {
-    "message": "Sivupalkki ja Aloitus"
+    "message": "Navigointi ja pikahaku"
   },
   "otourS1Body": {
-    "message": "Jokainen vaihe vaihtaa osion automaattisesti ja korostaa säätimen: • Kohdekieli: Korjaa ylhäällä asennuksessa arvattu käännöskieli. • Toista oppaat: Avaa asetus- tai video-opas milloin haluat. • 5 kuvitettua vaihetta: Selaa perusohjeet alta tarvittaessa."
+    "message": "Jokainen vaihe vaihtaa osioon ja korostaa tärkeät säätimet: • Ctrl K -pikahaku: Napsauta vasemmalta ylhäältä tai paina Ctrl+K hypätäksesi suoraan mihin tahansa asetukseen tai palveluun. • Kieli ja oppaat: Korjaa ylhäältä arvattu kieli tai katso oppaat uudelleen. • 5 kuvitettua vaihetta: Kertaa perusasiat alhaalta milloin tahansa."
   },
   "otourS2Title": {
     "message": "Käännöspalvelu: oma avain ja paikallinen AI"
   },
   "otourS2Body": {
-    "message": "Ilmaiset moottorit riittävät arkeen; määritä avain täällä AI-käännöstä tai tiivistelmiä varten: • Valitse palvelu: Pilvi, paikallinen Ollama tai oma API vasemmalta (selaus ei vaihda aktiivista moottoria). • Mallit: Hae avaimella tai valitse ”Mukautettu…”. • Alue & yksityisyys: Osa erottaa Kiinan ja globaalit tilit; ”Tallenna ja testaa” aktivoi — avaimet pysyvät laitteella."
+    "message": "Ilmaistilat käyttävät suoraan YouTube- tai Google-käännöstä (laatu riippuu niistä); lisää avain tähän parempaa AI-käännöstä tai tiivistelmiä varten: • Suodata palvelut: Hae nimellä tai suodata määritetyt keskipalstasta — selaus ei vaihda aktiivista moottoria. • Mallit: Hae mallit avaimellasi tai syötä käsin. • Alueet ja tietosuoja: Osa palveluista erottaa Kiinan ja globaalit tilit; aktivoi Tallenna ja testaa -painikkeella — avaimet pysyvät vain tällä laitteella."
   },
   "otourS3Title": {
     "message": "Piilotettu säästö: ”Ennakkoluku”"
@@ -1660,5 +1660,32 @@
   },
   "optReplaySelfTour": {
     "message": "Toista asetusopas"
+  },
+  "optCmdTrigger": {
+    "message": "Hae asetuksia…"
+  },
+  "optCmdPh": {
+    "message": "Siirry asetukseen tai palveluun…"
+  },
+  "optCmdEmpty": {
+    "message": "Ei vastaavia asetuksia"
+  },
+  "optProvSearchPh": {
+    "message": "Suodata…"
+  },
+  "optFilterAll": {
+    "message": "Kaikki"
+  },
+  "optProvEmpty": {
+    "message": "Ei vastaavia palveluita"
+  },
+  "optLiveFree": {
+    "message": "Ilmainen (YouTube / Google)"
+  },
+  "backendFreeNote": {
+    "message": "Ilmaistilat käyttävät YouTube- / Google-käännöstä — parempaa laatua varten"
+  },
+  "backendFreeCta": {
+    "message": "käytä omaa API:a"
   }
 }

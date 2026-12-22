@@ -95,7 +95,7 @@
     "message": "Vlastiti ključ (LLM / DeepL)"
   },
   "backendTipHtml": {
-    "message": "<b>Automatski</b>: koristi YouTubeov prijevod cijele trake kad video to podržava, a kad ne, prebacuje se na pametne rečenice.<br><b>Cijela traka</b>: YouTubeov vlastiti prijevod; poravnat titl po titl. Pri čestom korištenju YouTube to može nakratko ograničiti — proširenje pričeka i pita ponovno.<br><b>Pametne rečenice</b>: od iscjepkanih titlova slaže cijele rečenice pa ih prevodi preko Googleova besplatnog endpointa — jasniji tekst od cijele trake na razbacanim zapisima, ali i tu često korištenje može naići na ograničenje; proširenje uspori i pokuša ponovno.<br><b>Vlastiti ključ</b>: sastavljenu rečenicu šalje pružatelju kojeg odabereš."
+    "message": "<b>Auto</b>: koristi YouTube prijevod cijele trake kad je dostupan, inače prelazi na Pametne rečenice.<br><b>Cijela traka</b>: ugrađeni YouTube prijevod, poravnat redak po redak; pri privremenom ograničenju automatski pokušava ponovo.<br><b>Pametne rečenice</b>: spaja isjeckane titlove u cijele rečenice za besplatni Google prevoditelj; pri ograničenju usporava i pokušava ponovo.<br><b>Vlastiti ključ</b>: šalje cijele rečenice vašem AI pružatelju ili DeepL-u. Kvaliteta besplatnih načina ovisi o YouTubeu / Googleu — koristite vlastiti ključ za prirodniji prijevod."
   },
   "backendGtxHint": {
     "message": "Koristi Googleov besplatni endpoint — pri čestom korištenju može nakratko ograničiti zahtjeve; proširenje samo uspori tempo i pokuša ponovno."
@@ -573,7 +573,7 @@
     "message": "Želiš bolje prijevode"
   },
   "startS3Body": {
-    "message": "Dodaj vlastiti API ključ: prijevod cijelih rečenica i prijevod cijelog videa pri izvozu."
+    "message": "Besplatno koristi YouTube / Google; dodajte vlastiti API ključ za bolji AI prijevod i puni izvoz."
   },
   "startGoSetup": {
     "message": "Postavi uslugu prijevoda"
@@ -1513,7 +1513,7 @@
     "message": "Besplatan prijevod i „Vlastiti ključ”"
   },
   "tourS4Body": {
-    "message": "• Besplatno zadano: „Engine” radi odmah bez podešavanja. • Vlastiti ključ: Klikni zupčanik prema „Usluga prijevoda” za AI prijevod, sažetke i čitanje u oblaku."
+    "message": "• Besplatni način: Mehanizam zadano koristi YouTube / Google prevoditelj (kvaliteta ovisi o njima). • Vlastiti ključ: Za prirodniji AI prijevod, sažetke ili glasove u oblaku otvorite Postavke preko zupčanika i dodajte svoj API ključ."
   },
   "tourS5Title": {
     "message": "Izvoz SRT-a, prečaci i ponovni vodič"
@@ -1558,7 +1558,7 @@
     "message": "Ovdje uređujete samo popis fontova u izborniku. Za promjenu fonta, veličine, boje ili pozadine titlova otvorite prozor proširenja pod «Stil retka»."
   },
   "setupGuide": {
-    "message": "Za svakodnevno gledanje dovoljan je besplatni engine bez ključa. Za AI prijevod ili «Sažetak» odaberite pružatelja lijevo, zalijepite ključ i kliknite «Spremi i testiraj»."
+    "message": "Besplatni načini koriste YouTube ili Google prevoditelj, pa kvaliteta ovisi o tim servisima. Za prirodniji AI prijevod, vlastite upute ili sažetak videa odaberite pružatelja, zalijepite ključ i kliknite Spremi i testiraj."
   },
   "langsGuide": {
     "message": "Odredite koji se jezici prikazuju u padajućem izborniku «Jezik prijevoda» — zadržite omiljene lijevo, a ostale dodajte s desne strane."
@@ -1585,7 +1585,7 @@
     "message": "Jezik, engine i sažetak"
   },
   "ptourS2Body": {
-    "message": "• Ciljni jezik: Mijenja jezik prijevoda za trenutni video. • Engine: Prebacuje između besplatnih opcija i tvog AI ključa. • Sažmi: Na YouTube videu gumb za AI sažetak stoji odmah ispod."
+    "message": "• Jezik prijevoda: Odmah promijenite jezik za trenutni video. • Mehanizam: Besplatni načini koriste YouTube / Google prevoditelj (kvaliteta ovisi o njima); prebacite na Vlastiti ključ za bolji AI. • Sažetak: Na YouTube videu ispod se prikazuje AI sažetak jednim klikom."
   },
   "ptourS3Title": {
     "message": "Položaj, razmak i opcije"
@@ -1609,16 +1609,16 @@
     "message": "Video vodič"
   },
   "otourS1Title": {
-    "message": "Bočne sekcije i Početak"
+    "message": "Navigacija i brza pretraga"
   },
   "otourS1Body": {
-    "message": "Svaki korak automatski prebacuje sekciju i ističe kontrolu: • Ciljni jezik: Na vrhu ispravi jezik pretpostavljen pri instalaciji. • Ponovi vodiče: Otvori vodič postavki ili videa kad god želiš. • 5 slikovnih koraka: Dolje brzo pregledaj osnove."
+    "message": "Svaki korak otvara odgovarajući odjeljak i ističe kontrole: • Ctrl K brza pretraga: Kliknite gore lijevo ili pritisnite Ctrl+K za izravan skok na bilo koju postavku ili pružatelja. • Jezik i vodiči: Gore promijenite predloženi jezik ili ponovo pokrenite vodiče. • 5 vizualnih koraka: Dolje u bilo kojem trenutku pogledajte ilustrirane osnove."
   },
   "otourS2Title": {
     "message": "Usluga prijevoda: vlastiti ključ i lokalni AI"
   },
   "otourS2Body": {
-    "message": "Besplatni engine je dovoljan za svaki dan; za AI prijevod ili sažetke ovdje dodaj ključ: • Pružatelj: Lijevo oblak, lokalna Ollama ili prilagođeni API (pregledavanje ne mijenja aktivni engine). • Modeli: Dohvati ključem ili odaberi „Prilagođeno…”. • Regije i privatnost: Neki odvajaju kineske i globalne račune; „Spremi i testiraj” aktivira — ključevi ostaju lokalno."
+    "message": "Besplatni načini izravno koriste YouTube ili Google prevoditelj (kvaliteta ovisi o njima); ovdje dodajte svoj ključ za bolji AI prijevod ili sažetke: • Filtriraj pružatelje: Tražite po nazivu ili filtrirajte podešene u srednjem stupcu — pregledavanje ne mijenja aktivni mehanizam. • Modeli: Dohvatite modele ključem ili unesite ručno. • Regije i privatnost: Neki servisi razdvajaju kineske i globalne račune; kliknite Spremi i testiraj za aktivaciju — ključevi ostaju samo na ovom uređaju."
   },
   "otourS3Title": {
     "message": "Skrivena ušteda: „Unaprijed prevedi”"
@@ -1664,5 +1664,32 @@
   },
   "optReplaySelfTour": {
     "message": "Ponovi vodič postavki"
+  },
+  "optCmdTrigger": {
+    "message": "Traži…"
+  },
+  "optCmdPh": {
+    "message": "Idi na postavku ili pružatelja…"
+  },
+  "optCmdEmpty": {
+    "message": "Nema podudarajućih postavki"
+  },
+  "optProvSearchPh": {
+    "message": "Filtriraj…"
+  },
+  "optFilterAll": {
+    "message": "Sve"
+  },
+  "optProvEmpty": {
+    "message": "Nema podudarajućih pružatelja"
+  },
+  "optLiveFree": {
+    "message": "Besplatno (YouTube / Google)"
+  },
+  "backendFreeNote": {
+    "message": "Besplatni načini koriste YouTube / Google prevoditelj — za bolju kvalitetu"
+  },
+  "backendFreeCta": {
+    "message": "dodajte svoj API"
   }
 }

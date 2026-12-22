@@ -50,7 +50,7 @@ English | [简体中文](README.zh-CN.md)
 
 - **Dual subtitles, one layer** — original on one line, your language on the other. YouTube's own caption layer is hidden, so the two don't collide.
 - **Whole sentences** — renders from the timed caption *cues* rather than the rolling on‑screen text, so a line changes when the sentence does.
-- **Two free engines, smart default** — YouTube's own whole‑track translation whenever the video supports it, with a much smarter fallback: fragmented captions are **rebuilt into full sentences** before Google translates them, so ASR fragments stop reading like word salad. Prefetched ahead of playback.
+- **Two free engines, smart default** — YouTube's own whole‑track translation whenever the video supports it, with a smarter fallback that **rebuilds fragmented captions into full sentences** before Google translates them (translation wording in free modes is determined by YouTube / Google). Prefetched ahead of playback.
 - **Or bring your own API key** — fourteen providers, including DeepSeek, Gemini, DeepL, Alibaba Cloud Model Studio, Tencent TokenHub and Google Vertex AI (Express Mode). Each sentence is understood as a whole and then split back across the cues, so the translation line turns over with the original instead of standing still. The key is stored on your own machine and is sent to nobody but the provider you picked.
 - **50 translation languages**, and you choose which of them appear in the menu.
 - **Read the translation aloud** — each line is spoken as it appears, with the video's own audio ducked underneath and slowed a touch when a line is too long to fit. Your browser's own voices work with no key at all; five cloud providers are there if you want better ones, including Chinese regional voices and your own cloned ones. Preview a voice before you commit to it.
@@ -103,8 +103,8 @@ Works on **Chrome, Edge, and other Chromium browsers**, version 111+ (required f
 
 ## ⚙️ Usage
 
-- **Toolbar icon** → settings popup: translation language, translation engine, line order, position, spacing, layout options, per‑line styling (open by default with live preview), and a `?` button in the top bar to replay the video-page guide.
-- **Gear icon** (top-right of the popup) → the settings page, six panes: Getting started; Translation service (your own key, or a local model); Translation languages (which ones appear in the menu); Subtitle fonts (this computer's fonts, or a file you import); Read aloud (voices and keys); About (interface language, interface appearance, keyboard shortcuts, hold `→` speedup, Something not working → Copy diagnostic info, and Advanced options for JSON settings backup/restore and custom translation prompts).
+- **Toolbar icon** → settings popup with a **sticky live preview**: translation language, translation engine (with a direct link to set up your own API key), line order, position, spacing, layout options, per‑line styling (open by default), and a `?` button in the top bar to replay the video-page guide.
+- **Gear icon** (top-right of the popup) → redesigned **3-column Settings workbench** with **`Ctrl+K` quick-jump search** and provider filtering across six panes: Getting started; Translation service (your own key, or a local model); Translation languages (which ones appear in the menu); Subtitle fonts (this computer's fonts, or a file you import); Read aloud (voices and keys); About (interface language, interface appearance, keyboard shortcuts, hold `→` speedup, Something not working → Copy diagnostic info, and Advanced options for JSON settings backup/restore and custom translation prompts).
 - **Control‑bar button** (the caption icon next to the gear): one‑click on/off. Blue = on, grey = off.
 - **Drag** the subtitle box by its handle (appears top‑left when you hover the player); **double‑click** the handle to reset its position.
 - **Export** (popup → *Export*): download the subtitles as an `.srt` file — choose original, translation, or bilingual.

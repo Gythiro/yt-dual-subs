@@ -95,7 +95,7 @@
     "message": "Egen nøgle (LLM / DeepL)"
   },
   "backendTipHtml": {
-    "message": "<b>Auto</b>: bruger YouTubes oversættelse af hele sporet, når videoen understøtter det, og skifter til smarte sætninger, når den ikke gør.<br><b>Helspor</b>: YouTubes egen oversættelse; undertekst for undertekst. Kraftig brug kan få YouTube til at begrænse den et øjeblik — udvidelsen venter og spørger igen.<br><b>Smarte sætninger</b>: samler fragmenterede undertekster til hele sætninger og oversætter dem via Googles gratis-slutpunkt — bedre formulering end helspor på rodede spor, men kraftig brug kan også begrænses der; udvidelsen sænker farten og prøver igen.<br><b>Egen nøgle</b>: sender den samlede sætning til den udbyder, du har sat op."
+    "message": "<b>Auto</b>: bruger YouTubes fulde sporoversættelse når muligt og skifter ellers til Smarte sætninger.<br><b>Hele sporet</b>: YouTubes indbyggede oversættelse, linje for linje; prøver automatisk igen ved midlertidig begrænsning.<br><b>Smarte sætninger</b>: samler brudstykker til hele sætninger til gratis Google Oversæt; sætter tempoet ned og prøver igen ved begrænsning.<br><b>Egen nøgle</b>: sender hele sætninger til din valgte AI-udbyder eller DeepL. Kvaliteten i gratis tilstand bestemmes af YouTube / Google — brug egen nøgle for mere naturlige oversættelser."
   },
   "backendGtxHint": {
     "message": "Bruger Googles gratis-slutpunkt — kraftig brug kan begrænses et øjeblik; udvidelsen sænker tempoet og prøver igen af sig selv."
@@ -573,7 +573,7 @@
     "message": "Vil du have bedre oversættelser"
   },
   "startS3Body": {
-    "message": "Tilføj din egen API-nøgle: oversættelse af hele sætninger, og hele videoen når du eksporterer."
+    "message": "Gratis bruger YouTube / Google; tilføj din API-nøgle for bedre AI-oversættelse og fuld eksport."
   },
   "startGoSetup": {
     "message": "Sæt en oversættelsestjeneste op"
@@ -1513,7 +1513,7 @@
     "message": "Gratis oversættelse og ”Egen nøgle”"
   },
   "tourS4Body": {
-    "message": "• Gratis som standard: ”Motor” virker med det samme uden opsætning. • Egen nøgle: Klik tandhjulet til ”Oversættelsestjeneste” for AI-oversættelse, resuméer og sky-oplæsning."
+    "message": "• Gratis tilstand: Motoren bruger YouTube / Google Oversæt som standard (kvaliteten afhænger af dem). • Egen nøgle: For mere naturlig AI-oversættelse, resuméer eller cloud-oplæsning åbner du Indstillinger via tandhjulet og tilføjer din API-nøgle."
   },
   "tourS5Title": {
     "message": "SRT-eksport, genveje og gentag guide"
@@ -1558,7 +1558,7 @@
     "message": "Her administrerer du kun listen over skrifttyper i popuppen. Vil du ændre skrift, størrelse, farve eller baggrund for underteksterne, åbner du popuppen under «Linjestil»."
   },
   "setupGuide": {
-    "message": "Til daglig brug rækker den gratis standardmotor uden nøgle. Vil du have AI-oversættelse eller «Resumé», vælger du udbyder til venstre, indsætter nøglen og klikker «Gem og test»."
+    "message": "Gratis tilstande bruger YouTube eller Google Oversæt, så kvaliteten afhænger af dem. For mere naturlig AI-oversættelse, egne prompts eller videoresumé vælger du en udbyder, indsætter din nøgle og klikker Gem og test."
   },
   "langsGuide": {
     "message": "Vælg hvilke sprog der vises i popuppens «Oversættelsessprog»-menu: behold favoritter til venstre og tilføj flere fra højre."
@@ -1585,7 +1585,7 @@
     "message": "Sprog, motor og resumé"
   },
   "ptourS2Body": {
-    "message": "• Målsprog: Skift oversættelsessprog for den aktuelle video. • Motor: Skift mellem gratis motorer og din egen AI-nøgle. • Resumé: På YouTube-videoer vises AI-resumé lige nedenfor."
+    "message": "• Oversættelsessprog: Skift sprog for den aktuelle video med det samme. • Motor: Gratis tilstande bruger YouTube / Google Oversæt (kvaliteten afhænger af dem); skift til Egen nøgle for bedre AI. • Resumé: På YouTube-videoer vises ét-kliks AI-resumé nedenfor."
   },
   "ptourS3Title": {
     "message": "Placering, afstand og kontakter"
@@ -1609,16 +1609,16 @@
     "message": "Videoguide"
   },
   "otourS1Title": {
-    "message": "Sidepanel og Kom i gang"
+    "message": "Navigation og hurtigsøgning"
   },
   "otourS1Body": {
-    "message": "Hvert trin skifter automatisk sektion og fremhæver indstillingen: • Målsprog: Ret øverst det sprog der blev gættet ved installation. • Genspil guider: Åbn indstillings- eller videoguiden igen når som helst. • 5 billedtrin: Kig grundlæggende trin igennem nedenfor ved behov."
+    "message": "Hvert trin skifter sektion og fremhæver nøglefunktioner: • Ctrl K hurtigsøgning: Klik øverst til venstre eller tryk Ctrl+K for at hoppe direkte til enhver indstilling eller udbyder. • Sprog og guider: Ret det gættede sprog øverst eller afspil guiderne igen. • 5 visuelle trin: Gennemse de illustrerede grundtrin nedenfor når som helst."
   },
   "otourS2Title": {
     "message": "Oversættelsestjeneste: egen nøgle & lokal AI"
   },
   "otourS2Body": {
-    "message": "Gratis motorer rækker til hverdag; opsæt nøgle her til AI eller resuméer: • Vælg udbyder: Sky, lokal Ollama eller eget API til venstre (at kigge skifter ikke aktiv motor). • Modeller: Hent med nøgle eller vælg ”Brugerdefineret…”. • Region & privatliv: Nogle adskiller Kina og globale konti; ”Gem og test” aktiverer — nøgler bliver lokalt."
+    "message": "Gratis tilstande bruger direkte YouTube eller Google Oversæt (kvaliteten afhænger af dem); tilføj din nøgle her for bedre AI-oversættelse eller resuméer: • Filtrer udbydere: Søg efter navn eller filtrer efter Konfigureret i midterkolonnen — at kigge skifter ikke din aktive motor. • Modeller: Hent modeller med din nøgle eller indtast manuelt. • Regioner og privatliv: Nogle tjenester adskiller Kina og globale konti; klik Gem og test for at aktivere — nøgler bliver kun på denne enhed."
   },
   "otourS3Title": {
     "message": "Skjult spareknap: ”Forudlæsning”"
@@ -1664,5 +1664,32 @@
   },
   "optReplaySelfTour": {
     "message": "Genafspil indstillingsguide"
+  },
+  "optCmdTrigger": {
+    "message": "Søg…"
+  },
+  "optCmdPh": {
+    "message": "Gå til indstilling eller udbyder…"
+  },
+  "optCmdEmpty": {
+    "message": "Ingen matchende indstillinger"
+  },
+  "optProvSearchPh": {
+    "message": "Filtrer…"
+  },
+  "optFilterAll": {
+    "message": "Alle"
+  },
+  "optProvEmpty": {
+    "message": "Ingen matchende udbydere"
+  },
+  "optLiveFree": {
+    "message": "Gratis (YouTube / Google)"
+  },
+  "backendFreeNote": {
+    "message": "Gratis tilstande bruger YouTube / Google Oversæt — for højere kvalitet,"
+  },
+  "backendFreeCta": {
+    "message": "brug egen API"
   }
 }

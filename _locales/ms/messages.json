@@ -95,7 +95,7 @@
     "message": "Kunci sendiri (LLM / DeepL)"
   },
   "backendTipHtml": {
-    "message": "<b>Auto</b>: guna terjemahan trek penuh YouTube bila video menyokongnya, dan tukar ke ayat pintar bila tak menyokong.<br><b>Trek penuh</b>: terjemahan YouTube sendiri; selari petik demi petik. Penggunaan berat boleh buat YouTube hadkan sekejap — sambungan tunggu dan tanya lagi.<br><b>Ayat pintar</b>: susun semula kapsyen tercicir jadi ayat penuh, kemudian terjemah melalui endpoint percuma Google — ayat lebih kemas daripada trek penuh pada trek kucar-kacir, tapi penggunaan berat boleh dihadkan di situ juga; sambungan perlahan dan cuba semula.<br><b>Kunci sendiri</b>: hantar ayat yang sudah disusun kepada penyedia yang kamu setkan."
+    "message": "<b>Auto</b>: guna terjemahan trek penuh YouTube apabila disokong, dan bertukar ke Ayat pintar jika tidak.<br><b>Trek penuh</b>: terjemahan terbina YouTube, sejajar baris demi baris; jika dihadkan sementara, cuba semula secara automatik.<br><b>Ayat pintar</b>: menyambung sari kata terputus menjadi ayat penuh untuk Google Translate percuma; memperlahankan dan cuba semula jika dihadkan.<br><b>Kunci sendiri</b>: menghantar ayat penuh kepada pembekal AI atau DeepL pilihan anda. Kualiti mod percuma ditentukan oleh YouTube / Google — guna kunci sendiri untuk hasil lebih semula jadi."
   },
   "backendGtxHint": {
     "message": "Guna endpoint percuma Google — penggunaan berat mungkin dihadkan sekejap; sambungan atur irama sendiri dan cuba semula secara automatik."
@@ -573,7 +573,7 @@
     "message": "Nak terjemahan lebih baik"
   },
   "startS3Body": {
-    "message": "Tambah kunci API sendiri: terjemahan ayat penuh, dan terjemahan seluruh video bila kamu eksport."
+    "message": "Mod percuma guna YouTube / Google; tambah kunci API sendiri untuk AI lebih baik dan eksport penuh."
   },
   "startGoSetup": {
     "message": "Setkan perkhidmatan terjemahan"
@@ -1513,7 +1513,7 @@
     "message": "Terjemahan percuma & 'Kunci sendiri'"
   },
   "tourS4Body": {
-    "message": "• Percuma secara lalai: 'Enjin' berfungsi terus tanpa tetapan. • Kunci sendiri: Klik ikon gear ke 'Perkhidmatan terjemahan' untuk AI lancar, ringkasan dan suara awan."
+    "message": "• Mod percuma: Enjin lalai menggunakan YouTube / Google Translate (kualiti bergantung pada mereka). • Kunci sendiri: Untuk terjemahan AI lebih semula jadi, ringkasan atau suara awan, buka Tetapan melalui ikon gear untuk tambah kunci API anda."
   },
   "tourS5Title": {
     "message": "Eksport SRT, pintasan & ulang panduan"
@@ -1558,7 +1558,7 @@
     "message": "Halaman ini hanya mengurus senarai fon dalam pemilih pop timbul. Untuk menukar fon, saiz, warna atau latar sari kata video, buka pop timbul sambungan di \"Gaya baris\"."
   },
   "setupGuide": {
-    "message": "Enjin percuma lalai mencukupi untuk tontonan harian tanpa kunci. Untuk terjemahan AI atau \"Rumusan\" video, pilih penyedia di kiri, tampal kunci dan klik \"Simpan dan uji\"."
+    "message": "Mod percuma menggunakan YouTube atau Google Translate, jadi kualitinya bergantung pada perkhidmatan tersebut. Untuk terjemahan AI lebih semula jadi, prompt tersuai atau ringkasan video, pilih pembekal, tampal kunci dan klik Simpan dan uji."
   },
   "langsGuide": {
     "message": "Tentukan bahasa yang muncul dalam menu \"Bahasa terjemahan\" pop timbul — simpan pilihan di kiri dan tambah dari kanan."
@@ -1585,7 +1585,7 @@
     "message": "Bahasa, enjin & ringkasan"
   },
   "ptourS2Body": {
-    "message": "• Bahasa sasaran: Tukar bahasa terjemahan untuk video semasa. • Enjin: Bertukar antara enjin percuma dan AI kunci sendiri. • Ringkaskan: Pada video YouTube, butang ringkasan AI muncul di bawah."
+    "message": "• Bahasa terjemahan: Tukar bahasa terjemahan bagi video semasa bila-bila masa. • Enjin: Mod percuma guna YouTube / Google Translate (kualiti bergantung pada mereka); tukar ke Kunci sendiri untuk AI lebih baik. • Ringkas: Pada video YouTube, butang ringkasan AI muncul di bawah."
   },
   "ptourS3Title": {
     "message": "Kedudukan, jarak & suis"
@@ -1609,16 +1609,16 @@
     "message": "Panduan video"
   },
   "otourS1Title": {
-    "message": "Bahagian sisi & Bermula"
+    "message": "Navigasi & carian pantas"
   },
   "otourS1Body": {
-    "message": "Setiap langkah bertukar bahagian secara automatik dan menyerlahkan kawalan: • Bahasa sasaran: Betulkan bahasa tekaan semasa pemasangan di bahagian atas. • Ulang panduan: Buka semula panduan tetapan atau video bila-bila masa. • 5 asas visual: Lihat langkah bergambar di bawah apabila perlu."
+    "message": "Setiap langkah menukar bahagian dan menyerlahkan kawalan utama: • Carian Ctrl K: Klik kiri atas atau tekan Ctrl+K untuk terus ke mana-mana tetapan atau pembekal. • Bahasa & panduan: Ubah bahasa yang diteka di atas atau ulang panduan bila-bila masa. • 5 langkah visual: Rujuk panduan bergambar di bawah bila perlu."
   },
   "otourS2Title": {
     "message": "Perkhidmatan terjemahan: kunci sendiri & AI tempatan"
   },
   "otourS2Body": {
-    "message": "Enjin percuma memadai untuk harian; tetapkan kunci di sini untuk AI lancar atau ringkasan: • Pilih penyedia: Pilih awan, Ollama tempatan atau API tersuai di kiri (melihat tidak menukar enjin aktif). • Model: Ambil senarai dengan kunci atau pilih 'Tersuai…'. • Wilayah & privasi: Sesetengah penyedia mengasingkan akaun China dan global; klik 'Simpan dan uji' — kunci disimpan setempat sahaja."
+    "message": "Mod percuma guna YouTube atau Google Translate terus (kualiti bergantung pada mereka); tambah kunci anda di sini untuk terjemahan AI lebih baik atau ringkasan: • Tapis pembekal: Cari mengikut nama atau tapis Dikonfigurasi di lajur tengah — menyemak tidak menukar enjin aktif. • Model: Dapatkan senarai model dengan kunci anda atau masukkan sendiri. • Wilayah & privasi: Sesetengah pembekal memisahkan akaun China dan global; klik Simpan dan uji untuk aktifkan — kunci kekal pada peranti ini."
   },
   "otourS3Title": {
     "message": "Penjimat tersembunyi: 'Pra-baca'"
@@ -1664,5 +1664,32 @@
   },
   "optReplaySelfTour": {
     "message": "Main semula panduan tetapan"
+  },
+  "optCmdTrigger": {
+    "message": "Cari tetapan…"
+  },
+  "optCmdPh": {
+    "message": "Pergi ke tetapan atau pembekal…"
+  },
+  "optCmdEmpty": {
+    "message": "Tiada tetapan sepadan"
+  },
+  "optProvSearchPh": {
+    "message": "Tapis pembekal…"
+  },
+  "optFilterAll": {
+    "message": "Semua"
+  },
+  "optProvEmpty": {
+    "message": "Tiada pembekal sepadan"
+  },
+  "optLiveFree": {
+    "message": "Percuma (YouTube / Google)"
+  },
+  "backendFreeNote": {
+    "message": "Mod percuma guna YouTube / Google Translate — untuk kualiti lebih baik,"
+  },
+  "backendFreeCta": {
+    "message": "guna API sendiri"
   }
 }

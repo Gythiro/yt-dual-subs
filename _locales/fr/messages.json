@@ -92,7 +92,7 @@
     "message": "Votre propre clé (LLM / DeepL)"
   },
   "backendTipHtml": {
-    "message": "<b>Auto</b> : utilise la traduction de piste complète de YouTube dès que la vidéo le permet, et bascule vers les phrases intelligentes sinon.<br><b>Piste complète</b> : la traduction native de YouTube, alignée cue par cue. Un usage intensif peut provoquer une limitation temporaire par YouTube — l’extension attend et réessaie.<br><b>Phrases intelligentes</b> : reconstitue les sous-titres fragmentés en phrases complètes, puis les traduit via le service gratuit de Google — meilleure formulation que la piste complète sur les pistes mal découpées, mais un usage intensif peut aussi y être limité ; l’extension ralentit et réessaie.<br><b>Clé personnelle</b> : envoie la phrase reconstituée au fournisseur que vous avez configuré."
+    "message": "<b>Auto</b> : utilise la traduction complète de YouTube quand disponible, sinon bascule vers Phrases intelligentes.<br><b>Piste complète</b> : traduction intégrée de YouTube, alignée ligne à ligne ; en cas de limite temporaire, l’extension réessaie automatiquement.<br><b>Phrases intelligentes</b> : reconstruit des phrases complètes avant d’appeler Google Traduction gratuit ; en cas de limite, ralentit et réessaie automatiquement.<br><b>Votre clé</b> : envoie les phrases entières à votre fournisseur IA ou DeepL. La qualité des modes gratuits dépend de YouTube / Google — utilisez votre clé pour un résultat plus naturel."
   },
   "backendGtxHint": {
     "message": "Utilise le service gratuit de Google — un usage intensif peut être brièvement limité ; l’extension régule le rythme et réessaie automatiquement."
@@ -537,7 +537,7 @@
     "message": "De meilleures traductions"
   },
   "startS3Body": {
-    "message": "Ajoutez votre propre clé API : traduction de phrases entières, et de la vidéo entière à l’export."
+    "message": "Le mode gratuit utilise YouTube / Google ; ajoutez votre clé API pour une meilleure IA et l’export."
   },
   "startGoSetup": {
     "message": "Configurer un service de traduction"
@@ -1509,7 +1509,7 @@
     "message": "Traduction gratuite et « Votre clé »"
   },
   "tourS4Body": {
-    "message": "• Gratuit par défaut : « Moteur » fonctionne sans réglage. • Votre clé : Cliquez sur l’engrenage vers « Service de traduction » pour l’IA, les résumés et la lecture cloud."
+    "message": "• Mode gratuit : Le moteur utilise YouTube / Google Traduction par défaut (qualité dépendante de ces services). • Votre clé : Pour une traduction IA plus naturelle, les résumés ou la lecture cloud, ouvrez les réglages via l’engrenage pour ajouter votre clé API."
   },
   "tourS5Title": {
     "message": "Export SRT, raccourcis et relecture du guide"
@@ -1554,7 +1554,7 @@
     "message": "Cette page gère uniquement la liste des polices du popup. Pour modifier la police, taille, couleur ou le fond des sous-titres, ouvrez le popup dans « Style de ligne »."
   },
   "setupGuide": {
-    "message": "Le moteur gratuit par défaut suffit au quotidien sans clé. Pour une traduction IA ou un « Résumé » vidéo, choisissez un fournisseur à gauche, collez votre clé et cliquez sur « Enregistrer et tester »."
+    "message": "Les modes gratuits utilisent YouTube ou Google Traduction, dont la qualité ne dépend pas de cette extension. Pour une traduction IA plus naturelle, des prompts personnalisés ou le résumé vidéo, choisissez un fournisseur, collez votre clé et cliquez sur « Enregistrer et tester »."
   },
   "langsGuide": {
     "message": "Choisissez les langues affichées dans le menu « Langue de traduction » du popup : gardez vos favoris à gauche et ajoutez-en à droite."
@@ -1581,7 +1581,7 @@
     "message": "Langue, moteur et résumé"
   },
   "ptourS2Body": {
-    "message": "• Langue cible : Change la langue traduite pour la vidéo en cours. • Moteur : Bascule entre moteurs gratuits et votre clé IA. • Résumer : Sur une vidéo YouTube, le résumé IA apparaît juste dessous."
+    "message": "• Langue cible : Changez la langue de traduction de la vidéo en cours. • Moteur : Les modes gratuits utilisent YouTube / Google Traduction (qualité dépendante de ces services) ; passez à « Votre clé » pour une IA plus naturelle. • Résumer : Sur une vidéo YouTube, le résumé IA en un clic apparaît ci-dessous."
   },
   "ptourS3Title": {
     "message": "Position, espacement et options"
@@ -1605,16 +1605,16 @@
     "message": "Guide vidéo"
   },
   "otourS1Title": {
-    "message": "Sections latérales et Premiers pas"
+    "message": "Navigation et recherche rapide"
   },
   "otourS1Body": {
-    "message": "Chaque étape bascule sur sa section et met en évidence le contrôle : • Langue cible : Corrigez en haut la langue devinée à l’installation. • Revoir les guides : Relancez le guide des paramètres ou de la vidéo à tout moment. • 5 bases illustrées : Parcourez les étapes visuelles ci-dessous au besoin."
+    "message": "Chaque étape ouvre automatiquement la section correspondante : • Recherche Ctrl K : Cliquez en haut à gauche ou appuyez sur Ctrl+K pour atteindre instantanément un réglage ou un fournisseur. • Langue et guide : Corrigez la langue devinée en haut ou relancez les guides à tout moment. • 5 étapes visuelles : Retrouvez les bases illustrées ci-dessous dès que besoin."
   },
   "otourS2Title": {
     "message": "Service de traduction : clés et IA locale"
   },
   "otourS2Body": {
-    "message": "Les moteurs gratuits suffisent au quotidien ; configurez ici une clé pour l’IA ou les résumés : • Choisir un service : Cloud, Ollama local ou API personnalisée à gauche (parcourir ne change pas le moteur actif). • Modèles : Récupérez la liste avec votre clé ou choisissez « Personnalisé… ». • Régions et confidentialité : Certains comptes séparent Chine et international ; « Enregistrer et tester » active — clés locales uniquement."
+    "message": "Les modes gratuits utilisent directement YouTube ou Google Traduction (leur qualité en dépend) ; ajoutez votre clé ici pour une meilleure traduction IA ou les résumés : • Filtrer les fournisseurs : Cherchez par nom ou filtrez par « Configuré » dans la colonne centrale — parcourir ne change pas votre moteur actif. • Modèles : Récupérez la liste avec votre clé ou choisissez « Personnalisé… ». • Régions et confidentialité : Certains services séparent Chine et international ; cliquez sur « Enregistrer et tester » pour activer — vos clés restent sur cet appareil."
   },
   "otourS3Title": {
     "message": "Économiseur caché : « Prélecture »"
@@ -1660,5 +1660,32 @@
   },
   "optReplaySelfTour": {
     "message": "Revoir le guide des paramètres"
+  },
+  "optCmdTrigger": {
+    "message": "Rechercher…"
+  },
+  "optCmdPh": {
+    "message": "Aller à un réglage ou fournisseur…"
+  },
+  "optCmdEmpty": {
+    "message": "Aucun réglage correspondant"
+  },
+  "optProvSearchPh": {
+    "message": "Filtrer…"
+  },
+  "optFilterAll": {
+    "message": "Tous"
+  },
+  "optProvEmpty": {
+    "message": "Aucun fournisseur correspondant"
+  },
+  "optLiveFree": {
+    "message": "Gratuit (YouTube / Google)"
+  },
+  "backendFreeNote": {
+    "message": "Les modes gratuits utilisent YouTube / Google Traduction — pour une meilleure qualité :"
+  },
+  "backendFreeCta": {
+    "message": "Votre propre API"
   }
 }

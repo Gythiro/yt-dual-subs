@@ -92,7 +92,7 @@
     "message": "Własny klucz (LLM / DeepL)"
   },
   "backendTipHtml": {
-    "message": "<b>Auto</b>: korzysta z tłumaczenia całej ścieżki YouTube, gdy film je obsługuje, a gdy nie — przełącza się na inteligentne zdania.<br><b>Cała ścieżka</b>: własne tłumaczenie YouTube; zsynchronizowane napis do napisu. Intensywne użycie może sprawić, że YouTube na chwilę ograniczy dostęp — rozszerzenie czeka i pyta ponownie.<br><b>Inteligentne zdania</b>: składa pofragmentowane napisy w całe zdania i tłumaczy je przez darmowy endpoint Google — lepsze sformułowania niż cała ścieżka przy poszatkowanych napisach, ale intensywne użycie też może zostać ograniczone; rozszerzenie zwalnia i ponawia próby.<br><b>Własny klucz</b>: wysyła złożone zdanie do skonfigurowanego dostawcy."
+    "message": "<b>Auto</b>: używa tłumaczenia całej ścieżki YouTube, gdy jest dostępne, a w przeciwnym razie przełącza na Inteligentne zdania.<br><b>Cała ścieżka</b>: wbudowane tłumaczenie YouTube, zsynchronizowane co do linii; przy limicie automatycznie ponawia próbę.<br><b>Inteligentne zdania</b>: łączy urwane napisy w pełne zdania i wysyła do darmowego Tłumacza Google; przy limicie zwalnia i ponawia.<br><b>Własny klucz</b>: wysyła pełne zdania do wybranego dostawcy AI lub DeepL. Jakość trybów darmowych zależy od YouTube / Google — użyj własnego klucza dla naturalniejszych tłumaczeń."
   },
   "backendGtxHint": {
     "message": "Korzysta z darmowego endpointu Google — intensywne użycie może zostać na chwilę ograniczone; rozszerzenie samo dostosowuje tempo i ponawia próby."
@@ -537,7 +537,7 @@
     "message": "Chcesz lepszych tłumaczeń"
   },
   "startS3Body": {
-    "message": "Dodaj własny klucz API: tłumaczenie całych zdań i całego filmu przy eksporcie."
+    "message": "Tryb darmowy używa YouTube / Google; dodaj swój klucz API dla lepszego AI i pełnego eksportu."
   },
   "startGoSetup": {
     "message": "Skonfiguruj usługę tłumaczeń"
@@ -1509,7 +1509,7 @@
     "message": "Darmowe tłumaczenie i „Własny klucz”"
   },
   "tourS4Body": {
-    "message": "• Domyślnie za darmo: „Silnik” działa od razu bez konfiguracji. • Własny klucz: Kliknij koło zębate i otwórz „Usługa tłumaczenia” dla AI, podsumowań i lektora z chmury."
+    "message": "• Tryb darmowy: Silnik domyślnie używa YouTube / Tłumacza Google (jakość zależy od nich). • Własny klucz: Aby uzyskać naturalniejsze tłumaczenia AI, podsumowania lub głosy w chmurze, otwórz Ustawienia ikoną koła zębatego i dodaj swój klucz API."
   },
   "tourS5Title": {
     "message": "Eksport SRT, skróty i powrót do przewodnika"
@@ -1554,7 +1554,7 @@
     "message": "Tutaj zarządzasz tylko listą czcionek widoczną w oknie. Aby zmienić czcionkę, rozmiar, kolor lub tło napisów na filmie, otwórz okno rozszerzenia i wejdź w „Styl wiersza”."
   },
   "setupGuide": {
-    "message": "Do zwykłego oglądania wystarczy bezpłatny silnik bez klucza. Jeśli potrzebujesz tłumaczenia AI lub „Podsumowanie”, wybierz dostawcę po lewej, wklej klucz i kliknij „Zapisz i przetestuj”."
+    "message": "Tryby darmowe korzystają z YouTube lub Tłumacza Google, więc jakość zależy od tych usług. Dla naturalniejszego tłumaczenia AI, własnych promptów lub podsumowań wybierz dostawcę, wklej klucz i kliknij Zapisz i przetestuj."
   },
   "langsGuide": {
     "message": "Wybierz języki wyświetlane na liście „Język tłumaczenia” w oknie — ulubione zostaw po lewej, a kolejne dodaj z prawej."
@@ -1581,7 +1581,7 @@
     "message": "Język, silnik i podsumowanie"
   },
   "ptourS2Body": {
-    "message": "• Język docelowy: Zmienia język tłumaczenia bieżącego filmu. • Silnik: Przełącza między darmowymi silnikami a własnym kluczem AI. • Podsumuj: Na filmie YouTube poniżej pojawi się przycisk podsumowania AI."
+    "message": "• Język tłumaczenia: Szybko zmień język dla bieżącego filmu. • Silnik: Tryby darmowe używają YouTube / Tłumacza Google (jakość zależy od nich); przełącz na Własny klucz dla lepszego AI. • Podsumuj: Na filmie YouTube poniżej pojawi się przycisk podsumowania AI."
   },
   "ptourS3Title": {
     "message": "Pozycja, odstęp i przełączniki"
@@ -1605,16 +1605,16 @@
     "message": "Przewodnik wideo"
   },
   "otourS1Title": {
-    "message": "Sekcje boczne i Pierwsze kroki"
+    "message": "Nawigacja i szybkie wyszukiwanie"
   },
   "otourS1Body": {
-    "message": "Każdy krok przełącza stronę na właściwą sekcję i podświetla kontrolkę: • Język docelowy: U góry popraw język dobrany przy instalacji. • Powtórz przewodniki: Otwórz przewodnik ustawień lub wideo w dowolnej chwili. • 5 ilustrowanych kroków: Poniżej szybka ściągawka z podstaw."
+    "message": "Każdy krok przełącza sekcję i podświetla ważne elementy: • Szybkie wyszukiwanie Ctrl K: Kliknij w lewym górnym rogu lub naciśnij Ctrl+K, aby od razu przejść do dowolnego ustawienia lub dostawcy. • Język i przewodniki: U góry zmień domyślny język lub uruchom przewodnik ponownie. • 5 kroków: Poniżej zawsze masz ilustrowany skrót podstaw."
   },
   "otourS2Title": {
     "message": "Usługa tłumaczenia: własny klucz i lokalne AI"
   },
   "otourS2Body": {
-    "message": "Na co dzień wystarczą darmowe silniki; tu ustawisz klucz do AI i podsumowań: • Wybierz dostawcę: Chmura, lokalna Ollama lub własne API po lewej (przeglądanie nie zmienia aktywnego silnika). • Modele: Pobierz listę swoim kluczem lub wpisz ręcznie przez „Własny…”. • Region i prywatność: Część usług rozdziela konta Chiny i globalne; „Zapisz i przetestuj” aktywuje — klucze zostają lokalnie."
+    "message": "Tryby darmowe korzystają z YouTube lub Tłumacza Google (jakość zależy od nich); tu dodasz własny klucz do tłumaczeń AI i podsumowań: • Filtrowanie dostawców: Szukaj po nazwie lub filtruj skonfigurowanych w środkowej kolumnie — przeglądanie nie zmienia aktywnego silnika. • Modele: Pobierz listę swoim kluczem lub wpisz nazwę ręcznie. • Regiony i prywatność: Część usług rozdziela konta chińskie i globalne; kliknij Zapisz i przetestuj, aby aktywować — klucze zostają tylko na tym komputerze."
   },
   "otourS3Title": {
     "message": "Ukryta oszczędność: „Tłumaczenie z wyprzedzeniem”"
@@ -1660,5 +1660,32 @@
   },
   "optReplaySelfTour": {
     "message": "Otwórz przewodnik ustawień"
+  },
+  "optCmdTrigger": {
+    "message": "Szukaj…"
+  },
+  "optCmdPh": {
+    "message": "Przejdź do ustawienia lub dostawcy…"
+  },
+  "optCmdEmpty": {
+    "message": "Brak pasujących ustawień"
+  },
+  "optProvSearchPh": {
+    "message": "Filtruj…"
+  },
+  "optFilterAll": {
+    "message": "Wszystkie"
+  },
+  "optProvEmpty": {
+    "message": "Brak pasujących dostawców"
+  },
+  "optLiveFree": {
+    "message": "Darmowy (YouTube / Google)"
+  },
+  "backendFreeNote": {
+    "message": "Tryby darmowe korzystają z YouTube / Tłumacza Google — dla wyższej jakości"
+  },
+  "backendFreeCta": {
+    "message": "użyj własnego API"
   }
 }

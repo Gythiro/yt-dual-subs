@@ -180,6 +180,39 @@ function providerLabel(p) {
 // question wore two shapes, and only one of them could show a key tick or say
 // which provider is in use.
 let listSec = "setup";
+let provQuery = "";
+let provFilter = "all";
+
+function paintRailLive() {
+  const nameEl = $("railLiveName");
+  const subEl = $("railLiveSub");
+  if (!nameEl || !subEl) return;
+  if (state.engine === "byo" && state.byoProvider) {
+    const p = P.get(state.byoProvider);
+    const usable = p && (storedKeys[p.id] || p.noKey || (p.custom && state.byoBaseUrl));
+    if (usable) {
+      nameEl.textContent = providerLabel(p);
+      const model = modelFor(p.id) || state.byoModel || "";
+      subEl.textContent = model || t("optInUse", "使用中");
+      subEl.hidden = false;
+      return;
+    }
+  }
+  nameEl.textContent = t("optLiveFree", "免费引擎（YouTube / Google）");
+  subEl.textContent = "";
+  subEl.hidden = true;
+}
+
+function resetProvFilter() {
+  provQuery = "";
+  provFilter = "all";
+  const inp = $("provSearch");
+  if (inp) inp.value = "";
+  const allBtn = $("provFilterAll");
+  const cfgBtn = $("provFilterCfg");
+  if (allBtn) allBtn.classList.add("on");
+  if (cfgBtn) cfgBtn.classList.remove("on");
+}
 
 // What the list is a list OF, and what each row has to say about a provider:
 // which ones can be set up, which have a key stored, which one is in use, and
@@ -233,7 +266,26 @@ function renderList() {
   const mode = listMode();
   const openNow = mode.open();
   const openId = openNow ? openNow.id : "";
-  for (const p of mode.items) {
+  const isCfg = (p) => !!(mode.stored[p.id] || (p.noKey && verifiedOk[p.id]) ||
+    (p.id === mode.inUse() && mode.usable(p)));
+  const totalCount = mode.items.length;
+  const cfgCount = mode.items.filter(isCfg).length;
+  const allN = $("provCountAll");
+  const cfgN = $("provCountCfg");
+  if (allN) allN.textContent = String(totalCount);
+  if (cfgN) cfgN.textContent = String(cfgCount);
+
+  const q = provQuery.trim().toLowerCase();
+  const shown = mode.items.filter((p) => {
+    if (provFilter === "configured" && !isCfg(p)) return false;
+    if (!q) return true;
+    const hay = (mode.label(p) + " " + p.id + " " + (p.name || "")).toLowerCase();
+    return hay.includes(q);
+  });
+  const emptyEl = $("plistEmpty");
+  if (emptyEl) emptyEl.hidden = shown.length > 0;
+
+  for (const p of shown) {
     const li = document.createElement("li");
     // The <ul> is the tablist; a tablist owns tabs. Leaving the wrappers as
     // listitems puts a role that is not "tab" between the two, so the tabs
@@ -291,6 +343,7 @@ function renderList() {
     if (openTabId) panel.setAttribute("aria-labelledby", openTabId);
     else panel.removeAttribute("aria-labelledby");
   }
+  paintRailLive();
 }
 
 // ---- model field -----------------------------------------------------------
@@ -1099,23 +1152,25 @@ function removeLang(code) {
 // tab opens `options.html#start`, so a brand new user lands on the three-step
 // page instead of an API key form they have no reason to fill in yet.
 const SECTIONS = {
-  start: { el: "secStart", title: "optNavStart", intro: "startIntro" },
-  setup: { el: "detail", title: "optTitle", intro: "optIntro" },
-  langs: { el: "secLangs", title: "optNavLangs", intro: "langsIntro" },
-  fonts: { el: "secFonts", title: "optNavFonts", intro: "fontsIntro" },
-  readaloud: { el: "secReadaloud", title: "optNavReadaloud", intro: "ttsIntro" },
-  about: { el: "secAbout", title: "optNavAbout", intro: "aboutIntro" }
+  start: { el: "secStart", title: "optNavStart", crumb: "optNavStart", intro: "startIntro" },
+  setup: { el: "detail", title: "optTitle", crumb: "optNavSetup", intro: "optIntro" },
+  langs: { el: "secLangs", title: "optNavLangs", crumb: "optNavLangs", intro: "langsIntro" },
+  fonts: { el: "secFonts", title: "optNavFonts", crumb: "optNavFonts", intro: "fontsIntro" },
+  readaloud: { el: "secReadaloud", title: "optNavReadaloud", crumb: "optNavReadaloud", intro: "ttsIntro" },
+  about: { el: "secAbout", title: "optNavAbout", crumb: "optNavAbout", intro: "aboutIntro" }
 };
 
 function showSection(name) {
   const sec = SECTIONS[name] ? name : "setup";
+  const changed = sec !== listSec;
   for (const [key, def] of Object.entries(SECTIONS)) {
     const el = $(def.el);
     if (el) el.hidden = key !== sec;
   }
   // The list serves both panes that choose a provider — it is their
-  // navigation, not the page's, so the other three panes still hide it.
+  // navigation, not the page's, so the other four panes still hide it.
   listSec = sec;
+  if (changed) resetProvFilter();
   $("plistWrap").hidden = sec !== "setup" && sec !== "readaloud";
   if (!$("plistWrap").hidden) renderList();
   if (sec === "readaloud") ttsKeysRefresh();
@@ -1130,6 +1185,8 @@ function showSection(name) {
   const def = SECTIONS[sec];
   $("pageTitle").textContent = t(def.title, $("pageTitle").textContent);
   $("pageIntro").textContent = t(def.intro, $("pageIntro").textContent);
+  const crumb = $("crumbTitle");
+  if (crumb) crumb.textContent = t(def.crumb || def.title, crumb.textContent);
   // …and the tab strip, which was built once at boot and then said
   // "Translation service setup" whichever pane you were on. The heading and
   // the title come from the same key, so they cannot disagree.
@@ -2204,6 +2261,12 @@ function initAbout() {
   let ver = "";
   try { ver = chrome.runtime.getManifest().version; } catch (_e) { /* ignore */ }
   $("aboutVer").textContent = ver || "—";
+  const railVer = $("railVer");
+  if (railVer) railVer.textContent = ver ? "v" + ver : "—";
+  const cmdKbd = $("cmdKbd");
+  if (cmdKbd && /Mac|iPhone|iPad/i.test(navigator.platform || navigator.userAgent || "")) {
+    cmdKbd.textContent = "⌘K";
+  }
   initUiLocale();
   initPrefetch();
   initHoldSpeed();
@@ -3379,6 +3442,12 @@ function initCrossPageSync() {
       if (c.engine) {
         state.engine = String(c.engine.newValue || "");
         paintAfterSetupNote(state.engine);
+        paintRailLive();
+      }
+      if (c.byoProvider || c.byoModel) {
+        if (c.byoProvider) state.byoProvider = String(c.byoProvider.newValue || "");
+        if (c.byoModel) state.byoModel = String(c.byoModel.newValue || "");
+        paintRailLive();
       }
       if (c.origFont || c.transFont) {
         if (c.origFont) state.origFont = String(c.origFont.newValue || "system");
@@ -3751,6 +3820,7 @@ function wire() {
   if (startToAbout) startToAbout.addEventListener("click", () => showSection("about"));
   wireReplayTour("startReplayTour", "startReplayMsg");
   wireReplayTour("aboutReplayTour", "aboutReplayMsg");
+  wireWorkspaceChrome();
   wireOptionsTour();
   $("fontSearch").addEventListener("input", () => renderFonts());
   $("fontOnly").addEventListener("change", () => { fontProbeTries[checkLang()] = 0; renderFonts(); });   // a press is a fresh ask
@@ -3904,6 +3974,259 @@ function wire() {
   });
 }
 
+// ---- workspace chrome: provider filter & Ctrl+K command palette --------
+let cmdItems = [];
+let cmdFiltered = [];
+let cmdIdx = 0;
+let cmdFlashTimer = 0;
+
+function flashJumpTarget(el) {
+  if (!el) return;
+  try { el.scrollIntoView({ block: "center", behavior: "smooth" }); } catch (_e) { /* ignore */ }
+  document.querySelectorAll(".ocmd-flash").forEach((x) => x.classList.remove("ocmd-flash"));
+  el.classList.add("ocmd-flash");
+  clearTimeout(cmdFlashTimer);
+  cmdFlashTimer = setTimeout(() => el.classList.remove("ocmd-flash"), 1400);
+}
+
+function buildCmdItems() {
+  const secNames = {
+    start: t("optNavStart", "新手入门"),
+    setup: t("optNavSetup", "翻译服务"),
+    langs: t("optNavLangs", "译文语言列表"),
+    fonts: t("optNavFonts", "字幕字体"),
+    readaloud: t("optNavReadaloud", "朗读"),
+    about: t("optNavAbout", "关于")
+  };
+  const list = [
+    { title: t("optPrefetchLabel", "往前预读"), sec: "setup", secLabel: secNames.setup,
+      sel: "#prefetchRow", kw: "prefetch lean standard token cost api" },
+    { title: t("ttsEnableLabel", "在视频里朗读译文"), sec: "readaloud", secLabel: secNames.readaloud,
+      sel: "#ttsUse", kw: "tts voice read aloud audio speech" },
+    { title: t("ttsCompleteLabel", "尽量每句读完（密集处画面会更慢）"), sec: "readaloud", secLabel: secNames.readaloud,
+      sel: "#ttsUse", kw: "tts complete speed finish sentence slow" },
+    { title: t("fontsImport", "导入字体文件…"), sec: "fonts", secLabel: secNames.fonts,
+      sel: "#fontImportBtn", kw: "font ttf otf woff2 import subtitle" },
+    { title: t("fontsLangLabel", "按语言看"), sec: "fonts", secLabel: secNames.fonts,
+      sel: "#fontLang", kw: "font language coverage filter preview" },
+    { title: secNames.langs, sec: "langs", secLabel: secNames.langs,
+      sel: "#secLangs", kw: "languages target menu popup list 50" },
+    { title: t("uiLocaleLabel", "界面语言"), sec: "about", secLabel: secNames.about,
+      sel: "#uiLocaleSel", kw: "ui locale language interface" },
+    { title: t("uiSkinLabel", "界面外观"), sec: "about", secLabel: secNames.about,
+      sel: "#uiSkinList", kw: "skin theme appearance neon ember mocha ink dusk" },
+    { title: t("optShortcutsLabel", "键盘快捷键"), sec: "about", secLabel: secNames.about,
+      sel: "#optShortcuts", kw: "keyboard shortcuts hotkeys chrome" },
+    { title: t("optHoldSpeedLabel", "按住 → 键倍速"), sec: "about", secLabel: secNames.about,
+      sel: "#holdSpeedSel", kw: "hold arrow right speed 2x 3x playback" },
+    { title: t("optCfgBackupTitle", "配置备份与还原"), sec: "about", secLabel: secNames.about,
+      sel: "#cfgExportBtn", expandAdv: true, kw: "json backup export import config sync" },
+    { title: t("optPromptTitle", "自定义翻译提示词"), sec: "about", secLabel: secNames.about,
+      sel: "#byoPromptExtra", expandAdv: true, kw: "prompt custom system glossary tone" },
+    { title: t("diagCopy", "复制诊断信息"), sec: "about", secLabel: secNames.about,
+      sel: "#aboutDiag", kw: "diagnostic debug report bug trouble" },
+    { title: t("optReplaySelfTour", "重看设置页引导"), sec: "start", secLabel: secNames.start,
+      action: () => openOptionsTour(true), kw: "tour guide walkthrough help onboarding" },
+    { title: secNames.start, sec: "start", secLabel: secNames.start,
+      sel: "#secStart", kw: "getting started welcome basics" }
+  ];
+  for (const p of providerList()) {
+    list.push({
+      title: providerLabel(p),
+      sec: "setup",
+      secLabel: secNames.setup,
+      pickProvider: p.id,
+      kw: "api key provider llm translate " + p.id + " " + (p.name || "")
+    });
+  }
+  for (const tp of P.tts.list) {
+    list.push({
+      title: tp.nameKey ? t(tp.nameKey, tp.name) : tp.name,
+      sec: "readaloud",
+      secLabel: secNames.readaloud,
+      pickTts: tp.id,
+      kw: "tts voice speech read aloud " + tp.id + " " + (tp.name || "")
+    });
+  }
+  return list;
+}
+
+function jumpToCmdItem(item) {
+  if (!item) return;
+  closeCmdPalette(false);
+  if (typeof item.action === "function") {
+    item.action();
+    return;
+  }
+  if (item.sec) showSection(item.sec);
+  if (item.pickProvider) {
+    resetProvFilter();
+    editing = item.pickProvider;
+    showMsg("", null);
+    showModelMsg("", null);
+    renderList();
+    renderDetail();
+    flashJumpTarget($("detail"));
+    return;
+  }
+  if (item.pickTts) {
+    resetProvFilter();
+    const sel = $("ttsProviderSel");
+    if (sel) {
+      sel.value = item.pickTts;
+      sel.dispatchEvent(new Event("change", { bubbles: true }));
+    }
+    flashJumpTarget($("secReadaloud"));
+    return;
+  }
+  if (item.expandAdv) setAdvancedOpen(true);
+  if (item.sel) {
+    const target = document.querySelector(item.sel);
+    if (target) {
+      flashJumpTarget(target);
+      if (target.matches("input, select, textarea, button")) {
+        try { target.focus({ preventScroll: true }); } catch (_e) { /* ignore */ }
+      }
+    }
+  }
+}
+
+function renderCmdResults() {
+  const box = $("cmdResults");
+  const empty = $("cmdEmpty");
+  const inp = $("cmdInput");
+  if (!box || !inp) return;
+  const q = inp.value.trim().toLowerCase();
+  cmdFiltered = cmdItems.filter((it) => {
+    if (!q) return true;
+    const hay = (it.title + " " + it.secLabel + " " + (it.kw || "")).toLowerCase();
+    return q.split(/\s+/).every((part) => hay.includes(part));
+  }).slice(0, 14);
+  if (cmdIdx >= cmdFiltered.length) cmdIdx = 0;
+  box.textContent = "";
+  if (empty) empty.hidden = cmdFiltered.length > 0;
+  cmdFiltered.forEach((it, i) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "ocmd-item" + (i === cmdIdx ? " on" : "");
+    btn.setAttribute("role", "option");
+    btn.setAttribute("aria-selected", String(i === cmdIdx));
+    const title = document.createElement("span");
+    title.className = "ocmd-item-title";
+    title.textContent = it.title;
+    const sec = document.createElement("span");
+    sec.className = "ocmd-item-sec";
+    sec.textContent = it.secLabel;
+    btn.appendChild(title);
+    btn.appendChild(sec);
+    btn.addEventListener("mouseenter", () => {
+      cmdIdx = i;
+      box.querySelectorAll(".ocmd-item").forEach((x, j) => {
+        x.classList.toggle("on", j === cmdIdx);
+        x.setAttribute("aria-selected", String(j === cmdIdx));
+      });
+    });
+    btn.addEventListener("click", () => jumpToCmdItem(it));
+    box.appendChild(btn);
+  });
+}
+
+function openCmdPalette() {
+  const tour = $("optTour");
+  if (tour && !tour.hidden) return;
+  const mask = $("cmdMask");
+  const inp = $("cmdInput");
+  if (!mask || !inp) return;
+  cmdItems = buildCmdItems();
+  cmdIdx = 0;
+  inp.value = "";
+  mask.hidden = false;
+  renderCmdResults();
+  try { inp.focus(); } catch (_e) { /* ignore */ }
+}
+
+function closeCmdPalette(restoreFocus) {
+  const mask = $("cmdMask");
+  if (!mask || mask.hidden) return;
+  mask.hidden = true;
+  if (restoreFocus !== false) {
+    const trg = $("cmdTrigger");
+    if (trg) { try { trg.focus(); } catch (_e) { /* ignore */ } }
+  }
+}
+
+function wireWorkspaceChrome() {
+  const pSearch = $("provSearch");
+  if (pSearch) {
+    pSearch.addEventListener("input", () => {
+      provQuery = pSearch.value;
+      renderList();
+    });
+  }
+  const setFilter = (mode) => {
+    provFilter = mode;
+    const allBtn = $("provFilterAll");
+    const cfgBtn = $("provFilterCfg");
+    if (allBtn) allBtn.classList.toggle("on", mode === "all");
+    if (cfgBtn) cfgBtn.classList.toggle("on", mode === "configured");
+    renderList();
+  };
+  const fAll = $("provFilterAll");
+  const fCfg = $("provFilterCfg");
+  if (fAll) fAll.addEventListener("click", () => setFilter("all"));
+  if (fCfg) fCfg.addEventListener("click", () => setFilter("configured"));
+
+  const live = $("railLive");
+  if (live) live.addEventListener("click", () => showSection("setup"));
+
+  const trg = $("cmdTrigger");
+  if (trg) trg.addEventListener("click", openCmdPalette);
+  const mask = $("cmdMask");
+  if (mask) {
+    mask.addEventListener("click", (e) => {
+      if (e.target === mask) closeCmdPalette(true);
+    });
+  }
+  const inp = $("cmdInput");
+  if (inp) {
+    inp.addEventListener("input", () => {
+      cmdIdx = 0;
+      renderCmdResults();
+    });
+    inp.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowDown" && cmdFiltered.length) {
+        e.preventDefault();
+        cmdIdx = (cmdIdx + 1) % cmdFiltered.length;
+        renderCmdResults();
+      } else if (e.key === "ArrowUp" && cmdFiltered.length) {
+        e.preventDefault();
+        cmdIdx = (cmdIdx - 1 + cmdFiltered.length) % cmdFiltered.length;
+        renderCmdResults();
+      } else if (e.key === "Enter" && cmdFiltered[cmdIdx]) {
+        e.preventDefault();
+        jumpToCmdItem(cmdFiltered[cmdIdx]);
+      } else if (e.key === "Escape") {
+        e.preventDefault();
+        closeCmdPalette(true);
+      }
+    });
+  }
+  document.addEventListener("keydown", (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+      e.preventDefault();
+      const m = $("cmdMask");
+      if (m && !m.hidden) closeCmdPalette(true);
+      else openCmdPalette();
+    } else if (e.key === "Escape") {
+      const m = $("cmdMask");
+      if (m && !m.hidden) {
+        e.preventDefault();
+        closeCmdPalette(true);
+      }
+    }
+  });
+}
+
 // ---- options interactive 9-step page-following spotlight tour -----------
 const OPTIONS_TOUR_VER = 4;
 let optTourStep = 0;
@@ -3918,21 +4241,21 @@ const OPTIONS_TOUR_STEPS = [
   {
     sec: "start",
     sel: "#onav",
-    also: [".otgt", ".otour-bar"],
+    also: ["#cmdTrigger", ".otgt", ".otour-bar"],
     scroll: "top",
     cardPos: "bottom",
-    title: () => t("otourS1Title", "左侧分区与新手入门"),
-    body: () => t("otourS1Body", "点「下一步」时页面会自动切到对应分区并高亮控件： • 译文语言：顶部可改装好时自动猜出的默认译文语言。 • 重看引导：随时可在这里重看设置页或视频页引导。 • 5 步速览：下方保留了图文步骤，忘记入口时随时回看。")
+    title: () => t("otourS1Title", "左侧工作台导航与快捷搜索"),
+    body: () => t("otourS1Body", "点「下一步」时页面会自动切到对应分区并高亮控件： • Ctrl K 快捷搜索：点左上搜索框或按 Ctrl+K，输入关键词一步直达任意设置或服务商。 • 译文语言与重看引导：顶部可改装好时自动猜出的默认译文语言，随时重看双端引导。 • 5 步速览：下方保留了图文步骤，忘记入口时随时回看。")
   },
   {
     sec: "setup",
     sel: "#detail",
-    also: ["#plist"],
+    also: ["#plistWrap"],
     pinNav: true,
     scroll: "top",
     cardPos: "bottom",
     title: () => t("otourS2Title", "翻译服务：自带 Key 与本机模型"),
-    body: () => t("otourS2Body", "日常看视频用免费引擎即可；需要更连贯的 AI 翻译或「总结」时在这里配 Key： • 左侧挑服务商：支持多家云服务商、本机 Ollama 与自定义接口；点击左侧只切配置页，不会改变当前使用。 • 拉取或手填模型：贴好 Key 可点「用我的 Key 拉取模型」，或选「自定义…」手填模型名。 • 站点与隐私：部分服务商分中国大陆与国际站，Key 不通用；点「保存并测通」后启用，Key 仅存本机。")
+    body: () => t("otourS2Body", "免费模式直接调用 YouTube 或 Google 翻译（质量由其决定）；想要更自然的 AI 翻译或「总结」，在这里配置自己的 Key： • 中栏筛选服务商：支持搜索名称或按「已配置」筛选，点击只切配置面板，不会改动当前使用。 • 拉取或手填模型：贴好 Key 可点「用我的 Key 拉取模型」，或选「自定义…」手填模型名。 • 站点与隐私：部分服务商分中国大陆与国际站，Key 不通用；点「保存并测通」后启用，Key 仅存本机。")
   },
   {
     sec: "setup",
@@ -3964,7 +4287,7 @@ const OPTIONS_TOUR_STEPS = [
   {
     sec: "readaloud",
     sel: "#secReadaloud",
-    also: ["#plist"],
+    also: ["#plistWrap"],
     pinNav: true,
     scroll: "top",
     cardPos: "bottom",
@@ -4169,6 +4492,7 @@ function renderOptionsTour() {
 }
 
 function openOptionsTour(replay) {
+  closeCmdPalette(false);
   const root = $("optTour");
   if (!root) return;
   if (root.hidden) {
@@ -4289,6 +4613,7 @@ chrome.storage.sync.get(
   (got) => {
     state = Object.assign(state, got || {});
     paintAfterSetupNote(state.engine);
+    paintRailLive();
     modelsBy = Object.assign(Object.create(null), (got && got.byoModelBy) || {});
     siteBy = Object.assign(Object.create(null), (got && got.byoSiteBy) || {});
     // The active provider's model is authoritative for it — older profiles have

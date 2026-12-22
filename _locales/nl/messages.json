@@ -95,7 +95,7 @@
     "message": "Je eigen sleutel (LLM / DeepL)"
   },
   "backendTipHtml": {
-    "message": "<b>Auto</b>: gebruikt YouTubes vertaling van het hele spoor als de video dat ondersteunt, en schakelt anders over op slimme zinnen.<br><b>Heel spoor</b>: YouTubes eigen vertaling; cue op cue uitgelijnd. Veel gebruik kan YouTube even het aantal verzoeken laten beperken — de extensie wacht en vraagt opnieuw.<br><b>Slimme zinnen</b>: zet fragmentarische captions om tot hele zinnen en vertaalt ze via Googles gratis eindpunt — betere formulering dan heel spoor bij rommelige sporen, maar veel gebruik kan daar ook beperkt worden; de extensie vertraagt en probeert opnieuw.<br><b>Eigen sleutel</b>: stuurt de samengestelde zin naar de aanbieder die jij hebt ingesteld."
+    "message": "<b>Auto</b>: gebruikt YouTube's volledige spoorvertaling indien beschikbaar en schakelt anders over op Slimme zinnen.<br><b>Volledig spoor</b>: ingebouwde YouTube-vertaling, regel voor regel uitgelijnd; bij tijdelijke limiet wordt automatisch opnieuw geprobeerd.<br><b>Slimme zinnen</b>: voegt gefragmenteerde ondertitels samen tot hele zinnen voor gratis Google Translate; vertraagt en herprobeert automatisch bij limiet.<br><b>Eigen sleutel</b>: stuurt hele zinnen naar jouw AI-aanbieder of DeepL. De gratis vertaalkwaliteit wordt bepaald door YouTube / Google — kies Eigen sleutel voor natuurlijker resultaat."
   },
   "backendGtxHint": {
     "message": "Gebruikt Googles gratis eindpunt — veel gebruik kan even beperkt worden; de extensie past het tempo aan en probeert zelf opnieuw."
@@ -573,7 +573,7 @@
     "message": "Betere vertalingen"
   },
   "startS3Body": {
-    "message": "Voeg je eigen API-sleutel toe: vertaling van hele zinnen, en van de hele video bij het exporteren."
+    "message": "Gratis gebruikt YouTube / Google; voeg je eigen API-sleutel toe voor betere AI en volledige export."
   },
   "startGoSetup": {
     "message": "Vertaaldienst instellen"
@@ -1513,7 +1513,7 @@
     "message": "Gratis vertaling & 'Eigen sleutel'"
   },
   "tourS4Body": {
-    "message": "• Standaard gratis: 'Engine' werkt direct zonder instellen. • Eigen sleutel: Klik op het tandwiel naar 'Vertaalservice' voor AI-vertaling, samenvattingen en cloud-voorlezen."
+    "message": "• Gratis modus: De engine gebruikt standaard YouTube / Google Translate (kwaliteit ligt bij hen). • Eigen sleutel: Voor natuurlijkere AI-vertaling, samenvattingen of cloud-voorlezen open je Instellingen via het tandwiel en vul je je eigen API-sleutel in."
   },
   "tourS5Title": {
     "message": "SRT-export, sneltoetsen & opnieuw bekijken"
@@ -1558,7 +1558,7 @@
     "message": "Hier beheer je alleen de lijst met lettertypen in de pop-up. Om lettertype, grootte, kleur of achtergrond van ondertitels aan te passen, open je de pop-up onder \"Regelstijl\"."
   },
   "setupGuide": {
-    "message": "Voor dagelijks gebruik volstaat de gratis standaardengine zonder sleutel. Wil je AI-vertaling of video-\"Samenvatting\", kies dan links een aanbieder, plak je sleutel en klik op \"Opslaan en testen\"."
+    "message": "Gratis modi gebruiken YouTube of Google Translate, waarvan de kwaliteit door die diensten wordt bepaald. Kies voor natuurlijkere AI-vertaling, eigen prompts of videosamenvatting een aanbieder, plak je sleutel en klik op Opslaan en testen."
   },
   "langsGuide": {
     "message": "Bepaal welke talen in het menu \"Vertaaltaal\" van de pop-up staan — houd favorieten links en voeg talen rechts toe."
@@ -1585,7 +1585,7 @@
     "message": "Taal, engine & samenvatting"
   },
   "ptourS2Body": {
-    "message": "• Doeltaal: Wisselt de vertaaltaal voor de huidige video. • Engine: Schakel tussen gratis engines en je eigen AI-sleutel. • Samenvatten: Bij een YouTube-video verschijnt hieronder de AI-samenvatting."
+    "message": "• Vertaaltaal: Wissel direct de vertaaltaal voor deze video. • Engine: Gratis modi gebruiken YouTube / Google Translate (kwaliteit ligt bij hen); schakel naar Eigen sleutel voor betere AI-vertaling. • Samenvatten: Op een YouTube-video verschijnt onderaan een AI-samenvatting met één klik."
   },
   "ptourS3Title": {
     "message": "Positie, afstand & schakelaars"
@@ -1609,16 +1609,16 @@
     "message": "Videogids"
   },
   "otourS1Title": {
-    "message": "Zijbalk & Aan de slag"
+    "message": "Navigatie en snel zoeken"
   },
   "otourS1Body": {
-    "message": "Elke stap wisselt automatisch naar het juiste onderdeel en licht de optie uit: • Doeltaal: Pas bovenaan de automatisch gekozen vertaaltaal aan. • Gidsen heropenen: Start de instellingen- of videogids wanneer je wilt. • 5 visuele stappen: Bekijk hieronder de geïllustreerde basis."
+    "message": "Elke stap opent het juiste onderdeel en licht bediening uit: • Ctrl K snel zoeken: Klik linksboven of druk op Ctrl+K om direct naar elke instelling of aanbieder te gaan. • Taal en rondleiding: Pas bovenaan de geraden taal aan of bekijk de rondleidingen opnieuw. • 5 visuele stappen: Bekijk onderaan de geïllustreerde basis wanneer nodig."
   },
   "otourS2Title": {
     "message": "Vertaalservice: eigen sleutel & lokale AI"
   },
   "otourS2Body": {
-    "message": "Gratis engines volstaan dagelijks; stel hier een sleutel in voor AI-vertaling of samenvattingen: • Aanbieder kiezen: Links cloud-aanbieder, lokale Ollama of eigen API (bekijken wijzigt de actieve engine niet). • Modellen: Haal modellen op met je sleutel of kies 'Aangepast…'. • Regio & privacy: Sommige diensten scheiden China en globaal; 'Opslaan en testen' activeert — sleutels blijven lokaal."
+    "message": "Gratis modi gebruiken YouTube of Google Translate (kwaliteit ligt bij hen); stel hier je sleutel in voor betere AI-vertaling of samenvattingen: • Aanbieders filteren: Zoek op naam of filter op Geconfigureerd in de middelste kolom — bladeren wijzigt je actieve engine niet. • Modellen: Haal modellen op met je sleutel of kies Aangepast. • Regio's en privacy: Sommige aanbieders scheiden China en wereldwijd; klik op Opslaan en testen om te activeren — sleutels blijven lokaal."
   },
   "otourS3Title": {
     "message": "Verborgen bespaarknop: 'Vooruit vertalen'"
@@ -1664,5 +1664,32 @@
   },
   "optReplaySelfTour": {
     "message": "Instellingengids opnieuw openen"
+  },
+  "optCmdTrigger": {
+    "message": "Zoeken…"
+  },
+  "optCmdPh": {
+    "message": "Ga naar instelling of aanbieder…"
+  },
+  "optCmdEmpty": {
+    "message": "Geen overeenkomende instellingen"
+  },
+  "optProvSearchPh": {
+    "message": "Filteren…"
+  },
+  "optFilterAll": {
+    "message": "Alle"
+  },
+  "optProvEmpty": {
+    "message": "Geen overeenkomende aanbieders"
+  },
+  "optLiveFree": {
+    "message": "Gratis (YouTube / Google)"
+  },
+  "backendFreeNote": {
+    "message": "Gratis modi gebruiken YouTube / Google Translate — voor hogere kwaliteit:"
+  },
+  "backendFreeCta": {
+    "message": "eigen API-sleutel"
   }
 }

@@ -92,7 +92,7 @@
     "message": "Tu propia clave (LLM / DeepL)"
   },
   "backendTipHtml": {
-    "message": "<b>Auto</b>: usa la traducción de pista completa de YouTube cuando el vídeo lo admite y pasa a frases inteligentes si no.<br><b>Pista completa</b>: la traducción propia de YouTube; alineada subtítulo a subtítulo. Un uso intensivo puede hacer que YouTube la limite un momento: la extensión espera y vuelve a pedirlo.<br><b>Frases inteligentes</b>: reconstruye los subtítulos fragmentados en frases completas y las traduce con el endpoint gratuito de Google; mejor redacción que la pista completa en pistas desordenadas, pero un uso intensivo también puede limitarse; la extensión reduce el ritmo y reintenta.<br><b>Clave propia</b>: envía la frase ensamblada al proveedor que hayas configurado."
+    "message": "<b>Auto</b>: usa la traducción de pista completa de YouTube cuando está disponible y cambia a frases inteligentes cuando no.<br><b>Pista completa</b>: traducción integrada de YouTube, alineada línea a línea; ante límites temporales reintenta automáticamente.<br><b>Frases inteligentes</b>: reconstruye subtítulos fragmentados en frases completas y usa Google Translate gratuito; ante límites reduce el ritmo y reintenta.<br><b>Tu clave</b>: envía frases completas a tu proveedor de IA o DeepL. La calidad gratuita depende de YouTube / Google; usa tu clave para traducciones más naturales."
   },
   "backendGtxHint": {
     "message": "Usa el endpoint gratuito de Google: un uso intensivo puede limitarse un momento; la extensión se regula sola y reintenta automáticamente."
@@ -537,7 +537,7 @@
     "message": "¿Quieres mejores traducciones?"
   },
   "startS3Body": {
-    "message": "Añade tu propia clave API: traducción de oraciones completas y de vídeos enteros al exportar."
+    "message": "El modo gratis usa YouTube / Google; añade tu clave API para mejor IA y exportación completa."
   },
   "startGoSetup": {
     "message": "Configurar un servicio de traducción"
@@ -1509,7 +1509,7 @@
     "message": "Traducción gratuita y «Tu propia clave»"
   },
   "tourS4Body": {
-    "message": "• Gratis por defecto: «Motor» funciona al instante sin configurar nada. • Tu propia clave: Pulsa el engranaje hacia «Servicio de traducción» para IA fluida, resúmenes y lectura en la nube."
+    "message": "• Modo gratuito: El motor usa YouTube / Google Translate de serie (la calidad depende de ellos). • Tu propia clave: Para traducciones IA más naturales, resúmenes o voz en la nube, abre Ajustes desde el engranaje y añade tu clave API."
   },
   "tourS5Title": {
     "message": "Exportar SRT, atajos y volver a ver"
@@ -1554,7 +1554,7 @@
     "message": "Aquí solo gestionas las fuentes disponibles en el popup. Para cambiar la fuente, tamaño, color o fondo de los subtítulos, abre el popup y ve a \"Estilo de línea\"."
   },
   "setupGuide": {
-    "message": "Para ver vídeos a diario basta el motor gratuito sin clave. Si quieres traducción con IA o \"Resumen\", elige un proveedor a la izquierda, pega tu clave y pulsa \"Guardar y probar\"."
+    "message": "Los modos gratuitos usan YouTube o Google Translate, cuya calidad depende de esos servicios. Para traducciones IA más naturales, prompts personalizados o resúmenes, elige un proveedor, pega tu clave y pulsa «Guardar y probar»."
   },
   "langsGuide": {
     "message": "Define qué idiomas aparecen en el menú \"Idioma de traducción\" del popup: deja los habituales a la izquierda y añade otros desde la derecha."
@@ -1581,7 +1581,7 @@
     "message": "Idioma, motor y resumen"
   },
   "ptourS2Body": {
-    "message": "• Idioma destino: Cambia el idioma de traducción del vídeo actual. • Motor: Alterna entre motores gratuitos y tu clave de IA. • Resumir: En vídeos de YouTube aparece debajo el resumen con IA."
+    "message": "• Idioma destino: Cambia el idioma de traducción del video actual. • Motor: Los modos gratis usan YouTube / Google Translate (su calidad depende de ellos); cambia a tu propia clave para mejor IA. • Resumir: En un video de YouTube, abajo aparece el resumen IA en un clic."
   },
   "ptourS3Title": {
     "message": "Posición, espaciado e interruptores"
@@ -1605,16 +1605,16 @@
     "message": "Guía de vídeo"
   },
   "otourS1Title": {
-    "message": "Secciones laterales y Primeros pasos"
+    "message": "Navegación y búsqueda rápida"
   },
   "otourS1Body": {
-    "message": "Cada paso cambia automáticamente de sección y resalta el control: • Idioma destino: Corrige arriba el idioma detectado al instalar. • Repetir guías: Vuelve a abrir la guía de ajustes o del vídeo cuando quieras. • 5 pasos visuales: Consulta abajo los diagramas básicos cuando los necesites."
+    "message": "Cada paso cambia de sección y resalta controles clave: • Búsqueda Ctrl K: Pulsa arriba a la izquierda o presiona Ctrl+K para saltar al instante a cualquier ajuste o proveedor. • Idioma y guías: Corrige arriba el idioma sugerido o vuelve a ver las guías cuando quieras. • 5 pasos visuales: Consulta abajo los pasos ilustrados siempre que los necesites."
   },
   "otourS2Title": {
     "message": "Servicio de traducción: clave propia e IA local"
   },
   "otourS2Body": {
-    "message": "Los motores gratuitos bastan a diario; configura aquí tu clave para IA más fluida o resúmenes: • Elige proveedor: Nube, Ollama local o API personalizada a la izquierda (explorar no cambia tu motor activo). • Modelos: Obtén la lista con tu clave o elige «Personalizado…». • Regiones y privacidad: Algunos separan cuentas de China y globales; pulsa «Guardar y probar» — las claves solo quedan en este equipo."
+    "message": "Los modos gratis usan YouTube o Google Translate (su calidad depende de ellos); configura aquí tu clave para mejor traducción IA o resúmenes: • Filtrar proveedores: Busca por nombre o filtra por configurados en la columna central — explorar no cambia tu motor activo. • Modelos: Carga modelos con tu clave o elige Personalizado para escribirlo a mano. • Regiones y privacidad: Algunos servicios separan cuentas de China y globales; pulsa Guardar y probar para activar — las claves quedan solo en este equipo."
   },
   "otourS3Title": {
     "message": "Ahorro oculto: «Prelectura»"
@@ -1660,5 +1660,32 @@
   },
   "optReplaySelfTour": {
     "message": "Ver guía de ajustes"
+  },
+  "optCmdTrigger": {
+    "message": "Buscar ajustes…"
+  },
+  "optCmdPh": {
+    "message": "Ir a un ajuste o proveedor…"
+  },
+  "optCmdEmpty": {
+    "message": "Sin ajustes coincidentes"
+  },
+  "optProvSearchPh": {
+    "message": "Filtrar…"
+  },
+  "optFilterAll": {
+    "message": "Todos"
+  },
+  "optProvEmpty": {
+    "message": "Sin proveedores coincidentes"
+  },
+  "optLiveFree": {
+    "message": "Gratis (YouTube / Google)"
+  },
+  "backendFreeNote": {
+    "message": "Los modos gratis usan YouTube / Google Translate; para mayor calidad,"
+  },
+  "backendFreeCta": {
+    "message": "usa tu propia API"
   }
 }

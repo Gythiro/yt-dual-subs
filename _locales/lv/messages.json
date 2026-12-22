@@ -95,7 +95,7 @@
     "message": "Sava atslēga (LLM / DeepL)"
   },
   "backendTipHtml": {
-    "message": "<b>Automātiski</b>: izmanto YouTube visa celiņa tulkojumu, kad video to atbalsta, un pārslēdzas uz gudrajiem teikumiem, kad neatbalsta.<br><b>Viss celiņš</b>: paša YouTube tulkojums; izlīdzināts subtitrs pēc subtitra. Intensīvi lietojot YouTube to var uz īsu brīdi ierobežot — paplašinājums pagaida un prasa vēlreiz.<br><b>Gudrie teikumi</b>: no sadrumstalotiem subtitriem saliek veselus teikumus un tulko caur Google bezmaksas endpointu — skaidrāks teksts nekā visa celiņa, kad celiņš ir juku jukām, bet arī tur intensīva lietošana var tikt ierobežota; paplašinājums palēnina un mēģina vēlreiz.<br><b>Sava atslēga</b>: sastādīto teikumu sūta sniedzējam, ko izvēlies."
+    "message": "<b>Auto</b>: izmanto YouTube pilnā celiņa tulkojumu, kad pieejams, citādi pārslēdzas uz Gudrajiem teikumiem.<br><b>Pilns celiņš</b>: iebūvētais YouTube tulkojums rindu pa rindai; īslaicīga limita gadījumā mēģina vēlreiz automātiski.<br><b>Gudrie teikumi</b>: apvieno sadrumstalotos subtitrus pilnos teikumos bezmaksas Google tulkotājam; limita gadījumā palēnina un mēģina vēlreiz.<br><b>Sava atslēga</b>: nosūta pilnus teikumus jūsu MI pakalpojumam vai DeepL. Bezmaksas kvalitāti nosaka YouTube / Google — dabiskākam tulkojumam izmantojiet savu atslēgu."
   },
   "backendGtxHint": {
     "message": "Izmanto Google bezmaksas endpointu — intensīvi lietojot var uz īsu brīdi ierobežot vaicājumus; paplašinājums pats palēnina tempu un mēģina vēlreiz."
@@ -573,7 +573,7 @@
     "message": "Gribi labākus tulkojumus"
   },
   "startS3Body": {
-    "message": "Pievieno savu API atslēgu: veselu teikumu tulkojums un visa video tulkojums eksportējot."
+    "message": "Bezmaksas izmanto YouTube / Google; pievienojiet API atslēgu labākam MI tulkojumam un eksportam."
   },
   "startGoSetup": {
     "message": "Iestatīt tulkošanas pakalpojumu"
@@ -1513,7 +1513,7 @@
     "message": "Bezmaksas tulkojums un „Savs atslēgas kods”"
   },
   "tourS4Body": {
-    "message": "• Pēc noklusējuma bez maksas: „Dzinējs” darbojas uzreiz bez iestatīšanas. • Savs kods: Spiediet zobratu uz „Tulkošanas serviss” AI tulkošanai, kopsavilkumiem un mākoņa lasīšanai."
+    "message": "• Bezmaksas režīms: Pēc noklusējuma dzinējs izmanto YouTube / Google tulkotāju (kvalitāte atkarīga no tiem). • Sava atslēga: Dabiskākam MI tulkojumam, kopsavilkumiem vai mākoņa balsīm atveriet Iestatījumus ar zobratu un pievienojiet savu API atslēgu."
   },
   "tourS5Title": {
     "message": "SRT eksports, īsinājumtaustiņi un ceļvedis"
@@ -1558,7 +1558,7 @@
     "message": "Šeit pārvaldāt tikai fontu sarakstu uznirstošajam logam. Lai mainītu subtitru fontu, izmēru, krāsu vai fonu, atveriet paplašinājuma logu sadaļā «Rindas stils»."
   },
   "setupGuide": {
-    "message": "Ikdienas skatīšanai pietiek ar bezmaksas dzinēju bez atslēgas. MI tulkojumam vai video «Kopsavilkums» kreisajā pusē izvēlieties pakalpojumu, ielīmējiet atslēgu un spiediet «Saglabāt un pārbaudīt»."
+    "message": "Bezmaksas režīmi izmanto YouTube vai Google tulkotāju, tāpēc kvalitāte ir atkarīga no tiem. Dabiskākam MI tulkojumam, pielāgotām uzvednēm vai kopsavilkumam izvēlieties pakalpojumu, ielīmējiet atslēgu un spiediet Saglabāt un pārbaudīt."
   },
   "langsGuide": {
     "message": "Izvēlieties, kuras valodas rādīt izvēlnē «Tulkojuma valoda» — saglabājiet biežākās kreisajā pusē un pievienojiet no labās."
@@ -1585,7 +1585,7 @@
     "message": "Valoda, dzinējs un kopsavilkums"
   },
   "ptourS2Body": {
-    "message": "• Mērķa valoda: Maina tulkojuma valodu pašreizējam video. • Dzinējs: Pārslēdzas starp bezmaksas dzinējiem un jūsu AI atslēgu. • Kopsavilkums: YouTube video lapā poga parādās tieši zemāk."
+    "message": "• Tulkojuma valoda: Uzreiz mainiet pašreizējā video tulkojuma valodu. • Dzinējs: Bezmaksas režīmi izmanto YouTube / Google tulkotāju (kvalitāte atkarīga no tiem); labākam MI pārslēdzieties uz Savu atslēgu. • Kopsavilkums: YouTube video lapā apakšā parādās viena klikšķa MI kopsavilkums."
   },
   "ptourS3Title": {
     "message": "Pozīcija, atstarpe un slēdži"
@@ -1609,16 +1609,16 @@
     "message": "Video ceļvedis"
   },
   "otourS1Title": {
-    "message": "Sānu sadaļas un Sākums"
+    "message": "Navigācija un ātrā meklēšana"
   },
   "otourS1Body": {
-    "message": "Katrs solis pats pārslēdz sadaļu un izceļ vadīklu: • Mērķa valoda: Augšā labojiet uzstādīšanā minēto tulkojuma valodu. • Atkārtot ceļvežus: Atveriet iestatījumu vai video ceļvedi jebkurā laikā. • 5 vizuāli soļi: Zemāk ātri pārskatiet pamatus."
+    "message": "Katrs solis atver atbilstošo sadaļu un izceļ vadīklas: • Ctrl K ātrā meklēšana: Noklikšķiniet augšā pa kreisi vai nospiediet Ctrl+K, lai uzreiz pārietu uz jebkuru iestatījumu vai pakalpojumu. • Valoda un ceļveži: Augšā labojiet noteikto valodu vai atkārtojiet ceļvežus jebkurā laikā. • 5 vizuāli soļi: Apakšā vienmēr pieejami ilustrētie pamati."
   },
   "otourS2Title": {
     "message": "Tulkošanas serviss: sava atslēga un lokālais AI"
   },
   "otourS2Body": {
-    "message": "Ikdienai pietiek ar bezmaksas dzinējiem; AI tulkojumam vai kopsavilkumam ievadiet atslēgu šeit: • Pakalpojums: Kreisajā pusē mākonis, lokālā Ollama vai pielāgots API (skatīšana nemaina aktīvo dzinēju). • Modeļi: Ielādējiet ar atslēgu vai izvēlieties „Pielāgots…”. • Reģions un privātums: Daži šķir Ķīnas un globālos kontus; „Saglabāt un pārbaudīt” aktivizē — atslēgas paliek lokāli."
+    "message": "Bezmaksas režīmi tieši izmanto YouTube vai Google tulkotāju (kvalitāte atkarīga no tiem); šeit pievienojiet atslēgu labākam MI tulkojumam vai kopsavilkumiem: • Pakalpojumu filtrs: Meklējiet pēc nosaukuma vai filtrējiet iestatītos vidējā kolonnā — pārlūkošana nemaina aktīvo dzinēju. • Modeļi: Iegūstiet modeļus ar savu atslēgu vai ievadiet manuāli. • Reģioni un privātums: Daži servisi nodala Ķīnas un globālos kontus; aktivizējiet ar Saglabāt un pārbaudīt — atslēgas paliek tikai šajā ierīcē."
   },
   "otourS3Title": {
     "message": "Slēptā taupīšana: „Priekštulkošana”"
@@ -1664,5 +1664,32 @@
   },
   "optReplaySelfTour": {
     "message": "Atkārtot iestatījumu ceļvedi"
+  },
+  "optCmdTrigger": {
+    "message": "Meklēt…"
+  },
+  "optCmdPh": {
+    "message": "Pāriet uz iestatījumu vai servisu…"
+  },
+  "optCmdEmpty": {
+    "message": "Nav atbilstošu iestatījumu"
+  },
+  "optProvSearchPh": {
+    "message": "Filtrēt…"
+  },
+  "optFilterAll": {
+    "message": "Visi"
+  },
+  "optProvEmpty": {
+    "message": "Nav atbilstošu pakalpojumu"
+  },
+  "optLiveFree": {
+    "message": "Bezmaksas (YouTube / Google)"
+  },
+  "backendFreeNote": {
+    "message": "Bezmaksas režīmi izmanto YouTube / Google tulkotāju — augstākai kvalitātei"
+  },
+  "backendFreeCta": {
+    "message": "pievienojiet savu API"
   }
 }
