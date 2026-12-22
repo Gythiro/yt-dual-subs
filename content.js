@@ -5445,6 +5445,7 @@
     ensureToggleButton(10);            // keep the control-bar toggle present + in sync
     document.documentElement.classList.toggle("ytds-active", !!settings.enabled);
     if (!settings.enabled) {
+      if (cueAligned) window.postMessage({ source: "ytds-content", type: "subtitles-hidden" }, "*");
       teardownAll();
     } else {
       // ensure overlay exists; cue mode will fill it once cues arrive,

@@ -361,6 +361,30 @@
     if (nocuesTimer) { clearTimeout(nocuesTimer); nocuesTimer = null; }
   }
 
+  // Keep the last aligned result in this player. Only a quick return from
+  // hiding subtitles can reuse it; a normal config still fetches fresh cues.
+  const RESUME_MS = 30000;
+  let lastTrack = null;
+
+  function rememberTrack(batch) {
+    const video = activePlayer()?.querySelector("video");
+    if (!video?.currentSrc || !Number.isFinite(video.duration) || video.duration <= 0) return;
+    lastTrack = {
+      batch, mode: cfg.mode, resumeUntil: 0,
+      src: video.currentSrc, duration: video.duration
+    };
+  }
+
+  function resumeTrack() {
+    if (!lastTrack || performance.now() >= lastTrack.resumeUntil) return false;
+    const { batch, mode, src, duration } = lastTrack;
+    const video = activePlayer()?.querySelector("video");
+    if (batch.trackId !== sourceKey || batch.forLang !== cfg.targetLang || mode !== cfg.mode) return false;
+    if (video?.currentSrc !== src || video.duration !== duration || video.error) return false;
+    post("cues", { ...batch, nonce: reqNonce });
+    return true;
+  }
+
   // One produce at a time. Three separate paths force a re-produce — a config
   // message arriving, the tlang retry timer, and a fresh pot token on the same
   // track — and producedForUrl only ever guarded the NON-forced call. So two
@@ -408,6 +432,7 @@
     // post it stamped with the new videoId.
     if (sourceVid !== currentVideoId) return;
     if (!force && producedForUrl === sourceUrl) return;
+    lastTrack = null;
     producedForUrl = sourceUrl;
     clearNocuesTimer();
 
@@ -480,7 +505,7 @@
         }
       }
 
-      post("cues", {
+      const batch = {
         cues, tcues, aligned, trackKind: kind, sameLang,
         // WHICH target these answers are about: the one pinned at the top of
         // this capture, which is also the one sameLang and the translation
@@ -503,7 +528,11 @@
         // different text.
         trackId: normKey(src),
         nonce: myNonce
-      });
+      };
+      if (aligned && cfg && reqNonce === myNonce && batch.trackId === sourceKey) {
+        rememberTrack(batch);
+      }
+      post("cues", batch);
       // Rendering gtx right now is correct — but come back for the translation
       // once, instead of leaving the whole video on it.
       // 429 is deliberately NOT rescheduled here any more: the same-video
@@ -764,6 +793,7 @@
       const v = videoIdFromLocation();
       if (v && v !== currentVideoId) {
         currentVideoId = v;
+        lastTrack = null;
         sourceUrl = "";
         sourceVid = "";
         sourceKey = "";
@@ -1167,10 +1197,15 @@
       const d = evt.data;
       if (!d || d.source !== "ytds-content") return;
 
+      if (d.type === "subtitles-hidden") {
+        if (lastTrack) lastTrack.resumeUntil = performance.now() + RESUME_MS;
+        return;
+      }
       if (d.type === "bye") {
         // The content script's extension was reloaded or removed. Without this
         // the config stayed and every later navigation still fetched and
         // parsed both tracks for a listener that was gone (D156).
+        lastTrack = null;
         cfg = null;
         try { clearTlangRetry(); } catch (_e) { /* not armed */ }
         return;
@@ -1196,7 +1231,7 @@
         clearTlangRetry();
         producedForUrl = "";            // force re-produce under new config
         if (sourceUrl && sourceVid === currentVideoId) {
-          produceCues(true);            // already captured for this video
+          if (!resumeTrack()) produceCues(true);
         } else {
           armNocuesTimer();             // wait for player's timedtext fetch
           scheduleEarlyNudge(EARLY_TRIES);   // …but on a short, ask the player now
