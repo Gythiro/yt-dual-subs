@@ -1026,8 +1026,14 @@ input[hidden] { display: none; }
   position: fixed; inset: 0; z-index: 40;
   background: rgba(0, 0, 0, .64);
 }
+/* Extra scroll room while the tour is open so bottom-of-page targets
+   (#prefetchRow, #ttsUse, #aboutAdvanced) can scroll cleanly above the
+   fixed bottom-right tour card without the card ever jumping to the top. */
+body:has(.otour:not([hidden])) .ocontent {
+  padding-bottom: max(560px, 75vh);
+}
 .otour-card {
-  position: fixed; right: 24px; bottom: 14px; z-index: 60;
+  position: fixed; right: 24px; bottom: 18px; z-index: 60;
   width: min(560px, calc(100vw - 32px));
   padding: 14px 18px 12px;
   overflow: hidden;
@@ -1037,7 +1043,6 @@ input[hidden] { display: none; }
   display: flex; flex-direction: column; gap: 6px;
 }
 .otour-card:focus { outline: none; }
-.otour-card.otour-top { top: 12px; bottom: auto; }
 .otour-progress {
   position: absolute; top: 0; left: 0; right: 0; height: 3px;
   background: var(--line);

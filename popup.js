@@ -2505,6 +2505,34 @@ function initLayoutMoreFold() {
   });
 }
 
+let freeNoteDismissed = null;
+
+function paintFreeNote() {
+  const el = $("backendFreeNote");
+  if (!el) return;
+  el.hidden = (freeNoteDismissed !== false) || state.engine === "byo";
+}
+
+function initFreeNote() {
+  const dismiss = $("backendFreeDismiss");
+  if (dismiss) {
+    dismiss.addEventListener("click", () => {
+      freeNoteDismissed = true;
+      try { chrome.storage.local.set({ ytdsFreeNoteOff: 1 }); } catch (_e) { /* ignore */ }
+      paintFreeNote();
+    });
+  }
+  try {
+    chrome.storage.local.get({ ytdsFreeNoteOff: 0 }, (got) => {
+      freeNoteDismissed = !!(got && got.ytdsFreeNoteOff);
+      paintFreeNote();
+    });
+  } catch (_e) {
+    freeNoteDismissed = false;
+    paintFreeNote();
+  }
+}
+
 function bindUI() {
   $("enabled").checked = state.enabled;
   $("updateNotes").checked = !!state.updateNotes;
@@ -2517,7 +2545,7 @@ function bindUI() {
   paintLangs();
   $("backend").value = state.engine;
   $("backendGtxHint").hidden = state.engine !== "gtx";
-  if ($("backendFreeNote")) $("backendFreeNote").hidden = state.engine === "byo";
+  paintFreeNote();
   paintExportEngine();
   $("rowGap").value = state.rowGap;
   $("rowGapV").textContent = state.rowGap + "px";
@@ -2605,7 +2633,7 @@ function wire() {
     state.backend = (v === "gtx" || v === "byo") ? "gtx" : "tlang";
     chrome.storage.sync.set({ engine: state.engine, backend: state.backend });
     $("backendGtxHint").hidden = v !== "gtx";
-    if ($("backendFreeNote")) $("backendFreeNote").hidden = v === "byo";
+    paintFreeNote();
     paintByoPanel();
     // The export card is derived from the engine too, and it was drawn once at
     // boot. Switching engines inside the popup therefore left it describing the
@@ -2896,7 +2924,7 @@ function wire() {
       // ytdsCompleteHintOff goes too: it is the "don't show again" on the
       // cut-tail hint, a preference and not a secret, and a reset that keeps
       // it leaves a door shut that the reset claims to reopen.
-      chrome.storage.local.remove(["byoKeys", "ttsKeys", "byoOk", "ytdsCompleteHintOff",
+      chrome.storage.local.remove(["byoKeys", "ttsKeys", "byoOk", "ytdsCompleteHintOff", "ytdsFreeNoteOff",
         "byoCatalogs",                   // fetched model lists are a cache, not a setting
         "fontKept", "fontCov",           // the popup's font list goes back to this computer's
       // defaults and the which-font-draws-which-language cache is rebuilt on demand. fontImports
@@ -2924,6 +2952,7 @@ function wire() {
         "ttsComplete", "byoModelBy", "ttsModelBy", "byoSiteBy",
         "tourDoneVer", "popupTourDoneVer", "optionsTourDoneVer",
         "byoPromptExtra", "byoPromptOverride", "byoPromptSystem"]);
+      freeNoteDismissed = false;
       paintByoPanel();               // the summary must stop claiming a key
       paintTtsCard();                // …and so must the read-aloud card
     } catch (_e) { /* ignore */ }
@@ -3258,6 +3287,7 @@ self.YTDS_I18N.init().then(() => {
   initFooterLinks();
   initWhatsNew();
   initCompleteHint();
+  initFreeNote();
   // get(null): fetch only what is actually stored, so normalizeEngine can tell
   // "engine never set" apart from an explicit value (see content.js).
   chrome.storage.sync.get(null, (got) => {

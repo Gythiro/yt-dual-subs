@@ -4243,7 +4243,6 @@ const OPTIONS_TOUR_STEPS = [
     sel: "#onav",
     also: ["#cmdTrigger", ".otgt", ".otour-bar"],
     scroll: "top",
-    cardPos: "bottom",
     title: () => t("otourS1Title", "左侧工作台导航与快捷搜索"),
     body: () => t("otourS1Body", "点「下一步」时页面会自动切到对应分区并高亮控件： • Ctrl K 快捷搜索：点左上搜索框或按 Ctrl+K，输入关键词一步直达任意设置或服务商。 • 译文语言与重看引导：顶部可改装好时自动猜出的默认译文语言，随时重看双端引导。 • 5 步速览：下方保留了图文步骤，忘记入口时随时回看。")
   },
@@ -4253,7 +4252,6 @@ const OPTIONS_TOUR_STEPS = [
     also: ["#plistWrap"],
     pinNav: true,
     scroll: "top",
-    cardPos: "bottom",
     title: () => t("otourS2Title", "翻译服务：自带 Key 与本机模型"),
     body: () => t("otourS2Body", "免费模式直接调用 YouTube 或 Google 翻译（质量由其决定）；想要更自然的 AI 翻译或「总结」，在这里配置自己的 Key： • 中栏筛选服务商：支持搜索名称或按「已配置」筛选，点击只切配置面板，不会改动当前使用。 • 拉取或手填模型：贴好 Key 可点「用我的 Key 拉取模型」，或选「自定义…」手填模型名。 • 站点与隐私：部分服务商分中国大陆与国际站，Key 不通用；点「保存并测通」后启用，Key 仅存本机。")
   },
@@ -4261,8 +4259,7 @@ const OPTIONS_TOUR_STEPS = [
     sec: "setup",
     sel: "#prefetchRow",
     pinNav: true,
-    scroll: "bottom",
-    cardPos: "top",
+    scroll: "target",
     title: () => t("otourS3Title", "隐藏省钱开关：「往前预读」"),
     body: () => t("otourS3Body", "藏在「翻译服务」最底部，对所有「自带 Key」服务商生效： • 标准模式：倍速越高往前预翻越远，连续观看衔接更稳。 • 省流模式：只预翻下两句，明显减少请求与额度消耗，跳着看时偶尔稍等。 • 免费引擎：仍走默认策略。")
   },
@@ -4271,7 +4268,6 @@ const OPTIONS_TOUR_STEPS = [
     sel: "#secLangs",
     pinNav: true,
     scroll: "top",
-    cardPos: "bottom",
     title: () => t("otourS4Title", "精简弹窗里的「译文语言列表」"),
     body: () => t("otourS4Body", "扩展内置 50 种译文语言，弹窗默认只放常用项： • 左侧「弹窗里显示的」：点 × 去掉用不到的语言，让下拉更短。 • 右侧「其他语言」：点 + 加入弹窗常用列表。 • 恢复默认：底部一键还原初始常用名单。")
   },
@@ -4280,7 +4276,6 @@ const OPTIONS_TOUR_STEPS = [
     sel: "#secFonts",
     pinNav: true,
     scroll: "top",
-    cardPos: "bottom",
     title: () => t("otourS5Title", "字体预览、按语言筛选与本地导入"),
     body: () => t("otourS5Body", "• 实时预览：点任意字体名，顶部按真实字幕字号直接试看。 • 按语言筛缺字：选「按语言看」（含最近看过的视频语言）并勾「只看能显示的」。 • 导入本地字体：点「导入字体文件…」添加 .ttf / .otf / .woff / .woff2 字体。 • 调字号颜色：这里只管可选名单，字号、颜色与底色请回弹窗「行样式」。")
   },
@@ -4290,7 +4285,6 @@ const OPTIONS_TOUR_STEPS = [
     also: ["#plistWrap"],
     pinNav: true,
     scroll: "top",
-    cardPos: "bottom",
     title: () => t("otourS6Title", "朗读配音：免费音色、试听与云端服务"),
     body: () => t("otourS6Body", "• 浏览器内置音色：默认免 Key 直接可用。 • 云端与本机语音：左侧可换云服务商，或接本机语音服务（如 Kokoro、openai-edge-tts）。 • 先试听再启用：点「试听」只预览效果，不会马上改动当前配音；部分云服务商支持拉取完整音色清单。")
   },
@@ -4298,8 +4292,7 @@ const OPTIONS_TOUR_STEPS = [
     sec: "readaloud",
     sel: "#ttsUse",
     pinNav: true,
-    scroll: "bottom",
-    cardPos: "top",
+    scroll: "target",
     title: () => t("otourS7Title", "倍速救星：「尽量每句读完」与音量调节"),
     body: () => t("otourS7Body", "• 音量平衡：在这里开启朗读，分别调「朗读音量」与「朗读时的原声音量」。 • 尽量每句读完：倍速时长句常被下一句截断；勾选后画面会按需自动放慢到念完，空隙处再追回原速。 • 自动压低原声：画面放得很慢时，原声会自动压得更低，避免干扰听感。")
   },
@@ -4307,8 +4300,7 @@ const OPTIONS_TOUR_STEPS = [
     sec: "about",
     sel: "#secAbout .osettings",
     pinNav: true,
-    scroll: "target-top",
-    cardPos: "bottom",
+    scroll: "target",
     title: () => t("otourS8Title", "皮肤、6 项快捷键与「按住 → 键倍速」"),
     body: () => t("otourS8Body", "• 界面语言与 6 套皮肤：独立于译文语言，点选即刻换肤。 • 6 项键盘快捷键：由 Chrome 管理、默认未绑，点「设置快捷键」可绑开关字幕/朗读/译文，及重听/上下句。 • 按住 → 键倍速：按住右方向键临时 2× 或 3× 加速，松手恢复（短按仍快进 5 秒）。 • 重看引导：随时可在这里重看设置页或视频页引导。")
   },
@@ -4317,8 +4309,7 @@ const OPTIONS_TOUR_STEPS = [
     sel: "#aboutAdvanced",
     pinNav: true,
     expandAdv: true,
-    scroll: "bottom",
-    cardPos: "top",
+    scroll: "target",
     title: () => t("otourS9Title", "排错诊断与折叠的「高级选项」"),
     body: () => t("otourS9Body", "滑到「关于」底部还有三项进阶入口（已为你展开预览）： • 复制诊断信息：字幕异常时点上方按钮，一键生成排错报告。 • JSON 配置备份：导出或还原同步设置，默认不含 API Key，换机更安心。 • 自定义翻译提示词：上栏安全追加术语风格；勾选确认后解锁完整系统提示词覆盖，支持一键恢复默认。")
   }
@@ -4331,35 +4322,33 @@ function clearOptionsTourFocus() {
   optTourFocusEls = [];
 }
 
-function rectOverlapArea(a, b) {
-  const w = Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left));
-  const h = Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top));
-  return w * h;
-}
-
-function positionOptionsTourCard(target, step) {
-  const card = $("optTourCard");
-  if (!card) return;
-  if (step && (step.cardPos === "top" || step.cardPos === "bottom")) {
-    card.classList.toggle("otour-top", step.cardPos === "top");
-    return;
-  }
-  if (!target) {
-    card.classList.toggle("otour-top", false);
-    return;
-  }
-  const tr = target.getBoundingClientRect();
-  const cw = card.offsetWidth || 500;
-  const ch = card.offsetHeight || 220;
-  const vw = window.innerWidth;
-  const vh = window.innerHeight;
-  const right = Math.max(16, vw - 24);
-  const left = Math.max(16, right - cw);
-  const bottomRect = { left, right, top: Math.max(16, vh - 18 - ch), bottom: Math.max(16, vh - 18) };
-  const topRect = { left, right, top: 14, bottom: 14 + ch };
-  const botArea = rectOverlapArea(tr, bottomRect);
-  const topArea = rectOverlapArea(tr, topRect);
-  card.classList.toggle("otour-top", topArea < botArea);
+function scrollOptionsTourTarget(target, step) {
+  try {
+    if (step && step.scroll === "top") {
+      window.scrollTo(0, 0);
+      return;
+    }
+    if (!target) return;
+    const card = $("optTourCard");
+    if (!card) {
+      target.scrollIntoView({ block: "start", behavior: "instant" });
+      return;
+    }
+    const cr = card.getBoundingClientRect();
+    const tr = target.getBoundingClientRect();
+    // Keep the tour card anchored at bottom-right across all 9 steps so Next
+    // stays stationary under the pointer, and scroll each spotlighted block
+    // cleanly into the open space above the card.
+    const availH = Math.max(120, cr.top - 16);
+    const topPad = Math.max(16, Math.min(72, Math.floor(availH - tr.height - 16)));
+    const desiredY = Math.max(0, Math.round((window.scrollY || 0) + tr.top - topPad));
+    window.scrollTo(0, desiredY);
+    const trAfter = target.getBoundingClientRect();
+    const need = Math.ceil(trAfter.bottom + 12 - cr.top);
+    if (need > 0 && trAfter.height <= cr.top + 60) {
+      window.scrollBy(0, need);
+    }
+  } catch (_e) { /* ignore */ }
 }
 
 function closeOptionsTour() {
@@ -4466,29 +4455,7 @@ function renderOptionsTour() {
   next.textContent = isLast
     ? (optTourReplay && optTourDone ? t("tourDone", "完成") : t("tourFinish", "开始使用"))
     : t("tourNext", "下一步");
-  try {
-    if (step && step.scroll === "top") window.scrollTo(0, 0);
-    else if (target && step && step.scroll === "target-top") {
-      const tr0 = target.getBoundingClientRect();
-      window.scrollTo(0, Math.max(0, (window.scrollY || 0) + tr0.top - 18));
-    } else if (target && step && step.scroll === "bottom") target.scrollIntoView({ block: "end", behavior: "instant" });
-    else if (target) target.scrollIntoView({ block: "center", behavior: "instant" });
-  } catch (_e) { /* ignore */ }
-  positionOptionsTourCard(target, step);
-  try {
-    const card = $("optTourCard");
-    if (card && target && step && step.cardPos === "top") {
-      const cr = card.getBoundingClientRect();
-      const tr = target.getBoundingClientRect();
-      const need = Math.ceil(cr.bottom + 12 - tr.top);
-      if (need > 0 && window.scrollY > 0) window.scrollBy(0, -Math.min(need, window.scrollY));
-    } else if (card && target && step && step.cardPos === "bottom" && step.scroll === "target-top") {
-      const cr = card.getBoundingClientRect();
-      const tr = target.getBoundingClientRect();
-      const need = Math.ceil(tr.bottom + 12 - cr.top);
-      if (need > 0) window.scrollBy(0, need);
-    }
-  } catch (_e) { /* ignore */ }
+  scrollOptionsTourTarget(target, step);
 }
 
 function openOptionsTour(replay) {
@@ -4535,7 +4502,7 @@ function wireOptionsTour() {
     if (root.hidden) return;
     const step = OPTIONS_TOUR_STEPS[optTourStep];
     const target = step && step.sel ? document.querySelector(step.sel) : null;
-    positionOptionsTourCard(target, step);
+    scrollOptionsTourTarget(target, step);
   });
   document.addEventListener("keydown", (e) => {
     if (root.hidden) return;
