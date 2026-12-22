@@ -4202,13 +4202,9 @@
   // ---- sentence groups (gtx smart-sentence mode) ---------------------------
   // Rebuild sentences from (start-sorted, ends-computed) cues. Boundary rules:
   //   1. sentence-final punctuation on the cue (manual tracks; ASR has none)
-  //   2. real speech pause > PAUSE_BREAK_MS — measured word-level, from the
-  //      LAST WORD of a cue to the start of the next. ASR rolling windows
-  //      overlap by seconds, so cue-gap math is useless; lastOff (from
-  //      inject.js) is the only honest pause signal.
+  //   2. gap > PAUSE_BREAK_MS after the last word, or after the display
+  //      window when a manual track has no word timings (see parseJson3).
   //   3. word/char caps, cutting back at the largest pause seen in the group.
-  // Manual tracks degrade naturally to one-cue groups via rules 1 and 2
-  // (lastOff === start there, so the "pause" spans the whole cue).
   // The live overlay keeps its groups in module state; export needs the same
   // grouping over a DIFFERENT cue array (the complete track fetched for the
   // download), so the algorithm itself is pure and both callers own their result.
@@ -4218,7 +4214,7 @@
     cueToGroup = built.cueToGroup;
   }
 
-  function computeSentenceGroups(list) {
+  function computeSentenceGroups(list, maxCues = Infinity) {
     const groups = [];
     const toGroup = new Array(list.length);
     const wc = (t2) => t2.split(/\s+/).filter(Boolean).length;
@@ -4249,10 +4245,12 @@
         flush(i);
         continue;
       }
-      if (pause > maxPause) { maxPause = pause; maxPauseAt = i; }
+      // Back-to-back manual cues often tie at zero. Cut at the last such
+      // boundary so the length cap does not strand the first cue on its own.
+      if (pause >= maxPause) { maxPause = pause; maxPauseAt = i; }
 
       const next = list[i + 1];
-      if (words + wc(next.text) > MAX_GROUP_WORDS ||
+      if (i - s + 1 >= maxCues || words + wc(next.text) > MAX_GROUP_WORDS ||
           chars + next.text.length > MAX_GROUP_CHARS) {
         // over cap: cut at the best pause recorded inside this group, then
         // REPLAY from the cut (s advances every flush ⟹ the loop terminates)
@@ -4988,7 +4986,8 @@
   // entirely; a partly-translated one is re-sent whole, because a sentence with
   // a hole in it translates worse than it saves.
   function buildExportChunks(cues) {
-    const built = computeSentenceGroups(cues);
+    // A run of short manual cues can fit the word limit but fill a whole request.
+    const built = computeSentenceGroups(cues, EXPORT_MAX_LINES);
     const known = watchedTranslations();
     const chunks = [];
     let cur = [], lines = 0, chars = 0;

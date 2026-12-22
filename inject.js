@@ -192,7 +192,7 @@
   // Preserves json3 EVENT ORDER (do not sort here): the orig and tlang
   // responses are aligned cue-for-cue by event order, so the i-th surviving
   // event of the orig response corresponds to the i-th of the tlang response.
-  function parseJson3(json) {
+  function parseJson3(json, kind) {
     const cues = [];
     if (!json || !Array.isArray(json.events)) return cues;
     for (const ev of json.events) {
@@ -218,11 +218,10 @@
       if (!text) continue;          // skip style/window/blank events
       const start = typeof ev.tStartMs === "number" ? ev.tStartMs : 0;
       const dur = typeof ev.dDurationMs === "number" ? ev.dDurationMs : 0;
-      // lastOff = absolute time of the event's last word. Manual tracks have no
-      // per-word segs, so lastOff === start — sentence grouping in content.js
-      // reads the pause as (next.start - lastOff), which for manual tracks is
-      // roughly the cue duration and therefore almost always a sentence break.
-      cues.push({ start, dur, text, lastOff: start + off });
+      // Without word offsets, a manual cue occupies its full display window.
+      // ASR windows overlap, so keep using the last word's onset there.
+      const pauseFrom = kind === "manual" && off === 0 ? dur : off;
+      cues.push({ start, dur, text, lastOff: start + pauseFrom });
     }
     return cues;
   }
@@ -446,7 +445,7 @@
     let tlangStatus = 0;            // 429 means "come back much later"
     try {
       const origJson = await fetchJson3Retry(buildUrl(src, null), vid, true);
-      const cues = parseJson3(origJson);
+      const cues = parseJson3(origJson, kind);
 
       let tcues = null;
       if (wantTlang) {
@@ -538,10 +537,11 @@
       return;
     }
     const vid = currentVideoId;
+    const kind = trackKindOf(sourceUrl);
     let transStatus = 0;
     try {
       const origJson = await fetchJson3Retry(buildUrl(sourceUrl, null), vid, true);
-      const cues = parseJson3(origJson);
+      const cues = parseJson3(origJson, kind);
       if (!cues.length) { post("exportdata", { ok: false, exportId }); return; }
 
       let tcues = null;
