@@ -582,6 +582,7 @@
       if (v && v !== "auto") loadUiTable(); else { uiTable = null; uiTablePromise = null; }
     }
     if (area !== "sync") return;
+    const wasEnabled = !!settings.enabled;
     const wasScale = !!settings.scaleWithPlayer;
     let needRecue = false;
     for (const k of Object.keys(changes)) {
@@ -603,9 +604,10 @@
         clearScaleBase();
       }
     }
-    applyStateToDom();
+    // Player-bar toggles already updated settings.enabled and called
+    // applyStateToDom() before their storage echo arrives.
+    const enabledChanged = !!settings.enabled !== wasEnabled;
     if (overlay) styleOverlay();   // position/fonts/colors/bg/stroke/sizes apply live
-    if ("enabled" in changes) syncCaptions();   // master switch flipped from popup
     // …and switching ON re-arms the still-blank watch, which stops re-arming
     // itself while the extension is off (armBlankWatch checks before looping).
     if ("enabled" in changes && settings.enabled) armBlankWatch();
@@ -680,8 +682,8 @@
       if (cueTimer) activeCueIdx = -1;
       if (pollTimer) { lastSource = ""; lastTransSource = ""; }
     }
-    // engine / targetLang changed: re-request cues from inject.js
-    if (needRecue && settings.enabled) {
+    // engine / targetLang changed: clear stale translation state even if off
+    if (needRecue) {
       transCache.clear();
       transInflight.clear();
       gtxNetFails = 0;
@@ -702,7 +704,18 @@
         activeCueIdx = -1;          // force re-render of translation on next tick
         setTranslation("", "");
       }
-      sendConfig();
+    }
+    // Enabling already sends config once, even when language changed in the
+    // same write. Appearance-only writes keep the toggle/overlay healthy
+    // without triggering a caption reload or teardown.
+    if (enabledChanged) {
+      applyStateToDom(true);
+      syncCaptions();
+    } else if (settings.enabled) {
+      applyStateToDom(false);
+      if (needRecue) sendConfig();
+    } else {
+      ensureToggleButton(10);
     }
   };
   try { chrome.storage.onChanged.addListener(onStorageChanged); } catch (_e) { /* ignore */ }
@@ -6466,17 +6479,20 @@
     ttsStop();                        // a spoken line belongs to the video it came from
   }
 
-  function applyStateToDom() {
+  function applyStateToDom(sendCfg) {
     ensureToggleButton(10);            // keep the control-bar toggle present + in sync
     document.documentElement.classList.toggle("ytds-active", !!settings.enabled);
     if (!settings.enabled) {
+      if (cueAligned || cueSameLang) {
+        window.postMessage({ source: "ytds-content", type: "subtitles-hidden" }, "*");
+      }
       teardownAll();
     } else {
       // ensure overlay exists; cue mode will fill it once cues arrive,
       // fallback fills it if we end up scraping.
       ensureOverlay();
       if (nocuesFallback) startFallback();
-      sendConfig();
+      if (sendCfg !== false) sendConfig();
     }
   }
 
