@@ -1683,7 +1683,7 @@
     "message": "Gratuit (YouTube / Google)"
   },
   "backendFreeNote": {
-    "message": "Les modes gratuits utilisent YouTube / Google Traduction — pour une meilleure qualité :"
+    "message": "Les modes gratuits utilisent YouTube / Google Traduction, dont dépend la qualité. Ajoutez votre clé API pour une traduction plus naturelle."
   },
   "backendFreeCta": {
     "message": "Votre propre API"

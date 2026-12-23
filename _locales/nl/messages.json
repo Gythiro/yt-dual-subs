@@ -1687,9 +1687,9 @@
     "message": "Gratis (YouTube / Google)"
   },
   "backendFreeNote": {
-    "message": "Gratis modi gebruiken YouTube / Google Translate — voor hogere kwaliteit:"
+    "message": "Gratis modi gebruiken YouTube / Google Translate en de kwaliteit hangt daarvan af. Voeg je eigen API-sleutel toe voor natuurlijkere vertaling."
   },
   "backendFreeCta": {
-    "message": "eigen API-sleutel"
+    "message": "Eigen API"
   }
 }

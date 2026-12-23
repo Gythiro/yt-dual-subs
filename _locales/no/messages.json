@@ -1687,9 +1687,9 @@
     "message": "Gratis (YouTube / Google)"
   },
   "backendFreeNote": {
-    "message": "Gratismodi bruker YouTube / Google Oversetter — for høyere kvalitet,"
+    "message": "Gratismodi bruker YouTube / Google Oversetter, og kvaliteten avhenger av dem. Legg til egen API-nøkkel for mer naturlige oversettelser."
   },
   "backendFreeCta": {
-    "message": "bruk egen API"
+    "message": "Egen API"
   }
 }

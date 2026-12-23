@@ -1683,9 +1683,9 @@
     "message": "Darmowy (YouTube / Google)"
   },
   "backendFreeNote": {
-    "message": "Tryby darmowe korzystają z YouTube / Tłumacza Google — dla wyższej jakości"
+    "message": "Tryby darmowe korzystają z YouTube / Tłumacza Google, od których zależy jakość. Dodaj własny klucz API, aby uzyskać naturalniejsze tłumaczenie."
   },
   "backendFreeCta": {
-    "message": "użyj własnego API"
+    "message": "Własne API"
   }
 }

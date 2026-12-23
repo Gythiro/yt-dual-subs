@@ -1683,9 +1683,9 @@
     "message": "Miễn phí (YouTube / Google)"
   },
   "backendFreeNote": {
-    "message": "Chế độ miễn phí dùng YouTube / Google Dịch — để dịch hay hơn,"
+    "message": "Chế độ miễn phí dùng YouTube / Google Dịch nên chất lượng phụ thuộc vào đó. Thêm khóa API riêng để có bản dịch tự nhiên hơn."
   },
   "backendFreeCta": {
-    "message": "dùng API riêng"
+    "message": "Dùng API riêng"
   }
 }

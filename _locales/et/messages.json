@@ -1683,9 +1683,9 @@
     "message": "Tasuta (YouTube / Google)"
   },
   "backendFreeNote": {
-    "message": "Tasuta režiimid kasutavad YouTube'i / Google'i tõlget — parema kvaliteedi jaoks"
+    "message": "Tasuta režiimid kasutavad YouTube'i / Google'i tõlget ja kvaliteet sõltub neist. Loomulikuma tõlke jaoks lisa oma API-võti."
   },
   "backendFreeCta": {
-    "message": "lisa oma API"
+    "message": "Oma API"
   }
 }

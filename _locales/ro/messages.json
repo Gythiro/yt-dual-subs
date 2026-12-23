@@ -1683,9 +1683,9 @@
     "message": "Gratuit (YouTube / Google)"
   },
   "backendFreeNote": {
-    "message": "Modurile gratuite folosesc YouTube / Google Traducere — pentru calitate mai bună,"
+    "message": "Modurile gratuite folosesc YouTube / Google Traducere, iar calitatea depinde de ele. Adaugă propria cheie API pentru traduceri mai naturale."
   },
   "backendFreeCta": {
-    "message": "folosește propria API"
+    "message": "Propria API"
   }
 }

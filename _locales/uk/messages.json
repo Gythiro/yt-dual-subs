@@ -1687,9 +1687,9 @@
     "message": "Безкоштовно (YouTube / Google)"
   },
   "backendFreeNote": {
-    "message": "Безкоштовні режими використовують YouTube / Google Перекладач — для кращої якості"
+    "message": "Безкоштовні режими використовують YouTube / Google Перекладач, і якість залежить від них. Для природнішого перекладу додайте свій API-ключ."
   },
   "backendFreeCta": {
-    "message": "додайте свій API"
+    "message": "Власний API"
   }
 }

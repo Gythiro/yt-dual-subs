@@ -1687,9 +1687,9 @@
     "message": "Brezplačno (YouTube / Google)"
   },
   "backendFreeNote": {
-    "message": "Brezplačni načini uporabljajo YouTube / Google Prevajalnik — za boljšo kakovost"
+    "message": "Brezplačni načini uporabljajo YouTube / Google Prevajalnik in kakovost je odvisna od njih. Za bolj naraven prevod dodajte svoj API ključ."
   },
   "backendFreeCta": {
-    "message": "dodajte svoj API"
+    "message": "Lastni API"
   }
 }

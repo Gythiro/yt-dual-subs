@@ -1687,9 +1687,9 @@
     "message": "Δωρεάν (YouTube / Google)"
   },
   "backendFreeNote": {
-    "message": "Οι δωρεάν λειτουργίες χρησιμοποιούν YouTube / Google Μετάφραση — για καλύτερη ποιότητα,"
+    "message": "Οι δωρεάν λειτουργίες χρησιμοποιούν YouTube / Google Μετάφραση και η ποιότητα εξαρτάται από αυτά. Προσθέστε δικό σας API για πιο φυσικό αποτέλεσμα."
   },
   "backendFreeCta": {
-    "message": "δικό σας API"
+    "message": "Δικό σας API"
   }
 }

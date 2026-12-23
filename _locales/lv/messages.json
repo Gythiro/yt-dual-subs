@@ -1687,9 +1687,9 @@
     "message": "Bezmaksas (YouTube / Google)"
   },
   "backendFreeNote": {
-    "message": "Bezmaksas režīmi izmanto YouTube / Google tulkotāju — augstākai kvalitātei"
+    "message": "Bezmaksas režīmi izmanto YouTube / Google tulkotāju, un kvalitāte ir atkarīga no tiem. Dabiskākam tulkojumam pievienojiet savu API atslēgu."
   },
   "backendFreeCta": {
-    "message": "pievienojiet savu API"
+    "message": "Savs API"
   }
 }

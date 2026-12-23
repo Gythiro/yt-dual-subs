@@ -1687,9 +1687,9 @@
     "message": "ఉచితం (YouTube / Google)"
   },
   "backendFreeNote": {
-    "message": "ఉచిత మోడ్ YouTube / Google అనువాదాన్ని వాడుతుంది — మెరుగైన నాణ్యతకు"
+    "message": "ఉచిత మోడ్‌లు YouTube / Google అనువాదాన్ని వాడతాయి; నాణ్యత వాటిపై ఆధారపడి ఉంటుంది. మెరుగైన అనువాదానికి మీ API కీని జోడించండి."
   },
   "backendFreeCta": {
-    "message": "మీ API జోడించండి"
+    "message": "మీ API"
   }
 }

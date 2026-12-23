@@ -1687,9 +1687,9 @@
     "message": "Libre (YouTube / Google)"
   },
   "backendFreeNote": {
-    "message": "Gumagamit ng YouTube / Google Translate ang libreng mode — para sa mas mahusay na salin,"
+    "message": "Gumagamit ng YouTube / Google Translate ang libreng mode at nakadepende rito ang kalidad. Magdagdag ng sariling API key para sa mas natural na salin."
   },
   "backendFreeCta": {
-    "message": "gamitin ang sariling API"
+    "message": "Sariling API"
   }
 }

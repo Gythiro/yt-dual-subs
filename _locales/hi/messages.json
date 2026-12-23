@@ -1687,7 +1687,7 @@
     "message": "मुफ़्त (YouTube / Google)"
   },
   "backendFreeNote": {
-    "message": "मुफ़्त मोड YouTube / Google अनुवाद का उपयोग करता है — बेहतर गुणवत्ता के लिए"
+    "message": "मुफ़्त मोड YouTube / Google अनुवाद का उपयोग करते हैं और गुणवत्ता उन्हीं पर निर्भर करती है। बेहतर अनुवाद के लिए अपनी API कुंजी जोड़ें।"
   },
   "backendFreeCta": {
     "message": "अपनी API जोड़ें"

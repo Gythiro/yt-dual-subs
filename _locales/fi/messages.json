@@ -1683,9 +1683,9 @@
     "message": "Ilmainen (YouTube / Google)"
   },
   "backendFreeNote": {
-    "message": "Ilmaistilat käyttävät YouTube- / Google-käännöstä — parempaa laatua varten"
+    "message": "Ilmaistilat käyttävät YouTube- / Google-käännöstä, ja laatu riippuu niistä. Lisää oma API-avain luonnollisempaan käännökseen."
   },
   "backendFreeCta": {
-    "message": "käytä omaa API:a"
+    "message": "Oma API"
   }
 }

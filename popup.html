@@ -115,8 +115,11 @@
         <p class="tip" id="backendTip" hidden data-i18n-html="backendTipHtml"><b>自动</b>：优先使用 YouTube 整轨翻译，视频不支持时自动切换到智能整句。<br><b>整轨翻译</b>：直接调用 YouTube 自带的整轨翻译，逐条对齐；重度使用时可能短暂限流，扩展会自动重试。<br><b>智能整句</b>：先把碎片字幕拼成完整句子，再调用 Google 免费接口翻译；重度使用同样可能限流，扩展会自动放慢重试。<br><b>自带 Key</b>：把拼好的整句发给你配置的 AI 服务商或 DeepL。免费模式的译文质量由 YouTube / Google 决定，想要更自然的译文请选此项。</p>
         <p class="engine-hint" id="backendGtxHint" hidden data-i18n="backendGtxHint">使用 Google 免费接口，重度使用可能被短暂限流；扩展会自动放慢并重试。</p>
         <div class="free-note" id="backendFreeNote" hidden>
-          <p class="free-note-txt"><span data-i18n="backendFreeNote">免费模式调用 YouTube / Google 翻译，质量由其决定；想更自然可配</span> <button type="button" class="link" id="backendFreeCta" data-i18n="backendFreeCta">自带 API</button></p>
-          <button type="button" class="free-note-x" id="backendFreeDismiss" title="不再提示" data-i18n-title="ttsCompleteHintNever" data-i18n-aria="ttsCompleteHintNever">×</button>
+          <p class="free-note-txt" data-i18n="backendFreeNote">免费模式调用 YouTube / Google 翻译，质量由其决定；需要更自然的译文可配置自己的 AI 接口。</p>
+          <div class="free-note-foot">
+            <button type="button" class="link free-note-cta" id="backendFreeCta" data-i18n="backendFreeCta">自带 API</button>
+            <button type="button" class="free-note-off" id="backendFreeDismiss" data-i18n="ttsCompleteHintNever">不再提示</button>
+          </div>
         </div>
         <p class="engine-msg" id="backendStatus" role="status" aria-live="polite" hidden></p>
         <!-- Only under a warning, and only in the popup: here it reads as "copy

@@ -1687,9 +1687,9 @@
     "message": "Free (YouTube / Google)"
   },
   "backendFreeNote": {
-    "message": "Free modes use YouTube / Google Translate — for higher quality,"
+    "message": "Free modes use YouTube / Google Translate (quality depends on them). Add your own API key for more natural AI translation."
   },
   "backendFreeCta": {
-    "message": "use your own API"
+    "message": "Use your own API"
   }
 }

@@ -1687,9 +1687,9 @@
     "message": "Бесплатно (YouTube / Google)"
   },
   "backendFreeNote": {
-    "message": "Бесплатни режими користе YouTube / Google преводилац — за бољи квалитет"
+    "message": "Бесплатни режими користе YouTube / Google преводилац и квалитет зависи од њих. За природнији превод додајте свој API кључ."
   },
   "backendFreeCta": {
-    "message": "додајте свој API"
+    "message": "Свој API"
   }
 }

@@ -1687,9 +1687,9 @@
     "message": "Bure (YouTube / Google)"
   },
   "backendFreeNote": {
-    "message": "Hali za bure hutumia YouTube / Google Tafsiri — kwa ubora zaidi,"
+    "message": "Hali za bure hutumia YouTube / Google Tafsiri na ubora wake hutegemea huduma hizo. Ongeza ufunguo wako wa API kwa tafsiri bora zaidi."
   },
   "backendFreeCta": {
-    "message": "tumia API yako"
+    "message": "Tumia API yako"
   }
 }

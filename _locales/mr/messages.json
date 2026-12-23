@@ -1687,9 +1687,9 @@
     "message": "मोफत (YouTube / Google)"
   },
   "backendFreeNote": {
-    "message": "मोफत मोड YouTube / Google भाषांतर वापरतो — अधिक चांगल्या दर्जासाठी"
+    "message": "मोफत मोड YouTube / Google भाषांतर वापरतात आणि दर्जा त्यांच्यावर अवलंबून असतो. अधिक नैसर्गिक भाषांतरासाठी स्वतःची API की जोडा."
   },
   "backendFreeCta": {
-    "message": "स्वतःची API जोडा"
+    "message": "स्वतःची API"
   }
 }

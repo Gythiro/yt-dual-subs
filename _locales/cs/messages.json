@@ -1683,9 +1683,9 @@
     "message": "Zdarma (YouTube / Google)"
   },
   "backendFreeNote": {
-    "message": "Bezplatné režimy používají YouTube / Překladač Google — pro vyšší kvalitu"
+    "message": "Bezplatné režimy používají YouTube / Překladač Google a kvalita závisí na nich. Pro přirozenější překlad přidejte vlastní API klíč."
   },
   "backendFreeCta": {
-    "message": "přidejte vlastní API"
+    "message": "Vlastní API"
   }
 }

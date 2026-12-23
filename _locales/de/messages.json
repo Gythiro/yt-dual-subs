@@ -1683,7 +1683,7 @@
     "message": "Gratis (YouTube / Google)"
   },
   "backendFreeNote": {
-    "message": "Gratis-Modi nutzen YouTube / Google Übersetzer — für bessere Qualität:"
+    "message": "Gratis-Modi nutzen YouTube / Google Übersetzer — die Qualität hängt davon ab. Für natürlichere Übersetzungen eigenen API-Schlüssel nutzen."
   },
   "backendFreeCta": {
     "message": "Eigene API"

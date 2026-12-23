@@ -1687,9 +1687,9 @@
     "message": "Nemokamas (YouTube / Google)"
   },
   "backendFreeNote": {
-    "message": "Nemokami režimai naudoja YouTube / Google vertėją — aukštesnei kokybei"
+    "message": "Nemokami režimai naudoja YouTube / Google vertėją, tad kokybė priklauso nuo jų. Natūralesniam vertimui pridėkite savo API raktą."
   },
   "backendFreeCta": {
-    "message": "pridėkite savo API"
+    "message": "Savo API"
   }
 }

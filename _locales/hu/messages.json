@@ -1687,9 +1687,9 @@
     "message": "Ingyenes (YouTube / Google)"
   },
   "backendFreeNote": {
-    "message": "Az ingyenes módok a YouTube / Google Fordítót használják — jobb minőséghez"
+    "message": "Az ingyenes módok a YouTube / Google Fordítót használják, a minőség tőlük függ. Természetesebb fordításhoz adj meg saját API-kulcsot."
   },
   "backendFreeCta": {
-    "message": "saját API-kulcs"
+    "message": "Saját API"
   }
 }

@@ -1687,9 +1687,9 @@
     "message": "Gratis (YouTube / Google)"
   },
   "backendFreeNote": {
-    "message": "Mode gratis memakai YouTube / Google Terjemahan — untuk kualitas lebih baik,"
+    "message": "Mode gratis memakai YouTube / Google Terjemahan, sehingga kualitasnya bergantung pada layanan tersebut. Tambahkan API sendiri untuk hasil lebih alami."
   },
   "backendFreeCta": {
-    "message": "pakai API sendiri"
+    "message": "Pakai API sendiri"
   }
 }

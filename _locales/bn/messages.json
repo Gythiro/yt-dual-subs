@@ -1687,9 +1687,9 @@
     "message": "ফ্রি (YouTube / Google)"
   },
   "backendFreeNote": {
-    "message": "ফ্রি মোড YouTube / Google অনুবাদ ব্যবহার করে — আরও ভালো মানের জন্য"
+    "message": "ফ্রি মোড YouTube / Google অনুবাদ ব্যবহার করে এবং মান তাদের ওপর নির্ভর করে। আরও স্বাভাবিক অনুবাদের জন্য নিজস্ব API যোগ করুন।"
   },
   "backendFreeCta": {
-    "message": "নিজস্ব API যোগ করুন"
+    "message": "নিজস্ব API"
   }
 }

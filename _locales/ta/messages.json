@@ -1687,9 +1687,9 @@
     "message": "இலவசம் (YouTube / Google)"
   },
   "backendFreeNote": {
-    "message": "இலவச முறை YouTube / Google மொழிபெயர்ப்பைப் பயன்படுத்துகிறது — சிறந்த தரத்திற்கு"
+    "message": "இலவச முறைகள் YouTube / Google மொழிபெயர்ப்பைப் பயன்படுத்துகின்றன; தரம் அவற்றைப் பொறுத்தது. இயல்பான மொழிபெயர்ப்புக்கு சொந்த API சேர்க்கவும்."
   },
   "backendFreeCta": {
-    "message": "சொந்த API சேர்க்கவும்"
+    "message": "சொந்த API"
   }
 }

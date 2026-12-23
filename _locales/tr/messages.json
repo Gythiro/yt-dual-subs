@@ -1683,9 +1683,9 @@
     "message": "Ücretsiz (YouTube / Google)"
   },
   "backendFreeNote": {
-    "message": "Ücretsiz modlar YouTube / Google Çeviri kullanır — daha yüksek kalite için"
+    "message": "Ücretsiz modlar YouTube / Google Çeviri kullanır (kalite bu servislere bağlıdır). Daha doğal çeviri için kendi API anahtarınızı ekleyin."
   },
   "backendFreeCta": {
-    "message": "kendi API'nizi ekleyin"
+    "message": "Kendi API'nizi ekleyin"
   }
 }

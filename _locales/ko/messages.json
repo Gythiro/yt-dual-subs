@@ -1683,7 +1683,7 @@
     "message": "무료 (YouTube / Google)"
   },
   "backendFreeNote": {
-    "message": "무료 모드는 YouTube / Google 번역을 사용합니다. 더 높은 품질을 원하면"
+    "message": "무료 모드는 YouTube / Google 번역을 그대로 사용해 품질이 해당 서비스에 따릅니다. 더 자연스러운 번역은 내 API 키를 연결해 보세요."
   },
   "backendFreeCta": {
     "message": "내 API 설정"

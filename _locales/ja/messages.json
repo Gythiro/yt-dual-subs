@@ -1683,7 +1683,7 @@
     "message": "無料（YouTube / Google）"
   },
   "backendFreeNote": {
-    "message": "無料モードは YouTube / Google 翻訳を使用します。より自然な訳には"
+    "message": "無料モードは YouTube / Google 翻訳を使用するため、精度はそちらに依存します。より自然な訳には自分の API キーを設定してください。"
   },
   "backendFreeCta": {
     "message": "自分の API を設定"

@@ -1678,7 +1678,7 @@
     "message": "免费引擎（YouTube / Google）"
   },
   "backendFreeNote": {
-    "message": "免费模式调用 YouTube / Google 翻译，质量由其决定；想更自然可配"
+    "message": "免费模式调用 YouTube / Google 翻译，质量由其决定；需要更自然的译文可配置自己的 AI 接口。"
   },
   "backendFreeCta": {
     "message": "自带 API"

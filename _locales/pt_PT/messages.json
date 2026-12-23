@@ -1683,9 +1683,9 @@
     "message": "Grátis (YouTube / Google)"
   },
   "backendFreeNote": {
-    "message": "Os modos grátis usam YouTube / Google Tradutor — para melhor qualidade,"
+    "message": "Os modos gratuitos usam YouTube / Google Tradutor e a qualidade depende deles. Adicione a sua chave API para traduções mais naturais."
   },
   "backendFreeCta": {
-    "message": "use a sua API"
+    "message": "Usar API própria"
   }
 }
