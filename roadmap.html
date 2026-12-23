@@ -11,7 +11,7 @@
 <link rel="alternate" hreflang="x-default" href="https://gythiro.github.io/yt-dual-subs/roadmap.html">
 <meta name="description" content="What is being built next for Dual Subtitles for YouTube™, what is planned, and what is deliberately not planned — with the reason for each." data-desc-en="What is being built next for Dual Subtitles for YouTube™, what is planned, and what is deliberately not planned — with the reason for each." data-desc-zh="Dual Subtitles for YouTube™ 接下来做什么、计划做什么、明确不做什么——每一条都写了理由。">
 <!-- Link preview. Title and description are this page's own, so there is one
-     place to change them. Card image is script-generated (site-shot.js og). -->
+     place to change them. Card image is script-generated. -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Dual Subtitles for YouTube">
 <meta property="og:title" content="Roadmap — Dual Subtitles for YouTube™">
@@ -322,54 +322,72 @@
         <p class="col-note" data-zh>在这块板子上被提出、然后做掉的。这一版展开，更早的按版本收着、一行一条。</p>
 
         <div class="item done">
-          <h3 data-en>Spoken lines fit the picture</h3>
-          <h3 data-zh>念出来的话跟画面贴得更准</h3>
-          <p data-en>A line that runs long slows the picture a little and borrows the gap after it instead of losing its last words, and a switch keeps slowing until every line finishes. Listened to on real videos at 1× and 2× before it shipped.</p>
-          <p data-zh>句子长了会稍微放慢画面、借用后面的空隙，而不是丢掉最后几个字；还有一个开关能一直放慢到句句读完。发出之前在真视频上以 1 倍和 2 倍速听过。</p>
-          <span class="src" data-en>Our own plan · v3.7.0</span>
-          <span class="src" data-zh>开发者计划 · v3.7.0</span>
+          <h3 data-en>Usage panel</h3>
+          <h3 data-zh>用量面板</h3>
+          <p data-en>For own-key users: a line in the popup gives the tokens this video used with the provider in use, as the provider reported them — summaries and downloads included. A provider whose replies carry no usage is said to; nothing is estimated. The optional money estimate is still to come (see Planned).</p>
+          <p data-zh>给用自带 Key 的人：弹窗里多了一行，写着这个视频用当前服务商花了多少 token，数字是服务商自己回报的，总结和下载也算在内。服务商不回报用量的就直说它不报，不做任何估算。可选的花费估算还没做（在下面的计划里）。</p>
+          <span class="src" data-en>Our own plan · v4.0.0</span>
+          <span class="src" data-zh>开发者计划 · v4.0.0</span>
         </div>
         <div class="item done">
-          <h3 data-en>More interface languages</h3>
-          <h3 data-zh>更多界面语言</h3>
-          <p data-en>The extension's own menus in forty-four languages, following the browser or set by hand. The translation languages asked for alongside shipped in 3.6; the fonts were redone in 3.7 (below).</p>
-          <p data-zh>扩展自己的界面有了四十四种语言，跟随浏览器，也可以手动指定。同一条评论里提到的译文语言在 3.6 就做了；字体在 3.7 重做了一遍（见下一条）。</p>
-          <span class="src user" data-en>From a store review, July 2026 · v3.7.0</span>
-          <span class="src user" data-zh>来自商店评论，2026 年 7 月 · v3.7.0</span>
+          <h3 data-en>Low-traffic mode</h3>
+          <h3 data-zh>省流模式</h3>
+          <p data-en>For own-key users: the settings page offers Lean look-ahead, which translates only the next two sentences — fewer requests and less spend, at the price of an occasional short wait after a skip. The free engine keeps the standard look-ahead.</p>
+          <p data-zh>给用自带 Key 的人：设置页里可以把往前预读选成省流（只翻下两句）——请求更少、花得更少，代价是跳着看的时候偶尔要等一下。免费引擎还是标准的预读距离。</p>
+          <span class="src" data-en>Our own plan · v4.0.0</span>
+          <span class="src" data-zh>开发者计划 · v4.0.0</span>
         </div>
         <div class="item done">
-          <h3 data-en>Fonts from your own computer</h3>
-          <h3 data-zh>用你自己电脑上的字体</h3>
-          <p data-en>The popup offers the fonts really installed on this computer, judged per subtitle line; a settings page previews any of them at subtitle size and imports a font file of your own. The fixed list of fifteen names is gone.</p>
-          <p data-zh>弹窗里列的是这台电脑上真装了的字体，按字幕行判断能不能显示；设置页可以按字幕大小预览任何一个，还能导入你自己的字体文件。写死的十五个名字没有了。</p>
-          <span class="src" data-en>Our own plan · v3.7.0</span>
-          <span class="src" data-zh>开发者计划 · v3.7.0</span>
-        </div>
-
-<div class="item done">
-          <h3 data-en>Read the translation out loud</h3>
-          <h3 data-zh>把译文念出来</h3>
-          <p data-en>Each line is spoken as it appears, in your translation language, with the video's own audio ducking underneath rather than being replaced. It starts on your browser's own voices — no key, nothing leaving the machine with the voices installed on it — and five services can be plugged in for better ones.</p>
-          <p data-zh>每句字幕出现时就用你的译文语言念出来，视频原声只是压低，不会被替换。默认用浏览器自带的音色——不用 Key，用本机装好的音色时什么都不离开这台机器；想要更好的声音，可以接五家服务。</p>
-          <span class="src user" data-en>Asked for by email · v3.7.0</span>
-          <span class="src user" data-zh>有人来信问过 · v3.7.0</span>
+          <h3 data-en>Hold → to play faster</h3>
+          <h3 data-zh>按住 → 键倍速</h3>
+          <p data-en>Hold the right arrow and the video plays faster (2× or 3× in Settings → About) until you let go, then returns to the speed it had; a short press still jumps five seconds, as it does now.</p>
+          <p data-zh>在设置页开启后，按住右方向键视频暂时加速播放（可选 2× 或 3×），松开就回到原来的速度；短按还是和现在一样前进 5 秒。</p>
+          <span class="src" data-en>Our own plan · v4.0.0</span>
+          <span class="src" data-zh>开发者计划 · v4.0.0</span>
         </div>
         <div class="item done">
-          <h3 data-en>Summarize a video into chapters</h3>
-          <h3 data-zh>把视频总结成章节</h3>
-          <p data-en>One line of TL;DR plus timestamped chapters you can click to jump, written in your translation language. It runs on a service of yours, and nothing is sent until you press the button that says how much it will send and where.</p>
-          <p data-zh>一句摘要加上带时间戳的章节，点一下就跳过去，用你的译文语言写。它走你自己的服务；在你按下那颗写明「发多少、发给谁」的按钮之前，什么都不会发出去。</p>
-          <span class="src" data-en>v3.7.0</span>
-          <span class="src" data-zh>v3.7.0</span>
+          <h3 data-en>More subtitle layout controls</h3>
+          <h3 data-zh>更多字幕布局控制</h3>
+          <p data-en>Lock horizontal center when dragging, permanently hide the drag handle, and auto-scale subtitle font size, outline and line gap with player window size.</p>
+          <p data-zh>支持拖动时水平锁定居中、隐藏视频上的拖动手柄，以及字号、描边与行距随播放器窗口尺寸等比缩放。</p>
+          <span class="src user" data-en>Opened as issue #10 · v4.0.0</span>
+          <span class="src user" data-zh>issue #10 提的 · v4.0.0</span>
         </div>
         <div class="item done">
-          <h3 data-en>Local models (Ollama, LM Studio)</h3>
-          <h3 data-zh>本地模型（Ollama / LM Studio）</h3>
-          <p data-en>This sat under "not doing" on the strength of a guess: that reaching localhost needed a permission the stores treat as high risk, asked of everyone to serve a few. It does not. Pick Ollama (local) from the list, or type an address into the custom endpoint; Chrome asks for that one host when you press Save and test, so anyone who never goes there is never asked for anything. Translation and summaries both run on it, and the guide walks through the one setting everybody misses.</p>
-          <p data-zh>这条原本挂在「暂时不做」，理由是个猜测：以为访问 localhost 要一项被商店视为高风险的权限，而且要向所有人申请。其实不用——在清单里选「Ollama（本机）」，或在自定义接口填一个地址；按「保存并测通」时 Chrome 才为那一个域名申请；没去过那里的人，不会被问任何事。翻译和总结都能走它，教程里一步步写了，包括所有人都会漏掉的那个设置。</p>
-          <span class="src user" data-en>Opened as issue #4 · v3.7.0</span>
-          <span class="src user" data-zh>issue #4 提的 · v3.7.0</span>
+          <h3 data-en>First-run tour &amp; clearer guides</h3>
+          <h3 data-zh>全员新手引导与说明优化</h3>
+          <p data-en>A 5-step video-page walkthrough shows once after install or upgrade (replayable anytime via ? in the popup or in Settings), the popup Line style card starts open, and Settings sections carry built-in guidance notes.</p>
+          <p data-zh>播放页 5 步互动引导在安装或升级后展示一次，之后随时可在弹窗顶栏点 ? 或在设置页重看；弹窗「行样式」卡默认展开，设置页各分区补充就地说明。</p>
+          <span class="src user" data-en>From a store review · v4.0.0</span>
+          <span class="src user" data-zh>来自商店评论 · v4.0.0</span>
         </div>
+        <div class="item done">
+          <h3 data-en>Settings backup &amp; custom prompts</h3>
+          <h3 data-zh>配置备份还原与自定义提示词</h3>
+          <p data-en>Export and import synced settings as JSON (API keys excluded by default), plus two-tier custom translation prompts under Settings → About → Advanced options.</p>
+          <p data-zh>设置页 → 关于 →「高级选项」支持导出和导入 JSON 配置备份（默认不含 API Key），以及安全追加和风险解锁覆盖两种自定义翻译提示词。</p>
+          <span class="src user" data-en>Opened as issue #5 · v4.0.0</span>
+          <span class="src user" data-zh>issue #5 提的 · v4.0.0</span>
+        </div>
+        <div class="item done">
+          <h3 data-en>Tencent TokenHub &amp; Google Vertex AI</h3>
+          <h3 data-zh>腾讯 TokenHub 与 Google Vertex AI</h3>
+          <p data-en>Added Tencent TokenHub and Google Vertex AI (Express Mode API key), bringing built-in cloud translation providers to fourteen.</p>
+          <p data-zh>新增腾讯 TokenHub 与 Google Vertex AI（Express Mode API Key），内置云端翻译服务商增加到 14 家。</p>
+          <span class="src user" data-en>Opened as issue #11 · v4.0.0</span>
+          <span class="src user" data-zh>issue #11 提的 · v4.0.0</span>
+        </div>
+        <details class="ver">
+          <summary><span class="vn">v3.7.0</span><span class="vc"><span data-en>· 6 items · 3 from users</span><span data-zh>· 6 项 · 3 条来自用户</span></span><svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+          <div class="vbody">
+          <div class="row"><span class="t"><span data-en>Spoken lines fit the picture</span><span data-zh>念出来的话跟画面贴得更准</span></span><span class="src"><span data-en>Our own plan</span><span data-zh>开发者计划</span></span></div>
+          <div class="row"><span class="t"><span data-en>More interface languages</span><span data-zh>更多界面语言</span></span><span class="src user"><span data-en>From a store review, July 2026</span><span data-zh>来自商店评论，2026 年 7 月</span></span></div>
+          <div class="row"><span class="t"><span data-en>Fonts from your own computer</span><span data-zh>用你自己电脑上的字体</span></span><span class="src"><span data-en>Our own plan</span><span data-zh>开发者计划</span></span></div>
+          <div class="row"><span class="t"><span data-en>Read the translation out loud</span><span data-zh>把译文念出来</span></span><span class="src user"><span data-en>Asked for by email</span><span data-zh>有人来信问过</span></span></div>
+          <div class="row"><span class="t"><span data-en>Summarize a video into chapters</span><span data-zh>把视频总结成章节</span></span><span class="src"><span data-en>Our own plan</span><span data-zh>开发者计划</span></span></div>
+          <div class="row"><span class="t"><span data-en>Local models (Ollama, LM Studio)</span><span data-zh>本地模型（Ollama / LM Studio）</span></span><span class="src user"><span data-en>Opened as issue #4</span><span data-zh>issue #4 提的</span></span></div>
+          </div>
+        </details>
         <details class="ver">
           <summary><span class="vn">v3.6.0</span><span class="vc"><span data-en>· 3 items · 2 from users</span><span data-zh>· 3 项 · 2 条来自用户</span></span><svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
           <div class="vbody">
@@ -395,8 +413,18 @@
 
       <div class="col">
         <h2><span class="colico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 12-8.5 8.5a2.12 2.12 0 0 1-3-3L12 9"/><path d="M18 15l4-4"/><path d="M14 4h6v6"/></svg></span><span data-en>Being built</span><span data-zh>正在做</span></h2>
-        <p class="col-note" data-en>Read-aloud's default. A long line already slows the picture a little, but not as far as it takes, so a line is still cut now and then; the switch that keeps slowing until every line finishes is off by default. Whether that trade is right — or the switch should be the default — is being decided by ear on real videos.</p>
-        <p class="col-note" data-zh>朗读的默认值。句子长了现在已经会稍微放慢画面，但不放慢到读完为止，所以偶尔仍会切掉一句；「尽量每句读完」那个开关默认是关的。这个取舍对不对——还是该把开关设成默认——靠在真视频上用耳朵定。</p>
+        <p class="col-note" data-en>For the next version. Nothing here is released yet.</p>
+        <p class="col-note" data-zh>下一个版本的内容，都还没发布。</p>
+
+        <div class="item">
+          <h3 data-en>Per-channel settings &amp; track cache</h3>
+          <h3 data-zh>按频道记忆设置与整轨预翻</h3>
+          <p data-en>Remember preferred engine or target language per YouTube channel, plus an optional whole-track pre-translation cache for own-key users.</p>
+          <p data-zh>按 YouTube 频道记住偏好的引擎或译文语言，并为自带 Key 用户提供可选的整轨预翻译缓存。</p>
+          <span class="src user" data-en>Asked for by email</span>
+          <span class="src user" data-zh>有人来信问过</span>
+        </div>
+
 
       </div>
 
@@ -417,19 +445,10 @@
         </div>
 
         <div class="item">
-          <h3 data-en>Usage panel</h3>
-          <h3 data-zh>用量面板</h3>
-          <p data-en>For own-key users: how many tokens this video actually cost. Token counts are the provider's own, not an estimate of ours. A money estimate is optional, off unless you enter a price, and always labelled an estimate — a wrong number is worse than no number.</p>
-          <p data-zh>给用自带 Key 的人：这个视频到底花了多少 token。token 数是服务商自己返回的，不是我们估的。花费估算是可选的，不填单价就只显示 token 数，而且一律标注「估算」——显示一个错的金额比不显示更糟。</p>
-          <span class="src" data-en>Our own plan</span>
-          <span class="src" data-zh>开发者计划</span>
-        </div>
-
-        <div class="item">
-          <h3 data-en>Low-traffic mode</h3>
-          <h3 data-zh>省流模式</h3>
-          <p data-en>Translate less far ahead. Fewer requests and less spend, at the cost of the occasional short wait when you skip around.</p>
-          <p data-zh>少往前预读几句。请求更少、花费更低，代价是跳着看的时候偶尔要等一下。</p>
+          <h3 data-en>A money estimate for the usage line</h3>
+          <h3 data-zh>用量那一行的花费估算</h3>
+          <p data-en>Optional, off unless you enter a price per million tokens, and always labelled an estimate — a wrong number is worse than no number.</p>
+          <p data-zh>可选：不填每百万 token 的单价就不显示，而且一律标注「估算」——显示一个错的金额比不显示更糟。</p>
           <span class="src" data-en>Our own plan</span>
           <span class="src" data-zh>开发者计划</span>
         </div>
@@ -509,7 +528,7 @@
       </div>
     </div>
     <div class="foot-bottom">
-      <span class="ver">v3.7.0 · Chromium 111+ · Manifest V3</span>
+      <span class="ver">v4.0.0 · Chromium 111+ · Manifest V3</span>
       <p class="disclaimer" data-en>Not affiliated with, endorsed by, or sponsored by YouTube or Google LLC. "YouTube" is a trademark of Google LLC, used here only to describe compatibility.</p>
       <p class="disclaimer" data-zh>本站与本扩展非 YouTube 或 Google LLC 官方出品，与其无任何关联，亦未获其背书或赞助。「YouTube」是 Google LLC 的商标，此处仅用于说明兼容性。</p>
     </div>

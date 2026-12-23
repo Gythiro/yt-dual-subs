@@ -11,7 +11,7 @@
 <link rel="alternate" hreflang="x-default" href="https://gythiro.github.io/yt-dual-subs/updated.html">
 <meta name="description" content="Release notes and version history for Dual Subtitles for YouTube™ — the free, open-source bilingual subtitle extension." data-desc-en="Release notes and version history for Dual Subtitles for YouTube™ — the free, open-source bilingual subtitle extension." data-desc-zh="Dual Subtitles for YouTube™ 的更新说明与版本历史——免费开源的双语字幕扩展。">
 <!-- Link preview. Title and description are this page's own, so there is one
-     place to change them. Card image is script-generated (site-shot.js og). -->
+     place to change them. Card image is script-generated. -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Dual Subtitles for YouTube">
 <meta property="og:title" content="Changelog — Dual Subtitles for YouTube™">
@@ -324,10 +324,111 @@
     </section>
     ═════════════════════════════════════════════════════════════════════ -->
 
+    <section class="entry" data-ver="4.0.0" id="v4-0-0">
+      <div class="head">
+        <span class="v mono">v4.0.0</span>
+        <span class="date">2026-12-23</span>
+        <span class="youare"><span data-en>You are here</span><span data-zh>当前版本</span></span>
+      </div>
+      <p class="lead"><span data-en>New in v4.0.0: a redesigned 3-column Settings workbench with Ctrl+K quick search, sticky live preview in the popup, interactive welcome tours across all three surfaces, new subtitle layout controls (center lock, hide handle, window-size scaling), hold → key speedup, JSON settings backup &amp; custom prompts, Tencent TokenHub + Google Vertex AI, sentence stepping, own-key usage readouts, instant off/on subtitle replay, and faster high-speed recovery. The 22 items below run new → improved → fixed.</span><span data-zh>这次 v4.0.0 新增：全新三栏设置工作台与 Ctrl+K 快捷搜索、弹窗实时预览吸顶常驻、三端交互式新手引导、字幕水平锁定居中 / 隐藏手柄 / 随播放器等比缩放、按住 → 键倍速、JSON 配置备份与两层自定义提示词、腾讯 TokenHub 与 Google Vertex AI、按句重听与上下句切换、自带 Key 用量面板、快关快开 30 秒缓存秒回放，以及高倍速跟译与断句修复。下面 22 条，按新增 → 改进 → 修复排列。</span></p>
+
+      <ul>
+        <li><span class="tag new"><span data-en>NEW</span><span data-zh>新增</span></span>
+          <p data-en><b>Redesigned 3-column Settings workbench with Ctrl+K quick search.</b> Settings now opens as a full-width workspace: a fixed left navigation rail with an active-engine status chip, a dedicated middle provider column with instant search and an All / Configured filter on Translation service and Read aloud, and a focused right detail panel. Press <b>Ctrl+K</b> (or <b>⌘K</b> on macOS) anywhere on Settings to jump straight to any setting or provider — even inside collapsed Advanced options. The popup and settings also state clearly that free modes use YouTube or Google Translate and offer a one-click door to configure your own API key.</p>
+          <p data-zh><b>全新三栏设置工作台与 Ctrl+K 全局快捷搜索。</b>设置页升级为桌面级三栏结构：左侧固定导航栏与当前生效引擎状态条、中栏独立服务商列表（支持实时搜名称与「全部 / 已配置」筛选）、右侧聚焦配置面板。在设置页任意位置按 <b>Ctrl+K</b>（macOS 为 <b>⌘K</b>）输入关键词即可一步直达任意设置或服务商（含自动展开折叠的「高级选项」）。同时在弹窗与设置页明确说明免费模式由 YouTube / Google 翻译提供，附一键配置自带 API 入口。</p>
+        </li>
+        <li><span class="tag imp"><span data-en>IMPROVED</span><span data-zh>改进</span></span>
+          <p data-en><b>Sticky live preview in the popup &amp; zero-refetch style updates + fast toggle replay.</b> The popup's live preview now stays pinned below the header while scrolling into Line style, and all six skins render cleanly with consistent contrast. Changing subtitle font, size, color, or layout no longer re-fetches captions from the network, and quickly toggling subtitles off and back on within 30 seconds replays the aligned track straight from memory.</p>
+          <p data-zh><b>弹窗实时预览吸顶常驻、改样式零重拉与快关快开秒回放。</b>向下滚动调节弹窗「行样式」时顶部实时预览始终停留在视野内，六套皮肤对比度与细节同步打磨。调整字幕字体、字号、颜色或布局时不再重复向网络重新拉取字幕；30 秒内快速关闭再重新开启字幕会直接从内存回放已对齐的字幕轨，免网络等待也避免额外限流。</p>
+        </li>
+        <li><span class="tag new"><span data-en>NEW</span><span data-zh>新增</span></span>
+          <p data-en><b>Interactive welcome tours across the player, popup, and settings.</b> First run after installing or upgrading guides you once on the video page (5 steps), inside the popup (5 steps), and on Settings (9 steps, automatically switching sections and spotlighting hidden controls like look-ahead prefetch, Finish every sentence, shortcuts, hold-arrow speed, and Advanced options), each locked across local and sync storage and sibling tabs so it never repeats. Replay anytime via the <b>?</b> button in the popup or settings header. The popup's <b>Line style</b> card opens by default, the player's subtitle-menu arrow is easier to spot with a tooltip, and each settings pane explains where related controls live.</p>
+          <p data-zh><b>视频页、弹窗与设置页三端交互式新手引导。</b>新安装或升级后，在视频播放页（5 步）、扩展弹窗（5 步）和设置页（9 步，随步骤自动切换分区并高亮「往前预读」、「尽量每句读完」、快捷键、「按住 → 键倍速」与「高级选项」等隐藏细节）分别提供一次聚光灯分步引导（完成后双区记账并同步关闭其余标签页上的引导框），随时可点弹窗或设置页顶栏的 <b>?</b> 重看。弹窗「行样式」卡片改为默认展开，播放器字幕小箭头增强了对比度与悬浮提示，设置页各分区也补充了直达说明。</p>
+        </li>
+        <li><span class="tag new"><span data-en>NEW</span><span data-zh>新增</span></span>
+          <p data-en><b>More subtitle layout controls.</b> The popup's Layout card groups its switches cleanly with a collapsible <b>Scaling &amp; drag options</b> drawer: lock horizontal center while dragging (vertical Y only), hide the drag handle over the video, and scale subtitle font size, outline and line gap proportionally relative to your player size when enabled.</p>
+          <p data-zh><b>三项新字幕布局控制与紧凑开关组。</b>弹窗「布局」卡将行为开关整理为拨片列表并新增可折叠的「缩放与拖动选项」：拖动时水平锁定居中（只调上下位置）、隐藏视频上的拖动手柄，以及字号与行间距随播放器窗口缩放（勾选时以当前播放器尺寸锚定 1.0×，仅在后续放大缩小时等比变化）。</p>
+        </li>
+        <li><span class="tag new"><span data-en>NEW</span><span data-zh>新增</span></span>
+          <p data-en><b>Hold → to play faster.</b> In Settings → About, choose Off, 2×, or 3×: holding the right arrow temporarily speeds up playback and restores your prior speed on release, while a short press keeps seeking five seconds.</p>
+          <p data-zh><b>按住 → 键倍速播放。</b>在设置页 →「关于」中可选关闭、2× 或 3×：播放时按住右方向键临时加速、松开恢复原速，短按仍为前进 5 秒。</p>
+        </li>
+        <li><span class="tag new"><span data-en>NEW</span><span data-zh>新增</span></span>
+          <p data-en><b>JSON settings backup &amp; two-tier custom prompts.</b> Under Settings → About → Advanced options, export or import synced preferences as JSON (API keys excluded by default). Custom translation prompts offer a safe append box after the built-in alignment rules, plus a full system-prompt override unlocked only after acknowledging the backup reminder.</p>
+          <p data-zh><b>JSON 配置备份与两层自定义翻译提示词。</b>设置页 →「关于」→「高级选项」支持导出和导入同步配置（默认不含 API Key，防明文外泄）；自定义提示词默认安全追加在内置对齐规则末尾，勾选风险提示后也可解锁整段系统提示词覆写并支持一键恢复默认。</p>
+        </li>
+        <li><span class="tag new"><span data-en>NEW</span><span data-zh>新增</span></span>
+          <p data-en><b>Two more providers: Tencent TokenHub &amp; Google Vertex AI.</b> Added Tencent TokenHub (OpenAI-compatible gateway) and Google Vertex AI (Express Mode API key using the native generateContent endpoint), bringing built-in cloud translation providers to fourteen.</p>
+          <p data-zh><b>新增腾讯 TokenHub 与 Google Vertex AI。</b>接入腾讯 TokenHub（OpenAI 兼容网关）与 Google Vertex AI（Express Mode 单把 API Key，原生 generateContent 接口），内置云端翻译服务商扩充至 14 家。</p>
+        </li>
+        <li><span class="tag new"><span data-en>NEW</span><span data-zh>新增</span></span>
+          <p data-en><b>A line that cannot be translated says why.</b> When a line's translation cannot come — a key that is refused, an allowance used up, a service out of reach — the translation line says so, in the same words as the popup, instead of showing "…" for as long as the line is up. It is set smaller and lighter than a translation. A failure that time can fix is asked for again first (see below), and a line further ahead says nothing until it is the one on screen.</p>
+          <p data-zh><b>翻译不出来的那一句，会说明原因。</b>一句的译文拿不到时——Key 被拒、额度用完、连不上服务——译文行会直接说是哪种情况，和弹窗里是同一句话，而不是一直挂着「…」。它比译文小一号、也淡一些。等一等可能就好的失败会先自动再请求（见下面），还没播到的句子不会提前报错。</p>
+        </li>
+        <li><span class="tag new"><span data-en>NEW</span><span data-zh>新增</span></span>
+          <p data-en><b>A sentence at a time: replay, previous, next.</b> The small menu behind the arrow on the player's subtitle button has a new row, Replay this sentence, and three new shortcuts do the same by key: replay this sentence, previous sentence, next sentence. They go by the sentences the subtitles show and land at the start of one — YouTube's own arrow keys jump five seconds, which often lands mid-word. Replay also starts a paused video; the other two only move. Like the other shortcuts they are unbound until you set a key (Settings → About → Set shortcuts).</p>
+          <p data-zh><b>按句重听、上一句、下一句。</b>播放器字幕按钮上的小箭头菜单多了一行「重听这一句」，另有三条快捷键做同样的事：重听这一句、上一句、下一句。它们按字幕的句子走，落在一句的开头——YouTube 自带的方向键一次跳 5 秒，常常落在半个词上。「重听」会让暂停的视频接着播，上一句、下一句只移动。和其他快捷键一样，不绑就不生效（设置页 →「关于」→「设置快捷键」）。</p>
+        </li>
+        <li><span class="tag new"><span data-en>NEW</span><span data-zh>新增</span></span>
+          <p data-en><b>More room between the two lines.</b> The line gap in the popup now goes up to 160px, and a wider gap moves only the upper line: the lower one stays where it was, on a position you dragged as well. If you had dragged the subtitles and changed the gap before, they may shift by a few pixels (13 at most), once.</p>
+          <p data-zh><b>两行之间可以拉得更开。</b>弹窗里的行间距现在最大到 160px，而且调大时只把上面那行往上推，下面那行留在原处——拖动过位置的也一样。以前拖过位置又改过间距的，更新后字幕可能会整体挪几个像素（最多 13 像素），只这一次。</p>
+        </li>
+        <li><span class="tag new"><span data-en>NEW</span><span data-zh>新增</span></span>
+          <p data-en><b>With your own key, you see what a video cost.</b> Under the own-key row in the popup, a line gives the tokens this video has used with the provider in use — input and output, as the provider reported them, summaries and downloads included. A provider whose replies carry no usage is said to; nothing is estimated. The count lives in the tab and starts again on the next video.</p>
+          <p data-zh><b>用自带 Key 时，能看到这个视频花了多少。</b>弹窗里自带 Key 那一栏下面多了一行：这个视频用当前服务商花了多少 token，输入和输出分开，数字是服务商自己回报的，总结和下载也算在内。服务商不回报用量的，就直接说它不报；不做任何估算。这个数只留在这个标签页里，换到下一个视频就重新计。</p>
+        </li>
+        <li><span class="tag new"><span data-en>NEW</span><span data-zh>新增</span></span>
+          <p data-en><b>Own-key translation can look less far ahead.</b> The settings page's translation-service pane has a new choice for every own-key provider: Standard, which looks ahead as before, or Lean, which translates only the next two sentences — fewer requests and less spend, at the price of an occasional short wait after a skip. The free engine is unchanged.</p>
+          <p data-zh><b>自带 Key 可以少往前预读。</b>设置页「翻译服务」那一面新增一个对所有自带 Key 服务商都生效的选择：选「标准：倍速越快翻得越远」就和以前一样往前预读；选「省流：只翻下两句」，请求更少、花得更少，代价是跳着看的时候偶尔要等一下。免费引擎不受影响。</p>
+        </li>
+        <li><span class="tag fix"><span data-en>FIXED</span><span data-zh>修复</span></span>
+          <p data-en><b>At high speed the translation line could stay on "…".</b> While the free Google engine waited out a rate limit, every line that went by queued its own request, and when the wait ended the ones already gone went first — the line on screen could sit behind them for good. Only the line on screen waits now, per tab. The look-ahead also grows with playback speed, up to twice its 1x reach, so there is more in hand before the next wait.</p>
+          <p data-zh><b>高倍速下，译文行可能一直停在「…」。</b>免费的 Google 引擎遇到限流要等的时候，每过去一句就多排一个请求；等完之后先发的是那些早就过去的句子，屏幕上这一句可能一直轮不到。现在每个标签页只留屏幕上这一句在等。往前预读的距离也会随播放速度变长，最多到 1 倍速时的两倍，下次再遇到等待时手里存货更多。</p>
+        </li>
+        <li><span class="tag fix"><span data-en>FIXED</span><span data-zh>修复</span></span>
+          <p data-en><b>With your own key, lines nobody would see were paid for.</b> The same queue on the own-key side did not cost extra requests; it rode along inside the request for the line on screen, so lines that had already gone by were translated, billed, and thrown away. Only the line on screen is sent now.</p>
+          <p data-zh><b>用自己的 Key 时，看不到的句子也在花钱。</b>自带 Key 那边有同一个队列，它不会多发请求，而是把已经过去的句子夹带在屏幕上这一句的请求里——翻了、计费了、然后丢掉。现在只发屏幕上这一句。</p>
+        </li>
+        <li><span class="tag fix"><span data-en>FIXED</span><span data-zh>修复</span></span>
+          <p data-en><b>A line whose translation failed stayed on "…" until you moved on.</b> Paused on it, or on a long line, it did not come back even after the service had recovered. The line on screen is now asked for again after 2, 5 and 15 seconds when the failure is one time can fix — a dropped connection, a rate limit, a server error. A rejected key or a used-up allowance is not retried: it would fail the same way, and with your own key each attempt is billed.</p>
+          <p data-zh><b>翻译失败的那一句会一直是「…」，直到你换到下一句。</b>停在这一句上、或者这一句很长时，服务恢复了它也不会自己补上。现在屏幕上这一句失败后，会在 2 秒、5 秒、15 秒后各再请求一次——前提是等一等就可能好的那几种：网络断开、被限流、服务端出错。Key 被拒、额度用完这类不重试：再试也是同样的结果，而且用自己的 Key 时每次都计费。</p>
+        </li>
+        <li><span class="tag fix"><span data-en>FIXED</span><span data-zh>修复</span></span>
+          <p data-en><b>A sentence split across two captions was translated as two.</b> On captions a person typed, each caption was treated as a sentence of its own, so "…with a smart" and "watch, and that's what I do" were translated separately — and "watch" came back as the verb. Where a track has spaces between words, captions that run on without a pause are now grouped into one sentence, up to four captions at a time. Chinese, Japanese and Thai tracks keep one caption per line, as before. Exported SRT files and read-aloud use the same sentences.</p>
+          <p data-zh><b>一句话被拆在两条字幕里，就被当成两句来翻。</b>人工上传的字幕以前是一条算一句，所以「…with a smart」和「watch, and that's what I do」会分开翻，watch 就被翻成了动词「看」。现在只要这条字幕轨用空格分词，中间没有停顿、连着说下去的几条会合成一句来翻，一次最多四条。中文、日文、泰文的字幕轨还是一条一句，和以前一样。下载字幕和朗读用的也是同样的句子。</p>
+        </li>
+        <li><span class="tag fix"><span data-en>FIXED</span><span data-zh>修复</span></span>
+          <p data-en><b>Read-aloud sized some long lines for time the picture never gave.</b> When a line runs long, the picture slows to 0.76 of your speed — but the player takes speeds only in steps of 0.05, rounded up (at 1× it runs at 0.80), so a line counted on the slower speed ran over. It is now sized for the speed the player really plays at.</p>
+          <p data-zh><b>朗读时，有些长句是按画面实际没给的时间来算的。</b>句子长了，画面会放慢到你当前速度的 0.76 倍——但播放器的速度只能按 0.05 一档往上取（1 倍速时实际跑的是 0.80 倍），按更慢的那个算的句子就会超时。现在按播放器真正跑的速度来算。</p>
+        </li>
+        <li><span class="tag fix"><span data-en>FIXED</span><span data-zh>修复</span></span>
+          <p data-en><b>Japanese subtitles on a Chinese-language Windows were drawn in Chinese shapes.</b> The default subtitle font began with the system's own interface face, which on a Chinese Windows carries every Chinese character, so it drew them before the browser could pick shapes by language. The default now leaves Chinese characters to the browser's per-language choice. Latin text on Linux and ChromeOS may look slightly different.</p>
+          <p data-zh><b>在中文 Windows 上，日文字幕被画成了中文字形。</b>默认字幕字体的第一个是系统界面字体，在中文 Windows 上它自带全部汉字，于是浏览器还没来得及按语言挑字形，汉字就已经被它画完了。现在默认字体把汉字留给浏览器按语言去选。Linux 和 ChromeOS 上的拉丁字母可能看起来稍有不同。</p>
+        </li>
+        <li><span class="tag fix"><span data-en>FIXED</span><span data-zh>修复</span></span>
+          <p data-en><b>In automatic mode, a blocked Google endpoint could keep a video from switching over.</b> After three network failures in a row the video moves to YouTube's own translation, but a request that was dropped before it was ever sent used to reset that count. It no longer does.</p>
+          <p data-zh><b>自动模式下，Google 接口不通时，视频可能一直切不过去。</b>连续三次网络失败后，视频会改用 YouTube 自带的翻译；但以前一个还没发出去就被放弃的请求，会把这个计数清零。现在不会了。</p>
+        </li>
+        <li><span class="tag fix"><span data-en>FIXED</span><span data-zh>修复</span></span>
+          <p data-en><b>On Windows, the Neon Terminal look set three buttons a pixel short</b>, so everything under them sat a pixel higher than in the other looks.</p>
+          <p data-zh><b>在 Windows 上，「霓虹终端」外观下有三个按钮矮了 1 像素</b>，它们下面的内容都比其他外观高出 1 像素。</p>
+        </li>
+        <li><span class="tag fix"><span data-en>FIXED</span><span data-zh>修复</span></span>
+          <p data-en><b>In Greek, the font search box cut off its own hint on Windows.</b> The hint is shorter now.</p>
+          <p data-zh><b>希腊语界面下，字体搜索框在 Windows 上显示不全里面的提示文字。</b>现在提示改短了。</p>
+        </li>
+        <li><span class="tag fix"><span data-en>FIXED</span><span data-zh>修复</span></span>
+          <p data-en><b>DeepSeek defaults to <code>deepseek-flash</code> with thinking mode turned off, and Settings model selection is stored per provider.</b> Subtitle translation no longer spends seconds reasoning first, and changing a model in one provider pane no longer leaks into another provider.</p>
+          <p data-zh><b>DeepSeek 默认切换至 <code>deepseek-flash</code> 并关闭思考模式，设置页模型按服务商分存。</b>避免了默认思考模式导致的延迟或空回复，切换下拉模型也不会再串到其他服务商名下。</p>
+        </li>
+      </ul>
+      <p class="more"><a href="https://github.com/Gythiro/yt-dual-subs/releases/tag/v4.0.0" target="_blank" rel="noopener"><span data-en>Full release notes on GitHub →</span><span data-zh>GitHub 查看完整发布说明 →</span></a></p>
+    </section>
+
     <section class="entry" data-ver="3.7.0" id="v3-7-0">
       <div class="head">
         <span class="v mono">v3.7.0</span>
-        <span class="date">2026-08-22</span>
+        <span class="date">2026-09-12</span>
         <span class="youare"><span data-en>You are here</span><span data-zh>当前版本</span></span>
       </div>
       <!-- One line up top for the reader who only wants the headline; the
@@ -640,7 +741,7 @@
       </div>
     </div>
     <div class="foot-bottom">
-      <span class="ver">v3.7.0 · Chromium 111+ · Manifest V3</span>
+      <span class="ver">v4.0.0 · Chromium 111+ · Manifest V3</span>
       <p class="disclaimer" data-en>Not affiliated with, endorsed by, or sponsored by YouTube or Google LLC. "YouTube" is a trademark of Google LLC, used here only to describe compatibility.</p>
       <p class="disclaimer" data-zh>本站与本扩展非 YouTube 或 Google LLC 官方出品，与其无任何关联，亦未获其背书或赞助。「YouTube」是 Google LLC 的商标，此处仅用于说明兼容性。</p>
     </div>
