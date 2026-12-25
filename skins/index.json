@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "generatedAt": "2026-12-25T17:00:01.402Z",
+  "skins": [
+    {
+      "id": "forest-slate",
+      "name": "Forest Slate",
+      "author": "Gythiro",
+      "swatch": [
+        "#0e1512",
+        "#6ec8e6",
+        "#e29578"
+      ],
+      "sha256": "696d93f1231161fb308ee441ca9896a80c9da27e0cb087df7d2087bd534a84f2",
+      "pack": {
+        "schema": 1,
+        "id": "forest-slate",
+        "name": "Forest Slate",
+        "ui": {
+          "bg": "#0e1512",
+          "surface": "#16211c",
+          "txt": "#edf5f0",
+          "accent": "#6ec8e6",
+          "hot": "#e29578"
+        },
+        "author": "Gythiro",
+        "overlay": {
+          "origColor": "#edf5f0",
+          "origBg": "#0e1512",
+          "transColor": "#ffe9a8",
+          "transBg": "#0e1512"
+        }
+      }
+    },
+    {
+      "id": "nord-frost",
+      "name": "Nord Frost",
+      "author": "Gythiro",
+      "swatch": [
+        "#151922",
+        "#88c0d0",
+        "#d08770"
+      ],
+      "sha256": "f3c81f23a078880fc62200865c3d5723592b903bad46fcb2123e65e512eb64a1",
+      "pack": {
+        "schema": 1,
+        "id": "nord-frost",
+        "name": "Nord Frost",
+        "ui": {
+          "bg": "#151922",
+          "surface": "#1e2431",
+          "txt": "#eceff4",
+          "accent": "#88c0d0",
+          "hot": "#d08770"
+        },
+        "author": "Gythiro",
+        "overlay": {
+          "origColor": "#eceff4",
+          "origBg": "#151922",
+          "transColor": "#88c0d0",
+          "transBg": "#151922"
+        }
+      }
+    }
+  ]
+}
