@@ -543,7 +543,7 @@
     "message": "Configurează un serviciu de traducere"
   },
   "aboutIntro": {
-    "message": "Ce este și unde ajunge textul tău."
+    "message": "Versiune, note de confidențialitate, linkuri și diagnosticare pentru depanare."
   },
   "aboutVersion": {
     "message": "Versiune"
@@ -552,7 +552,7 @@
     "message": "O a doua linie de subtitrare pe YouTube: originalul pe una, traducerea pe cealaltă, cu font, culoare și poziție la alegerea ta. Open source, gratuit, fără reclame."
   },
   "aboutPrivacy": {
-    "message": "Extensia nu are un server al nostru și nu colectează statistici. Textul subtitrărilor ajunge doar la serviciile pe care le-ați ales: serviciul de traducere pe care îl selectați și, dacă le activați, furnizorul de vorbire pentru citirea cu voce tare și furnizorul configurat pentru rezumate. Cu propria cheie, cheia este stocată doar pe acest computer."
+    "message": "În mod implicit, această extensie nu contactează niciun server al dezvoltatorului și nu colectează statistici. Textul subtitrărilor ajunge doar la serviciul ales (și, dacă le activezi, la furnizorul de vorbire sau de rezumat ales). Cheile API rămân pe acest computer. Butoanele opționale de reîmprospătare pentru catalogul de modele Vertex și temele comunitare citesc JSON static de pe gythiro.github.io doar la clic. Traducerile AI partajate opționale (oprite implicit) citesc bucket-uri k-anonime cu prefix de 4 caractere hex de la endpoint-ul *.workers.dev configurat și, doar dacă optezi pentru partajare, încarcă liniile traduse și amprentele cue pentru videoclipuri publice — niciodată subtitrările sursă brute sau cheile API."
   },
   "aboutChangelog": {
     "message": "Istoric modificări"
@@ -1362,9 +1362,6 @@
     "message": "Nu s-a găsit nicio pistă de subtitrare pentru acest videoclip, deci nu este nimic de afișat.",
     "description": "Popup: the engine status line when the page reported that the video has no caption track at all (the commonest support question)."
   },
-  "backendStatusNoVideo": {
-    "message": "Deschide un videoclip YouTube și cele două rânduri vor apărea pe el. Dacă ești deja pe unul, reîncarcă fila."
-  },
   "popupSummarize": {
     "message": "Rezumă acest videoclip",
     "description": "Popup, under the provider row: opens the summary panel in the player. The panel says which provider it will use and what it will cost before anything is sent."
@@ -1395,12 +1392,6 @@
   },
   "optHoldSpeedHint": {
     "message": "Țineți apăsată săgeata dreapta în timpul vizionării pentru a accelera și eliberați pentru a reveni la viteza anterioară. O apăsare scurtă sare în continuare cu 5 secunde; ← rămâne neschimbat."
-  },
-  "optAdvTitle": {
-    "message": "Opțiuni avansate"
-  },
-  "optAdvSub": {
-    "message": "Copie de rezervă · Prompt personalizat"
   },
   "optCfgBackupTitle": {
     "message": "Copiere de rezervă și restaurare"
@@ -1441,7 +1432,7 @@
     "message": "Adăugat după regulile integrate de aliniere fără a afecta numerotarea rândurilor. Se aplică modelelor de chat cu cheie proprie (DeepL și motoarele gratuite nu folosesc prompturi)."
   },
   "optPromptRiskWarn": {
-    "message": "Înlocuirea întregului prompt de sistem poate strica alinierea rândurilor, poate declanșa reîncercări împărțite și poate consuma mai multă cotă API. Exportați mai întâi o copie mai sus."
+    "message": "Înlocuirea întregului prompt de sistem poate strica alinierea liniilor de subtitrare, poate declanșa reîncercări de împărțire și poate consuma cotă API suplimentară. Fă mai întâi o copie de rezervă a setărilor cu „Exportă setările” de mai jos."
   },
   "optPromptUnlockLabel": {
     "message": "Înțeleg riscul și am făcut o copie de rezervă; deblochează înlocuirea completă a promptului"
@@ -1450,7 +1441,7 @@
     "message": "Prompt de sistem complet (înlocuiește regulile integrate)"
   },
   "optPromptSystemHint": {
-    "message": "Dacă rămâne gol, se aplică promptul integrat. Acceptă {{lang}} (limba țintă) și {{count}} (numărul de rânduri); păstrați formatul N|translation sau G.K|translation."
+    "message": "Dacă rămâne gol, se aplică promptul integrat. Acceptă {{lang}} (limba țintă) și {{count}} (numărul de rânduri); păstrați formatul N|translation."
   },
   "optPromptReset": {
     "message": "Resetează promptul la valorile implicite"
@@ -1497,7 +1488,7 @@
     "message": "Comenzi rapide în bara playerului"
   },
   "tourS2Body": {
-    "message": "• Pictograma subtitrări: Pornește sau oprește subtitrările bilingve cu un clic. • Săgeata ▾: Meniul rapid pentru „Selectează text”, „Repetă propoziția” și „Rezumat”."
+    "message": "• Pictograma extensiei: Clic pentru a porni sau opri subtitrările bilingve. • Săgeata ▾: Deschide meniul rapid pentru „Selectează pentru copiere”, „Redă din nou propoziția”, „Rezumă”, sau pentru a schimba/semnala probleme când folosești traducerile AI partajate."
   },
   "tourS3Title": {
     "message": "„Stil rând” și „Aspect” în popup"
@@ -1509,7 +1500,7 @@
     "message": "Traducere gratuită și „Cheia ta”"
   },
   "tourS4Body": {
-    "message": "• Mod gratuit: Motorul folosește implicit YouTube / Google Traducere (calitatea depinde de ele). • Cheie proprie: Pentru traduceri AI mai naturale, rezumate sau voci cloud, deschide Setările din rotiță și adaugă propria cheie API."
+    "message": "• Mod gratuit: „Motor” folosește implicit YouTube / Google Translate (calitatea traducerii depinde de ele). • Traduceri AI partajate: Opțional (oprit implicit) — activează-le din promptul popup sau din Setări pentru a reutiliza traducerile AI partajate pentru videoclipuri publice. • Cheia ta: Pentru traduceri AI mai naturale, rezumate sau „Citire cu voce” în cloud, deschide Setările din pictograma rotiță și adaugă propria cheie API."
   },
   "tourS5Title": {
     "message": "Export SRT, scurtături și reluare ghid"
@@ -1542,13 +1533,10 @@
     "message": "Export subtitrări, meniu rapid și sfaturi"
   },
   "startS5Body": {
-    "message": "Folosiți «Exportare» (SRT) jos în popup, comutați «Selectare text» sau «Rezumat» din meniul ▾ și setați scurtături în «Despre»."
+    "message": "Exportă SRT din subsolul ferestrei popup; scurtăturile, temele și menținere → viteză se află în General și aspect."
   },
   "startS5Alt": {
     "message": "Diagramă popup și player: buton export SRT jos și săgeata meniului rapid jos în dreapta playerului"
-  },
-  "startGoAbout": {
-    "message": "Deschide «Despre» →"
   },
   "fontsStyleGuide": {
     "message": "Aici gestionați doar lista de fonturi afișată în popup. Pentru a schimba fontul, dimensiunea, culoarea sau fundalul subtitrărilor din video, deschideți popup-ul la «Stil linie»."
@@ -1561,12 +1549,6 @@
   },
   "ttsSectionGuide": {
     "message": "«Vocile proprii ale browserului» funcționează fără cheie. Pentru voci în cloud alegeți furnizorul în stânga, introduceți cheia, apăsați «Salvează și testează» și activați mai jos sau în popup."
-  },
-  "aboutTourLabel": {
-    "message": "Ghid rapid"
-  },
-  "aboutTourHint": {
-    "message": "Comută la o filă YouTube deschisă și afișează din nou ghidul în 5 pași."
   },
   "layoutMoreTitle": {
     "message": "Opțiuni de scalare și tragere"
@@ -1581,7 +1563,7 @@
     "message": "Limbă, motor și rezumat"
   },
   "ptourS2Body": {
-    "message": "• Limba traducerii: Schimbă imediat limba pentru videoclipul curent. • Motor: Modurile gratuite folosesc YouTube / Google Traducere (calitatea depinde de ele); treci pe Cheie proprie pentru AI mai bun. • Rezumat: Pe un videoclip YouTube, rezumatul AI apare mai jos."
+    "message": "• Limba de traducere: Schimbă limba de traducere pentru videoclipul curent. • Motor: Modurile gratuite folosesc YouTube / Google Translate; poți activa și Traducerile AI partajate sau trece la „Cheia ta” (selector pe două rânduri pentru furnizor și model). • Rezumă: Pe un videoclip YouTube, rezumatul AI dintr-un clic apare mai jos."
   },
   "ptourS3Title": {
     "message": "Poziție, spațiere și comutatoare"
@@ -1614,13 +1596,13 @@
     "message": "Serviciu traducere: cheie proprie și AI local"
   },
   "otourS2Body": {
-    "message": "Modurile gratuite folosesc direct YouTube sau Google Traducere (calitatea depinde de ele); configurează aici cheia ta pentru traducere AI mai bună sau rezumate: • Filtrează furnizorii: Caută după nume sau filtrează cei configurați în coloana din mijloc — navigarea nu schimbă motorul activ. • Modele: Preia modelele cu cheia ta sau introdu manual. • Regiuni și confidențialitate: Unele servicii separă conturile China și globale; apasă Salvează și testează pentru activare — cheile rămân doar pe acest dispozitiv."
+    "message": "Modurile gratuite folosesc direct YouTube sau Google Translate (calitatea depinde de ele); adaugă aici propria cheie pentru traducere AI sau rezumate de calitate mai bună: • Filtrează furnizorii: Caută după nume sau filtrează după „Configurat” în coloana din mijloc — navigarea nu schimbă motorul activ. • Modele și raționament: Apasă „Listează modelele cu cheia mea” (inclusiv verificarea cheii Vertex AI) și activează „Mod de raționament” când este suportat, pentru a reduce întârzierea și costul. • Regiuni și confidențialitate: Unii furnizori separă site-urile din China și cele globale; apasă „Salvează și testează” pentru activare — cheile rămân pe acest dispozitiv."
   },
   "otourS3Title": {
-    "message": "Economie ascunsă: „Traducere în avans”"
+    "message": "Opțiuni globale pentru cheia proprie: anticipare, raționament și prompturi"
   },
   "otourS3Body": {
-    "message": "Aflat jos în Serviciu traducere, valabil pentru toți furnizorii cu cheie proprie: • Standard: Traduce mai departe la viteză mare pentru cursivitate. • Econom: Traduce doar următoarele două propoziții, reducând cererile și costul. • Motoare gratuite: Păstrează modul implicit."
+    "message": "În partea de jos a secțiunii Serviciu de traducere, se aplică tuturor furnizorilor cu cheie proprie: • Anticipare: Alege Standard pentru accelerări fluide sau Lean (următoarele două rânduri) pentru a reduce cheltuiala API. • Mod raționament: Dezactivează implicit lanțurile lungi de gândire pentru subtitrări mai rapide și mai ieftine. • Prompturi de traducere personalizate: Adaugă reguli de stil sigure sau deblochează înlocuirea completă a promptului de sistem, cu resetare dintr-un clic."
   },
   "otourS4Title": {
     "message": "Personalizează lista de limbi"
@@ -1647,16 +1629,16 @@
     "message": "• Echilibru audio: Pornește citirea aici și reglează vocea față de sunetul original. • Termină fiecare propoziție: La viteză mare frazele lungi se taie — opțiunea încetinește video-ul cât trebuie și recuperează în pauze. • Reducere extra: La încetinire mare, sunetul original scade și mai mult."
   },
   "otourS8Title": {
-    "message": "Teme, 6 scurtături și ține apăsat →"
+    "message": "General și aspect: teme, scurtături și copie de rezervă JSON"
   },
   "otourS8Body": {
-    "message": "• Limbă și 6 teme: Schimbă interfața și tema instant, separat de limba tradusă. • 6 scurtături Chrome: Goale implicit — „Setează scurtături” leagă subtitrări/citire/traducere și repetare/anterioară/următoare. • Ține →: Ține săgeata dreapta pentru 2×/3× temporar, eliberează pentru revenire (apăsare scurtă +5 s). • Ghiduri: Relansează ambele ghiduri aici."
+    "message": "• Limbă și teme: Schimbă limba interfeței, alege dintre 6 teme integrate sau deschide studioul de teme personalizate și galeria comunității. • Scurtături și menținere → viteză: Asociază până la 6 scurtături Chrome și setează redarea 2× sau 3× la menținerea săgeții dreapta. • Copie de rezervă a setărilor: Exportă sau restaurează setările ca JSON oricând — API Key sunt excluse implicit."
   },
   "otourS9Title": {
-    "message": "Diagnostic și „Opțiuni avansate” ascunse"
+    "message": "Despre și diagnosticare de depanare dintr-un clic"
   },
   "otourS9Body": {
-    "message": "Jos în Despre sunt trei instrumente avansate (deschise pentru previzualizare): • Copiază diagnosticul: Generează raportul de sus dacă subtitrările au probleme. • Backup JSON: Exportă sau importă setările sincronizate (cheile API excluse implicit). • Prompt personalizat: Adaugă sigur glosar/ton sau, după confirmare, înlocuiește promptul complet cu resetare dintr-un clic."
+    "message": "• Versiune și confidențialitate: Verifică versiunea rulată, rezumatul de confidențialitate, jurnalul de modificări și foaia de parcurs. • Listă rapidă: Trei verificări când subtitrările nu apar pe un videoclip. • Copiază informațiile de diagnostic: Generează un raport sigur (fără API Key) de atașat la o problemă sau la un e-mail."
   },
   "optReplaySelfTour": {
     "message": "Reia ghidul setărilor"
@@ -1687,5 +1669,376 @@
   },
   "backendFreeCta": {
     "message": "Propria API"
+  },
+  "poolFreeCta": {
+    "message": "Traduceri AI partajate"
+  },
+  "optModelsDocLink": {
+    "message": "Listă modele"
+  },
+  "optThinkingLabel": {
+    "message": "Mod de raționament"
+  },
+  "optThinkingOff": {
+    "message": "Oprit (mai rapid, mai puțini tokeni — recomandat)"
+  },
+  "optThinkingAuto": {
+    "message": "Permite raționamentul (mai lent, folosește mai mulți tokeni)"
+  },
+  "optThinkingHint": {
+    "message": "Unele modele gândesc înainte să răspundă, lăsând subtitrările pe „…” și înmulțind tokenii de ieșire. Oprit cere furnizorilor să dezactiveze gândirea și omite automat parametrul dacă un model îl respinge."
+  },
+  "byoErrVertexRegion404": {
+    "message": "Acest model nu este disponibil în regiunea cheii tale Vertex. Apasă „Listează modelele cu cheia mea” mai sus pentru a verifica modelele disponibile sau folosește furnizorul Google Gemini."
+  },
+  "optModelAutoRecovered": {
+    "message": "Acest model nu este disponibil — am preluat $N$ modele disponibile cu cheia ta. Alege unul de mai sus și testează din nou.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "optModelsFetchedPartial": {
+    "message": "S-au găsit $N$ modele (limită de rată; lista poate fi incompletă — reîncearcă mai târziu)",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "optModelsCatalogStale": {
+    "message": "S-au găsit $N$ modele (catalogul remote are peste 7 zile)",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "skinCustomRadio": {
+    "message": "Personalizat: $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "skinStudioToggle": {
+    "message": "Teme personalizate și comunitare"
+  },
+  "skinStudioName": {
+    "message": "Nume temă"
+  },
+  "skinStudioNamePh": {
+    "message": "ex. Midnight Jade"
+  },
+  "skinStudioBg": {
+    "message": "Fundal pagină"
+  },
+  "skinStudioSurface": {
+    "message": "Fundal card"
+  },
+  "skinStudioTxt": {
+    "message": "Culoare text"
+  },
+  "skinStudioAccent": {
+    "message": "Culoare accent"
+  },
+  "skinStudioHotUse": {
+    "message": "Activează culoarea secundară activă"
+  },
+  "skinStudioSave": {
+    "message": "Salvează și aplică"
+  },
+  "skinStudioCopyJson": {
+    "message": "Copiază JSON"
+  },
+  "skinStudioSubmit": {
+    "message": "Trimite comunității"
+  },
+  "skinStudioImportLabel": {
+    "message": "Importă JSON pachet temă"
+  },
+  "skinStudioImportPh": {
+    "message": "Lipește JSON temă personalizată sau comunitară…"
+  },
+  "skinStudioApplyOverlay": {
+    "message": "Aplică și culorile recomandate pentru subtitrări"
+  },
+  "skinStudioImportBtn": {
+    "message": "Importă și aplică"
+  },
+  "skinStudioImportErr": {
+    "message": "JSON sau valoare de culoare invalidă. Verifică și încearcă din nou."
+  },
+  "skinStudioCheckPass": {
+    "message": "Contrast OK: text $TXT$:1 · accent $ACCENT$:1 · culori de stare distincte",
+    "placeholders": {
+      "txt": {
+        "content": "$1"
+      },
+      "accent": {
+        "content": "$2"
+      }
+    }
+  },
+  "skinStudioCheckWarn": {
+    "message": "Ajustează: text $TXT$:1 · accent $ACCENT$:1 (țintă ≥ 4.5:1 și separare clară a stărilor)",
+    "placeholders": {
+      "txt": {
+        "content": "$1"
+      },
+      "accent": {
+        "content": "$2"
+      }
+    }
+  },
+  "skinStudioSaved": {
+    "message": "Tema personalizată a fost salvată și aplicată."
+  },
+  "skinStudioCopied": {
+    "message": "JSON-ul temei a fost copiat — gata de partajat sau trimis."
+  },
+  "skinStudioImportOk": {
+    "message": "S-a importat și aplicat „$NAME$”.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "skinCommunityTitle": {
+    "message": "Teme comunitare"
+  },
+  "skinCommunityRefresh": {
+    "message": "Actualizează temele comunitare"
+  },
+  "skinCommunityHint": {
+    "message": "Trimiteri GitHub open-source cu verificări automate de contrast; se preiau din indexul public doar când apeși Actualizează."
+  },
+  "skinCommunityEmpty": {
+    "message": "Nu există încă teme comunitare listate."
+  },
+  "skinCommunityUse": {
+    "message": "Aplică"
+  },
+  "skinCommunityApplied": {
+    "message": "S-a aplicat tema comunitară „$NAME$”.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "skinCommunityLoading": {
+    "message": "Se încarcă…"
+  },
+  "skinCommunityCount": {
+    "message": "S-au încărcat $N$ teme comunitare",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "skinCommunityErr": {
+    "message": "Temele comunitare nu s-au putut încărca. Încearcă mai târziu."
+  },
+  "poolCardTitle": {
+    "message": "Traduceri AI partajate (opțional)"
+  },
+  "poolReadLabel": {
+    "message": "Folosește traducerile AI partajate când sunt disponibile (gratuit, oprit implicit)"
+  },
+  "poolShareLabel": {
+    "message": "Partajează și traducerile AI cu cheia mea pe videoclipuri publice (oprit implicit)"
+  },
+  "poolEndpointLabel": {
+    "message": "Server de traduceri partajate (Cloudflare Workers)"
+  },
+  "poolEndpointPh": {
+    "message": "https://ytds-subtitle-pool.example.workers.dev"
+  },
+  "poolStatsZero": {
+    "message": "Statistici sincronizare: 0 linii partajate · 0 linii economisite"
+  },
+  "poolStatsFmt": {
+    "message": "Statistici sincronizare: $SHARED$ linii partajate · $SAVED$ linii economisite",
+    "placeholders": {
+      "SHARED": {
+        "content": "$1"
+      },
+      "SAVED": {
+        "content": "$2"
+      }
+    }
+  },
+  "poolPrivacyNote": {
+    "message": "Oprit implicit — niciun server nu este contactat până la activare. Când folosești traducerile partajate, se trimit doar primele 4 caractere hex din hash-ul SHA-256 al ID-ului videoclipului, pentru a prelua un bucket anonim. Când partajarea este activată, se încarcă doar liniile traduse și amprentele cue de la videoclipuri publice — niciodată subtitrările sursă, cheile API, videoclipurile private/nelistate/pentru membri/live sau rezultatele promptului personalizat."
+  },
+  "poolEndpointBad": {
+    "message": "Sunt acceptate doar https://*.workers.dev sau adrese loopback."
+  },
+  "poolEndpointMissingHint": {
+    "message": "Introdu URL-ul tău Cloudflare Workers pentru a activa traducerile AI partajate."
+  },
+  "poolMenuBadge": {
+    "message": "Schimbă traducerea ($MODEL$)",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      }
+    }
+  },
+  "poolErrNoPerm": {
+    "message": "Este necesară permisiunea pentru acel domeniu pentru a activa opțiunea."
+  },
+  "poolMenuReport": {
+    "message": "Semnalează traducerea slabă"
+  },
+  "poolPromptTitle": {
+    "message": "Activezi traducerile AI partajate?"
+  },
+  "poolPromptBody": {
+    "message": "Opțional (gratuit): reutilizează traducerile AI pe care alții le-au partajat pentru videoclipuri publice, sau partajează-le și pe ale tale când folosești propria cheie (nu se încarcă niciodată subtitrările sursă, titlurile sau cheile)."
+  },
+  "poolPromptRead": {
+    "message": "Doar folosește"
+  },
+  "poolPromptBoth": {
+    "message": "Folosește și partajează"
+  },
+  "poolPromptNo": {
+    "message": "Lasă oprit"
+  },
+  "poolEndpointRequired": {
+    "message": "Introdu un URL Cloudflare Workers valid înainte de a activa traducerile AI partajate."
+  },
+  "backendStatusPool": {
+    "message": "Acest videoclip: traducere AI partajată ($MODEL$)",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      }
+    }
+  },
+  "poolBetaBadge": {
+    "message": "Beta"
+  },
+  "poolMenuResume": {
+    "message": "Înapoi la AI partajat"
+  },
+  "poolMenuUpvote": {
+    "message": "Traducere utilă"
+  },
+  "poolMenuUpvoted": {
+    "message": "Marcată ca utilă"
+  },
+  "poolToastSwitched": {
+    "message": "S-a trecut la traducerea AI partajată ($MODEL$)",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      }
+    }
+  },
+  "poolToastFallback": {
+    "message": "Nu există alte traduceri partajate — s-a trecut la local"
+  },
+  "poolToastFlagOk": {
+    "message": "Traducere proastă semnalată și s-a comutat"
+  },
+  "poolToastFlagErr": {
+    "message": "Comutat (semnalarea a eșuat sau limita zilnică a fost atinsă)"
+  },
+  "poolToastUpOk": {
+    "message": "Mulțumim — această traducere partajată a fost marcată ca utilă"
+  },
+  "poolToastUpErr": {
+    "message": "Feedbackul nu a putut fi trimis — încercați din nou mai târziu"
+  },
+  "secTtsHint": {
+    "message": "Volum · Voce"
+  },
+  "secLayoutHint": {
+    "message": "Ordine · Poziție · Spațiu"
+  },
+  "secExportHint": {
+    "message": "SRT"
+  },
+  "poolToastLoaded": {
+    "message": "S-a încărcat traducerea AI partajată ($MODEL$) · comutați sau trimiteți feedback în meniul playerului",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      }
+    }
+  },
+  "poolToastFlagPending": {
+    "message": "S-a comutat — se trimite raportul în 5s"
+  },
+  "poolToastUndo": {
+    "message": "Anulează"
+  },
+  "poolToastFlagUndone": {
+    "message": "Raport anulat — traducerea AI partajată a fost restaurată"
+  },
+  "poolToastFlagCooldown": {
+    "message": "Prea rapid — așteptați câteva secunde (s-a comutat deocamdată)"
+  },
+  "poolCommunityStatsFmt": {
+    "message": "Fond comunitar: $VIDEOS$ videoclipuri cu traduceri AI partajate ($CUES$ rânduri)",
+    "placeholders": {
+      "VIDEOS": {
+        "content": "$1"
+      },
+      "CUES": {
+        "content": "$2"
+      }
+    }
+  },
+  "optNavPool": {
+    "message": "AI partajat"
+  },
+  "poolSecIntro": {
+    "message": "Reutilizează traducerile AI publice partajate de comunitate sau distribuie-le voluntar pe ale tale. Dezactivat implicit."
+  },
+  "optNavGeneral": {
+    "message": "General și aspect"
+  },
+  "generalIntro": {
+    "message": "Limba interfeței, temele UI, scurtăturile de tastatură, menținere → viteză și copia de rezervă JSON a setărilor."
+  },
+  "optGeneralAppearance": {
+    "message": "Interfață și aspect"
+  },
+  "optGeneralShortcuts": {
+    "message": "Scurtături și redare"
+  },
+  "optByoGlobalHeading": {
+    "message": "Opțiuni globale pentru cheia proprie"
+  },
+  "optPromptSub": {
+    "message": "Adaugă reguli de stil · Înlocuiește promptul de sistem"
+  },
+  "startGoGeneral": {
+    "message": "Deschide General și aspect →"
+  },
+  "otourPoolTitle": {
+    "message": "Traduceri AI partajate (opțional, dezactivat implicit)"
+  },
+  "otourPoolBody": {
+    "message": "Filă dedicată pentru fondul comunitar opțional: • Folosește traduceri partajate: Gratuit și dezactivat implicit; trimite doar un prefix de 4 caractere hex din hash-ul SHA-256 al ID-ului videoclipului. • Partajează traduceri publice: Activează încărcarea traducerilor publice cu cheie proprie — niciodată subtitrările sursă, API Key, videoclipurile private/pentru membri/live sau rezultatele cu prompt personalizat. • Comenzi player: Schimbă variantele, votează pozitiv sau raportează cu Anulare de 5 secunde din meniul playerului."
+  },
+  "optModelPickPh": {
+    "message": "Selectați un model…"
+  },
+  "optModelAutoFetchedPick": {
+    "message": "Cheia a fost salvată și s-au încărcat $N$ modele disponibile — alegeți unul de mai sus, apoi apăsați Salvează și testează.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
   }
 }

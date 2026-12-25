@@ -125,9 +125,6 @@
     "message": "Za ovaj video nije pronađena traka titlova, pa nema što prikazati.",
     "description": "Popup: the engine status line when the page reported that the video has no caption track at all (the commonest support question)."
   },
-  "backendStatusNoVideo": {
-    "message": "Otvori YouTube video i dvije linije će se pojaviti na njemu. Ako si već na njemu, ponovno učitaj karticu."
-  },
   "secLayout": {
     "message": "Raspored"
   },
@@ -579,7 +576,7 @@
     "message": "Postavi uslugu prijevoda"
   },
   "aboutIntro": {
-    "message": "Što je ovo i kamo ide tvoj tekst."
+    "message": "Verzija, napomene o privatnosti, poveznice i dijagnostika za rješavanje problema."
   },
   "aboutVersion": {
     "message": "Verzija"
@@ -657,7 +654,7 @@
     "message": "Drugi redak titlova za YouTube: izvornik u jednom, prijevod u drugom, a font, boja i položaj po tebi. Otvoreni kod, besplatno, bez oglasa."
   },
   "aboutPrivacy": {
-    "message": "Proširenje nema naš poslužitelj i ne prikuplja statistiku. Tekst titlova ide samo uslugama koje odabereš: usluzi prijevoda koju izabereš i, ako ih uključiš, pružatelju govora za čitanje naglas i pružatelju kojeg postaviš za sažetke. S vlastitim ključem, ključ se sprema samo na ovom računalu."
+    "message": "Prema zadanim postavkama ovo proširenje ne kontaktira poslužitelj razvojnog tima i ne prikuplja statistiku. Tekst titlova ide samo usluzi koju ste odabrali (i, ako ih uključite, odabranom pružatelju govora ili sažetka). Vaši API ključevi ostaju na ovom računalu. Neobavezni gumbi za osvježavanje kataloga Vertex modela i skinova zajednice čitaju statički JSON s gythiro.github.io samo kad ih kliknete. Neobavezni dijeljeni AI prijevodi (isključeni prema zadanim postavkama) čitaju k-anonimne spremnike s 4-heks prefiksom s vaše konfigurirane *.workers.dev krajnje točke i, samo ako pristanete na dijeljenje, prenose prevedene retke i otiske titlova za javne videozapise — nikad sirove izvorne titlove ni API ključeve."
   },
   "aboutChangelog": {
     "message": "Popis izmjena"
@@ -1400,12 +1397,6 @@
   "optHoldSpeedHint": {
     "message": "Držite strelicu udesno tijekom gledanja za ubrzanje, a pustite za povratak na prethodnu brzinu. Kratki pritisak i dalje preskače 5 sekundi; ← ostaje nepromijenjeno."
   },
-  "optAdvTitle": {
-    "message": "Napredne opcije"
-  },
-  "optAdvSub": {
-    "message": "Sigurnosna kopija · Prilagođeni upit"
-  },
   "optCfgBackupTitle": {
     "message": "Sigurnosna kopija i vraćanje postavki"
   },
@@ -1445,7 +1436,7 @@
     "message": "Dodaje se nakon ugrađenih pravila poravnanja bez promjene numeriranja redaka. Vrijedi za chat modele s vlastitim ključem (DeepL i besplatni alati ne koriste upite)."
   },
   "optPromptRiskWarn": {
-    "message": "Zamjena cijelog sistemskog upita može pokvariti poravnanje redaka, pokrenuti podijeljene ponovne pokušaje i potrošiti dodatnu API kvotu. Prvo gore izvezite kopiju."
+    "message": "Zamjena cijelog sistemskog prompta može pokvariti poravnanje redaka titlova, pokrenuti ponovne pokušaje dijeljenja i potrošiti dodatnu API kvotu. Prvo napravite sigurnosnu kopiju postavki pomoću \"Izvezi postavke\" u nastavku."
   },
   "optPromptUnlockLabel": {
     "message": "Razumijem rizik i izradio/la sam kopiju postavki; otključaj potpunu zamjenu sistemskog upita"
@@ -1454,7 +1445,7 @@
     "message": "Puni sistemski upit (zamjenjuje ugrađena pravila)"
   },
   "optPromptSystemHint": {
-    "message": "Ako ostane prazno, i dalje vrijedi ugrađeni upit. Podržava {{lang}} (ciljni jezik) i {{count}} (broj redaka); zadržite format N|translation ili G.K|translation."
+    "message": "Ako ostane prazno, i dalje vrijedi ugrađeni upit. Podržava {{lang}} (ciljni jezik) i {{count}} (broj redaka); zadržite format N|translation."
   },
   "optPromptReset": {
     "message": "Vrati zadani upit"
@@ -1501,7 +1492,7 @@
     "message": "Brze kontrole u traci playera"
   },
   "tourS2Body": {
-    "message": "• Ikona titlova: Jednim klikom uključuje ili isključuje dvojezične titlove. • ▾ strelica: Brzi izbornik za „Odaberi tekst”, „Ponovi rečenicu” i „Sažetak”."
+    "message": "• Ikona proširenja: Kliknite za uključivanje ili isključivanje dvojezičnih titlova. • ▾ strelica: Otvorite brzi izbornik za „Odaberi tekst”, „Ponovi rečenicu”, „Sažetak” ili prebacite/označite probleme kad koristite dijeljene AI prijevode."
   },
   "tourS3Title": {
     "message": "„Stil retka” i „Raspored” u prozoru"
@@ -1513,7 +1504,7 @@
     "message": "Besplatan prijevod i „Vlastiti ključ”"
   },
   "tourS4Body": {
-    "message": "• Besplatni način: Mehanizam zadano koristi YouTube / Google prevoditelj (kvaliteta ovisi o njima). • Vlastiti ključ: Za prirodniji AI prijevod, sažetke ili glasove u oblaku otvorite Postavke preko zupčanika i dodajte svoj API ključ."
+    "message": "• Besplatni način: „Mehanizam” odmah koristi YouTube / Google Translate (kvaliteta prijevoda ovisi o njima). • Dijeljeni AI prijevodi: Neobavezno (isključeno prema zadanim postavkama) — uključite iz upita u skočnom prozoru ili iz Postavki da ponovno koristite dijeljene AI prijevode javnih videozapisa. • Vlastiti ključ: Za prirodniji AI prijevod, sažetke ili „Čitaj naglas” u oblaku otvorite Postavke preko ikone zupčanika i dodajte svoj API ključ."
   },
   "tourS5Title": {
     "message": "Izvoz SRT-a, prečaci i ponovni vodič"
@@ -1546,13 +1537,10 @@
     "message": "Izvoz titlova, brzi izbornik i savjeti"
   },
   "startS5Body": {
-    "message": "Koristite «Izvoz» (SRT) na dnu prozora, prebacujte «Odaberi tekst» ili «Sažetak» u ▾ izborniku playera te podesite prečace u «O»."
+    "message": "Izvezite SRT iz podnožja skočnog prozora; prečaci, skinovi i držanje → brzina nalaze se u Općenito i izgled."
   },
   "startS5Alt": {
     "message": "Shema skočnog prozora i playera: gumb za izvoz SRT-a dolje i strelica brzog izbornika dolje desno u playeru"
-  },
-  "startGoAbout": {
-    "message": "Otvori «O» →"
   },
   "fontsStyleGuide": {
     "message": "Ovdje uređujete samo popis fontova u izborniku. Za promjenu fonta, veličine, boje ili pozadine titlova otvorite prozor proširenja pod «Stil retka»."
@@ -1565,12 +1553,6 @@
   },
   "ttsSectionGuide": {
     "message": "«Vlastiti glasovi preglednika» radi bez ključa. Za glasove u oblaku odaberite pružatelja lijevo, upišite ključ, kliknite «Spremi i testiraj» i uključite čitanje ispod ili u skočnom prozoru."
-  },
-  "aboutTourLabel": {
-    "message": "Brzi vodič"
-  },
-  "aboutTourHint": {
-    "message": "Prebacuje na otvorenu karticu YouTubea i ponovno prikazuje vodič u 5 koraka."
   },
   "layoutMoreTitle": {
     "message": "Opcije skaliranja i povlačenja"
@@ -1585,7 +1567,7 @@
     "message": "Jezik, engine i sažetak"
   },
   "ptourS2Body": {
-    "message": "• Jezik prijevoda: Odmah promijenite jezik za trenutni video. • Mehanizam: Besplatni načini koriste YouTube / Google prevoditelj (kvaliteta ovisi o njima); prebacite na Vlastiti ključ za bolji AI. • Sažetak: Na YouTube videu ispod se prikazuje AI sažetak jednim klikom."
+    "message": "• Jezik prijevoda: Promijenite jezik prijevoda za trenutni video. • Mehanizam: Besplatni načini koriste YouTube / Google Translate; možete uključiti i dijeljene AI prijevode ili prebaciti na „Vlastiti ključ” (dvoredni odabir pružatelja i modela). • Sažetak: Na YouTube videu ispod se prikazuje AI sažetak jednim klikom."
   },
   "ptourS3Title": {
     "message": "Položaj, razmak i opcije"
@@ -1618,13 +1600,13 @@
     "message": "Usluga prijevoda: vlastiti ključ i lokalni AI"
   },
   "otourS2Body": {
-    "message": "Besplatni načini izravno koriste YouTube ili Google prevoditelj (kvaliteta ovisi o njima); ovdje dodajte svoj ključ za bolji AI prijevod ili sažetke: • Filtriraj pružatelje: Tražite po nazivu ili filtrirajte podešene u srednjem stupcu — pregledavanje ne mijenja aktivni mehanizam. • Modeli: Dohvatite modele ključem ili unesite ručno. • Regije i privatnost: Neki servisi razdvajaju kineske i globalne račune; kliknite Spremi i testiraj za aktivaciju — ključevi ostaju samo na ovom uređaju."
+    "message": "Besplatni načini izravno koriste YouTube ili Google Translate (kvaliteta ovisi o njima); ovdje dodajte svoj ključ za kvalitetniji AI prijevod ili sažetke: • Filtriraj pružatelje: Tražite po nazivu ili filtrirajte po „Postavljeno” u srednjem stupcu — pregledavanje nikad ne mijenja aktivni mehanizam. • Modeli i razmišljanje: Kliknite „Ispiši modele mojim ključem” (uključujući provjeru Vertex AI ključa) i uključite „Način razmišljanja” kad je podržan da smanjite kašnjenje i trošak. • Regije i privatnost: Neki pružatelji razdvajaju kineske i globalne stranice; kliknite „Spremi i testiraj” za aktivaciju — ključevi ostaju na ovom uređaju."
   },
   "otourS3Title": {
-    "message": "Skrivena ušteda: „Unaprijed prevedi”"
+    "message": "Globalne opcije vlastitog ključa: unaprijed, rasuđivanje i promptovi"
   },
   "otourS3Body": {
-    "message": "Na samom dnu Usluge prijevoda, vrijedi za sve pružatelje s vlastitim ključem: • Standardno: Pri većoj brzini prevodi dalje unaprijed za glatki prikaz. • Štedljivo: Prevodi samo sljedeće dvije rečenice, smanjujući zahtjeve i trošak. • Besplatni engine: Zadržava zadano ponašanje."
+    "message": "Na dnu Usluge prijevoda, primjenjuje se na sve pružatelje vlastitog ključa: • Unaprijed: Odaberite Standard za glatka ubrzanja ili Lean (sljedeća dva retka) za manju API potrošnju. • Način rasuđivanja: Prema zadanom isključuje duge lance razmišljanja za brže i jeftinije titlove. • Prilagođeni promptovi prijevoda: Dodajte sigurna pravila stila ili otključajte potpunu zamjenu sistemskog prompta uz reset jednim klikom."
   },
   "otourS4Title": {
     "message": "Prilagodi popis jezika u prozoru"
@@ -1651,16 +1633,16 @@
     "message": "• Ravnoteža zvuka: Uključi čitanje ovdje i uskladi glasnoću govora i izvornika. • Dovrši svaku rečenicu: Pri ubrzanju duge rečenice budu prekinute — ova opcija kratko uspori video i nadoknadi u pauzama. • Dodatno stišavanje: Pri jačem usporavanju izvornik se dodatno utišava."
   },
   "otourS8Title": {
-    "message": "Teme, 6 prečaca i držanje →"
+    "message": "Općenito i izgled: skinovi, prečaci i JSON sigurnosna kopija"
   },
   "otourS8Body": {
-    "message": "• Jezik i 6 tema: Mijenjaj jezik sučelja i temu uživo, odvojeno od jezika prijevoda. • 6 Chrome prečaca: Zadano prazni — „Postavi prečace” veže titlove/čitanje/prijevod te ponovi/prethodna/sljedeća. • Drži →: Desna strelica daje privremenih 2×/3×, puštanje vraća (kratki pritisak +5 s). • Vodiči: Ovdje otvori oba vodiča."
+    "message": "• Jezik i skinovi: Promijenite jezik sučelja, 6 ugrađenih tema ili otvorite studio prilagođenih skinova i galeriju zajednice. • Prečaci i držanje → brzina: Povežite do 6 Chrome prečaca i postavite reprodukciju 2× ili 3× držanjem desne strelice. • Sigurnosna kopija postavki: Izvezite ili vratite postavke kao JSON bilo kada — API Key su prema zadanom isključeni."
   },
   "otourS9Title": {
-    "message": "Dijagnostika i skrivene „Napredne opcije”"
+    "message": "O aplikaciji i dijagnostika jednim klikom"
   },
   "otourS9Body": {
-    "message": "Na dnu O dodatku stoje tri napredna alata (otvoreno za pregled): • Kopiraj dijagnostiku: Gumb gore stvara izvješće ako titlovi zapnu. • JSON sigurnosna kopija: Izvezi ili uvezi sinkronizirane postavke (API ključevi zadano isključeni). • Prilagođeni prompt: Sigurno dodaj rječnik/ton ili nakon potvrde zamijeni cijeli sistemski prompt uz reset jednim klikom."
+    "message": "• Verzija i privatnost: Provjerite pokrenutu verziju, sažetak privatnosti, zapis promjena i plan. • Brzi popis provjera: Tri provjere kada se titlovi ne prikazuju na videozapisu. • Kopiraj dijagnostičke podatke: Izradite sigurno izvješće (bez API Key) za prilaganje prijavi problema ili e-pošti."
   },
   "optReplaySelfTour": {
     "message": "Ponovi vodič postavki"
@@ -1691,5 +1673,376 @@
   },
   "backendFreeCta": {
     "message": "Vlastiti API"
+  },
+  "poolFreeCta": {
+    "message": "Dijeljeni AI prijevodi"
+  },
+  "optModelsDocLink": {
+    "message": "Popis modela"
+  },
+  "optThinkingLabel": {
+    "message": "Način razmišljanja"
+  },
+  "optThinkingOff": {
+    "message": "Isključeno (brže, manje tokena — preporučeno)"
+  },
+  "optThinkingAuto": {
+    "message": "Dopusti razmišljanje (sporije, više tokena)"
+  },
+  "optThinkingHint": {
+    "message": "Neki modeli prema zadanim postavkama razmišljaju prije odgovora, pa titlovi ostaju na „…” i umnožavaju se izlazni tokeni. Isključeno traži od pružatelja da onemoguće razmišljanje i automatski preskače parametar ako ga model odbije."
+  },
+  "byoErrVertexRegion404": {
+    "message": "Ovaj model nije dostupan u regiji vašeg Vertex ključa. Kliknite „Popis modela s mojim ključem” iznad da provjerite dostupne modele ili koristite pružatelja Google Gemini."
+  },
+  "optModelAutoRecovered": {
+    "message": "Ovaj model nije dostupan — dohvaćeno je $N$ dostupnih modela s vašim ključem. Odaberite jedan iznad i ponovno testirajte.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "optModelsFetchedPartial": {
+    "message": "Pronađeno $N$ modela (ograničenje zahtjeva; popis može biti nepotpun — pokušajte kasnije)",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "optModelsCatalogStale": {
+    "message": "Pronađeno $N$ modela (udaljeni katalog stariji je od 7 dana)",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "skinCustomRadio": {
+    "message": "Prilagođeno: $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "skinStudioToggle": {
+    "message": "Prilagođeni i skinovi zajednice"
+  },
+  "skinStudioName": {
+    "message": "Naziv skina"
+  },
+  "skinStudioNamePh": {
+    "message": "npr. Midnight Jade"
+  },
+  "skinStudioBg": {
+    "message": "Pozadina stranice"
+  },
+  "skinStudioSurface": {
+    "message": "Pozadina kartice"
+  },
+  "skinStudioTxt": {
+    "message": "Boja teksta"
+  },
+  "skinStudioAccent": {
+    "message": "Boja naglaska"
+  },
+  "skinStudioHotUse": {
+    "message": "Uključi sekundarnu aktivnu boju"
+  },
+  "skinStudioSave": {
+    "message": "Spremi i primijeni"
+  },
+  "skinStudioCopyJson": {
+    "message": "Kopiraj JSON"
+  },
+  "skinStudioSubmit": {
+    "message": "Pošalji zajednici"
+  },
+  "skinStudioImportLabel": {
+    "message": "Uvezi JSON paketa teme"
+  },
+  "skinStudioImportPh": {
+    "message": "Zalijepite JSON prilagođenog skina ili skina zajednice…"
+  },
+  "skinStudioApplyOverlay": {
+    "message": "Primijeni i preporučene boje titlova"
+  },
+  "skinStudioImportBtn": {
+    "message": "Uvezi i primijeni"
+  },
+  "skinStudioImportErr": {
+    "message": "Neispravan JSON ili vrijednost boje. Provjerite i pokušajte ponovno."
+  },
+  "skinStudioCheckPass": {
+    "message": "Kontrast u redu: tekst $TXT$:1 · naglasak $ACCENT$:1 · boje statusa razlikuju se",
+    "placeholders": {
+      "txt": {
+        "content": "$1"
+      },
+      "accent": {
+        "content": "$2"
+      }
+    }
+  },
+  "skinStudioCheckWarn": {
+    "message": "Razmislite o prilagodbi: tekst $TXT$:1 · naglasak $ACCENT$:1 (ciljajte ≥ 4.5:1 i jasno razdvajanje statusa)",
+    "placeholders": {
+      "txt": {
+        "content": "$1"
+      },
+      "accent": {
+        "content": "$2"
+      }
+    }
+  },
+  "skinStudioSaved": {
+    "message": "Prilagođeni skin spremljen i primijenjen."
+  },
+  "skinStudioCopied": {
+    "message": "JSON teme kopiran — spreman za dijeljenje ili slanje."
+  },
+  "skinStudioImportOk": {
+    "message": "Uvezeno i primijenjeno „$NAME$”.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "skinCommunityTitle": {
+    "message": "Skinovi zajednice"
+  },
+  "skinCommunityRefresh": {
+    "message": "Osvježi skinove zajednice"
+  },
+  "skinCommunityHint": {
+    "message": "Open-source prijave na GitHubu s automatskom provjerom kontrasta; dohvaćaju se s javnog indeksa samo kad kliknete Osvježi."
+  },
+  "skinCommunityEmpty": {
+    "message": "Još nema navedenih skinova zajednice."
+  },
+  "skinCommunityUse": {
+    "message": "Primijeni"
+  },
+  "skinCommunityApplied": {
+    "message": "Primijenjen skin zajednice „$NAME$”.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "skinCommunityLoading": {
+    "message": "Učitavanje…"
+  },
+  "skinCommunityCount": {
+    "message": "Učitano $N$ skinova zajednice",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "skinCommunityErr": {
+    "message": "Skinovi zajednice nisu se mogli učitati. Pokušajte kasnije."
+  },
+  "poolCardTitle": {
+    "message": "Dijeljeni AI prijevodi (neobavezno)"
+  },
+  "poolReadLabel": {
+    "message": "Koristi dijeljene AI prijevode kad su dostupni (besplatno, isključeno prema zadanim postavkama)"
+  },
+  "poolShareLabel": {
+    "message": "Dijeli i AI prijevode s mog vlastitog ključa na javnim videozapisima (isključeno prema zadanim postavkama)"
+  },
+  "poolEndpointLabel": {
+    "message": "Poslužitelj dijeljenih prijevoda (Cloudflare Workers)"
+  },
+  "poolEndpointPh": {
+    "message": "https://ytds-subtitle-pool.example.workers.dev"
+  },
+  "poolStatsZero": {
+    "message": "Statistika sinkronizacije: 0 redaka podijeljeno · 0 redaka ušteđeno"
+  },
+  "poolStatsFmt": {
+    "message": "Statistika sinkronizacije: $SHARED$ redaka podijeljeno · $SAVED$ redaka ušteđeno",
+    "placeholders": {
+      "SHARED": {
+        "content": "$1"
+      },
+      "SAVED": {
+        "content": "$2"
+      }
+    }
+  },
+  "poolPrivacyNote": {
+    "message": "Isključeno prema zadanim postavkama — nijedan poslužitelj se ne kontaktira dok se značajka ne uključi. Pri korištenju dijeljenih prijevoda šalju se samo prva 4 heksadecimalna znaka SHA-256 sažetka ID-a videa radi dohvata anonimnog spremnika. Kad je dijeljenje uključeno, prenose se samo prevedeni retci i otisci titlova s javnih videozapisa — nikad izvorni titlovi, API ključevi, privatni/neuvršteni/članski/uživo videozapisi ni rezultati prilagođenog upita."
+  },
+  "poolEndpointBad": {
+    "message": "Prihvaćaju se samo https://*.workers.dev ili loopback adrese."
+  },
+  "poolEndpointMissingHint": {
+    "message": "Unesite URL za Cloudflare Workers da uključite dijeljene AI prijevode."
+  },
+  "poolMenuBadge": {
+    "message": "Promijeni prijevod ($MODEL$)",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      }
+    }
+  },
+  "poolErrNoPerm": {
+    "message": "Za uključivanje je potrebna dozvola za tu domenu."
+  },
+  "poolMenuReport": {
+    "message": "Označi loš prijevod"
+  },
+  "poolPromptTitle": {
+    "message": "Uključiti dijeljene AI prijevode?"
+  },
+  "poolPromptBody": {
+    "message": "Neobavezno (besplatno): ponovno koristite AI prijevode koje su drugi podijelili za javne videozapise ili podijelite i svoje kad koristite vlastiti ključ (nikad se ne prenose izvorni titlovi, naslovi ni ključevi)."
+  },
+  "poolPromptRead": {
+    "message": "Samo koristi"
+  },
+  "poolPromptBoth": {
+    "message": "Koristi i dijeli"
+  },
+  "poolPromptNo": {
+    "message": "Ostavi isključeno"
+  },
+  "poolEndpointRequired": {
+    "message": "Unesite valjani URL za Cloudflare Workers prije uključivanja dijeljenih AI prijevoda."
+  },
+  "backendStatusPool": {
+    "message": "Ovaj video: dijeljeni AI prijevod ($MODEL$)",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      }
+    }
+  },
+  "poolBetaBadge": {
+    "message": "Beta"
+  },
+  "poolMenuResume": {
+    "message": "Natrag na dijeljeni AI"
+  },
+  "poolMenuUpvote": {
+    "message": "Koristan prijevod"
+  },
+  "poolMenuUpvoted": {
+    "message": "Označeno korisnim"
+  },
+  "poolToastSwitched": {
+    "message": "Prebačeno na dijeljeni AI prijevod ($MODEL$)",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      }
+    }
+  },
+  "poolToastFallback": {
+    "message": "Nema drugih dijeljenih prijevoda — prebačeno na lokalni"
+  },
+  "poolToastFlagOk": {
+    "message": "Prijavljen loš prijevod i prebačeno"
+  },
+  "poolToastFlagErr": {
+    "message": "Prebačeno (prijava nije uspjela ili je dnevno ograničenje dosegnuto)"
+  },
+  "poolToastUpOk": {
+    "message": "Hvala — ovaj dijeljeni prijevod označen kao koristan"
+  },
+  "poolToastUpErr": {
+    "message": "Povratne informacije nisu poslane — pokušajte kasnije"
+  },
+  "secTtsHint": {
+    "message": "Glasnoća · Glas"
+  },
+  "secLayoutHint": {
+    "message": "Redoslijed · Položaj · Razmak"
+  },
+  "secExportHint": {
+    "message": "SRT"
+  },
+  "poolToastLoaded": {
+    "message": "Učitani zajednički AI prijevod ($MODEL$) · promijenite ili pošaljite povratne informacije u izborniku playera",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      }
+    }
+  },
+  "poolToastFlagPending": {
+    "message": "Prebačeno — slanje prijave za 5 s"
+  },
+  "poolToastUndo": {
+    "message": "Poništi"
+  },
+  "poolToastFlagUndone": {
+    "message": "Prijava otkazana — vraćen zajednički AI prijevod"
+  },
+  "poolToastFlagCooldown": {
+    "message": "Prebrzo — pričekajte nekoliko sekundi (za sada prebačeno)"
+  },
+  "poolCommunityStatsFmt": {
+    "message": "Pool zajednice: $VIDEOS$ videozapisa s dijeljenim AI prijevodima ($CUES$ redaka)",
+    "placeholders": {
+      "VIDEOS": {
+        "content": "$1"
+      },
+      "CUES": {
+        "content": "$2"
+      }
+    }
+  },
+  "optNavPool": {
+    "message": "Dijeljeni AI"
+  },
+  "poolSecIntro": {
+    "message": "Ponovno koristite javne AI prijevode koje dijeli zajednica ili dobrovoljno podijelite svoje. Isključeno prema zadanim postavkama."
+  },
+  "optNavGeneral": {
+    "message": "Općenito i izgled"
+  },
+  "generalIntro": {
+    "message": "Jezik sučelja, UI skinovi, tipkovnički prečaci, držanje → brzina i JSON sigurnosna kopija postavki."
+  },
+  "optGeneralAppearance": {
+    "message": "Sučelje i izgled"
+  },
+  "optGeneralShortcuts": {
+    "message": "Prečaci i reprodukcija"
+  },
+  "optByoGlobalHeading": {
+    "message": "Globalne opcije vlastitog ključa"
+  },
+  "optPromptSub": {
+    "message": "Dodaj pravila stila · Zamijeni sistemski prompt"
+  },
+  "startGoGeneral": {
+    "message": "Otvori Općenito i izgled →"
+  },
+  "otourPoolTitle": {
+    "message": "Zajednički AI prijevodi (neobavezno, isključeno prema zadanom)"
+  },
+  "otourPoolBody": {
+    "message": "Namjenska kartica za neobavezni zajednički skup: • Koristi zajedničke prijevode: Besplatno i isključeno prema zadanom; šalje samo 4-heks prefiks SHA-256 sažetka ID-a videozapisa. • Dijeli javne prijevode: Uključite se za prijenos javnih prijevoda vlastitim ključem — nikad izvornih titlova, API Key, privatnih/članskih/uživo videozapisa ni izlaza prilagođenog prompta. • Kontrole playera: Promijenite varijantu, glasajte za ili prijavite uz 5-sekundni Poništi iz izbornika playera."
+  },
+  "optModelPickPh": {
+    "message": "Odaberite model…"
+  },
+  "optModelAutoFetchedPick": {
+    "message": "Ključ je spremljen i učitano je $N$ dostupnih modela — odaberite jedan iznad, zatim pritisnite Spremi i testiraj.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
   }
 }

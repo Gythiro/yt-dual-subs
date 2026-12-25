@@ -125,9 +125,6 @@
     "message": "No caption track was found for this video, so there is nothing to show.",
     "description": "Popup: the engine status line when the page reported that the video has no caption track at all (the commonest support question)."
   },
-  "backendStatusNoVideo": {
-    "message": "Open a YouTube video and the two lines appear on it. If you are already on one, reload the tab."
-  },
   "secLayout": {
     "message": "Layout"
   },
@@ -579,7 +576,7 @@
     "message": "Set up a translation service"
   },
   "aboutIntro": {
-    "message": "What this is, and where your text goes."
+    "message": "Version, privacy notes, links, and troubleshooting diagnostics."
   },
   "aboutVersion": {
     "message": "Version"
@@ -657,7 +654,7 @@
     "message": "A second subtitle line for YouTube: the original on one line, the translation on the other, with the font, colour and position up to you. Open source, free, no ads."
   },
   "aboutPrivacy": {
-    "message": "The extension has no server of ours and collects no statistics. Subtitle text goes only to services you chose: the translation service you pick and, if you turn them on, the speech provider for read-aloud and the provider you set up for summaries. With your own key, the key is stored on this computer only."
+    "message": "By default, this extension contacts no developer server and collects no statistics. Subtitle text goes only to the service you chose (and, if you turn them on, your chosen speech or summary provider). Your API keys stay on this machine. Optional refresh buttons for the Vertex model catalog and community skins read static JSON from gythiro.github.io only when clicked. Optional shared AI translations (off by default) read k-anonymous 4-hex prefix buckets from your configured *.workers.dev endpoint and, only if you opt in to sharing, upload translated lines and cue fingerprints for public videos — never raw source captions or API keys."
   },
   "aboutChangelog": {
     "message": "Changelog"
@@ -1400,12 +1397,6 @@
   "optHoldSpeedHint": {
     "message": "Hold the right arrow key while watching to speed up, then release to return to your previous speed. A short tap still jumps forward 5 seconds; ← is unchanged."
   },
-  "optAdvTitle": {
-    "message": "Advanced options"
-  },
-  "optAdvSub": {
-    "message": "Config backup · Custom prompt"
-  },
   "optCfgBackupTitle": {
     "message": "Configuration backup & restore"
   },
@@ -1445,7 +1436,7 @@
     "message": "Appended after the built-in alignment rules without altering line-numbering rules. Applies to own-key chat models (DeepL and free engines do not use prompts)."
   },
   "optPromptRiskWarn": {
-    "message": "Replacing the entire system prompt can break line-number alignment, trigger split retries, and spend extra API quota. Export a backup above first."
+    "message": "Replacing the full system prompt can break subtitle line alignment, trigger split retries, and burn extra API quota. Back up your settings first with \"Export settings\" below."
   },
   "optPromptUnlockLabel": {
     "message": "I understand the risk and backed up my settings; unlock full system prompt override"
@@ -1454,7 +1445,7 @@
     "message": "Full system prompt (overrides built-in rules)"
   },
   "optPromptSystemHint": {
-    "message": "If left blank, the built-in prompt still applies. Supports {{lang}} (target language) and {{count}} (line count) placeholders; keep N|translation or G.K|translation output rules."
+    "message": "If left blank, the built-in prompt still applies. Supports {{lang}} (target language) and {{count}} (line count) placeholders; keep N|translation output rules."
   },
   "optPromptReset": {
     "message": "Reset prompt to default"
@@ -1501,7 +1492,7 @@
     "message": "Quick controls in the player bar"
   },
   "tourS2Body": {
-    "message": "• Subtitle icon: Click to toggle bilingual subtitles on or off. • ▾ arrow: Open the quick menu for \"Select text\", \"Replay this sentence\", and \"Summary\"."
+    "message": "• Extension icon: Click to toggle bilingual subtitles on or off. • ▾ arrow: Open the quick menu for \"Select to copy\", \"Replay sentence\", \"Summarize\", or switch/flag issues when using shared AI translations."
   },
   "tourS3Title": {
     "message": "Customize \"Line style\" & \"Layout\""
@@ -1513,7 +1504,7 @@
     "message": "Free translation & \"Your own key\""
   },
   "tourS4Body": {
-    "message": "• Free mode: \"Engine\" uses YouTube / Google Translate out of the box (translation quality depends on them). • Your own key: For more natural AI translation, summaries, or cloud \"Read aloud\", open Settings via the gear icon to add your own API key."
+    "message": "• Free mode: \"Engine\" uses YouTube / Google Translate out of the box (translation quality depends on them). • Shared AI translations: Optional (off by default) — enable from the popup prompt or Settings to reuse shared public-video AI translations. • Your own key: For more natural AI translation, summaries, or cloud \"Read aloud\", open Settings via the gear icon to add your own API key."
   },
   "tourS5Title": {
     "message": "Export, shortcuts & replaying this guide"
@@ -1546,13 +1537,10 @@
     "message": "Export subtitles, quick menu & extra controls"
   },
   "startS5Body": {
-    "message": "Download SRT under \"Export\" in the popup; set shortcuts and hold-→ speed in \"About\"."
+    "message": "Export SRT from the popup footer; shortcuts, skins, and hold → speed live in General & appearance."
   },
   "startS5Alt": {
     "message": "Diagram of popup and player: SRT export button at the bottom and quick menu chevron in the bottom-right player bar"
-  },
-  "startGoAbout": {
-    "message": "Open \"About\" →"
   },
   "fontsStyleGuide": {
     "message": "This page only manages which fonts appear in the popup picker. To change subtitle font, size, color, or background, open the extension popup under \"Line style\"."
@@ -1565,12 +1553,6 @@
   },
   "ttsSectionGuide": {
     "message": "\"Your browser's own voices\" works with no key needed. For cloud voices, pick a provider on the left, enter a key, click \"Save and test\", then enable Read aloud below or in the popup."
-  },
-  "aboutTourLabel": {
-    "message": "Quick guide"
-  },
-  "aboutTourHint": {
-    "message": "Jump to an open YouTube video tab and show the 5-step interactive guide again."
   },
   "layoutMoreTitle": {
     "message": "Scaling & drag options"
@@ -1585,7 +1567,7 @@
     "message": "Language, engine & summary"
   },
   "ptourS2Body": {
-    "message": "• Target language: Switch the translation language for the current video. • Engine: Free modes use YouTube / Google Translate (quality depends on them); switch to \"Your own key\" for higher-quality AI translation. • Summarize: On a YouTube video, one-click AI summary appears below."
+    "message": "• Target language: Switch the translation language for the current video. • Engine: Free modes use YouTube / Google Translate; you can also enable Shared AI translations or switch to \"Your own key\" (two-row provider and model picker). • Summarize: On a YouTube video, one-click AI summary appears below."
   },
   "ptourS3Title": {
     "message": "Position, spacing & switches"
@@ -1618,13 +1600,13 @@
     "message": "Translation service: own keys & local AI"
   },
   "otourS2Body": {
-    "message": "Free modes use YouTube or Google Translate directly (quality depends on them); add your own key here for higher-quality AI translation or summaries: • Filter providers: Search by name or filter by \"Configured\" in the middle column — browsing never switches your active engine. • Models: Click \"Fetch models with my key\" or pick \"Custom…\" to enter a model ID manually. • Regions & privacy: Some providers separate China and global sites; click \"Save and test\" to activate — keys stay on this device."
+    "message": "Free modes use YouTube or Google Translate directly (quality depends on them); add your own key here for higher-quality AI translation or summaries: • Filter providers: Search by name or filter by \"Configured\" in the middle column — browsing never switches your active engine. • Models & reasoning: Click \"Fetch models with my key\" (including Vertex AI key probing) and toggle \"Reasoning mode\" when supported to reduce delay and cost. • Regions & privacy: Some providers separate China and global sites; click \"Save and test\" to activate — keys stay on this device."
   },
   "otourS3Title": {
-    "message": "Hidden cost saver: Look-ahead prefetch"
+    "message": "Global own-key options: look-ahead, reasoning & prompts"
   },
   "otourS3Body": {
-    "message": "Tucked at the bottom of Translation service for all own-key providers: • Standard: Translates further ahead at higher speeds for smoother playback. • Lean: Translates only the next two sentences to cut requests and spend, with an occasional pause after seeking. • Free engines: Keep their default look-ahead behavior."
+    "message": "At the bottom of Translation service, applying to all own-key providers: • Look ahead: Choose Standard for smooth speed-ups or Lean (next two lines) to cut API spend. • Reasoning mode: Disables long thinking chains by default for faster, cheaper subtitles. • Custom translation prompts: Append safe style rules, or unlock full system-prompt override with one-click reset."
   },
   "otourS4Title": {
     "message": "Customize the popup's language menu"
@@ -1651,16 +1633,16 @@
     "message": "• Volume mix: Toggle read-aloud here and balance speech volume against the video's original audio. • Finish every sentence: At faster speeds long lines get cut off — enable this to slow playback until each line finishes, then catch back up in gaps. • Extra ducking: When slowed sharply, original audio ducks further to stay out of the way."
   },
   "otourS8Title": {
-    "message": "Skins, 6 shortcuts & hold → to speed up"
+    "message": "General & appearance: skins, shortcuts & JSON backup"
   },
   "otourS8Body": {
-    "message": "• Language & 6 skins: Switch UI language and appearance live, separate from translation language. • 6 Chrome shortcuts: Unbound by default — click \"Set shortcuts\" to bind subtitle/read-aloud/translation toggles and replay/prev/next sentence. • Hold → key for speed: Hold right arrow for temporary 2×/3× speed and release to restore (short tap still skips 5s). • Replay guides: Reopen either walkthrough here anytime."
+    "message": "• Language & skins: Switch UI language, 6 built-in themes, or open the Custom skin studio & community gallery. • Shortcuts & hold → speed: Bind up to 6 Chrome shortcuts and set 2× or 3× hold-right-arrow playback. • Settings backup: Export or restore your settings as JSON anytime — API keys are excluded by default."
   },
   "otourS9Title": {
-    "message": "Diagnostics & hidden Advanced options"
+    "message": "About & one-click troubleshooting diagnostics"
   },
   "otourS9Body": {
-    "message": "Three advanced tools sit at the bottom of About (expanded here for preview): • Copy diagnostic info: Generate a troubleshooting report right above if subtitles misbehave. • JSON settings backup: Export or import synced settings (API keys excluded by default). • Custom translation prompt: Safely append glossary or tone rules, or unlock full system-prompt override with one-click reset."
+    "message": "• Version & privacy: Check the running version, privacy summary, changelog, and roadmap. • Quick checklist: Three checks when captions do not show on a video. • Copy diagnostic info: Generate a safe report (no API keys) to attach to an issue or email."
   },
   "optReplaySelfTour": {
     "message": "Replay settings guide"
@@ -1691,5 +1673,376 @@
   },
   "backendFreeCta": {
     "message": "Use your own API"
+  },
+  "poolFreeCta": {
+    "message": "Shared AI translations"
+  },
+  "optModelsDocLink": {
+    "message": "Model list"
+  },
+  "optThinkingLabel": {
+    "message": "Reasoning mode"
+  },
+  "optThinkingOff": {
+    "message": "Off (faster, fewer tokens — recommended)"
+  },
+  "optThinkingAuto": {
+    "message": "Allow reasoning (slower, uses more tokens)"
+  },
+  "optThinkingHint": {
+    "message": "Some models think before answering by default, leaving captions on “…” and multiplying output tokens. Off asks providers to disable thinking and skips the parameter automatically if a model rejects it."
+  },
+  "byoErrVertexRegion404": {
+    "message": "This model is not available in your Vertex key's region. Click “List models with my key” above to check available models, or use the Google Gemini provider."
+  },
+  "optModelAutoRecovered": {
+    "message": "This model is unavailable — fetched $N$ available models with your key. Pick one above and test again.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "optModelsFetchedPartial": {
+    "message": "Found $N$ models (rate-limited; list may be incomplete — retry later)",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "optModelsCatalogStale": {
+    "message": "Found $N$ models (remote catalog is over 7 days old)",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "skinCustomRadio": {
+    "message": "Custom: $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "skinStudioToggle": {
+    "message": "Custom & community skins"
+  },
+  "skinStudioName": {
+    "message": "Skin name"
+  },
+  "skinStudioNamePh": {
+    "message": "e.g. Midnight Jade"
+  },
+  "skinStudioBg": {
+    "message": "Page background"
+  },
+  "skinStudioSurface": {
+    "message": "Card background"
+  },
+  "skinStudioTxt": {
+    "message": "Text color"
+  },
+  "skinStudioAccent": {
+    "message": "Accent color"
+  },
+  "skinStudioHotUse": {
+    "message": "Enable secondary active color"
+  },
+  "skinStudioSave": {
+    "message": "Save & apply"
+  },
+  "skinStudioCopyJson": {
+    "message": "Copy JSON"
+  },
+  "skinStudioSubmit": {
+    "message": "Submit to community"
+  },
+  "skinStudioImportLabel": {
+    "message": "Import theme pack JSON"
+  },
+  "skinStudioImportPh": {
+    "message": "Paste custom or community skin JSON…"
+  },
+  "skinStudioApplyOverlay": {
+    "message": "Also apply recommended subtitle colors"
+  },
+  "skinStudioImportBtn": {
+    "message": "Import & apply"
+  },
+  "skinStudioImportErr": {
+    "message": "Invalid JSON or color value. Please check and try again."
+  },
+  "skinStudioCheckPass": {
+    "message": "Contrast passed: text $TXT$:1 · accent $ACCENT$:1 · status colors distinct",
+    "placeholders": {
+      "txt": {
+        "content": "$1"
+      },
+      "accent": {
+        "content": "$2"
+      }
+    }
+  },
+  "skinStudioCheckWarn": {
+    "message": "Consider adjusting: text $TXT$:1 · accent $ACCENT$:1 (aim for ≥ 4.5:1 and clear status separation)",
+    "placeholders": {
+      "txt": {
+        "content": "$1"
+      },
+      "accent": {
+        "content": "$2"
+      }
+    }
+  },
+  "skinStudioSaved": {
+    "message": "Custom skin saved and applied."
+  },
+  "skinStudioCopied": {
+    "message": "Theme JSON copied — ready to share or submit."
+  },
+  "skinStudioImportOk": {
+    "message": "Imported and applied “$NAME$”.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "skinCommunityTitle": {
+    "message": "Community skins"
+  },
+  "skinCommunityRefresh": {
+    "message": "Refresh community skins"
+  },
+  "skinCommunityHint": {
+    "message": "Open-source GitHub submissions with automated contrast checks; fetched from the public index only when you click Refresh."
+  },
+  "skinCommunityEmpty": {
+    "message": "No community skins are listed yet."
+  },
+  "skinCommunityUse": {
+    "message": "Apply"
+  },
+  "skinCommunityApplied": {
+    "message": "Applied community skin “$NAME$”.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "skinCommunityLoading": {
+    "message": "Loading…"
+  },
+  "skinCommunityCount": {
+    "message": "Loaded $N$ community skins",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "skinCommunityErr": {
+    "message": "Could not load community skins. Please try again later."
+  },
+  "poolCardTitle": {
+    "message": "Shared AI translations (optional)"
+  },
+  "poolReadLabel": {
+    "message": "Use shared AI translations when available (free, off by default)"
+  },
+  "poolShareLabel": {
+    "message": "Also share AI translations from my own key on public videos (off by default)"
+  },
+  "poolEndpointLabel": {
+    "message": "Shared translation server (Cloudflare Workers)"
+  },
+  "poolEndpointPh": {
+    "message": "https://ytds-subtitle-pool.example.workers.dev"
+  },
+  "poolStatsZero": {
+    "message": "Sync stats: 0 lines shared · 0 lines saved"
+  },
+  "poolStatsFmt": {
+    "message": "Sync stats: $SHARED$ lines shared · $SAVED$ lines saved",
+    "placeholders": {
+      "SHARED": {
+        "content": "$1"
+      },
+      "SAVED": {
+        "content": "$2"
+      }
+    }
+  },
+  "poolPrivacyNote": {
+    "message": "Off by default — no server is contacted until enabled. When using shared translations, only the first 4 hex characters of the video ID's SHA-256 hash are sent to fetch an anonymous bucket. When sharing is enabled, only translated lines and cue fingerprints from public videos are uploaded — never source captions, API keys, private/unlisted/members-only/live videos, or custom-prompt outputs."
+  },
+  "poolEndpointBad": {
+    "message": "Only https://*.workers.dev or loopback addresses are accepted."
+  },
+  "poolEndpointMissingHint": {
+    "message": "Enter your Cloudflare Workers URL to enable shared AI translations."
+  },
+  "poolMenuBadge": {
+    "message": "Switch translation ($MODEL$)",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      }
+    }
+  },
+  "poolErrNoPerm": {
+    "message": "Permission for that endpoint domain is required to turn this on."
+  },
+  "poolMenuReport": {
+    "message": "Flag bad translation"
+  },
+  "poolPromptTitle": {
+    "message": "Enable shared AI translations?"
+  },
+  "poolPromptBody": {
+    "message": "Optional (free): reuse AI translations others shared for public videos, or also share yours when using your own key (never uploads source captions, titles, or keys)."
+  },
+  "poolPromptRead": {
+    "message": "Use only"
+  },
+  "poolPromptBoth": {
+    "message": "Use & share"
+  },
+  "poolPromptNo": {
+    "message": "Keep off"
+  },
+  "poolEndpointRequired": {
+    "message": "Enter a valid Cloudflare Workers URL before enabling shared AI translations."
+  },
+  "backendStatusPool": {
+    "message": "This video: shared AI translation ($MODEL$)",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      }
+    }
+  },
+  "poolBetaBadge": {
+    "message": "Beta"
+  },
+  "poolMenuResume": {
+    "message": "Back to shared AI"
+  },
+  "poolMenuUpvote": {
+    "message": "Helpful translation"
+  },
+  "poolMenuUpvoted": {
+    "message": "Marked helpful"
+  },
+  "poolToastSwitched": {
+    "message": "Switched to shared AI translation ($MODEL$)",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      }
+    }
+  },
+  "poolToastFallback": {
+    "message": "No other shared translations — switched to local"
+  },
+  "poolToastFlagOk": {
+    "message": "Flagged bad translation and switched"
+  },
+  "poolToastFlagErr": {
+    "message": "Switched (flag failed or daily limit reached)"
+  },
+  "poolToastUpOk": {
+    "message": "Thanks — marked this shared translation helpful"
+  },
+  "poolToastUpErr": {
+    "message": "Could not submit feedback — try again later"
+  },
+  "secTtsHint": {
+    "message": "Volume · Voice"
+  },
+  "secLayoutHint": {
+    "message": "Order · Position · Gap"
+  },
+  "secExportHint": {
+    "message": "SRT"
+  },
+  "poolToastLoaded": {
+    "message": "Loaded shared AI translation ($MODEL$) · switch or give feedback in the player menu",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      }
+    }
+  },
+  "poolToastFlagPending": {
+    "message": "Switched away — sending report in 5s"
+  },
+  "poolToastUndo": {
+    "message": "Undo"
+  },
+  "poolToastFlagUndone": {
+    "message": "Report canceled — restored shared AI translation"
+  },
+  "poolToastFlagCooldown": {
+    "message": "Too fast — please wait a few seconds (switched away for now)"
+  },
+  "poolCommunityStatsFmt": {
+    "message": "Community pool: $VIDEOS$ videos with shared AI translations ($CUES$ lines)",
+    "placeholders": {
+      "VIDEOS": {
+        "content": "$1"
+      },
+      "CUES": {
+        "content": "$2"
+      }
+    }
+  },
+  "optNavPool": {
+    "message": "Shared AI"
+  },
+  "poolSecIntro": {
+    "message": "Reuse public AI translations shared by the community, or voluntarily share your own. Off by default."
+  },
+  "optNavGeneral": {
+    "message": "General & appearance"
+  },
+  "generalIntro": {
+    "message": "Interface language, UI skins, keyboard shortcuts, hold → speed, and JSON settings backup."
+  },
+  "optGeneralAppearance": {
+    "message": "Interface & appearance"
+  },
+  "optGeneralShortcuts": {
+    "message": "Shortcuts & playback"
+  },
+  "optByoGlobalHeading": {
+    "message": "Global own-key options"
+  },
+  "optPromptSub": {
+    "message": "Append style rules · Override system prompt"
+  },
+  "startGoGeneral": {
+    "message": "Open General & appearance →"
+  },
+  "otourPoolTitle": {
+    "message": "Shared AI translations (optional, off by default)"
+  },
+  "otourPoolBody": {
+    "message": "Dedicated tab for the optional community pool: • Use shared translations: Free and off by default; sends only a 4-hex prefix of the video ID's SHA-256 hash. • Share public translations: Opt in to upload public own-key translations — never source captions, API keys, private/members/live videos, or custom-prompt outputs. • Player controls: Switch variants, upvote, or report with a 5-second Undo from the player menu."
+  },
+  "optModelPickPh": {
+    "message": "Select a model…"
+  },
+  "optModelAutoFetchedPick": {
+    "message": "Key saved and loaded $N$ available models — pick one above, then press Save and test.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
   }
 }

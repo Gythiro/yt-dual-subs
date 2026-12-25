@@ -125,9 +125,6 @@
     "message": "No s'ha trobat cap pista de subtítols per a aquest vídeo, així que no hi ha res a mostrar.",
     "description": "Popup: the engine status line when the page reported that the video has no caption track at all (the commonest support question)."
   },
-  "backendStatusNoVideo": {
-    "message": "Obre un vídeo de YouTube i les dues línies hi apareixeran. Si ja hi ets, torna a carregar la pestanya."
-  },
   "secLayout": {
     "message": "Disposició"
   },
@@ -579,7 +576,7 @@
     "message": "Configura un servei de traducció"
   },
   "aboutIntro": {
-    "message": "Què és això, i on va el teu text."
+    "message": "Versió, notes de privadesa, enllaços i diagnòstics de resolució de problemes."
   },
   "aboutVersion": {
     "message": "Versió"
@@ -657,7 +654,7 @@
     "message": "Una segona línia de subtítols per a YouTube: l'original en una línia, la traducció en l'altra, amb la lletra, el color i la posició al teu gust. Codi obert, de franc, sense anuncis."
   },
   "aboutPrivacy": {
-    "message": "L'extensió no té cap servidor nostre i no recull estadístiques. El text dels subtítols només va als serveis que has triat: el servei de traducció que triïs i, si els actives, el proveïdor de veu per a la lectura en veu alta i el que has configurat per als resums. Amb la teva clau, la clau es desa només en aquest ordinador."
+    "message": "Per defecte, aquesta extensió no contacta cap servidor del desenvolupador ni recull estadístiques. El text dels subtítols només va al servei que has triat (i, si els actives, al proveïdor de veu o de resum que hagis triat). Les teves claus API es queden en aquest ordinador. Els botons opcionals d'actualització del catàleg de models Vertex i dels temes de la comunitat llegeixen JSON estàtic de gythiro.github.io només en fer-hi clic. Les traduccions AI compartides opcionals (desactivades per defecte) llegeixen grups k-anònims de prefix de 4 hex del teu punt d'accés *.workers.dev configurat i, només si acceptes compartir, pugen línies traduïdes i empremtes de subtítols de vídeos públics — mai subtítols d'origen en brut ni claus API."
   },
   "aboutChangelog": {
     "message": "Registre de canvis"
@@ -1400,12 +1397,6 @@
   "optHoldSpeedHint": {
     "message": "Mantén premuda la fletxa dreta mentre mires per accelerar i deixa-la anar per tornar a la velocitat anterior. Un toc curt continua avançant 5 segons; ← no canvia."
   },
-  "optAdvTitle": {
-    "message": "Opcions avançades"
-  },
-  "optAdvSub": {
-    "message": "Còpia de seguretat · Prompt personalitzat"
-  },
   "optCfgBackupTitle": {
     "message": "Còpia de seguretat i restauració"
   },
@@ -1445,7 +1436,7 @@
     "message": "S'afegeix al final de les regles d'alineació integrades sense alterar la numeració de línies. S'aplica als models de xat amb clau pròpia (DeepL i els motors gratuïts no fan servir prompts)."
   },
   "optPromptRiskWarn": {
-    "message": "Substituir tot el prompt del sistema pot trencar l'alineació per línies, provocar reintents dividits i gastar més quota d'API. Exporta abans una còpia a dalt."
+    "message": "Substituir el prompt de sistema complet pot trencar l'alineació de les línies de subtítols, provocar reintents de divisió i consumir quota API addicional. Feu primer una còpia de la configuració amb \"Exporta la configuració\" a sota."
   },
   "optPromptUnlockLabel": {
     "message": "Entenc el risc i he fet una còpia dels paràmetres; desbloca la substitució completa del prompt"
@@ -1454,7 +1445,7 @@
     "message": "Prompt del sistema complet (substitueix les regles integrades)"
   },
   "optPromptSystemHint": {
-    "message": "Si queda buit, es continua usant el prompt integrat. Admet {{lang}} (idioma de destinació) i {{count}} (nombre de línies); mantén el format N|translation o G.K|translation."
+    "message": "Si queda buit, es continua usant el prompt integrat. Admet {{lang}} (idioma de destinació) i {{count}} (nombre de línies); mantén el format N|translation."
   },
   "optPromptReset": {
     "message": "Restableix el prompt per defecte"
@@ -1501,7 +1492,7 @@
     "message": "Controls ràpids a la barra del reproductor"
   },
   "tourS2Body": {
-    "message": "• Icona de subtítols: Activa o desactiva els subtítols bilingües amb un clic. • Fletxa ▾: Obre el menú ràpid per a «Selecciona text», «Repeteix frase» i «Resum»."
+    "message": "• Icona de l'extensió: fes-hi clic per activar o desactivar els subtítols bilingües. • Fletxa ▾: obre el menú ràpid per a \"Selecciona per copiar\", \"Repeteix la frase\", \"Resumeix\", o per canviar/marcar problemes quan uses traduccions AI compartides."
   },
   "tourS3Title": {
     "message": "«Estil de línia» i «Disseny» al popup"
@@ -1513,7 +1504,7 @@
     "message": "Traducció gratuïta i «La teva clau»"
   },
   "tourS4Body": {
-    "message": "• Mode gratuït: El motor usa YouTube / Google Traductor per defecte (la qualitat depèn d'ells). • Clau pròpia: Per a traduccions IA més naturals, resums o veus al núvol, obre Configuració amb l'engranatge i afegeix la teva clau API."
+    "message": "• Mode gratuït: \"Motor\" usa YouTube / Google Translate de sèrie (la qualitat de la traducció en depèn). • Traduccions AI compartides: opcional (desactivat per defecte) — activa-ho des del missatge emergent o des de Configuració per reutilitzar traduccions AI compartides de vídeos públics. • La teva clau: per a una traducció AI més natural, resums o \"Llegeix en veu alta\" al núvol, obre Configuració amb la icona d'engranatge per afegir la teva clau API."
   },
   "tourS5Title": {
     "message": "Exportar SRT, dreceres i repetir guia"
@@ -1546,13 +1537,10 @@
     "message": "Exporta subtítols, menú ràpid i trucs"
   },
   "startS5Body": {
-    "message": "Fes servir \"Exportació\" (SRT) al peu del popup, commuta \"Selecciona text\" o \"Resum\" al menú ▾ del reproductor i ajusta dreceres a \"Quant a\"."
+    "message": "Exporteu SRT des del peu de la finestra emergent; les dreceres, les pells i mantenir → velocitat són a General i aparença."
   },
   "startS5Alt": {
     "message": "Esquema del popup i reproductor: botó d'exportació SRT a baix i fletxa del menú ràpid a baix a la dreta"
-  },
-  "startGoAbout": {
-    "message": "Obre \"Quant a\" →"
   },
   "fontsStyleGuide": {
     "message": "Aquí només gestiones les fonts que apareixen al selector del popup. Per canviar lletra, mida, color o fons dels subtítols, obre el popup i ves a \"Estil de línia\"."
@@ -1565,12 +1553,6 @@
   },
   "ttsSectionGuide": {
     "message": "\"Les veus del teu navegador\" funciona sense clau. Per a veus al núvol, tria un proveïdor a l'esquerra, introdueix la clau, prem \"Desa i prova\" i activa la lectura a sota o al popup."
-  },
-  "aboutTourLabel": {
-    "message": "Guia ràpida"
-  },
-  "aboutTourHint": {
-    "message": "Salta a una pestanya de YouTube oberta i torna a mostrar la guia interactiva de 5 passos."
   },
   "layoutMoreTitle": {
     "message": "Opcions d'escala i arrossegament"
@@ -1585,7 +1567,7 @@
     "message": "Idioma, motor i resum"
   },
   "ptourS2Body": {
-    "message": "• Idioma destí: Canvia l'idioma de traducció del vídeo actual al moment. • Motor: Els modes gratuïts usen YouTube / Google Traductor (qualitat segons ells); canvia a Clau pròpia per a millor IA. • Resumir: En un vídeo de YouTube, el resum IA en un clic apareix a sota."
+    "message": "• Llengua de destinació: canvia la llengua de traducció del vídeo actual. • Motor: els modes gratuïts usen YouTube / Google Translate; també pots activar Traduccions AI compartides o passar a \"La teva clau\" (selector de proveïdor i model en dues files). • Resumeix: en un vídeo de YouTube, el resum AI d'un clic apareix a sota."
   },
   "ptourS3Title": {
     "message": "Posició, espaiat i interruptors"
@@ -1618,13 +1600,13 @@
     "message": "Servei de traducció: clau pròpia i IA local"
   },
   "otourS2Body": {
-    "message": "Els modes gratuïts usen YouTube o Google Traductor (la qualitat depèn d'ells); configura aquí la teva clau per a millor traducció IA o resums: • Filtra proveïdors: Cerca per nom o filtra els configurats a la columna central — explorar no canvia el motor actiu. • Models: Carrega models amb la teva clau o tria Personalitzat. • Regions i privadesa: Alguns serveis separen comptes de la Xina i globals; clica Desa i prova per activar — les claus només es desen en aquest equip."
+    "message": "Els modes gratuïts utilitzen YouTube o Google Translate directament (la qualitat en depèn); afegeix aquí la teva clau per a una traducció d'AI o resums de més qualitat: • Filtra els proveïdors: Cerca per nom o filtra per \"Configurat\" a la columna central — navegar no canvia mai el motor actiu. • Models i raonament: Fes clic a \"Obté models amb la meva clau\" (inclosa la comprovació de la clau de Vertex AI) i activa \"Mode de raonament\" quan sigui compatible per reduir el retard i el cost. • Regions i privadesa: Alguns proveïdors separen els llocs de la Xina i els globals; fes clic a \"Desa i prova\" per activar — les claus es queden en aquest dispositiu."
   },
   "otourS3Title": {
-    "message": "Estalvi ocult: «Prelectura»"
+    "message": "Opcions globals de clau pròpia: anticipació, raonament i prompts"
   },
   "otourS3Body": {
-    "message": "Al fons de Servei de traducció, aplica a tots els proveïdors amb clau pròpia: • Estàndard: Tradueix més endavant a alta velocitat per a fluïdesa. • Estalvi: Tradueix només les dues frases següents reduint peticions i cost. • Motors gratuïts: Mantenen el comportament predeterminat."
+    "message": "A la part inferior de Servei de traducció, s'aplica a tots els proveïdors amb clau pròpia: • Anticipació: Trieu Estàndard per a acceleracions fluides o Lleuger (les dues línies següents) per reduir la despesa d'API. • Mode de raonament: Desactiva per defecte les cadenes de pensament llargues per a subtítols més ràpids i barats. • Prompts de traducció personalitzats: Afegiu regles d'estil segures o desbloquegeu la substitució completa del prompt de sistema amb un restabliment d'un clic."
   },
   "otourS4Title": {
     "message": "Personalitza el menú d'idiomes del popup"
@@ -1651,16 +1633,16 @@
     "message": "• Mescla d'àudio: Activa la lectura aquí i equilibra la veu amb l'àudio original. • Acaba cada frase: A gran velocitat les frases llargues es tallen — activa-ho per frenar el just i recuperar a les pauses. • Atenuació extra: En frenar molt, l'àudio original baixa encara més."
   },
   "otourS8Title": {
-    "message": "Temes, 6 dreceres i mantenir →"
+    "message": "General i aparença: pells, dreceres i còpia JSON"
   },
   "otourS8Body": {
-    "message": "• Idioma i 6 temes: Canvia l'idioma de la interfície i el tema al moment, separat de la traducció. • 6 dreceres de Chrome: Buides per defecte — «Configura dreceres» vincula subtítols/lectura/traducció i repetir/anterior/següent. • Mantén →: Fletxa dreta per 2×/3× temporal, deixa anar per tornar (toc curt +5 s). • Guies: Reobre totes dues guies aquí."
+    "message": "• Idioma i pells: Canvieu l'idioma de la UI, 6 temes integrats o obriu l'estudi de pells personalitzades i la galeria comunitària. • Dreceres i mantenir → velocitat: Assigneu fins a 6 dreceres de Chrome i definiu la reproducció 2× o 3× en mantenir la fletxa dreta. • Còpia de seguretat: Exporteu o restaureu la configuració com a JSON en qualsevol moment — les API Key s'exclouen per defecte."
   },
   "otourS9Title": {
-    "message": "Diagnòstic i «Opcions avançades» ocultes"
+    "message": "Quant a i diagnòstics de resolució d'un clic"
   },
   "otourS9Body": {
-    "message": "Al fons de Quant a hi ha tres eines avançades (obertes per a vista prèvia): • Copia diagnòstic: Genera un informe a dalt si els subtítols fallen. • Còpia JSON: Exporta o importa configuracions sincronitzades (claus API excloses per defecte). • Prompt personalitzat: Afegeix glossari/to de forma segura o desbloqueja el reemplaçament complet amb restabliment d'un clic."
+    "message": "• Versió i privadesa: Consulteu la versió en execució, el resum de privadesa, el registre de canvis i el full de ruta. • Llista ràpida: Tres comprovacions quan els subtítols no es mostren en un vídeo. • Copia la informació de diagnòstic: Genereu un informe segur (sense API Key) per adjuntar a una incidència o un correu."
   },
   "optReplaySelfTour": {
     "message": "Torna a veure la guia"
@@ -1691,5 +1673,376 @@
   },
   "backendFreeCta": {
     "message": "Usa la teva API"
+  },
+  "poolFreeCta": {
+    "message": "Traduccions AI compartides"
+  },
+  "optModelsDocLink": {
+    "message": "Llista de models"
+  },
+  "optThinkingLabel": {
+    "message": "Mode de raonament"
+  },
+  "optThinkingOff": {
+    "message": "Desactivat (més ràpid, menys tokens — recomanat)"
+  },
+  "optThinkingAuto": {
+    "message": "Permet el raonament (més lent, gasta més tokens)"
+  },
+  "optThinkingHint": {
+    "message": "Alguns models pensen abans de respondre per defecte, deixen els subtítols a “…” i multipliquen els tokens de sortida. Desactivat demana als proveïdors que desactivin el pensament i omet el paràmetre automàticament si un model el rebutja."
+  },
+  "byoErrVertexRegion404": {
+    "message": "Aquest model no està disponible a la regió de la teva clau de Vertex. Prem “Llista els models amb la meva clau” a dalt per veure els models disponibles, o usa el proveïdor Google Gemini."
+  },
+  "optModelAutoRecovered": {
+    "message": "Aquest model no està disponible — s'han obtingut $N$ models disponibles amb la teva clau. Tria'n un a dalt i torna a provar.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "optModelsFetchedPartial": {
+    "message": "S'han trobat $N$ models (límit de ritme; la llista pot ser incompleta — torna-ho a provar més tard)",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "optModelsCatalogStale": {
+    "message": "S'han trobat $N$ models (el catàleg remot té més de 7 dies)",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "skinCustomRadio": {
+    "message": "Personalitzat: $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "skinStudioToggle": {
+    "message": "Aparences pròpies i comunitàries"
+  },
+  "skinStudioName": {
+    "message": "Nom de l'aparença"
+  },
+  "skinStudioNamePh": {
+    "message": "Ex.: Midnight Jade"
+  },
+  "skinStudioBg": {
+    "message": "Fons de la pàgina"
+  },
+  "skinStudioSurface": {
+    "message": "Fons de la targeta"
+  },
+  "skinStudioTxt": {
+    "message": "Color del text"
+  },
+  "skinStudioAccent": {
+    "message": "Color d'accent"
+  },
+  "skinStudioHotUse": {
+    "message": "Activa el color actiu secundari"
+  },
+  "skinStudioSave": {
+    "message": "Desa i aplica"
+  },
+  "skinStudioCopyJson": {
+    "message": "Copia el JSON"
+  },
+  "skinStudioSubmit": {
+    "message": "Envia a la comunitat"
+  },
+  "skinStudioImportLabel": {
+    "message": "Importa el JSON del paquet de tema"
+  },
+  "skinStudioImportPh": {
+    "message": "Enganxa el JSON d'una aparença pròpia o comunitària…"
+  },
+  "skinStudioApplyOverlay": {
+    "message": "Aplica també els colors de subtítols recomanats"
+  },
+  "skinStudioImportBtn": {
+    "message": "Importa i aplica"
+  },
+  "skinStudioImportErr": {
+    "message": "JSON o valor de color no vàlid. Comprova-ho i torna-ho a provar."
+  },
+  "skinStudioCheckPass": {
+    "message": "Contrast correcte: text $TXT$:1 · accent $ACCENT$:1 · colors d'estat diferenciats",
+    "placeholders": {
+      "txt": {
+        "content": "$1"
+      },
+      "accent": {
+        "content": "$2"
+      }
+    }
+  },
+  "skinStudioCheckWarn": {
+    "message": "Valora ajustar: text $TXT$:1 · accent $ACCENT$:1 (objectiu ≥ 4.5:1 i separació clara dels estats)",
+    "placeholders": {
+      "txt": {
+        "content": "$1"
+      },
+      "accent": {
+        "content": "$2"
+      }
+    }
+  },
+  "skinStudioSaved": {
+    "message": "Aparença personalitzada desada i aplicada."
+  },
+  "skinStudioCopied": {
+    "message": "JSON del tema copiat — llest per compartir o enviar."
+  },
+  "skinStudioImportOk": {
+    "message": "S'ha importat i aplicat “$NAME$”.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "skinCommunityTitle": {
+    "message": "Aparences de la comunitat"
+  },
+  "skinCommunityRefresh": {
+    "message": "Actualitza les aparences comunitàries"
+  },
+  "skinCommunityHint": {
+    "message": "Trameses de GitHub de codi obert amb comprovacions automàtiques de contrast; es llegeixen de l'índex públic només quan prems Actualitza."
+  },
+  "skinCommunityEmpty": {
+    "message": "Encara no hi ha aparences de la comunitat a la llista."
+  },
+  "skinCommunityUse": {
+    "message": "Aplica"
+  },
+  "skinCommunityApplied": {
+    "message": "S'ha aplicat l'aparença de la comunitat “$NAME$”.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "skinCommunityLoading": {
+    "message": "S'està carregant…"
+  },
+  "skinCommunityCount": {
+    "message": "S'han carregat $N$ aparences de la comunitat",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "skinCommunityErr": {
+    "message": "No s'han pogut carregar les aparences de la comunitat. Torna-ho a provar més tard."
+  },
+  "poolCardTitle": {
+    "message": "Traduccions AI compartides (opcional)"
+  },
+  "poolReadLabel": {
+    "message": "Usa traduccions AI compartides quan n'hi hagi (gratuït, desactivat per defecte)"
+  },
+  "poolShareLabel": {
+    "message": "Comparteix també les traduccions AI de la meva clau en vídeos públics (desactivat per defecte)"
+  },
+  "poolEndpointLabel": {
+    "message": "Servidor de traduccions compartides (Cloudflare Workers)"
+  },
+  "poolEndpointPh": {
+    "message": "https://ytds-subtitle-pool.example.workers.dev"
+  },
+  "poolStatsZero": {
+    "message": "Estadístiques de sincronització: 0 línies compartides · 0 línies desades"
+  },
+  "poolStatsFmt": {
+    "message": "Estadístiques de sincronització: $SHARED$ línies compartides · $SAVED$ línies desades",
+    "placeholders": {
+      "SHARED": {
+        "content": "$1"
+      },
+      "SAVED": {
+        "content": "$2"
+      }
+    }
+  },
+  "poolPrivacyNote": {
+    "message": "Desactivat per defecte — no es contacta cap servidor fins que s'activa. En usar traduccions compartides, només s'envien els 4 primers caràcters hex del hash SHA-256 de l'ID del vídeo per obtenir un grup anònim. Quan es comparteix, només es pugen línies traduïdes i empremtes de subtítols de vídeos públics — mai els subtítols d'origen, les claus API, vídeos privats/no llistats/només per a membres/en directe, ni els resultats de prompts personalitzats."
+  },
+  "poolEndpointBad": {
+    "message": "Només s'accepten https://*.workers.dev o adreces loopback."
+  },
+  "poolEndpointMissingHint": {
+    "message": "Introdueix l'URL de Cloudflare Workers per activar les traduccions AI compartides."
+  },
+  "poolMenuBadge": {
+    "message": "Canvia traducció ($MODEL$)",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      }
+    }
+  },
+  "poolErrNoPerm": {
+    "message": "Cal permís per a aquest domini per activar-ho."
+  },
+  "poolMenuReport": {
+    "message": "Marca mala traducció"
+  },
+  "poolPromptTitle": {
+    "message": "Activar les traduccions AI compartides?"
+  },
+  "poolPromptBody": {
+    "message": "Opcional (gratuït): reutilitza traduccions AI que altres han compartit per a vídeos públics, o comparteix també les teves si uses la teva clau (mai no puja subtítols d'origen, títols ni claus)."
+  },
+  "poolPromptRead": {
+    "message": "Només usar"
+  },
+  "poolPromptBoth": {
+    "message": "Usar i compartir"
+  },
+  "poolPromptNo": {
+    "message": "Deixar desactivat"
+  },
+  "poolEndpointRequired": {
+    "message": "Introdueix un URL vàlid de Cloudflare Workers abans d'activar les traduccions AI compartides."
+  },
+  "backendStatusPool": {
+    "message": "Aquest vídeo: traducció AI compartida ($MODEL$)",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      }
+    }
+  },
+  "poolBetaBadge": {
+    "message": "Beta"
+  },
+  "poolMenuResume": {
+    "message": "Torna a l'AI compartida"
+  },
+  "poolMenuUpvote": {
+    "message": "Traducció útil"
+  },
+  "poolMenuUpvoted": {
+    "message": "Marcada com a útil"
+  },
+  "poolToastSwitched": {
+    "message": "S'ha canviat a la traducció AI compartida ($MODEL$)",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      }
+    }
+  },
+  "poolToastFallback": {
+    "message": "No hi ha altres traduccions compartides — s'ha canviat a local"
+  },
+  "poolToastFlagOk": {
+    "message": "S'ha marcat la mala traducció i s'ha canviat"
+  },
+  "poolToastFlagErr": {
+    "message": "S'ha canviat (la marca ha fallat o s'ha arribat al límit diari)"
+  },
+  "poolToastUpOk": {
+    "message": "Gràcies — aquesta traducció compartida s'ha marcat com a útil"
+  },
+  "poolToastUpErr": {
+    "message": "No s'ha pogut enviar el comentari — torna-ho a provar més tard"
+  },
+  "secTtsHint": {
+    "message": "Volum · Veu"
+  },
+  "secLayoutHint": {
+    "message": "Ordre · Posició · Interlineat"
+  },
+  "secExportHint": {
+    "message": "SRT"
+  },
+  "poolToastLoaded": {
+    "message": "S'ha carregat la traducció AI compartida ($MODEL$) · canvia o dona comentaris al menú del reproductor",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      }
+    }
+  },
+  "poolToastFlagPending": {
+    "message": "S'ha canviat — s'enviarà l'informe d'aquí a 5 s"
+  },
+  "poolToastUndo": {
+    "message": "Desfés"
+  },
+  "poolToastFlagUndone": {
+    "message": "Informe cancel·lat — s'ha restaurat la traducció AI compartida"
+  },
+  "poolToastFlagCooldown": {
+    "message": "Massa ràpid — espera uns quants segons (de moment s'ha canviat)"
+  },
+  "poolCommunityStatsFmt": {
+    "message": "Fons comunitari: $VIDEOS$ vídeos amb traduccions AI compartides ($CUES$ línies)",
+    "placeholders": {
+      "VIDEOS": {
+        "content": "$1"
+      },
+      "CUES": {
+        "content": "$2"
+      }
+    }
+  },
+  "optNavPool": {
+    "message": "AI compartida"
+  },
+  "poolSecIntro": {
+    "message": "Reutilitza les traduccions AI públiques compartides per la comunitat, o comparteix voluntàriament les teves. Desactivat per defecte."
+  },
+  "optNavGeneral": {
+    "message": "General i aparença"
+  },
+  "generalIntro": {
+    "message": "Idioma de la interfície, pells de la UI, dreceres de teclat, mantenir → velocitat i còpia de seguretat JSON de la configuració."
+  },
+  "optGeneralAppearance": {
+    "message": "Interfície i aparença"
+  },
+  "optGeneralShortcuts": {
+    "message": "Dreceres i reproducció"
+  },
+  "optByoGlobalHeading": {
+    "message": "Opcions globals de clau pròpia"
+  },
+  "optPromptSub": {
+    "message": "Afegeix regles d'estil · Substitueix el prompt del sistema"
+  },
+  "startGoGeneral": {
+    "message": "Obre General i aparença →"
+  },
+  "otourPoolTitle": {
+    "message": "Traduccions AI compartides (opcional, desactivat per defecte)"
+  },
+  "otourPoolBody": {
+    "message": "Pestanya dedicada al fons comunitari opcional: • Usa traduccions compartides: Gratuït i desactivat per defecte; només envia un prefix de 4 hex del hash SHA-256 de l'ID del vídeo. • Comparteix traduccions públiques: Activeu l'opció per pujar traduccions públiques amb clau pròpia — mai els subtítols d'origen, API Key, vídeos privats/de membres/en directe ni resultats de prompts personalitzats. • Controls del reproductor: Canvieu variants, voteu o informeu amb una Desfer de 5 segons des del menú del reproductor."
+  },
+  "optModelPickPh": {
+    "message": "Selecciona un model…"
+  },
+  "optModelAutoFetchedPick": {
+    "message": "Clau desada i s'han carregat $N$ models disponibles — tria'n un a dalt i després prem Desa i prova.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
   }
 }

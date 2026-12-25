@@ -125,9 +125,6 @@
     "message": "Er is geen caption-spoor voor deze video gevonden, dus er is niets te tonen.",
     "description": "Popup: the engine status line when the page reported that the video has no caption track at all (the commonest support question)."
   },
-  "backendStatusNoVideo": {
-    "message": "Open een YouTube-video en de twee regels verschijnen erop. Als je er al op een bent, vernieuw dan het tabblad."
-  },
   "secLayout": {
     "message": "Layout"
   },
@@ -579,7 +576,7 @@
     "message": "Vertaaldienst instellen"
   },
   "aboutIntro": {
-    "message": "Wat dit is, en waar je tekst naartoe gaat."
+    "message": "Versie, privacynotities, links en diagnostiek voor probleemoplossing."
   },
   "aboutVersion": {
     "message": "Versie"
@@ -657,7 +654,7 @@
     "message": "Een tweede ondertitelregel voor YouTube: het origineel op de ene regel, de vertaling op de andere, met lettertype, kleur en positie naar jouw keuze. Open source, gratis, zonder reclame."
   },
   "aboutPrivacy": {
-    "message": "De extensie heeft geen server van ons en verzamelt geen statistieken. Ondertiteltekst gaat alleen naar diensten die jij koos: de vertaaldienst die je kiest en, als je ze aanzet, de spraakaanbieder voor voorlezen en de aanbieder die je voor samenvattingen hebt ingesteld. Met je eigen sleutel blijft die alleen op deze computer."
+    "message": "Standaard neemt deze extensie geen contact op met een ontwikkelaarsserver en verzamelt ze geen statistieken. Ondertiteltekst gaat alleen naar de dienst die je koos (en, als je die inschakelt, je gekozen spraak- of samenvattingsprovider). Je API-sleutels blijven op deze computer. Optionele vernieuwknoppen voor de Vertex-modelcatalogus en communityskins lezen statische JSON van gythiro.github.io alleen als je erop klikt. Optionele gedeelde AI-vertalingen (standaard uit) lezen k-anonieme 4-hex-prefixbuckets van je ingestelde *.workers.dev-endpoint en uploaden, alleen als je delen inschakelt, vertaalde regels en cue-vingerafdrukken voor openbare video's — nooit ruwe bronondertitels of API-sleutels."
   },
   "aboutChangelog": {
     "message": "Wijzigingslog"
@@ -1400,12 +1397,6 @@
   "optHoldSpeedHint": {
     "message": "Houd de pijl naar rechts ingedrukt tijdens het kijken om te versnellen en laat los om terug te keren naar je vorige snelheid. Kort indrukken springt nog steeds 5 seconden vooruit; ← blijft ongewijzigd."
   },
-  "optAdvTitle": {
-    "message": "Geavanceerde opties"
-  },
-  "optAdvSub": {
-    "message": "Configuratieback-up · Aangepaste prompt"
-  },
   "optCfgBackupTitle": {
     "message": "Configuratie back-uppen en herstellen"
   },
@@ -1445,7 +1436,7 @@
     "message": "Wordt toegevoegd na de ingebouwde uitlijnregels zonder de regelnummering aan te tasten. Geldt voor chatmodellen met eigen sleutel (DeepL en gratis engines gebruiken geen prompts)."
   },
   "optPromptRiskWarn": {
-    "message": "De volledige systeemprompt overschrijven kan de regeluitlijning breken, gesplitste herpogingen veroorzaken en extra API-tegoed verbruiken. Maak eerst hierboven een back-up."
+    "message": "Het vervangen van de volledige systeemprompt kan de uitlijning van ondertitelregels verstoren, gesplitste nieuwe pogingen veroorzaken en extra API-quotum verbruiken. Maak eerst een back-up van je instellingen met \"Instellingen exporteren\" hieronder."
   },
   "optPromptUnlockLabel": {
     "message": "Ik begrijp het risico en heb een back-up gemaakt; volledige systeemprompt overschrijven ontgrendelen"
@@ -1454,7 +1445,7 @@
     "message": "Volledige systeemprompt (overschrijft ingebouwde regels)"
   },
   "optPromptSystemHint": {
-    "message": "Indien leeg blijft de ingebouwde prompt actief. Ondersteunt {{lang}} (doeltaal) en {{count}} (aantal regels); behoud de opmaak N|translation of G.K|translation."
+    "message": "Indien leeg blijft de ingebouwde prompt actief. Ondersteunt {{lang}} (doeltaal) en {{count}} (aantal regels); behoud de opmaak N|translation."
   },
   "optPromptReset": {
     "message": "Standaardprompt herstellen"
@@ -1501,7 +1492,7 @@
     "message": "Snelle knoppen in de spelerbalk"
   },
   "tourS2Body": {
-    "message": "• Ondertitel-icoon: Schakelt tweetalige ondertitels met één klik aan of uit. • Pijl ▾: Opent het snelmenu voor 'Tekst selecteren', 'Zin herhalen' en 'Samenvatting'."
+    "message": "• Extensiepictogram: Klik om tweetalige ondertitels aan of uit te zetten. • ▾ pijl: Open het snelmenu voor \"Tekst selecteren\", \"Zin opnieuw afspelen\", \"Samenvatten\", of wissel/markeer problemen bij gedeelde AI-vertalingen."
   },
   "tourS3Title": {
     "message": "'Regelstijl' & 'Indeling' in de pop-up"
@@ -1513,7 +1504,7 @@
     "message": "Gratis vertaling & 'Eigen sleutel'"
   },
   "tourS4Body": {
-    "message": "• Gratis modus: De engine gebruikt standaard YouTube / Google Translate (kwaliteit ligt bij hen). • Eigen sleutel: Voor natuurlijkere AI-vertaling, samenvattingen of cloud-voorlezen open je Instellingen via het tandwiel en vul je je eigen API-sleutel in."
+    "message": "• Gratis modus: \"Engine\" gebruikt YouTube / Google Translate direct (vertaalkwaliteit hangt daarvan af). • Gedeelde AI-vertalingen: Optioneel (standaard uit) — schakel in via de popupvraag of Instellingen om gedeelde AI-vertalingen van openbare video's te hergebruiken. • Je eigen sleutel: Voor natuurlijkere AI-vertaling, samenvattingen of cloud \"Voorlezen\", open Instellingen via het tandwielpictogram om je eigen API-sleutel toe te voegen."
   },
   "tourS5Title": {
     "message": "SRT-export, sneltoetsen & opnieuw bekijken"
@@ -1546,13 +1537,10 @@
     "message": "Ondertitels exporteren, snelmenu & extra tips"
   },
   "startS5Body": {
-    "message": "Gebruik \"Export\" (SRT) onderaan de pop-up, schakel \"Tekst selecteren\" of \"Samenvatting\" in het ▾-menu van de speler en stel sneltoetsen in bij \"Over\"."
+    "message": "Exporteer SRT vanuit de voettekst van de popup; sneltoetsen, skins en ingedrukt houden → snelheid staan onder Algemeen en uiterlijk."
   },
   "startS5Alt": {
     "message": "Schema van pop-up en speler: SRT-exportknop onderaan en snelmenupijl rechtsonder in de speler"
-  },
-  "startGoAbout": {
-    "message": "Naar \"Over\" →"
   },
   "fontsStyleGuide": {
     "message": "Hier beheer je alleen de lijst met lettertypen in de pop-up. Om lettertype, grootte, kleur of achtergrond van ondertitels aan te passen, open je de pop-up onder \"Regelstijl\"."
@@ -1565,12 +1553,6 @@
   },
   "ttsSectionGuide": {
     "message": "\"De eigen stemmen van je browser\" werkt zonder sleutel. Kies voor cloudstemmen links een aanbieder, vul je sleutel in, klik op \"Opslaan en testen\" en schakel voorlezen hieronder of in de pop-up in."
-  },
-  "aboutTourLabel": {
-    "message": "Snelgids"
-  },
-  "aboutTourHint": {
-    "message": "Gaat naar een geopend YouTube-tabblad en toont de interactieve gids van 5 stappen opnieuw."
   },
   "layoutMoreTitle": {
     "message": "Schaal- en sleepopties"
@@ -1585,7 +1567,7 @@
     "message": "Taal, engine & samenvatting"
   },
   "ptourS2Body": {
-    "message": "• Vertaaltaal: Wissel direct de vertaaltaal voor deze video. • Engine: Gratis modi gebruiken YouTube / Google Translate (kwaliteit ligt bij hen); schakel naar Eigen sleutel voor betere AI-vertaling. • Samenvatten: Op een YouTube-video verschijnt onderaan een AI-samenvatting met één klik."
+    "message": "• Doeltaal: Wissel de vertaaltaal voor de huidige video. • Engine: Gratis modi gebruiken YouTube / Google Translate; je kunt ook Gedeelde AI-vertalingen inschakelen of overschakelen naar \"Je eigen sleutel\" (aanbieder- en modelkiezer in twee rijen). • Samenvatten: Op een YouTube-video verschijnt hieronder een AI-samenvatting met één klik."
   },
   "ptourS3Title": {
     "message": "Positie, afstand & schakelaars"
@@ -1618,13 +1600,13 @@
     "message": "Vertaalservice: eigen sleutel & lokale AI"
   },
   "otourS2Body": {
-    "message": "Gratis modi gebruiken YouTube of Google Translate (kwaliteit ligt bij hen); stel hier je sleutel in voor betere AI-vertaling of samenvattingen: • Aanbieders filteren: Zoek op naam of filter op Geconfigureerd in de middelste kolom — bladeren wijzigt je actieve engine niet. • Modellen: Haal modellen op met je sleutel of kies Aangepast. • Regio's en privacy: Sommige aanbieders scheiden China en wereldwijd; klik op Opslaan en testen om te activeren — sleutels blijven lokaal."
+    "message": "Gratis modi gebruiken YouTube of Google Translate direct (kwaliteit hangt daarvan af); voeg hier je eigen sleutel toe voor betere AI-vertaling of samenvattingen: • Providers filteren: Zoek op naam of filter op \"Geconfigureerd\" in de middelste kolom — bladeren wisselt nooit je actieve engine. • Modellen en redeneren: Klik op \"Modellen ophalen met mijn sleutel\" (inclusief Vertex AI-sleutelcontrole) en schakel \"Redeneermodus\" in wanneer ondersteund om vertraging en kosten te verminderen. • Regio's en privacy: Sommige providers scheiden China- en wereldwijde sites; klik op \"Opslaan en testen\" om te activeren — sleutels blijven op dit apparaat."
   },
   "otourS3Title": {
-    "message": "Verborgen bespaarknop: 'Vooruit vertalen'"
+    "message": "Globale opties voor eigen sleutel: vooruitkijken, redeneren en prompts"
   },
   "otourS3Body": {
-    "message": "Onderaan Vertaalservice, geldt voor elke aanbieder met eigen sleutel: • Standaard: Vertaalt verder vooruit bij hogere snelheid voor vloeiende weergave. • Zuinig: Vertaalt alleen de volgende twee zinnen en bespaart verzoeken en kosten. • Gratis engines: Behouden hun standaardgedrag."
+    "message": "Onderaan Vertaalservice, van toepassing op alle aanbieders met eigen sleutel: • Vooruitkijken: Kies Standaard voor soepele versnellingen of Zuinig (volgende twee regels) om API-kosten te verlagen. • Redeneermodus: Schakelt lange denkketens standaard uit voor snellere, goedkopere ondertitels. • Aangepaste vertaalprompts: Voeg veilige stijlregels toe, of ontgrendel volledige overschrijving van de systeemprompt met reset in één klik."
   },
   "otourS4Title": {
     "message": "Taalmenu van de pop-up aanpassen"
@@ -1651,16 +1633,16 @@
     "message": "• Geluidsbalans: Zet voorlezen hier aan en stem spraak- en video-volume op elkaar af. • Elke zin afmaken: Bij hogere snelheid worden lange zinnen afgekapt — schakel in om tijdelijk te vertragen en in pauzes in te halen. • Extra demping: Bij sterk vertragen wordt het originele geluid verder gedempt."
   },
   "otourS8Title": {
-    "message": "Thema's, 6 sneltoetsen & → vasthouden"
+    "message": "Algemeen en uiterlijk: skins, sneltoetsen en JSON-back-up"
   },
   "otourS8Body": {
-    "message": "• Taal & 6 thema's: Wissel interfacetaal en thema direct, los van de vertaaltaal. • 6 Chrome-sneltoetsen: Standaard leeg — 'Sneltoetsen instellen' koppelt ondertitels/voorlezen/vertaling en herhaal/vorige/volgende zin. • → vasthouden: Houd pijl-rechts vast voor 2×/3× snelheid, laat los om terug te keren (kort = +5 s). • Gidsen heropenen: Start beide gidsen hier opnieuw."
+    "message": "• Taal en skins: Wissel de UI-taal, 6 ingebouwde thema's, of open de studio voor aangepaste skins en de communitygalerij. • Sneltoetsen en ingedrukt houden → snelheid: Koppel maximaal 6 Chrome-sneltoetsen en stel 2× of 3× afspelen in bij ingedrukt houden van de pijl naar rechts. • Back-up van instellingen: Exporteer of herstel je instellingen op elk moment als JSON — API Key worden standaard uitgesloten."
   },
   "otourS9Title": {
-    "message": "Diagnostiek & 'Geavanceerde opties'"
+    "message": "Over en probleemoplossingsdiagnostiek met één klik"
   },
   "otourS9Body": {
-    "message": "Onderaan Over staan drie geavanceerde functies (uitgeklapt als voorbeeld): • Diagnostiek kopiëren: Maak hierboven direct een rapport bij problemen. • JSON-back-up: Exporteer of importeer gesynchroniseerde instellingen (API-sleutels standaard uitgesloten). • Aangepaste prompt: Voeg veilig woordenlijst of toon toe, of ontgrendel volledige vervanging met één-klik-reset."
+    "message": "• Versie en privacy: Controleer de actieve versie, privacysamenvatting, wijzigingslog en roadmap. • Snelle checklist: Drie controles wanneer ondertitels niet op een video verschijnen. • Diagnostische info kopiëren: Genereer een veilig rapport (geen API Key) om bij een issue of e-mail te voegen."
   },
   "optReplaySelfTour": {
     "message": "Instellingengids opnieuw openen"
@@ -1691,5 +1673,376 @@
   },
   "backendFreeCta": {
     "message": "Eigen API"
+  },
+  "poolFreeCta": {
+    "message": "Gedeelde AI-vertalingen"
+  },
+  "optModelsDocLink": {
+    "message": "Modellenlijst"
+  },
+  "optThinkingLabel": {
+    "message": "Redeneermodus"
+  },
+  "optThinkingOff": {
+    "message": "Uit (sneller, minder tokens — aanbevolen)"
+  },
+  "optThinkingAuto": {
+    "message": "Redeneren toestaan (trager, meer tokens)"
+  },
+  "optThinkingHint": {
+    "message": "Sommige modellen denken standaard na voordat ze antwoorden, waardoor ondertitels op “…” blijven en outputtokens vermenigvuldigen. Uit vraagt providers het nadenken uit te schakelen en slaat de parameter automatisch over als een model die weigert."
+  },
+  "byoErrVertexRegion404": {
+    "message": "Dit model is niet beschikbaar in de regio van je Vertex-sleutel. Klik hierboven op “Modellen tonen met mijn sleutel” om beschikbare modellen te controleren, of gebruik de Google Gemini-provider."
+  },
+  "optModelAutoRecovered": {
+    "message": "Dit model is niet beschikbaar — $N$ beschikbare modellen opgehaald met je sleutel. Kies er hierboven een en test opnieuw.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "optModelsFetchedPartial": {
+    "message": "$N$ modellen gevonden (snelheidslimiet; lijst mogelijk onvolledig — later opnieuw)",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "optModelsCatalogStale": {
+    "message": "$N$ modellen gevonden (externe catalogus is ouder dan 7 dagen)",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "skinCustomRadio": {
+    "message": "Aangepast: $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "skinStudioToggle": {
+    "message": "Eigen & communityskins"
+  },
+  "skinStudioName": {
+    "message": "Skinnaam"
+  },
+  "skinStudioNamePh": {
+    "message": "bijv. Midnight Jade"
+  },
+  "skinStudioBg": {
+    "message": "Pagina-achtergrond"
+  },
+  "skinStudioSurface": {
+    "message": "Kaartachtergrond"
+  },
+  "skinStudioTxt": {
+    "message": "Tekstkleur"
+  },
+  "skinStudioAccent": {
+    "message": "Accentkleur"
+  },
+  "skinStudioHotUse": {
+    "message": "Secundaire actieve kleur inschakelen"
+  },
+  "skinStudioSave": {
+    "message": "Opslaan & toepassen"
+  },
+  "skinStudioCopyJson": {
+    "message": "JSON kopiëren"
+  },
+  "skinStudioSubmit": {
+    "message": "Indienen bij community"
+  },
+  "skinStudioImportLabel": {
+    "message": "Themapakket-JSON importeren"
+  },
+  "skinStudioImportPh": {
+    "message": "Plak JSON van eigen of communityskin…"
+  },
+  "skinStudioApplyOverlay": {
+    "message": "Ook aanbevolen ondertitelkleuren toepassen"
+  },
+  "skinStudioImportBtn": {
+    "message": "Importeren & toepassen"
+  },
+  "skinStudioImportErr": {
+    "message": "Ongeldige JSON of kleurwaarde. Controleer en probeer opnieuw."
+  },
+  "skinStudioCheckPass": {
+    "message": "Contrast in orde: tekst $TXT$:1 · accent $ACCENT$:1 · statuskleuren onderscheidend",
+    "placeholders": {
+      "txt": {
+        "content": "$1"
+      },
+      "accent": {
+        "content": "$2"
+      }
+    }
+  },
+  "skinStudioCheckWarn": {
+    "message": "Overweeg aanpassen: tekst $TXT$:1 · accent $ACCENT$:1 (streef naar ≥ 4.5:1 en duidelijk statusonderscheid)",
+    "placeholders": {
+      "txt": {
+        "content": "$1"
+      },
+      "accent": {
+        "content": "$2"
+      }
+    }
+  },
+  "skinStudioSaved": {
+    "message": "Eigen skin opgeslagen en toegepast."
+  },
+  "skinStudioCopied": {
+    "message": "Thema-JSON gekopieerd — klaar om te delen of in te dienen."
+  },
+  "skinStudioImportOk": {
+    "message": "“$NAME$” geïmporteerd en toegepast.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "skinCommunityTitle": {
+    "message": "Communityskins"
+  },
+  "skinCommunityRefresh": {
+    "message": "Communityskins vernieuwen"
+  },
+  "skinCommunityHint": {
+    "message": "Open-source GitHub-inzendingen met automatische contrastcontroles; alleen opgehaald uit de openbare index als je op Vernieuwen klikt."
+  },
+  "skinCommunityEmpty": {
+    "message": "Er staan nog geen communityskins in de lijst."
+  },
+  "skinCommunityUse": {
+    "message": "Toepassen"
+  },
+  "skinCommunityApplied": {
+    "message": "Communityskin “$NAME$” toegepast.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "skinCommunityLoading": {
+    "message": "Laden…"
+  },
+  "skinCommunityCount": {
+    "message": "$N$ communityskins geladen",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "skinCommunityErr": {
+    "message": "Communityskins laden mislukt. Probeer het later opnieuw."
+  },
+  "poolCardTitle": {
+    "message": "Gedeelde AI-vertalingen (optioneel)"
+  },
+  "poolReadLabel": {
+    "message": "Gedeelde AI-vertalingen gebruiken indien beschikbaar (gratis, standaard uit)"
+  },
+  "poolShareLabel": {
+    "message": "Ook AI-vertalingen van mijn eigen sleutel delen bij openbare video's (standaard uit)"
+  },
+  "poolEndpointLabel": {
+    "message": "Server voor gedeelde vertalingen (Cloudflare Workers)"
+  },
+  "poolEndpointPh": {
+    "message": "https://ytds-subtitle-pool.example.workers.dev"
+  },
+  "poolStatsZero": {
+    "message": "Syncstats: 0 regels gedeeld · 0 regels bespaard"
+  },
+  "poolStatsFmt": {
+    "message": "Syncstats: $SHARED$ regels gedeeld · $SAVED$ regels bespaard",
+    "placeholders": {
+      "SHARED": {
+        "content": "$1"
+      },
+      "SAVED": {
+        "content": "$2"
+      }
+    }
+  },
+  "poolPrivacyNote": {
+    "message": "Standaard uit — er wordt geen server benaderd tot je dit inschakelt. Bij gedeelde vertalingen gaan alleen de eerste 4 hextekens van de SHA-256-hash van de video-ID de deur uit, om een anonieme bucket op te halen. Als delen aanstaat, worden alleen vertaalde regels en cue-vingerafdrukken van openbare video's geüpload — nooit bronondertitels, API-sleutels, privé-/niet-vermelde/leden-only-/livevideo's of uitvoer van eigen prompts."
+  },
+  "poolEndpointBad": {
+    "message": "Alleen https://*.workers.dev of loopback-adressen worden geaccepteerd."
+  },
+  "poolEndpointMissingHint": {
+    "message": "Voer je Cloudflare Workers-URL in om gedeelde AI-vertalingen in te schakelen."
+  },
+  "poolMenuBadge": {
+    "message": "Vertaling wisselen ($MODEL$)",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      }
+    }
+  },
+  "poolErrNoPerm": {
+    "message": "Toestemming voor dat domein is vereist om dit in te schakelen."
+  },
+  "poolMenuReport": {
+    "message": "Slechte vertaling markeren"
+  },
+  "poolPromptTitle": {
+    "message": "Gedeelde AI-vertalingen inschakelen?"
+  },
+  "poolPromptBody": {
+    "message": "Optioneel (gratis): hergebruik AI-vertalingen die anderen voor openbare video's deelden, of deel ook de jouwe als je je eigen sleutel gebruikt (uploadt nooit bronondertitels, titels of sleutels)."
+  },
+  "poolPromptRead": {
+    "message": "Alleen gebruiken"
+  },
+  "poolPromptBoth": {
+    "message": "Gebruiken en delen"
+  },
+  "poolPromptNo": {
+    "message": "Uit laten"
+  },
+  "poolEndpointRequired": {
+    "message": "Voer een geldige Cloudflare Workers-URL in voordat je gedeelde AI-vertalingen inschakelt."
+  },
+  "backendStatusPool": {
+    "message": "Deze video: gedeelde AI-vertaling ($MODEL$)",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      }
+    }
+  },
+  "poolBetaBadge": {
+    "message": "Beta"
+  },
+  "poolMenuResume": {
+    "message": "Terug naar gedeelde AI"
+  },
+  "poolMenuUpvote": {
+    "message": "Nuttige vertaling"
+  },
+  "poolMenuUpvoted": {
+    "message": "Nuttig gemarkeerd"
+  },
+  "poolToastSwitched": {
+    "message": "Overgeschakeld naar gedeelde AI-vertaling ($MODEL$)",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      }
+    }
+  },
+  "poolToastFallback": {
+    "message": "Geen andere gedeelde vertalingen — overgeschakeld naar lokaal"
+  },
+  "poolToastFlagOk": {
+    "message": "Slechte vertaling gemarkeerd en overgeschakeld"
+  },
+  "poolToastFlagErr": {
+    "message": "Overgeschakeld (markeren mislukt of daglimiet bereikt)"
+  },
+  "poolToastUpOk": {
+    "message": "Bedankt — deze gedeelde vertaling als nuttig gemarkeerd"
+  },
+  "poolToastUpErr": {
+    "message": "Feedback kon niet worden verzonden — probeer het later opnieuw"
+  },
+  "secTtsHint": {
+    "message": "Volume · Stem"
+  },
+  "secLayoutHint": {
+    "message": "Volgorde · Positie · Tussenruimte"
+  },
+  "secExportHint": {
+    "message": "SRT"
+  },
+  "poolToastLoaded": {
+    "message": "Gedeelde AI-vertaling ($MODEL$) geladen · schakel over of geef feedback in het spelersmenu",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      }
+    }
+  },
+  "poolToastFlagPending": {
+    "message": "Overgeschakeld — melding wordt over 5s verzonden"
+  },
+  "poolToastUndo": {
+    "message": "Ongedaan maken"
+  },
+  "poolToastFlagUndone": {
+    "message": "Melding geannuleerd — gedeelde AI-vertaling hersteld"
+  },
+  "poolToastFlagCooldown": {
+    "message": "Te snel — wacht een paar seconden (voorlopig overgeschakeld)"
+  },
+  "poolCommunityStatsFmt": {
+    "message": "Communitypool: $VIDEOS$ video's met gedeelde AI-vertalingen ($CUES$ regels)",
+    "placeholders": {
+      "VIDEOS": {
+        "content": "$1"
+      },
+      "CUES": {
+        "content": "$2"
+      }
+    }
+  },
+  "optNavPool": {
+    "message": "Gedeelde AI"
+  },
+  "poolSecIntro": {
+    "message": "Hergebruik openbare AI-vertalingen die door de community zijn gedeeld, of deel vrijwillig je eigen. Standaard uit."
+  },
+  "optNavGeneral": {
+    "message": "Algemeen en uiterlijk"
+  },
+  "generalIntro": {
+    "message": "Interfacetaal, UI-skins, sneltoetsen, ingedrukt houden → snelheid, en JSON-back-up van instellingen."
+  },
+  "optGeneralAppearance": {
+    "message": "Interface en uiterlijk"
+  },
+  "optGeneralShortcuts": {
+    "message": "Sneltoetsen en afspelen"
+  },
+  "optByoGlobalHeading": {
+    "message": "Globale opties voor eigen sleutel"
+  },
+  "optPromptSub": {
+    "message": "Stijlregels toevoegen · Systeemprompt overschrijven"
+  },
+  "startGoGeneral": {
+    "message": "Algemeen en uiterlijk openen →"
+  },
+  "otourPoolTitle": {
+    "message": "Gedeelde AI-vertalingen (optioneel, standaard uit)"
+  },
+  "otourPoolBody": {
+    "message": "Apart tabblad voor de optionele communitypool: • Gedeelde vertalingen gebruiken: Gratis en standaard uit; stuurt alleen een 4-hex-voorvoegsel van de SHA-256-hash van de video-ID. • Openbare vertalingen delen: Schakel in om openbare vertalingen met eigen sleutel te uploaden — nooit bronondertitels, API Key, privé-, leden- of livevideo's, of uitvoer van aangepaste prompts. • Spelerbediening: Wissel van variant, stem omhoog of meld met 5 seconden Ongedaan maken vanuit het spelermenu."
+  },
+  "optModelPickPh": {
+    "message": "Selecteer een model…"
+  },
+  "optModelAutoFetchedPick": {
+    "message": "Sleutel opgeslagen en $N$ beschikbare modellen geladen — kies er hierboven één en druk daarna op Opslaan en testen.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
   }
 }

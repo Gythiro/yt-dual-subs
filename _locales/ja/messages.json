@@ -543,7 +543,7 @@
     "message": "翻訳サービスを設定"
   },
   "aboutIntro": {
-    "message": "この拡張機能の概要と、テキストの送信先について。"
+    "message": "バージョン、プライバシーに関する注意、リンク、トラブルシューティング用の診断。"
   },
   "aboutVersion": {
     "message": "バージョン"
@@ -552,7 +552,7 @@
     "message": "YouTube向けの2行字幕。原文と訳文を並べて表示し、フォント・色・位置は自由に変えられます。オープンソース、無料、広告なし。"
   },
   "aboutPrivacy": {
-    "message": "この拡張機能に当社のサーバーはなく、統計も収集しません。字幕テキストは、選んだ翻訳サービスと、有効にした場合は読み上げ用の音声プロバイダーおよび要約用に設定したプロバイダーにのみ送られます。自分のキーを使う場合、キーはこのパソコンにのみ保存されます。"
+    "message": "初期設定では、この拡張機能は開発者サーバーに接続せず、統計も収集しません。字幕テキストは、選択したサービス（オンにした場合は、選択した音声または要約プロバイダーも含む）にのみ送信されます。API キーはこの端末に留まります。Vertex モデルカタログとコミュニティスキンの任意の更新ボタンは、クリックしたときだけ gythiro.github.io から静的 JSON を読みます。任意の共有 AI 翻訳（初期オフ）は、設定した *.workers.dev エンドポイントから k-匿名の 4 桁 16 進プレフィックスバケットを読み、共有を選んだ場合のみ、公開動画の翻訳行とキューのフィンガープリントをアップロードします。元の字幕や API キーは送りません。"
   },
   "aboutChangelog": {
     "message": "変更履歴"
@@ -1362,9 +1362,6 @@
     "message": "この動画のキャプショントラックが見つからないため、表示するものがありません。",
     "description": "Popup: the engine status line when the page reported that the video has no caption track at all (the commonest support question)."
   },
-  "backendStatusNoVideo": {
-    "message": "YouTube動画を開くと2行の字幕が表示されます。すでに動画ページにいる場合はタブを再読み込みしてください。"
-  },
   "popupSummarize": {
     "message": "この動画を要約",
     "description": "Popup, under the provider row: opens the summary panel in the player. The panel says which provider it will use and what it will cost before anything is sent."
@@ -1395,12 +1392,6 @@
   },
   "optHoldSpeedHint": {
     "message": "再生中に右矢印キーを長押しすると一時的に加速し、離すと元の再生速度に戻ります。短押しは従来どおり 5 秒早送りし、← キーは変わりません。"
-  },
-  "optAdvTitle": {
-    "message": "詳細設定"
-  },
-  "optAdvSub": {
-    "message": "設定バックアップ · カスタムプロンプト"
   },
   "optCfgBackupTitle": {
     "message": "設定のバックアップと復元"
@@ -1441,7 +1432,7 @@
     "message": "内蔵の行番号揃えルールの末尾に追記され、出力形式を崩しません。独自キーのチャットモデルに適用されます（DeepL と無料エンジンでは未使用）。"
   },
   "optPromptRiskWarn": {
-    "message": "システムプロンプト全体を上書きすると行番号の対応が崩れ、分割再試行で API 使用量が増えるおそれがあります。先に上の「設定をエクスポート」でバックアップしてください。"
+    "message": "システムプロンプト全体を置き換えると、字幕の行揃えが崩れ、分割の再試行が発生し、余分なAPIクォータを消費することがあります。先に下の「設定をエクスポート」で設定をバックアップしてください。"
   },
   "optPromptUnlockLabel": {
     "message": "リスクを理解し設定をバックアップしました。システムプロンプトの全面上書きを解除する"
@@ -1450,7 +1441,7 @@
     "message": "システムプロンプト全文（内蔵ルールを上書き）"
   },
   "optPromptSystemHint": {
-    "message": "空欄の場合は内蔵プロンプトが使われます。{{lang}}（訳文言語）と {{count}}（行数）を使用でき、N|translation または G.K|translation 形式を維持してください。"
+    "message": "空欄の場合は内蔵プロンプトが使われます。{{lang}}（訳文言語）と {{count}}（行数）を使用でき、N|translation 形式を維持してください。"
   },
   "optPromptReset": {
     "message": "既定のプロンプトに戻す"
@@ -1497,7 +1488,7 @@
     "message": "プレーヤー右下のクイック操作"
   },
   "tourS2Body": {
-    "message": "• 拡張アイコン：クリックで二言語字幕のオン/オフを切替。 • ▾ 矢印：クイックメニューから「テキスト選択」「この文をもう一度」「要約」を使えます。"
+    "message": "• 拡張機能アイコン: クリックでバイリンガル字幕のオン/オフを切り替えます。 • ▾ 矢印: 「テキスト選択」「この文を再生」「要約」のクイックメニューを開き、共有 AI 翻訳の利用中は翻訳の切り替えや問題の通知もできます。"
   },
   "tourS3Title": {
     "message": "ポップアップで「行スタイル」と「レイアウト」"
@@ -1509,7 +1500,7 @@
     "message": "無料翻訳と「自分のキー」"
   },
   "tourS4Body": {
-    "message": "• 無料モード：「翻訳エンジン」は初期状態で YouTube / Google 翻訳を使います（品質は提供元依存）。 • 自分のキー：より自然な AI 翻訳や要約、クラウド「読み上げ」を使うには、ポップアップの歯車から「翻訳サービス」で自分の API キーを設定してください。"
+    "message": "• 無料モード: 「エンジン」は初期状態で YouTube / Google Translate を使います（翻訳品質はそれらに依存します）。 • 共有 AI 翻訳: 任意（初期はオフ）— ポップアップの案内または設定から有効にすると、共有された公開動画の AI 翻訳を再利用できます。 • 自分のキー: より自然な AI 翻訳、要約、クラウドの「読み上げ」には、歯車アイコンから設定を開き、自分の API キーを追加します。"
   },
   "tourS5Title": {
     "message": "SRT 書き出し・ショートカット・ガイド再表示"
@@ -1542,13 +1533,10 @@
     "message": "字幕エクスポート・クイックメニュー・追加機能"
   },
   "startS5Body": {
-    "message": "ポップアップ下部の「エクスポート」から SRT を保存し、「この拡張機能について」でショートカットや → 長押し倍速を設定できます。"
+    "message": "ポップアップ下部からSRTを書き出します。ショートカット、スキン、長押し → 速度は「一般と外観」にあります。"
   },
   "startS5Alt": {
     "message": "ポップアップとプレーヤーの図解：下部の SRT エクスポートボタンとプレーヤー右下のクイックメニュー矢印"
-  },
-  "startGoAbout": {
-    "message": "「この拡張機能について」を開く →"
   },
   "fontsStyleGuide": {
     "message": "ここではポップアップのフォント候補一覧のみを管理します。動画上の翻訳・原文のフォント、サイズ、文字色、背景色を変えるには、拡張機能のポップアップで「行のスタイル」を開いてください。"
@@ -1561,12 +1549,6 @@
   },
   "ttsSectionGuide": {
     "message": "既定の「ブラウザ標準の音声」はキー不要で使えます。クラウド音声を使う場合は左からプロバイダーを選びキーを入力して「保存してテスト」を押し、下またはポップアップでオンにしてください。"
-  },
-  "aboutTourLabel": {
-    "message": "クイックガイド"
-  },
-  "aboutTourHint": {
-    "message": "開いている YouTube 動画タブへ移動し、5 ステップのインタラクティブガイドを再表示します。"
   },
   "layoutMoreTitle": {
     "message": "拡大縮小とドラッグのオプション"
@@ -1581,7 +1563,7 @@
     "message": "翻訳先言語・エンジン・要約"
   },
   "ptourS2Body": {
-    "message": "• 翻訳先の言語：視聴中の動画の翻訳言語をすぐ切り替えられます。 • 翻訳エンジン：無料モードは YouTube / Google 翻訳を使用します（品質は提供元依存）。より自然な AI 翻訳は「自分のキー」へ切り替えて設定します。 • 動画を要約：YouTube 動画を開くと下にワンクリック要約が表示されます。"
+    "message": "• 翻訳先言語: 現在の動画の翻訳言語を切り替えます。 • エンジン: 無料モードは YouTube / Google Translate を使います。共有 AI 翻訳を有効にするか、「自分のキー」に切り替えることもできます（2行のプロバイダーとモデル選択）。 • 要約: YouTube動画では、ワンクリックの AI 要約が下に表示されます。"
   },
   "ptourS3Title": {
     "message": "配置・行間・動作スイッチ"
@@ -1614,13 +1596,13 @@
     "message": "翻訳サービス：自分のキーとローカル AI"
   },
   "otourS2Body": {
-    "message": "無料モードは YouTube / Google 翻訳をそのまま使います（品質は提供元依存）。より自然な AI 翻訳や要約にはここでキーを設定します： • 中央欄で絞り込み：名前検索や「設定済み」で絞り込めます。選択しても使用中のエンジンはすぐには切り替わりません。 • モデル取得：キー入力後にモデル一覧を取得するか「カスタム…」で手入力できます。 • サイトとプライバシー：一部サービスは中国版と国際版でキーが別です。「保存してテスト」で有効になり、キーはこの端末のみに保存されます。"
+    "message": "無料モードは YouTube または Google Translate を直接使います（品質はそれらに依存します）。より高品質なAI翻訳や要約には、ここで自分のキーを追加してください: • プロバイダー絞り込み: 名前で検索するか、中央列の「設定済み」で絞り込みます — 閲覧しても使用中のエンジンは切り替わりません。 • モデルと推論: 「自分のキーでモデルを取得」（Vertex AI キーの確認を含む）をクリックし、対応時は「推論モード」を切り替えて遅延とコストを抑えます。 • 地域とプライバシー: 一部のプロバイダーは中国向けとグローバルのサイトが分かれています。「保存してテスト」をクリックして有効化します — キーはこの端末に残ります。"
   },
   "otourS3Title": {
-    "message": "節約に役立つ「先読み翻訳」"
+    "message": "自分のキーのグローバル設定：先読み、推論、プロンプト"
   },
   "otourS3Body": {
-    "message": "「翻訳サービス」最下部にあり、すべての「自分のキー」に適用されます： • 標準：再生速度が速いほど先まで翻訳し、滑らかに繋ぎます。 • 節約：次の 2 文だけ先読みしてリクエストと消費を抑えます（シーク時に少し待つ場合あり）。 • 無料エンジン：既定の先読み動作のまま動きます。"
+    "message": "翻訳サービスの下部にあり、自分のキーを使うすべてのプロバイダーに適用されます： • 先読み：スムーズな高速化には「標準」、API費用を抑えるには「リーン」（次の2行）を選びます。 • 推論モード：より速く安価な字幕のため、長い思考チェーンをデフォルトで無効にします。 • カスタム翻訳プロンプト：安全なスタイル規則を追加するか、ワンクリックでリセットできるシステムプロンプトの完全上書きを解除します。"
   },
   "otourS4Title": {
     "message": "ポップアップの「翻訳先言語」を整理"
@@ -1647,16 +1629,16 @@
     "message": "• 音量バランス：ここで読み上げをオンにし、読み上げ音量と元の動画音量を調整。 • 各文を最後まで読む：倍速再生で長文が途切れるのを防ぎ、読み終えるまで自動で減速して余白で元の速度へ復帰。 • 自動ダッキング：大きく減速した際は元音声をさらに下げて聞きやすくします。"
   },
   "otourS8Title": {
-    "message": "スキン・6 つのショートカット・→ 長押し倍速"
+    "message": "一般と外観：スキン、ショートカット、JSONバックアップ"
   },
   "otourS8Body": {
-    "message": "• UI 言語と 6 スキン：翻訳先言語とは独立して切替、クリックで即反映。 • 6 つのショートカット：Chrome 管理で初期は未割り当て。「ショートカットを設定」で字幕/読み上げ/訳文切替と再再生/前/次を設定。 • → 長押し倍速：右矢印長押しで一時 2×/3×、離すと復帰（短押しは 5 秒送り）。 • ガイド再表示：ここから両方のガイドをいつでも開けます。"
+    "message": "• 言語とスキン：UI言語、組み込みテーマ6種を切り替えるか、カスタムスキンスタジオとコミュニティギャラリーを開きます。 • ショートカットと長押し → 速度：Chromeショートカットを最大6つ割り当て、右矢印長押しで2×または3×再生を設定します。 • 設定のバックアップ：いつでも設定をJSONとして書き出しまたは復元できます — API Keyはデフォルトで除外されます。"
   },
   "otourS9Title": {
-    "message": "診断情報と折りたたまれた「詳細設定」"
+    "message": "情報とワンクリックのトラブルシューティング診断"
   },
   "otourS9Body": {
-    "message": "「詳細」最下部に 3 つの上級機能があります（プレビュー用に展開済み）： • 診断情報をコピー：字幕不具合時に上のボタンで報告用データを生成。 • JSON バックアップ：同期設定を書き出し・復元（API キーは既定で除外）。 • カスタム翻訳プロンプト：上欄で用語や文体を安全に追記。チェック確認後にシステム文全体の上書きと初期化も使えます。"
+    "message": "• バージョンとプライバシー：実行中のバージョン、プライバシー概要、変更履歴、ロードマップを確認します。 • クイックチェックリスト：動画で字幕が表示されないときの3つの確認。 • 診断情報をコピー：問題報告やメールに添付できる安全なレポート（API Keyなし）を生成します。"
   },
   "optReplaySelfTour": {
     "message": "設定ガイドを再表示"
@@ -1687,5 +1669,376 @@
   },
   "backendFreeCta": {
     "message": "自分の API を設定"
+  },
+  "poolFreeCta": {
+    "message": "共有 AI 翻訳"
+  },
+  "optModelsDocLink": {
+    "message": "モデル一覧"
+  },
+  "optThinkingLabel": {
+    "message": "推論モード"
+  },
+  "optThinkingOff": {
+    "message": "オフ（高速・省トークン・推奨）"
+  },
+  "optThinkingAuto": {
+    "message": "推論を許可（低速・トークン多）"
+  },
+  "optThinkingHint": {
+    "message": "一部のモデルは既定で回答前に思考し、字幕が「…」のまま残り、出力トークンが増えます。オフにするとプロバイダーへ思考の無効化を求め、モデルが拒否した場合はパラメータを自動で省略します。"
+  },
+  "byoErrVertexRegion404": {
+    "message": "このモデルは、お使いの Vertex キーのリージョンでは利用できません。上の「自分のキーでモデル一覧」をクリックして利用可能なモデルを確認するか、Google Gemini プロバイダーを使ってください。"
+  },
+  "optModelAutoRecovered": {
+    "message": "このモデルは利用できません。キーで利用可能なモデルを $N$ 件取得しました。上から選んで再テストしてください。",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "optModelsFetchedPartial": {
+    "message": "$N$ 件のモデルを検出（レート制限中。一覧が不完全な可能性あり。後で再試行）",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "optModelsCatalogStale": {
+    "message": "$N$ 件のモデルを検出（リモートカタログが 7 日以上前）",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "skinCustomRadio": {
+    "message": "カスタム: $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "skinStudioToggle": {
+    "message": "カスタム／コミュニティスキン"
+  },
+  "skinStudioName": {
+    "message": "スキン名"
+  },
+  "skinStudioNamePh": {
+    "message": "例: Midnight Jade"
+  },
+  "skinStudioBg": {
+    "message": "ページ背景"
+  },
+  "skinStudioSurface": {
+    "message": "カード背景"
+  },
+  "skinStudioTxt": {
+    "message": "文字色"
+  },
+  "skinStudioAccent": {
+    "message": "アクセント色"
+  },
+  "skinStudioHotUse": {
+    "message": "第2アクティブ色を使う"
+  },
+  "skinStudioSave": {
+    "message": "保存して適用"
+  },
+  "skinStudioCopyJson": {
+    "message": "JSON をコピー"
+  },
+  "skinStudioSubmit": {
+    "message": "コミュニティに投稿"
+  },
+  "skinStudioImportLabel": {
+    "message": "テーマパック JSON を読み込む"
+  },
+  "skinStudioImportPh": {
+    "message": "カスタムまたはコミュニティのスキン JSON を貼り付け…"
+  },
+  "skinStudioApplyOverlay": {
+    "message": "推奨の字幕色も適用"
+  },
+  "skinStudioImportBtn": {
+    "message": "読み込んで適用"
+  },
+  "skinStudioImportErr": {
+    "message": "JSON または色の値が無効です。確認して再試行してください。"
+  },
+  "skinStudioCheckPass": {
+    "message": "コントラスト合格: 文字 $TXT$:1 · アクセント $ACCENT$:1 · 状態色は区別可能",
+    "placeholders": {
+      "txt": {
+        "content": "$1"
+      },
+      "accent": {
+        "content": "$2"
+      }
+    }
+  },
+  "skinStudioCheckWarn": {
+    "message": "調整を検討: 文字 $TXT$:1 · アクセント $ACCENT$:1（目安 ≥ 4.5:1、状態色の明確な区別）",
+    "placeholders": {
+      "txt": {
+        "content": "$1"
+      },
+      "accent": {
+        "content": "$2"
+      }
+    }
+  },
+  "skinStudioSaved": {
+    "message": "カスタムスキンを保存して適用しました。"
+  },
+  "skinStudioCopied": {
+    "message": "テーマ JSON をコピーしました。共有や投稿に使えます。"
+  },
+  "skinStudioImportOk": {
+    "message": "「$NAME$」を読み込んで適用しました。",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "skinCommunityTitle": {
+    "message": "コミュニティスキン"
+  },
+  "skinCommunityRefresh": {
+    "message": "コミュニティスキンを更新"
+  },
+  "skinCommunityHint": {
+    "message": "GitHub のオープンソース投稿で、自動コントラスト検査済み。更新をクリックしたときだけ公開インデックスから取得します。"
+  },
+  "skinCommunityEmpty": {
+    "message": "コミュニティスキンはまだありません。"
+  },
+  "skinCommunityUse": {
+    "message": "適用"
+  },
+  "skinCommunityApplied": {
+    "message": "コミュニティスキン「$NAME$」を適用しました。",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "skinCommunityLoading": {
+    "message": "読み込み中…"
+  },
+  "skinCommunityCount": {
+    "message": "コミュニティスキンを $N$ 件読み込みました",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "skinCommunityErr": {
+    "message": "コミュニティスキンを読み込めませんでした。しばらくしてから再試行してください。"
+  },
+  "poolCardTitle": {
+    "message": "共有 AI 翻訳（任意）"
+  },
+  "poolReadLabel": {
+    "message": "利用可能な共有 AI 翻訳を使う（無料・初期オフ）"
+  },
+  "poolShareLabel": {
+    "message": "公開動画で自分のキーの AI 翻訳も共有する（初期オフ）"
+  },
+  "poolEndpointLabel": {
+    "message": "共有翻訳サーバー（Cloudflare Workers）"
+  },
+  "poolEndpointPh": {
+    "message": "https://ytds-subtitle-pool.example.workers.dev"
+  },
+  "poolStatsZero": {
+    "message": "同期統計: 共有 0 行 · 節約 0 行"
+  },
+  "poolStatsFmt": {
+    "message": "同期統計: 共有 $SHARED$ 行 · 節約 $SAVED$ 行",
+    "placeholders": {
+      "SHARED": {
+        "content": "$1"
+      },
+      "SAVED": {
+        "content": "$2"
+      }
+    }
+  },
+  "poolPrivacyNote": {
+    "message": "初期はオフで、有効にするまでサーバーには接続しません。共有翻訳を使うときは、匿名バケット取得のため、動画 ID の SHA-256 ハッシュ先頭 4 桁の 16 進数のみを送ります。共有を有効にすると、公開動画の翻訳行とキューのフィンガープリントのみをアップロードします。元の字幕、API キー、非公開／限定公開／メンバー限定／ライブ配信、カスタムプロンプトの出力は送りません。"
+  },
+  "poolEndpointBad": {
+    "message": "https://*.workers.dev またはループバックアドレスのみ受け付けます。"
+  },
+  "poolEndpointMissingHint": {
+    "message": "共有 AI 翻訳を有効にするには、Cloudflare Workers の URL を入力してください。"
+  },
+  "poolMenuBadge": {
+    "message": "翻訳を切替（$MODEL$）",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      }
+    }
+  },
+  "poolErrNoPerm": {
+    "message": "有効にするには、このドメインへのアクセス許可が必要です。"
+  },
+  "poolMenuReport": {
+    "message": "翻訳の問題を知らせる"
+  },
+  "poolPromptTitle": {
+    "message": "共有 AI 翻訳を有効にしますか？"
+  },
+  "poolPromptBody": {
+    "message": "任意（無料）: 公開動画では他の人が共有した AI 翻訳を再利用できます。自分のキーを使うときは、自分の翻訳も共有できます（元の字幕、タイトル、キーはアップロードしません）。"
+  },
+  "poolPromptRead": {
+    "message": "利用のみ"
+  },
+  "poolPromptBoth": {
+    "message": "利用して共有"
+  },
+  "poolPromptNo": {
+    "message": "オフのまま"
+  },
+  "poolEndpointRequired": {
+    "message": "共有 AI 翻訳を有効にする前に、有効な Cloudflare Workers URL を入力してください。"
+  },
+  "backendStatusPool": {
+    "message": "この動画：共有 AI 翻訳（$MODEL$）",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      }
+    }
+  },
+  "poolBetaBadge": {
+    "message": "ベータ"
+  },
+  "poolMenuResume": {
+    "message": "共有AIに戻る"
+  },
+  "poolMenuUpvote": {
+    "message": "役立つ翻訳"
+  },
+  "poolMenuUpvoted": {
+    "message": "役立つとマーク"
+  },
+  "poolToastSwitched": {
+    "message": "共有AI翻訳に切り替えました ($MODEL$)",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      }
+    }
+  },
+  "poolToastFallback": {
+    "message": "他の共有翻訳がありません — ローカルに切り替えました"
+  },
+  "poolToastFlagOk": {
+    "message": "不適切な翻訳を報告して切り替えました"
+  },
+  "poolToastFlagErr": {
+    "message": "切り替えました（報告失敗または1日の上限）"
+  },
+  "poolToastUpOk": {
+    "message": "ありがとうございます — この共有翻訳を役立つとマークしました"
+  },
+  "poolToastUpErr": {
+    "message": "フィードバックを送信できませんでした — 後でもう一度お試しください"
+  },
+  "secTtsHint": {
+    "message": "音量 · 音声"
+  },
+  "secLayoutHint": {
+    "message": "順序 · 位置 · 間隔"
+  },
+  "secExportHint": {
+    "message": "SRT"
+  },
+  "poolToastLoaded": {
+    "message": "共有AI翻訳を読み込みました ($MODEL$) · プレーヤーメニューで切り替えまたはフィードバック",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      }
+    }
+  },
+  "poolToastFlagPending": {
+    "message": "切り替えました — 5秒後に報告を送信します"
+  },
+  "poolToastUndo": {
+    "message": "元に戻す"
+  },
+  "poolToastFlagUndone": {
+    "message": "報告をキャンセルしました — 共有AI翻訳を復元しました"
+  },
+  "poolToastFlagCooldown": {
+    "message": "操作が速すぎます — 数秒お待ちください（一時的に切り替えました）"
+  },
+  "poolCommunityStatsFmt": {
+    "message": "コミュニティプール：共有AI翻訳付きの動画 $VIDEOS$ 本（$CUES$ 行）",
+    "placeholders": {
+      "VIDEOS": {
+        "content": "$1"
+      },
+      "CUES": {
+        "content": "$2"
+      }
+    }
+  },
+  "optNavPool": {
+    "message": "共有 AI"
+  },
+  "poolSecIntro": {
+    "message": "コミュニティが共有した公開 AI 翻訳を再利用するか、自分の翻訳を任意で共有できます。初期はオフです。"
+  },
+  "optNavGeneral": {
+    "message": "一般と外観"
+  },
+  "generalIntro": {
+    "message": "インターフェース言語、UIスキン、キーボードショートカット、長押し → 速度、JSON設定のバックアップ。"
+  },
+  "optGeneralAppearance": {
+    "message": "インターフェースと外観"
+  },
+  "optGeneralShortcuts": {
+    "message": "ショートカットと再生"
+  },
+  "optByoGlobalHeading": {
+    "message": "自分のキーのグローバル設定"
+  },
+  "optPromptSub": {
+    "message": "スタイル規則を追加 · システムプロンプトを上書き"
+  },
+  "startGoGeneral": {
+    "message": "一般と外観を開く →"
+  },
+  "otourPoolTitle": {
+    "message": "共有AI翻訳（任意、デフォルトはオフ）"
+  },
+  "otourPoolBody": {
+    "message": "任意のコミュニティプール専用タブ： • 共有翻訳を使う：無料で、デフォルトはオフです。動画IDのSHA-256ハッシュの先頭4桁の16進プレフィックスだけを送信します。 • 公開翻訳を共有：自分のキーによる公開翻訳のアップロードに参加します — 元の字幕、API Key、非公開・メンバー限定・ライブ配信、カスタムプロンプトの出力は送りません。 • プレーヤー操作：プレーヤーメニューからバリエーションの切り替え、高評価、報告ができ、5秒間の取り消しが使えます。"
+  },
+  "optModelPickPh": {
+    "message": "モデルを選択…"
+  },
+  "optModelAutoFetchedPick": {
+    "message": "キーを保存し、$N$ 件の利用可能なモデルを読み込みました。上から1つ選び、保存してテストを押してください。",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
   }
 }

@@ -125,9 +125,6 @@
     "message": "Walang nakitang caption track sa video na 'to, kaya walang ipapakita.",
     "description": "Popup: the engine status line when the page reported that the video has no caption track at all (the commonest support question)."
   },
-  "backendStatusNoVideo": {
-    "message": "Magbukas ng YouTube video at lalabas sa ibabaw ang dalawang linya. Kung nasa video ka na, i-reload ang tab."
-  },
   "secLayout": {
     "message": "Pagkakaayos"
   },
@@ -579,7 +576,7 @@
     "message": "Mag-set up ng serbisyo ng pagsasalin"
   },
   "aboutIntro": {
-    "message": "Ano 'to, at saan pupunta ang teksto mo."
+    "message": "Bersyon, mga tala sa privacy, mga link, at troubleshooting diagnostics."
   },
   "aboutVersion": {
     "message": "Bersyon"
@@ -657,7 +654,7 @@
     "message": "Pangalawang linya ng subtitle para sa YouTube: orihinal sa isang linya, pagsasalin sa kabila, font, kulay at posisyon ay sa'yo. Open source, libre, walang ads."
   },
   "aboutPrivacy": {
-    "message": "Walang sariling server ang extension at walang kinokolektang istatistika. Pumupunta lang ang teksto ng subtitle sa mga serbisyong pinili mo: ang serbisyo ng pagsasalin na pinili mo at, kung i-on mo, ang speech provider para sa pagbasa nang malakas at ang provider na naka-set mo para sa mga buod. Sa sarili mong key, sa computer na 'to lang naka-store ang key."
+    "message": "Bilang default, hindi kumokonekta ang extension na ito sa anumang server ng developer at hindi nangongolekta ng istatistika. Ang teksto ng subtitle ay napupunta lang sa serbisyong pinili mo (at, kung i-on mo, sa napili mong speech o summary provider). Nananatili sa makinang ito ang iyong mga API key. Ang opsyonal na refresh button para sa Vertex model catalog at community skin ay nagbabasa ng static JSON mula sa gythiro.github.io kapag na-click lang. Ang opsyonal na ibinahaging salin ng AI (naka-off bilang default) ay nagbabasa ng k-anonymous 4-hex prefix bucket mula sa naka-configure mong *.workers.dev endpoint at, kung mag-opt in ka sa pagbabahagi, nag-a-upload ng isinaling linya at cue fingerprint para sa pampublikong video — hindi kailanman ang raw source caption o API key."
   },
   "aboutChangelog": {
     "message": "Talaan ng pagbabago"
@@ -1400,12 +1397,6 @@
   "optHoldSpeedHint": {
     "message": "Pindutin nang matagal ang kanang arrow key habang nanonood upang pabilisin, at bitawan upang bumalik sa dating bilis. Ang maikling pindot ay uusad pa rin nang 5 segundo; hindi magbabago ang ←."
   },
-  "optAdvTitle": {
-    "message": "Mga advanced na opsyon"
-  },
-  "optAdvSub": {
-    "message": "Backup ng config · Custom prompt"
-  },
   "optCfgBackupTitle": {
     "message": "Pag-backup at pag-restore ng configuration"
   },
@@ -1445,7 +1436,7 @@
     "message": "Idinurugtong pagkatapos ng built-in na mga panuntunan nang hindi sinisira ang bilang ng linya. Gumagana sa mga chat model na may sariling key (hindi gumagamit ng prompt ang DeepL at mga libreng engine)."
   },
   "optPromptRiskWarn": {
-    "message": "Ang pagpalit sa buong system prompt ay maaaring makasira sa alignment ng linya, magdulot ng split retry, at gumamit ng dagdag na API quota. Mag-export muna ng backup sa itaas."
+    "message": "Ang pagpapalit ng buong system prompt ay maaaring sumira sa pagkakahanay ng mga linya ng subtitle, mag-trigger ng split retries, at gumamit ng dagdag na API quota. I-back up muna ang iyong mga setting gamit ang \"I-export ang mga setting\" sa ibaba."
   },
   "optPromptUnlockLabel": {
     "message": "Nauunawaan ko ang panganib at na-backup ko ang mga setting; i-unlock ang buong pag-override ng system prompt"
@@ -1454,7 +1445,7 @@
     "message": "Buong system prompt (pinapalitan ang built-in na panuntunan)"
   },
   "optPromptSystemHint": {
-    "message": "Kung walang laman, gagamitin pa rin ang built-in na prompt. Sinusuportahan ang {{lang}} (target na wika) at {{count}} (bilang ng linya); panatilihin ang format na N|translation o G.K|translation."
+    "message": "Kung walang laman, gagamitin pa rin ang built-in na prompt. Sinusuportahan ang {{lang}} (target na wika) at {{count}} (bilang ng linya); panatilihin ang format na N|translation."
   },
   "optPromptReset": {
     "message": "I-reset ang prompt sa default"
@@ -1501,7 +1492,7 @@
     "message": "Mabilisang kontrol sa player bar"
   },
   "tourS2Body": {
-    "message": "• Icon ng subtitle: I-click para i-on o i-off agad ang dalawahang subtitle. • Arrow ▾: Buksan ang mabilisang menu para sa 'Piliin ang teksto', 'Ulitin ang pangungusap', at 'Buod'."
+    "message": "• Icon ng extension: I-click para i-on o i-off ang bilingual na subtitle. • ▾ arrow: Buksan ang mabilisang menu para sa \"Piliin para kopyahin\", \"Ulitin ang pangungusap\", \"Ibuod\", o magpalit/magpaalam ng isyu kapag gumagamit ng ibinahaging salin ng AI."
   },
   "tourS3Title": {
     "message": "Ayusin ang 'Istilo ng linya' at 'Layout'"
@@ -1513,7 +1504,7 @@
     "message": "Libreng salin at 'Sariling key'"
   },
   "tourS4Body": {
-    "message": "• Libreng mode: Gumagamit ng YouTube / Google Translate bilang default (sa kanila nakadepende ang kalidad). • Sariling key: Para sa mas natural na AI translation, buod o cloud na pagbasa, buksan ang Mga Setting sa gear icon at ilagay ang iyong API key."
+    "message": "• Libreng mode: Ginagamit ng \"Engine\" ang YouTube / Google Translate agad (nakadepende sa kanila ang kalidad ng salin). • Ibinahaging salin ng AI: Opsyonal (naka-off bilang default) — paganahin mula sa popup prompt o Settings para gamitin muli ang ibinahaging salin ng AI sa pampublikong video. • Sarili mong key: Para sa mas natural na salin ng AI, buod, o cloud na \"Basahin nang malakas\", buksan ang Settings sa gear icon para magdagdag ng sarili mong API key."
   },
   "tourS5Title": {
     "message": "I-export ang SRT, shortcut at gabay"
@@ -1546,13 +1537,10 @@
     "message": "Pag-export ng subtitle, mabilisang menu at iba pa"
   },
   "startS5Body": {
-    "message": "Gamitin ang \"I-export\" (SRT) sa ibaba ng popup, baguhin ang \"Pumili ng teksto\" o \"Buod\" sa ▾ menu ng player, at itakda ang mga shortcut sa \"Tungkol\"."
+    "message": "I-export ang SRT mula sa footer ng popup; ang mga shortcut, skin, at hold → speed ay nasa Pangkalahatan at hitsura."
   },
   "startS5Alt": {
     "message": "Diagram ng popup at player: button ng SRT export sa ibaba at ▾ arrow ng mabilisang menu sa ibaba-kanan ng player"
-  },
-  "startGoAbout": {
-    "message": "Buksan ang \"Tungkol\" →"
   },
   "fontsStyleGuide": {
     "message": "Dito lang pinamamahalaan ang listahan ng mga font na lalabas sa popup. Para baguhin ang font, laki, kulay o background ng subtitle sa video, buksan ang popup sa \"Istilo ng linya\"."
@@ -1565,12 +1553,6 @@
   },
   "ttsSectionGuide": {
     "message": "Gumagana ang default na \"Sariling boses ng browser mo\" kahit walang key. Para sa mga boses sa cloud, pumili ng provider sa kaliwa, ilagay ang key, pindutin ang \"I-save at i-test\", at buksan sa ibaba o sa popup."
-  },
-  "aboutTourLabel": {
-    "message": "Mabilisang gabay"
-  },
-  "aboutTourHint": {
-    "message": "Lilipat sa nakabukas na tab ng YouTube at ipapakita ulit ang 5-hakbang na gabay."
   },
   "layoutMoreTitle": {
     "message": "Mga opsyon sa laki at pag-drag"
@@ -1585,7 +1567,7 @@
     "message": "Wika, engine at buod"
   },
   "ptourS2Body": {
-    "message": "• Wika ng salin: Palitan agad ang wika ng salin para sa kasalukuyang video. • Engine: Libreng YouTube / Google Translate ang gamit (sa kanila ang kalidad); lumipat sa Sariling key para sa mas mahusay na AI. • Ibuod: Sa YouTube video, lalabas sa ibaba ang one-click AI summary."
+    "message": "• Target na wika: Palitan ang wika ng salin para sa kasalukuyang video. • Engine: Gumagamit ang libreng mode ng YouTube / Google Translate; maaari mo ring paganahin ang ibinahaging salin ng AI o lumipat sa \"Sarili mong key\" (dalawang-hanay na picker ng provider at model). • Ibuod: Sa YouTube video, lalabas sa ibaba ang one-click na buod ng AI."
   },
   "ptourS3Title": {
     "message": "Puwesto, pagitan at mga switch"
@@ -1618,13 +1600,13 @@
     "message": "Serbisyo sa pagsasalin: sariling key at lokal na AI"
   },
   "otourS2Body": {
-    "message": "Direktang YouTube o Google Translate ang libreng mode (sa kanila ang kalidad); ilagay dito ang sariling key para sa mas mahusay na AI translation o buod: • Salain ang provider: Maghanap sa pangalan o salain ang Naka-set up sa gitnang kolum — hindi mababago ang aktibong engine sa pagtingin lang. • Mga modelo: Kunin ang listahan gamit ang key o pumili ng Custom. • Rehiyon at privacy: May ilang provider na magkahiwalay ang China at global account; pindutin ang I-save at i-test — mananatili lang sa device na ito ang key."
+    "message": "Direktang ginagamit ng libreng mode ang YouTube o Google Translate (nakadepende sa kanila ang kalidad); magdagdag dito ng sarili mong key para sa mas mataas na kalidad ng AI translation o buod: • I-filter ang mga provider: Maghanap ayon sa pangalan o i-filter ayon sa \"Naka-configure\" sa gitnang column — hindi pinapalitan ng pagba-browse ang aktibong engine. • Mga model at reasoning: I-click ang \"Kunin ang mga model gamit ang key ko\" (kasama ang Vertex AI key probing) at i-toggle ang \"Reasoning mode\" kapag suportado para mabawasan ang delay at gastos. • Mga rehiyon at privacy: Pinaghihiwalay ng ilang provider ang China at global na site; i-click ang \"I-save at i-test\" para i-activate — nananatili ang mga key sa device na ito."
   },
   "otourS3Title": {
-    "message": "Nakatagong tipid-mode: 'Paunang pagbasa'"
+    "message": "Pandaigdigang opsyon ng sariling key: look-ahead, reasoning at prompts"
   },
   "otourS3Body": {
-    "message": "Nasa pinakababa ng Serbisyo sa pagsasalin para sa lahat ng sariling key: • Standard: Mas malayo ang paunang salin sa mas mabilis na playback para tuloy-tuloy. • Tipid: Susunod na dalawang pangungusap lang ang isasalin para mabawasan ang request at gastos. • Libreng engine: Nananatili sa default na kilos."
+    "message": "Sa ibaba ng Translation service, naaangkop sa lahat ng own-key provider: • Look ahead: Piliin ang Standard para sa maayos na pagpapabilis o Lean (susunod na dalawang linya) para bawasan ang API spend. • Reasoning mode: Hindi pinapagana ang mahahabang thinking chain bilang default para sa mas mabilis at mas murang subtitle. • Custom translation prompts: Magdagdag ng ligtas na style rules, o i-unlock ang buong system-prompt override na may one-click reset."
   },
   "otourS4Title": {
     "message": "Ayusin ang listahan ng wika sa popup"
@@ -1651,16 +1633,16 @@
     "message": "• Timpla ng volume: I-on ang pagbasa rito at balansehin ang boses at orihinal na tunog. • Tapusin bawat pangungusap: Sa mabilis na playback napuputol ang mahabang linya — babagalan nito nang sapat ang video at hahabol sa pagitan. • Dagdag na paghina: Kapag bumagal nang husto, mas hihina pa ang orihinal na tunog."
   },
   "otourS8Title": {
-    "message": "Mga tema, 6 shortcut at pindutin nang matagal ang →"
+    "message": "Pangkalahatan at hitsura: skins, shortcuts at JSON backup"
   },
   "otourS8Body": {
-    "message": "• Wika at 6 na tema: Palitan agad ang wika ng UI at tema, hiwalay sa wika ng salin. • 6 na shortcut ng Chrome: Walang nakatakda sa simula — i-click ang 'Itakda ang shortcut' para sa subtitle/pagbasa/salin at ulit/nakaraan/susunod. • Matagal na →: Hawakan ang kanang arrow para sa 2×/3×, bitawan para bumalik (maikling pindot +5s). • Ulitin ang gabay: Buksan muli ang dalawang gabay dito."
+    "message": "• Wika at skins: Palitan ang UI language, 6 built-in themes, o buksan ang Custom skin studio at community gallery. • Shortcuts at hold → speed: Mag-bind ng hanggang 6 Chrome shortcuts at itakda ang 2× o 3× hold-right-arrow playback. • Settings backup: I-export o i-restore ang iyong mga setting bilang JSON anumang oras — hindi kasama ang API keys bilang default."
   },
   "otourS9Title": {
-    "message": "Diagnostics at nakatagong 'Advanced'"
+    "message": "Tungkol at one-click troubleshooting diagnostics"
   },
   "otourS9Body": {
-    "message": "May tatlong advanced na tool sa ibaba ng Tungkol (binuksan para sa preview): • Kopyahin ang diagnostics: Gumawa agad ng ulat sa itaas kung may problema sa subtitle. • JSON backup: I-export o i-import ang naka-sync na setting (walang API key bilang default). • Custom na prompt: Ligtas na magdagdag ng tono o glosaryo, o i-unlock ang buong system prompt na may isang-click na reset."
+    "message": "• Bersyon at privacy: Tingnan ang tumatakbong bersyon, buod ng privacy, changelog, at roadmap. • Mabilis na checklist: Tatlong check kapag hindi lumalabas ang captions sa isang video. • Kopyahin ang diagnostic info: Gumawa ng ligtas na report (walang API keys) na ilalakip sa issue o email."
   },
   "optReplaySelfTour": {
     "message": "Ulitin ang gabay sa setting"
@@ -1691,5 +1673,376 @@
   },
   "backendFreeCta": {
     "message": "Sariling API"
+  },
+  "poolFreeCta": {
+    "message": "Ibinahaging salin ng AI"
+  },
+  "optModelsDocLink": {
+    "message": "Listahan ng modelo"
+  },
+  "optThinkingLabel": {
+    "message": "Mode ng reasoning"
+  },
+  "optThinkingOff": {
+    "message": "Naka-off (mas mabilis, mas kaunting token — inirerekomenda)"
+  },
+  "optThinkingAuto": {
+    "message": "Payagan ang reasoning (mas mabagal, mas maraming token)"
+  },
+  "optThinkingHint": {
+    "message": "May modelong nag-iisip muna bago sumagot bilang default, kaya naiiwan ang caption sa “…” at dumarami ang output token. Ang Naka-off ay humihiling sa provider na i-disable ang thinking, at awtomatikong nilalaktawan ang parameter kung tinanggihan ito ng modelo."
+  },
+  "byoErrVertexRegion404": {
+    "message": "Hindi available ang modelong ito sa rehiyon ng iyong Vertex key. I-click ang “Ilista ang modelo gamit ang key ko” sa itaas para tingnan ang available na modelo, o gamitin ang Google Gemini provider."
+  },
+  "optModelAutoRecovered": {
+    "message": "Hindi available ang modelong ito — nakuha ang $N$ available na modelo gamit ang iyong key. Pumili ng isa sa itaas at subukan ulit.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "optModelsFetchedPartial": {
+    "message": "Nakita ang $N$ modelo (rate-limited; maaaring hindi kumpleto ang listahan — subukan ulit mamaya)",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "optModelsCatalogStale": {
+    "message": "Nakita ang $N$ modelo (higit 7 araw na ang remote catalog)",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "skinCustomRadio": {
+    "message": "Custom: $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "skinStudioToggle": {
+    "message": "Custom at community skin"
+  },
+  "skinStudioName": {
+    "message": "Pangalan ng skin"
+  },
+  "skinStudioNamePh": {
+    "message": "hal. Midnight Jade"
+  },
+  "skinStudioBg": {
+    "message": "Background ng page"
+  },
+  "skinStudioSurface": {
+    "message": "Background ng card"
+  },
+  "skinStudioTxt": {
+    "message": "Kulay ng teksto"
+  },
+  "skinStudioAccent": {
+    "message": "Kulay ng accent"
+  },
+  "skinStudioHotUse": {
+    "message": "I-enable ang pangalawang active color"
+  },
+  "skinStudioSave": {
+    "message": "I-save at ilapat"
+  },
+  "skinStudioCopyJson": {
+    "message": "Kopyahin ang JSON"
+  },
+  "skinStudioSubmit": {
+    "message": "Isumite sa komunidad"
+  },
+  "skinStudioImportLabel": {
+    "message": "Mag-import ng theme pack JSON"
+  },
+  "skinStudioImportPh": {
+    "message": "I-paste ang custom o community skin JSON…"
+  },
+  "skinStudioApplyOverlay": {
+    "message": "Ilapat din ang inirerekomendang kulay ng subtitle"
+  },
+  "skinStudioImportBtn": {
+    "message": "I-import at ilapat"
+  },
+  "skinStudioImportErr": {
+    "message": "Hindi wasto ang JSON o color value. Pakisuri at subukan ulit."
+  },
+  "skinStudioCheckPass": {
+    "message": "Pumasa ang contrast: teksto $TXT$:1 · accent $ACCENT$:1 · magkakaiba ang status color",
+    "placeholders": {
+      "txt": {
+        "content": "$1"
+      },
+      "accent": {
+        "content": "$2"
+      }
+    }
+  },
+  "skinStudioCheckWarn": {
+    "message": "Isaalang-alang ang pagsasaayos: teksto $TXT$:1 · accent $ACCENT$:1 (target ≥ 4.5:1 at malinaw na paghihiwalay ng status)",
+    "placeholders": {
+      "txt": {
+        "content": "$1"
+      },
+      "accent": {
+        "content": "$2"
+      }
+    }
+  },
+  "skinStudioSaved": {
+    "message": "Na-save at nailapat ang custom skin."
+  },
+  "skinStudioCopied": {
+    "message": "Nakopya ang theme JSON — handa nang ibahagi o isumite."
+  },
+  "skinStudioImportOk": {
+    "message": "Na-import at nailapat ang “$NAME$”.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "skinCommunityTitle": {
+    "message": "Community skin"
+  },
+  "skinCommunityRefresh": {
+    "message": "I-refresh ang community skin"
+  },
+  "skinCommunityHint": {
+    "message": "Open-source na GitHub submission na may awtomatikong contrast check; kinukuha mula sa pampublikong index kapag na-click mo lang ang I-refresh."
+  },
+  "skinCommunityEmpty": {
+    "message": "Wala pang nakalistang community skin."
+  },
+  "skinCommunityUse": {
+    "message": "Ilapat"
+  },
+  "skinCommunityApplied": {
+    "message": "Nailapat ang community skin na “$NAME$”.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "skinCommunityLoading": {
+    "message": "Naglo-load…"
+  },
+  "skinCommunityCount": {
+    "message": "Na-load ang $N$ community skin",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "skinCommunityErr": {
+    "message": "Hindi ma-load ang community skin. Subukan ulit mamaya."
+  },
+  "poolCardTitle": {
+    "message": "Ibinahaging salin ng AI (opsyonal)"
+  },
+  "poolReadLabel": {
+    "message": "Gamitin ang ibinahaging salin ng AI kapag mayroon (libre, naka-off bilang default)"
+  },
+  "poolShareLabel": {
+    "message": "Ibahagi rin ang salin ng AI mula sa sarili kong key sa pampublikong video (naka-off bilang default)"
+  },
+  "poolEndpointLabel": {
+    "message": "Server ng ibinahaging salin (Cloudflare Workers)"
+  },
+  "poolEndpointPh": {
+    "message": "https://ytds-subtitle-pool.example.workers.dev"
+  },
+  "poolStatsZero": {
+    "message": "Stats ng sync: 0 linyang naibahagi · 0 linyang na-save"
+  },
+  "poolStatsFmt": {
+    "message": "Stats ng sync: $SHARED$ linyang naibahagi · $SAVED$ linyang na-save",
+    "placeholders": {
+      "SHARED": {
+        "content": "$1"
+      },
+      "SAVED": {
+        "content": "$2"
+      }
+    }
+  },
+  "poolPrivacyNote": {
+    "message": "Naka-off bilang default — walang server na kinokontak hanggang paganahin. Kapag gumagamit ng ibinahaging salin, ang unang 4 na hex character lang ng SHA-256 hash ng video ID ang ipinapadala para kunin ang anonymous bucket. Kapag naka-on ang pagbabahagi, isinaling linya at cue fingerprint lang mula sa pampublikong video ang ina-upload — hindi kailanman ang source caption, API key, pribado/unlisted/members-only/live na video, o output ng custom prompt."
+  },
+  "poolEndpointBad": {
+    "message": "https://*.workers.dev o loopback address lang ang tinatanggap."
+  },
+  "poolEndpointMissingHint": {
+    "message": "Ilagay ang iyong Cloudflare Workers URL para paganahin ang ibinahaging salin ng AI."
+  },
+  "poolMenuBadge": {
+    "message": "Palitan ang salin ($MODEL$)",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      }
+    }
+  },
+  "poolErrNoPerm": {
+    "message": "Kailangan ng pahintulot para sa domain na iyon upang ma-on ito."
+  },
+  "poolMenuReport": {
+    "message": "Ipaalam ang maling salin"
+  },
+  "poolPromptTitle": {
+    "message": "Paganahin ang ibinahaging salin ng AI?"
+  },
+  "poolPromptBody": {
+    "message": "Opsyonal (libre): gamitin muli ang salin ng AI na ibinahagi ng iba para sa pampublikong video, o ibahagi rin ang iyo kapag gumagamit ng sarili mong key (hindi kailanman ina-upload ang source caption, pamagat, o key)."
+  },
+  "poolPromptRead": {
+    "message": "Gamitin lang"
+  },
+  "poolPromptBoth": {
+    "message": "Gamitin at ibahagi"
+  },
+  "poolPromptNo": {
+    "message": "Panatilihing naka-off"
+  },
+  "poolEndpointRequired": {
+    "message": "Maglagay ng wastong Cloudflare Workers URL bago paganahin ang ibinahaging salin ng AI."
+  },
+  "backendStatusPool": {
+    "message": "Video na ito: ibinahaging salin ng AI ($MODEL$)",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      }
+    }
+  },
+  "poolBetaBadge": {
+    "message": "Beta"
+  },
+  "poolMenuResume": {
+    "message": "Bumalik sa ibinahaging AI"
+  },
+  "poolMenuUpvote": {
+    "message": "Nakatulong na salin"
+  },
+  "poolMenuUpvoted": {
+    "message": "Minarkahang nakatulong"
+  },
+  "poolToastSwitched": {
+    "message": "Lumipat sa ibinahaging AI na salin ($MODEL$)",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      }
+    }
+  },
+  "poolToastFallback": {
+    "message": "Walang ibang ibinahaging salin — lumipat sa lokal"
+  },
+  "poolToastFlagOk": {
+    "message": "Minarkahan ang masamang salin at lumipat"
+  },
+  "poolToastFlagErr": {
+    "message": "Lumipat (nabigo ang pag-flag o naabot ang pang-araw-araw na limitasyon)"
+  },
+  "poolToastUpOk": {
+    "message": "Salamat — minarkahan ang ibinahaging salin na ito bilang nakatulong"
+  },
+  "poolToastUpErr": {
+    "message": "Hindi maisumite ang feedback — subukan muli mamaya"
+  },
+  "secTtsHint": {
+    "message": "Lakas · Boses"
+  },
+  "secLayoutHint": {
+    "message": "Pagkakasunod · Posisyon · Agwat"
+  },
+  "secExportHint": {
+    "message": "SRT"
+  },
+  "poolToastLoaded": {
+    "message": "Na-load ang ibinahaging pagsasalin ng AI ($MODEL$) · lumipat o magbigay ng feedback sa menu ng player",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      }
+    }
+  },
+  "poolToastFlagPending": {
+    "message": "Lumipat na — ipapadala ang ulat sa loob ng 5s"
+  },
+  "poolToastUndo": {
+    "message": "I-undo"
+  },
+  "poolToastFlagUndone": {
+    "message": "Kinansela ang ulat — naibalik ang ibinahaging pagsasalin ng AI"
+  },
+  "poolToastFlagCooldown": {
+    "message": "Masyadong mabilis — maghintay ng ilang segundo (lumipat muna sa ngayon)"
+  },
+  "poolCommunityStatsFmt": {
+    "message": "Pool ng komunidad: $VIDEOS$ video na may ibinabahaging AI translations ($CUES$ linya)",
+    "placeholders": {
+      "VIDEOS": {
+        "content": "$1"
+      },
+      "CUES": {
+        "content": "$2"
+      }
+    }
+  },
+  "optNavPool": {
+    "message": "Ibinahaging AI"
+  },
+  "poolSecIntro": {
+    "message": "Gamitin muli ang pampublikong salin ng AI na ibinahagi ng komunidad, o kusang ibahagi ang sa iyo. Naka-off bilang default."
+  },
+  "optNavGeneral": {
+    "message": "Pangkalahatan at hitsura"
+  },
+  "generalIntro": {
+    "message": "Wika ng interface, mga UI skin, keyboard shortcut, hold → speed, at JSON na backup ng mga setting."
+  },
+  "optGeneralAppearance": {
+    "message": "Interface at hitsura"
+  },
+  "optGeneralShortcuts": {
+    "message": "Mga shortcut at playback"
+  },
+  "optByoGlobalHeading": {
+    "message": "Pandaigdigang opsyon ng sariling key"
+  },
+  "optPromptSub": {
+    "message": "Idagdag ang mga panuntunan sa estilo · I-override ang system prompt"
+  },
+  "startGoGeneral": {
+    "message": "Buksan ang Pangkalahatan at hitsura →"
+  },
+  "otourPoolTitle": {
+    "message": "Mga shared na AI translation (opsyonal, naka-off bilang default)"
+  },
+  "otourPoolBody": {
+    "message": "Nakalaang tab para sa opsyonal na community pool: • Gamitin ang shared translations: Libre at naka-off bilang default; nagpapadala lang ng 4-hex prefix ng SHA-256 hash ng video ID. • Ibahagi ang public translations: Mag-opt in para mag-upload ng public own-key translations — hindi kailanman ang source captions, API keys, private/members/live videos, o custom-prompt outputs. • Mga kontrol ng player: Magpalit ng variant, mag-upvote, o mag-report na may 5-segundong Undo mula sa menu ng player."
+  },
+  "optModelPickPh": {
+    "message": "Pumili ng modelo…"
+  },
+  "optModelAutoFetchedPick": {
+    "message": "Na-save ang key at na-load ang $N$ available na modelo — pumili ng isa sa itaas, pagkatapos pindutin ang I-save at i-test.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
   }
 }

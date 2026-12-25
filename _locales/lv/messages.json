@@ -125,9 +125,6 @@
     "message": "Šim video subtitru celiņš nav atrasts, tāpēc nav ko rādīt.",
     "description": "Popup: the engine status line when the page reported that the video has no caption track at all (the commonest support question)."
   },
-  "backendStatusNoVideo": {
-    "message": "Atver YouTube video, un abas rindiņas parādīsies uz tā. Ja jau esi video lapā, pārlādē cilni."
-  },
   "secLayout": {
     "message": "Izkārtojums"
   },
@@ -579,7 +576,7 @@
     "message": "Iestatīt tulkošanas pakalpojumu"
   },
   "aboutIntro": {
-    "message": "Kas tas ir un kur paliek tavs teksts."
+    "message": "Versija, privātuma piezīmes, saites un problēmu novēršanas diagnostika."
   },
   "aboutVersion": {
     "message": "Versija"
@@ -657,7 +654,7 @@
     "message": "Otra subtitru rinda YouTube: oriģināls vienā, tulkojums otrā, bet fonts, krāsa un vieta ir tavi. Atvērtais kods, bez maksas, bez reklāmām."
   },
   "aboutPrivacy": {
-    "message": "Paplašinājumam nav mūsu servera un tas nevāc statistiku. Subtitru teksts iet tikai pakalpojumiem, ko izvēlies: tulkošanas pakalpojumam un, ja tos ieslēdz, skaļās lasīšanas runas sniedzējam un kopsavilkumu sniedzējam, ko iestati. Ar savu atslēgu atslēga tiek glabāta tikai šajā datorā."
+    "message": "Pēc noklusējuma šis paplašinājums nesazinās ar izstrādātāja serveri un nevāc statistiku. Subtitru teksts nonāk tikai jūsu izvēlētajā pakalpojumā (un, ja tos ieslēdzat, izvēlētajā runas vai kopsavilkuma sniedzējā). Jūsu API atslēgas paliek šajā datorā. Izvēles atsvaidzināšanas pogas Vertex modeļu katalogam un kopienas tēmām nolasa statisku JSON no gythiro.github.io tikai pēc noklikšķināšanas. Izvēles kopīgotie AI tulkojumi (pēc noklusējuma izslēgti) nolasa k-anonīmas 4 hex prefiksu grupas no jūsu iestatītā *.workers.dev galapunkta un tikai tad, ja piekrītat kopīgošanai, augšupielādē tulkotās rindas un titru nospiedumus publiskiem video — nekad neapstrādātus avota subtitrus vai API atslēgas."
   },
   "aboutChangelog": {
     "message": "Izmaiņu žurnāls"
@@ -1400,12 +1397,6 @@
   "optHoldSpeedHint": {
     "message": "Skatīšanās laikā turiet nospiestu labās bulttaustiņu, lai paātrinātu, un atlaidiet, lai atgrieztos iepriekšējā ātrumā. Īss piesitiens joprojām pārlec 5 sekundes uz priekšu; ← paliek nemainīgs."
   },
-  "optAdvTitle": {
-    "message": "Papildu opcijas"
-  },
-  "optAdvSub": {
-    "message": "Dublējumkopija · Pielāgota uzvedne"
-  },
   "optCfgBackupTitle": {
     "message": "Konfigurācijas dublēšana un atjaunošana"
   },
@@ -1445,7 +1436,7 @@
     "message": "Tiek pievienots aiz iebūvētajiem izlīdzināšanas noteikumiem, nemainot rindu numerāciju. Attiecas uz tērzēšanas modeļiem ar savu atslēgu (DeepL un bezmaksas dzinēji uzvednes nelieto)."
   },
   "optPromptRiskWarn": {
-    "message": "Visas sistēmas uzvednes pārrakstīšana var sabojāt rindu izlīdzināšanu, izraisīt dalītus atkārtojumus un patērēt vairāk API kvotas. Vispirms augstāk eksportējiet dublējumkopiju."
+    "message": "Pilnas sistēmas uzvednes aizstāšana var izjaukt subtitru rindu līdzinājumu, izraisīt sadalīšanas atkārtojumus un patērēt papildu API kvotu. Vispirms dublējiet iestatījumus ar \"Eksportēt iestatījumus\" zemāk."
   },
   "optPromptUnlockLabel": {
     "message": "Es saprotu risku un esmu saglabājis dublējumkopiju; atbloķēt pilnu sistēmas uzvednes pārrakstīšanu"
@@ -1454,7 +1445,7 @@
     "message": "Pilna sistēmas uzvedne (aizstāj iebūvētos noteikumus)"
   },
   "optPromptSystemHint": {
-    "message": "Ja atstāts tukšs, joprojām darbojas iebūvētā uzvedne. Atbalsta {{lang}} (mērķa valoda) un {{count}} (rindu skaits); saglabājiet N|translation vai G.K|translation formātu."
+    "message": "Ja atstāts tukšs, joprojām darbojas iebūvētā uzvedne. Atbalsta {{lang}} (mērķa valoda) un {{count}} (rindu skaits); saglabājiet N|translation formātu."
   },
   "optPromptReset": {
     "message": "Atiestatīt noklusējuma uzvedni"
@@ -1501,7 +1492,7 @@
     "message": "Ātrā vadība atskaņotāja joslā"
   },
   "tourS2Body": {
-    "message": "• Subtitru ikona: Ieslēdz vai izslēdz divvalodu subtitrus ar vienu klikšķi. • ▾ bultiņa: Ātrā izvēlne opcijām „Atlasīt tekstu”, „Atkārtot teikumu” un „Kopsavilkums”."
+    "message": "• Paplašinājuma ikona: noklikšķiniet, lai ieslēgtu vai izslēgtu divvalodu subtitrus. • ▾ bultiņa: atveriet ātro izvēlni darbībām \"Atlasīt kopēšanai\", \"Atkārtot teikumu\", \"Kopsavilkums\" vai pārslēgt/atzīmēt problēmas, izmantojot kopīgotos AI tulkojumus."
   },
   "tourS3Title": {
     "message": "„Rindas stils” un „Izkārtojums” uznirstošajā logā"
@@ -1513,7 +1504,7 @@
     "message": "Bezmaksas tulkojums un „Savs atslēgas kods”"
   },
   "tourS4Body": {
-    "message": "• Bezmaksas režīms: Pēc noklusējuma dzinējs izmanto YouTube / Google tulkotāju (kvalitāte atkarīga no tiem). • Sava atslēga: Dabiskākam MI tulkojumam, kopsavilkumiem vai mākoņa balsīm atveriet Iestatījumus ar zobratu un pievienojiet savu API atslēgu."
+    "message": "• Bezmaksas režīms: \"Engine\" uzreiz izmanto YouTube / Google Translate (tulkojuma kvalitāte ir atkarīga no tiem). • Kopīgotie AI tulkojumi: pēc izvēles (pēc noklusējuma izslēgti) — ieslēdziet no uznirstošā loga uzvednes vai Iestatījumiem, lai atkārtoti izmantotu kopīgotos publisko video AI tulkojumus. • Sava atslēga: dabiskākam AI tulkojumam, kopsavilkumiem vai mākoņa funkcijai \"Lasīt skaļi\" atveriet Iestatījumus ar zobrata ikonu un pievienojiet savu API atslēgu."
   },
   "tourS5Title": {
     "message": "SRT eksports, īsinājumtaustiņi un ceļvedis"
@@ -1546,13 +1537,10 @@
     "message": "Subtitru eksports, ātrā izvēlne un padomi"
   },
   "startS5Body": {
-    "message": "Izmantojiet «Eksports» (SRT) loga apakšā, pārslēdziet «Atlasīt tekstu» vai «Kopsavilkums» atskaņotāja ▾ izvēlnē un iestatiet taustiņus sadaļā «Par»."
+    "message": "Eksportējiet SRT no uznirstošā loga kājenes; īsceļi, apvalki un turēšana → ātrums atrodas sadaļā Vispārīgi un izskats."
   },
   "startS5Alt": {
     "message": "Uznirstošā loga un atskaņotāja shēma: SRT eksporta poga apakšā un ātrās izvēlnes bultiņa apakšā pa labi"
-  },
-  "startGoAbout": {
-    "message": "Atvērt «Par» →"
   },
   "fontsStyleGuide": {
     "message": "Šeit pārvaldāt tikai fontu sarakstu uznirstošajam logam. Lai mainītu subtitru fontu, izmēru, krāsu vai fonu, atveriet paplašinājuma logu sadaļā «Rindas stils»."
@@ -1565,12 +1553,6 @@
   },
   "ttsSectionGuide": {
     "message": "«Paša pārlūka balsis» darbojas bez atslēgas. Mākoņa balsīm kreisajā pusē izvēlieties pakalpojumu, ievadiet atslēgu, spiediet «Saglabāt un pārbaudīt» un ieslēdziet zemāk vai logā."
-  },
-  "aboutTourLabel": {
-    "message": "Ātrais ceļvedis"
-  },
-  "aboutTourHint": {
-    "message": "Pārslēdzas uz atvērtu YouTube cilni un atkārtoti parāda 5 soļu ceļvedi."
   },
   "layoutMoreTitle": {
     "message": "Mērogošanas un vilkšanas opcijas"
@@ -1585,7 +1567,7 @@
     "message": "Valoda, dzinējs un kopsavilkums"
   },
   "ptourS2Body": {
-    "message": "• Tulkojuma valoda: Uzreiz mainiet pašreizējā video tulkojuma valodu. • Dzinējs: Bezmaksas režīmi izmanto YouTube / Google tulkotāju (kvalitāte atkarīga no tiem); labākam MI pārslēdzieties uz Savu atslēgu. • Kopsavilkums: YouTube video lapā apakšā parādās viena klikšķa MI kopsavilkums."
+    "message": "• Tulkojuma valoda: pārslēdziet pašreizējā video tulkojuma valodu. • Engine: bezmaksas režīmi izmanto YouTube / Google Translate; varat arī ieslēgt kopīgotos AI tulkojumus vai pārslēgties uz \"Sava atslēga\" (divu rindu sniedzēja un modeļa izvēle). • Kopsavilkums: YouTube video apakšā parādās viena klikšķa AI kopsavilkums."
   },
   "ptourS3Title": {
     "message": "Pozīcija, atstarpe un slēdži"
@@ -1618,13 +1600,13 @@
     "message": "Tulkošanas serviss: sava atslēga un lokālais AI"
   },
   "otourS2Body": {
-    "message": "Bezmaksas režīmi tieši izmanto YouTube vai Google tulkotāju (kvalitāte atkarīga no tiem); šeit pievienojiet atslēgu labākam MI tulkojumam vai kopsavilkumiem: • Pakalpojumu filtrs: Meklējiet pēc nosaukuma vai filtrējiet iestatītos vidējā kolonnā — pārlūkošana nemaina aktīvo dzinēju. • Modeļi: Iegūstiet modeļus ar savu atslēgu vai ievadiet manuāli. • Reģioni un privātums: Daži servisi nodala Ķīnas un globālos kontus; aktivizējiet ar Saglabāt un pārbaudīt — atslēgas paliek tikai šajā ierīcē."
+    "message": "Bezmaksas režīmi tieši izmanto YouTube vai Google Translate (kvalitāte ir atkarīga no tiem); pievienojiet šeit savu atslēgu kvalitatīvākam AI tulkojumam vai kopsavilkumiem: • Filtrēt pakalpojumu sniedzējus: meklējiet pēc nosaukuma vai filtrējiet pēc \"Konfigurēts\" vidējā kolonnā — pārlūkošana nekad nepārslēdz aktīvo dzinēju. • Modeļi un spriešana: noklikšķiniet \"Iegūt modeļus ar manu atslēgu\" (tostarp Vertex AI atslēgas pārbaude) un ieslēdziet \"Spriešanas režīms\", ja tas tiek atbalstīts, lai samazinātu aizkavi un izmaksas. • Reģioni un privātums: daži pakalpojumu sniedzēji atdala Ķīnas un globālās vietnes; noklikšķiniet \"Saglabāt un pārbaudīt\", lai aktivizētu — atslēgas paliek šajā ierīcē."
   },
   "otourS3Title": {
-    "message": "Slēptā taupīšana: „Priekštulkošana”"
+    "message": "Globālās paša atslēgas opcijas: priekšielāde, spriešana un uzvednes"
   },
   "otourS3Body": {
-    "message": "Atrodas Tulkošanas servisa pašā apakšā visiem savas atslēgas pakalpojumiem: • Standarta: Lielākā ātrumā tulko tālāk uz priekšu plūstošai skatīšanai. • Taupīgais: Tulko tikai nākamus divus teikumus, mazinot pieprasījumus un izmaksas. • Bezmaksas dzinēji: Saglabā noklusēto darbību."
+    "message": "Tulkošanas pakalpojuma apakšā, attiecas uz visiem paša atslēgas pakalpojumu sniedzējiem: • Priekšielāde: Izvēlieties Standarta vienmērīgam paātrinājumam vai Taupīgo (nākamās divas rindas), lai samazinātu API izdevumus. • Spriešanas režīms: Pēc noklusējuma atspējo garas domāšanas ķēdes ātrākiem un lētākiem subtitriem. • Pielāgotas tulkošanas uzvednes: Pievienojiet drošus stila noteikumus vai atbloķējiet pilnu sistēmas uzvednes aizstāšanu ar atiestatīšanu vienā klikšķī."
   },
   "otourS4Title": {
     "message": "Pielāgojiet uznirstošā loga valodu sarakstu"
@@ -1651,16 +1633,16 @@
     "message": "• Skaņas līdzsvars: Ieslēdziet lasīšanu šeit un sabalansējiet runu ar oriģināla skaņu. • Pabeigt katru teikumu: Paātrinājumā garas rindas pārtrūkst — opcija īslaicīgi palēnina video un pauzēs panāk. • Papildu klusināšana: Stipri palēninot, oriģināla skaņa kļūst vēl klusāka."
   },
   "otourS8Title": {
-    "message": "Tēmas, 6 īsinājumi un turēt →"
+    "message": "Vispārīgi un izskats: apvalki, īsceļi un JSON dublējums"
   },
   "otourS8Body": {
-    "message": "• Valoda un 6 tēmas: Mainiet saskarnes valodu un izskatu uzreiz, neatkarīgi no tulkojuma valodas. • 6 Chrome taustiņi: Pēc noklusējuma tukši — „Iestatīt īsinājumus” piesaista subtitrus/lasīšanu/tulkojumu un atkārtot/iepriekšējo/nākamo. • Turiet →: Labā bultiņa dod pagaidu 2×/3×, atlaižot atgriežas (īss spiediens +5 s). • Ceļveži: Abus atveriet šeit."
+    "message": "• Valoda un apvalki: Mainiet saskarnes valodu, 6 iebūvētos motīvus vai atveriet pielāgoto apvalku studiju un kopienas galeriju. • Īsceļi un turēšana → ātrums: Piesaistiet līdz 6 Chrome īsceļiem un iestatiet 2× vai 3× atskaņošanu, turot labo bultiņu. • Iestatījumu dublējums: Jebkurā laikā eksportējiet vai atjaunojiet iestatījumus kā JSON — API Key pēc noklusējuma netiek iekļauti."
   },
   "otourS9Title": {
-    "message": "Diagnostika un slēptās „Papildu opcijas”"
+    "message": "Par un problēmu novēršanas diagnostika ar vienu klikšķi"
   },
   "otourS9Body": {
-    "message": "Sadaļas Par apakšā ir trīs papildu rīki (atvērti priekšskatījumam): • Kopēt diagnostiku: Poga augstāk izveido pārskatu, ja subtitri kļūdās. • JSON rezerves kopija: Eksportējiet vai importējiet sinhronizētos iestatījumus (API atslēgas noklusēti izslēgtas). • Pielāgots uzvednis: Droši pievienojiet glosāriju/toni vai pēc apstiprinājuma aizstājiet visu sistēmas uzvedni ar viena klikšķa atiestatīšanu."
+    "message": "• Versija un privātums: Pārbaudiet darbojošos versiju, privātuma kopsavilkumu, izmaiņu žurnālu un ceļvedi. • Ātrā pārbaude: Trīs pārbaudes, ja subtitri video netiek rādīti. • Kopēt diagnostikas informāciju: Izveidojiet drošu pārskatu (bez API Key), ko pievienot problēmai vai e-pastam."
   },
   "optReplaySelfTour": {
     "message": "Atkārtot iestatījumu ceļvedi"
@@ -1691,5 +1673,376 @@
   },
   "backendFreeCta": {
     "message": "Savs API"
+  },
+  "poolFreeCta": {
+    "message": "Kopīgotie AI tulkojumi"
+  },
+  "optModelsDocLink": {
+    "message": "Modeļu saraksts"
+  },
+  "optThinkingLabel": {
+    "message": "Spriešanas režīms"
+  },
+  "optThinkingOff": {
+    "message": "Izslēgts (ātrāk, mazāk tokenu — ieteicams)"
+  },
+  "optThinkingAuto": {
+    "message": "Atļaut spriešanu (lēnāk, vairāk tokenu)"
+  },
+  "optThinkingHint": {
+    "message": "Daži modeļi pēc noklusējuma vispirms domā, atstājot titrus uz “…” un palielinot izvades tokenus. Izslēgts lūdz pakalpojumu sniedzējiem atspējot domāšanu un automātiski izlaiž parametru, ja modelis to noraida."
+  },
+  "byoErrVertexRegion404": {
+    "message": "Šis modelis nav pieejams jūsu Vertex atslēgas reģionā. Noklikšķiniet uz “Uzskaitīt modeļus ar manu atslēgu” augstāk, lai pārbaudītu pieejamos modeļus, vai izmantojiet Google Gemini pakalpojumu."
+  },
+  "optModelAutoRecovered": {
+    "message": "Šis modelis nav pieejams — ar jūsu atslēgu iegūti $N$ pieejami modeļi. Izvēlieties vienu augstāk un pārbaudiet vēlreiz.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "optModelsFetchedPartial": {
+    "message": "Atrasti $N$ modeļi (ātruma ierobežojums; saraksts var būt nepilnīgs — mēģiniet vēlāk)",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "optModelsCatalogStale": {
+    "message": "Atrasti $N$ modeļi (attālais katalogs ir vecāks par 7 dienām)",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "skinCustomRadio": {
+    "message": "Pielāgota: $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "skinStudioToggle": {
+    "message": "Pielāgotas un kopienas tēmas"
+  },
+  "skinStudioName": {
+    "message": "Tēmas nosaukums"
+  },
+  "skinStudioNamePh": {
+    "message": "piem. Midnight Jade"
+  },
+  "skinStudioBg": {
+    "message": "Lapas fons"
+  },
+  "skinStudioSurface": {
+    "message": "Kartītes fons"
+  },
+  "skinStudioTxt": {
+    "message": "Teksta krāsa"
+  },
+  "skinStudioAccent": {
+    "message": "Akcenta krāsa"
+  },
+  "skinStudioHotUse": {
+    "message": "Ieslēgt sekundāro aktīvo krāsu"
+  },
+  "skinStudioSave": {
+    "message": "Saglabāt un lietot"
+  },
+  "skinStudioCopyJson": {
+    "message": "Kopēt JSON"
+  },
+  "skinStudioSubmit": {
+    "message": "Iesniegt kopienai"
+  },
+  "skinStudioImportLabel": {
+    "message": "Importēt tēmas pakotnes JSON"
+  },
+  "skinStudioImportPh": {
+    "message": "Ielīmējiet pielāgotas vai kopienas tēmas JSON…"
+  },
+  "skinStudioApplyOverlay": {
+    "message": "Lietot arī ieteiktās subtitru krāsas"
+  },
+  "skinStudioImportBtn": {
+    "message": "Importēt un lietot"
+  },
+  "skinStudioImportErr": {
+    "message": "Nederīgs JSON vai krāsas vērtība. Pārbaudiet un mēģiniet vēlreiz."
+  },
+  "skinStudioCheckPass": {
+    "message": "Kontrasts atbilst: teksts $TXT$:1 · akcents $ACCENT$:1 · statusa krāsas atšķiramas",
+    "placeholders": {
+      "txt": {
+        "content": "$1"
+      },
+      "accent": {
+        "content": "$2"
+      }
+    }
+  },
+  "skinStudioCheckWarn": {
+    "message": "Ieteicams pielāgot: teksts $TXT$:1 · akcents $ACCENT$:1 (mērķis ≥ 4.5:1 un skaidra statusu nošķiršana)",
+    "placeholders": {
+      "txt": {
+        "content": "$1"
+      },
+      "accent": {
+        "content": "$2"
+      }
+    }
+  },
+  "skinStudioSaved": {
+    "message": "Pielāgotā tēma saglabāta un lietota."
+  },
+  "skinStudioCopied": {
+    "message": "Tēmas JSON nokopēts — gatavs kopīgošanai vai iesniegšanai."
+  },
+  "skinStudioImportOk": {
+    "message": "Importēta un lietota “$NAME$”.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "skinCommunityTitle": {
+    "message": "Kopienas tēmas"
+  },
+  "skinCommunityRefresh": {
+    "message": "Atsvaidzināt kopienas tēmas"
+  },
+  "skinCommunityHint": {
+    "message": "Atvērtā koda GitHub iesniegumi ar automātiskām kontrasta pārbaudēm; no publiskā indeksa tiek ielādēti tikai pēc klikšķa uz Atsvaidzināt."
+  },
+  "skinCommunityEmpty": {
+    "message": "Kopienas tēmas vēl nav uzskaitītas."
+  },
+  "skinCommunityUse": {
+    "message": "Lietot"
+  },
+  "skinCommunityApplied": {
+    "message": "Lietota kopienas tēma “$NAME$”.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "skinCommunityLoading": {
+    "message": "Ielādē…"
+  },
+  "skinCommunityCount": {
+    "message": "Ielādētas $N$ kopienas tēmas",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "skinCommunityErr": {
+    "message": "Neizdevās ielādēt kopienas tēmas. Lūdzu, mēģiniet vēlāk."
+  },
+  "poolCardTitle": {
+    "message": "Kopīgotie AI tulkojumi (pēc izvēles)"
+  },
+  "poolReadLabel": {
+    "message": "Izmantot kopīgotos AI tulkojumus, ja pieejami (bez maksas, pēc noklusējuma izslēgts)"
+  },
+  "poolShareLabel": {
+    "message": "Kopīgot arī AI tulkojumus no savas atslēgas publiskiem video (pēc noklusējuma izslēgts)"
+  },
+  "poolEndpointLabel": {
+    "message": "Kopīgoto tulkojumu serveris (Cloudflare Workers)"
+  },
+  "poolEndpointPh": {
+    "message": "https://ytds-subtitle-pool.example.workers.dev"
+  },
+  "poolStatsZero": {
+    "message": "Sinhronizācijas statistika: 0 rindas kopīgotas · 0 rindas ietaupītas"
+  },
+  "poolStatsFmt": {
+    "message": "Sinhronizācijas statistika: $SHARED$ rindas kopīgotas · $SAVED$ rindas ietaupītas",
+    "placeholders": {
+      "SHARED": {
+        "content": "$1"
+      },
+      "SAVED": {
+        "content": "$2"
+      }
+    }
+  },
+  "poolPrivacyNote": {
+    "message": "Pēc noklusējuma izslēgts — līdz ieslēgšanai netiek sazināts neviens serveris. Izmantojot kopīgotos tulkojumus, tiek nosūtīti tikai pirmie 4 video ID SHA-256 jaucējkodas hex simboli, lai iegūtu anonīmu grupu. Kad kopīgošana ir ieslēgta, tiek augšupielādētas tikai tulkotās rindas un titru nospiedumi no publiskiem video — nekad avota subtitri, API atslēgas, privāti/nesarakstā/tikai dalībniekiem/tiešraides video vai pielāgotu uzvedņu rezultāti."
+  },
+  "poolEndpointBad": {
+    "message": "Tiek pieņemtas tikai https://*.workers.dev vai loopback adreses."
+  },
+  "poolEndpointMissingHint": {
+    "message": "Ievadiet savu Cloudflare Workers URL, lai ieslēgtu kopīgotos AI tulkojumus."
+  },
+  "poolMenuBadge": {
+    "message": "Pārslēgt tulkojumu ($MODEL$)",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      }
+    }
+  },
+  "poolErrNoPerm": {
+    "message": "Lai ieslēgtu, nepieciešama atļauja šim domēnam."
+  },
+  "poolMenuReport": {
+    "message": "Atzīmēt sliktu tulkojumu"
+  },
+  "poolPromptTitle": {
+    "message": "Ieslēgt kopīgotos AI tulkojumus?"
+  },
+  "poolPromptBody": {
+    "message": "Pēc izvēles (bez maksas): atkārtoti izmantojiet citu kopīgotos AI tulkojumus publiskiem video vai kopīgojiet arī savējos, ja lietojat savu atslēgu (nekad neaugšupielādē avota subtitrus, nosaukumus vai atslēgas)."
+  },
+  "poolPromptRead": {
+    "message": "Tikai izmantot"
+  },
+  "poolPromptBoth": {
+    "message": "Izmantot un kopīgot"
+  },
+  "poolPromptNo": {
+    "message": "Atstāt izslēgtu"
+  },
+  "poolEndpointRequired": {
+    "message": "Pirms kopīgoto AI tulkojumu ieslēgšanas ievadiet derīgu Cloudflare Workers URL."
+  },
+  "backendStatusPool": {
+    "message": "Šis video: kopīgots AI tulkojums ($MODEL$)",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      }
+    }
+  },
+  "poolBetaBadge": {
+    "message": "Beta"
+  },
+  "poolMenuResume": {
+    "message": "Atpakaļ uz koplietoto AI"
+  },
+  "poolMenuUpvote": {
+    "message": "Noderīgs tulkojums"
+  },
+  "poolMenuUpvoted": {
+    "message": "Atzīmēts noderīgs"
+  },
+  "poolToastSwitched": {
+    "message": "Pārslēgts uz koplietoto AI tulkojumu ($MODEL$)",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      }
+    }
+  },
+  "poolToastFallback": {
+    "message": "Citu koplietoto tulkojumu nav — pārslēgts uz vietējo"
+  },
+  "poolToastFlagOk": {
+    "message": "Atzīmēts slikts tulkojums un pārslēgts"
+  },
+  "poolToastFlagErr": {
+    "message": "Pārslēgts (atzīmēšana neizdevās vai sasniegts dienas limits)"
+  },
+  "poolToastUpOk": {
+    "message": "Paldies — šis koplietotais tulkojums atzīmēts kā noderīgs"
+  },
+  "poolToastUpErr": {
+    "message": "Neizdevās iesniegt atsauksmi — mēģiniet vēlāk"
+  },
+  "secTtsHint": {
+    "message": "Skaļums · Balss"
+  },
+  "secLayoutHint": {
+    "message": "Secība · Pozīcija · Atstarpe"
+  },
+  "secExportHint": {
+    "message": "SRT"
+  },
+  "poolToastLoaded": {
+    "message": "Ielādēts koplietotais AI tulkojums ($MODEL$) · pārslēdzieties vai sniedziet atsauksmi atskaņotāja izvēlnē",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      }
+    }
+  },
+  "poolToastFlagPending": {
+    "message": "Pārslēgts — ziņojums tiks nosūtīts pēc 5 s"
+  },
+  "poolToastUndo": {
+    "message": "Atsaukt"
+  },
+  "poolToastFlagUndone": {
+    "message": "Ziņojums atcelts — atjaunots koplietotais AI tulkojums"
+  },
+  "poolToastFlagCooldown": {
+    "message": "Pārāk ātri — lūdzu, uzgaidiet dažas sekundes (pagaidām pārslēgts)"
+  },
+  "poolCommunityStatsFmt": {
+    "message": "Kopienas krājums: $VIDEOS$ video ar kopīgotiem AI tulkojumiem ($CUES$ rindas)",
+    "placeholders": {
+      "VIDEOS": {
+        "content": "$1"
+      },
+      "CUES": {
+        "content": "$2"
+      }
+    }
+  },
+  "optNavPool": {
+    "message": "Kopīgots AI"
+  },
+  "poolSecIntro": {
+    "message": "Atkārtoti izmantojiet kopienas kopīgotos publiskos AI tulkojumus vai brīvprātīgi kopīgojiet savējos. Pēc noklusējuma izslēgts."
+  },
+  "optNavGeneral": {
+    "message": "Vispārīgi un izskats"
+  },
+  "generalIntro": {
+    "message": "Saskarnes valoda, UI apvalki, tastatūras īsceļi, turēšana → ātrums un JSON iestatījumu dublējums."
+  },
+  "optGeneralAppearance": {
+    "message": "Saskarne un izskats"
+  },
+  "optGeneralShortcuts": {
+    "message": "Īsceļi un atskaņošana"
+  },
+  "optByoGlobalHeading": {
+    "message": "Globālās paša atslēgas opcijas"
+  },
+  "optPromptSub": {
+    "message": "Pievienot stila noteikumus · Aizstāt sistēmas uzvedni"
+  },
+  "startGoGeneral": {
+    "message": "Atvērt Vispārīgi un izskats →"
+  },
+  "otourPoolTitle": {
+    "message": "Kopīgoti AI tulkojumi (neobligāti, pēc noklusējuma izslēgti)"
+  },
+  "otourPoolBody": {
+    "message": "Atsevišķa cilne neobligātajam kopienas kopumam: • Izmantot kopīgotos tulkojumus: Bezmaksas un pēc noklusējuma izslēgts; nosūta tikai video ID SHA-256 jaucējkoda 4 heksadecimālo prefiksu. • Kopīgot publiskos tulkojumus: Ieslēdziet, lai augšupielādētu publiskus tulkojumus ar paša atslēgu — nekad avota subtitrus, API Key, privātus, dalībnieku vai tiešraides video, kā arī pielāgotu uzvedņu rezultātus. • Atskaņotāja vadīklas: Pārslēdziet variantus, balssojiet vai ziņojiet ar 5 sekunžu atsaukšanu no atskaņotāja izvēlnes."
+  },
+  "optModelPickPh": {
+    "message": "Atlasiet modeli…"
+  },
+  "optModelAutoFetchedPick": {
+    "message": "Atslēga saglabāta un ielādēti $N$ pieejamie modeļi — izvēlieties vienu augstāk, pēc tam nospiediet Saglabāt un pārbaudīt.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
   }
 }

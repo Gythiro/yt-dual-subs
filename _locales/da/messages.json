@@ -125,9 +125,6 @@
     "message": "Intet undertekstspor blev fundet til denne video, så der er intet at vise.",
     "description": "Popup: the engine status line when the page reported that the video has no caption track at all (the commonest support question)."
   },
-  "backendStatusNoVideo": {
-    "message": "Åbn en YouTube-video, så vises de to linjer på den. Hvis du allerede er på en, så genindlæs fanen."
-  },
   "secLayout": {
     "message": "Opstilling"
   },
@@ -579,7 +576,7 @@
     "message": "Sæt en oversættelsestjeneste op"
   },
   "aboutIntro": {
-    "message": "Hvad det her er, og hvor din tekst tager hen."
+    "message": "Version, privatlivsnoter, links og fejlfindingsdiagnostik."
   },
   "aboutVersion": {
     "message": "Version"
@@ -657,7 +654,7 @@
     "message": "En anden undertekstlinje til YouTube: originalet på den ene, oversættelsen på den anden, med skrifttype, farve og placering, som du vil. Åben kildekode, gratis, ingen reklamer."
   },
   "aboutPrivacy": {
-    "message": "Udvidelsen har ingen server hos os og indsamler ingen statistik. Underteksten går kun til tjenester, du har valgt: den oversættelsestjeneste, du vælger, og, hvis du slår dem til, stemmeudbyderen til oplæsning og den, du har sat op til resuméer. Med din egen nøgle gemmes nøglen kun på denne computer."
+    "message": "Som standard kontakter denne udvidelse ingen udviklerserver og indsamler ingen statistik. Underteksttekst sendes kun til den tjeneste, du har valgt (og, hvis du slår dem til, din valgte tale- eller resumeudbyder). Dine API-nøgler bliver på denne maskine. Valgfrie opdateringsknapper til Vertex-modelkataloget og community-skins læser kun statisk JSON fra gythiro.github.io, når der klikkes. Valgfrie delte AI-oversættelser (slået fra som standard) læser k-anonyme 4-hex-præfiks-buckets fra dit konfigurerede *.workers.dev-endpoint og uploader, kun hvis du vælger at dele, oversatte linjer og cue-fingeraftryk for offentlige videoer — aldrig rå kildeundertekster eller API-nøgler."
   },
   "aboutChangelog": {
     "message": "Ændringslog"
@@ -1400,12 +1397,6 @@
   "optHoldSpeedHint": {
     "message": "Hold højre piletast nede under afspilning for at sætte farten op, og slip for at vende tilbage til din tidligere hastighed. Et kort tryk springer stadig 5 sekunder frem; ← er uændret."
   },
-  "optAdvTitle": {
-    "message": "Avancerede indstillinger"
-  },
-  "optAdvSub": {
-    "message": "Sikkerhedskopi · Brugerdefineret prompt"
-  },
   "optCfgBackupTitle": {
     "message": "Sikkerhedskopiering og gendannelse"
   },
@@ -1445,7 +1436,7 @@
     "message": "Tilføjes efter de indbyggede justeringsregler uden at ændre linjenummereringen. Gælder chatmodeller med egen nøgle (DeepL og gratis motorer bruger ikke prompts)."
   },
   "optPromptRiskWarn": {
-    "message": "Udskiftning af hele systemprompten kan ødelægge linjejusteringen, udløse opdelte genforsøg og bruge ekstra API-kvote. Eksportér en sikkerhedskopi ovenfor først."
+    "message": "Hvis du erstatter hele systemprompten, kan undertekstlinjernes justering gå i stykker, opdelte genforsøg udløses, og ekstra API-kvote brændes af. Sikkerhedskopiér først dine indstillinger med \"Eksportér indstillinger\" nedenfor."
   },
   "optPromptUnlockLabel": {
     "message": "Jeg forstår risikoen og har sikkerhedskopieret mine indstillinger; lås op for fuld tilsidesættelse"
@@ -1454,7 +1445,7 @@
     "message": "Fuld systemprompt (tilsidesætter indbyggede regler)"
   },
   "optPromptSystemHint": {
-    "message": "Hvis feltet er tomt, bruges den indbyggede prompt fortsat. Understøtter {{lang}} (målsprog) og {{count}} (linjeantal); behold formatet N|translation eller G.K|translation."
+    "message": "Hvis feltet er tomt, bruges den indbyggede prompt fortsat. Understøtter {{lang}} (målsprog) og {{count}} (linjeantal); behold formatet N|translation."
   },
   "optPromptReset": {
     "message": "Nulstil prompt til standard"
@@ -1501,7 +1492,7 @@
     "message": "Genveje i afspillerens bjælke"
   },
   "tourS2Body": {
-    "message": "• Undertekst-ikon: Slår tosprogede undertekster til eller fra med ét klik. • ▾-pil: Hurtigmenu til ”Markér tekst”, ”Gentag sætning” og ”Resumé”."
+    "message": "• Udvidelsesikon: Klik for at slå tosprogede undertekster til eller fra. • ▾-pil: Åbn hurtigmenuen for \"Vælg for at kopiere\", \"Gentag sætning\", \"Opsummer\", eller skift/markér problemer, når du bruger delte AI-oversættelser."
   },
   "tourS3Title": {
     "message": "”Linjestil” og ”Layout” i popup"
@@ -1513,7 +1504,7 @@
     "message": "Gratis oversættelse og ”Egen nøgle”"
   },
   "tourS4Body": {
-    "message": "• Gratis tilstand: Motoren bruger YouTube / Google Oversæt som standard (kvaliteten afhænger af dem). • Egen nøgle: For mere naturlig AI-oversættelse, resuméer eller cloud-oplæsning åbner du Indstillinger via tandhjulet og tilføjer din API-nøgle."
+    "message": "• Gratis tilstand: \"Motor\" bruger YouTube / Google Translate med det samme (oversættelseskvaliteten afhænger af dem). • Delte AI-oversættelser: Valgfrit (slået fra som standard) — slå til fra popup-prompten eller Indstillinger for at genbruge delte AI-oversættelser til offentlige videoer. • Din egen nøgle: For mere naturlig AI-oversættelse, resumeer eller cloud-\"Læs højt\" skal du åbne Indstillinger via tandhjulsikonet og tilføje din egen API-nøgle."
   },
   "tourS5Title": {
     "message": "SRT-eksport, genveje og gentag guide"
@@ -1546,13 +1537,10 @@
     "message": "Eksporter undertekster, hurtigmenu og tips"
   },
   "startS5Body": {
-    "message": "Brug «Eksport» (SRT) nederst i popuppen, skift «Markér tekst» eller «Resumé» i afspillerens ▾-menu, og find genveje under «Om»."
+    "message": "Eksportér SRT fra popup-foden; genveje, skins og hold → hastighed findes under Generelt og udseende."
   },
   "startS5Alt": {
     "message": "Oversigt over popup og afspiller: SRT-eksportknap nederst og hurtigmenupil nederst til højre i afspilleren"
-  },
-  "startGoAbout": {
-    "message": "Gå til «Om» →"
   },
   "fontsStyleGuide": {
     "message": "Her administrerer du kun listen over skrifttyper i popuppen. Vil du ændre skrift, størrelse, farve eller baggrund for underteksterne, åbner du popuppen under «Linjestil»."
@@ -1565,12 +1553,6 @@
   },
   "ttsSectionGuide": {
     "message": "«Browserens egne stemmer» virker uden nøgle. Til cloud-stemmer vælger du en udbyder til venstre, indtaster nøglen, klikker «Gem og test» og slår oplæsning til nedenfor eller i popuppen."
-  },
-  "aboutTourLabel": {
-    "message": "Hurtig guide"
-  },
-  "aboutTourHint": {
-    "message": "Skifter til en åben YouTube-fane og viser 5-trinsguiden igen."
   },
   "layoutMoreTitle": {
     "message": "Skalering og træk-indstillinger"
@@ -1585,7 +1567,7 @@
     "message": "Sprog, motor og resumé"
   },
   "ptourS2Body": {
-    "message": "• Oversættelsessprog: Skift sprog for den aktuelle video med det samme. • Motor: Gratis tilstande bruger YouTube / Google Oversæt (kvaliteten afhænger af dem); skift til Egen nøgle for bedre AI. • Resumé: På YouTube-videoer vises ét-kliks AI-resumé nedenfor."
+    "message": "• Målsprog: Skift oversættelsessproget for den aktuelle video. • Motor: Gratis tilstande bruger YouTube / Google Translate; du kan også slå Delte AI-oversættelser til eller skifte til \"Din egen nøgle\" (udbyder- og modelvælger i to rækker). • Opsummer: På en YouTube-video vises et AI-resume med ét klik nedenfor."
   },
   "ptourS3Title": {
     "message": "Placering, afstand og kontakter"
@@ -1618,13 +1600,13 @@
     "message": "Oversættelsestjeneste: egen nøgle & lokal AI"
   },
   "otourS2Body": {
-    "message": "Gratis tilstande bruger direkte YouTube eller Google Oversæt (kvaliteten afhænger af dem); tilføj din nøgle her for bedre AI-oversættelse eller resuméer: • Filtrer udbydere: Søg efter navn eller filtrer efter Konfigureret i midterkolonnen — at kigge skifter ikke din aktive motor. • Modeller: Hent modeller med din nøgle eller indtast manuelt. • Regioner og privatliv: Nogle tjenester adskiller Kina og globale konti; klik Gem og test for at aktivere — nøgler bliver kun på denne enhed."
+    "message": "Gratis tilstande bruger YouTube eller Google Translate direkte (kvaliteten afhænger af dem); tilføj din egen nøgle her for AI-oversættelse eller resuméer i højere kvalitet: • Filtrer udbydere: Søg efter navn, eller filtrer efter \"Konfigureret\" i den midterste kolonne — gennemsyn skifter aldrig din aktive motor. • Modeller og ræsonnement: Klik på \"Hent modeller med min nøgle\" (herunder tjek af Vertex AI-nøgle), og slå \"Ræsonnementstilstand\" til, når det understøttes, for at mindske forsinkelse og omkostninger. • Regioner og privatliv: Nogle udbydere har separate kinesiske og globale websteder; klik på \"Gem og test\" for at aktivere — nøgler forbliver på denne enhed."
   },
   "otourS3Title": {
-    "message": "Skjult spareknap: ”Forudlæsning”"
+    "message": "Globale indstillinger for egen nøgle: forhåndsvisning, ræsonnering og prompts"
   },
   "otourS3Body": {
-    "message": "Nederst i Oversættelsestjeneste, gælder alle udbydere med egen nøgle: • Standard: Oversætter længere frem ved høj fart for jævnt flow. • Sparsom: Oversætter kun de næste to sætninger og sparer kald og udgifter. • Gratis motorer: Beholder standardadfærd."
+    "message": "Nederst under Oversættelsestjeneste og gældende for alle udbydere med egen nøgle: • Se fremad: Vælg Standard for jævne hastighedsforøgelser eller Lean (de næste to linjer) for at reducere API-forbruget. • Ræsonneringstilstand: Deaktiverer lange tankekæder som standard for hurtigere og billigere undertekster. • Brugerdefinerede oversættelsesprompts: Tilføj sikre stilregler, eller lås fuld tilsidesættelse af systemprompten op med nulstilling med ét klik."
   },
   "otourS4Title": {
     "message": "Tilpas sproglisten i popupen"
@@ -1651,16 +1633,16 @@
     "message": "• Lydbalance: Slå oplæsning til her og afstem tale mod originallyd. • Læs hver sætning færdig: Ved høj fart klippes lange sætninger — aktiver for at sænke farten nok og indhente i pauser. • Ekstra dæmpning: Ved kraftig nedsættelse dæmpes originallyden yderligere."
   },
   "otourS8Title": {
-    "message": "Temaer, 6 genveje og hold →"
+    "message": "Generelt og udseende: skins, genveje og JSON-sikkerhedskopi"
   },
   "otourS8Body": {
-    "message": "• Sprog & 6 temaer: Skift brugerfladesprog og tema live, adskilt fra oversættelsessprog. • 6 Chrome-genveje: Tomme som standard — ”Angiv genveje” binder undertekster/oplæsning/oversættelse og gentag/forrige/næste. • Hold →: Hold højre pil for midlertidig 2×/3×, slip for at vende tilbage (kort tryk +5 s). • Guider: Åbn begge guider her."
+    "message": "• Sprog og skins: Skift UI-sprog, 6 indbyggede temaer, eller åbn Custom skin studio og fællesskabsgalleriet. • Genveje og hold → hastighed: Bind op til 6 Chrome-genveje, og indstil 2× eller 3× afspilning ved at holde højre pil. • Sikkerhedskopi af indstillinger: Eksportér eller gendan dine indstillinger som JSON når som helst — API keys er udeladt som standard."
   },
   "otourS9Title": {
-    "message": "Diagnostik og skjulte ”Avancerede valg”"
+    "message": "Om og fejlfindingsdiagnostik med ét klik"
   },
   "otourS9Body": {
-    "message": "Nederst under Om ligger tre avancerede værktøjer (åbnet til visning): • Kopiér diagnostik: Knappen ovenfor laver fejlrapport ved problemer. • JSON-sikkerhedskopi: Eksportér eller importér synkroniserede indstillinger (API-nøgler udelades). • Egen prompt: Tilføj trygt ordliste/tone eller lås op for fuld erstatning med ét-kliks nulstilling."
+    "message": "• Version og privatliv: Tjek den kørende version, privatlivsoversigt, ændringslog og køreplan. • Hurtig tjekliste: Tre tjek, når undertekster ikke vises på en video. • Kopiér diagnostikinfo: Generér en sikker rapport (ingen API keys) til at vedhæfte et issue eller en e-mail."
   },
   "optReplaySelfTour": {
     "message": "Genafspil indstillingsguide"
@@ -1691,5 +1673,376 @@
   },
   "backendFreeCta": {
     "message": "Egen API"
+  },
+  "poolFreeCta": {
+    "message": "Delte AI-oversættelser"
+  },
+  "optModelsDocLink": {
+    "message": "Modelliste"
+  },
+  "optThinkingLabel": {
+    "message": "Ræsonnementstilstand"
+  },
+  "optThinkingOff": {
+    "message": "Fra (hurtigere, færre tokens — anbefalet)"
+  },
+  "optThinkingAuto": {
+    "message": "Tillad ræsonnement (langsommere, bruger flere tokens)"
+  },
+  "optThinkingHint": {
+    "message": "Nogle modeller tænker som standard, før de svarer, så undertekster bliver stående på “…” og output-tokens mangedobles. Fra beder udbydere om at slå tænkning fra og springer parameteren over automatisk, hvis en model afviser den."
+  },
+  "byoErrVertexRegion404": {
+    "message": "Denne model er ikke tilgængelig i din Vertex-nøgles region. Klik på “Vis modeller med min nøgle” ovenfor for at tjekke tilgængelige modeller, eller brug Google Gemini-udbyderen."
+  },
+  "optModelAutoRecovered": {
+    "message": "Denne model er utilgængelig — hentede $N$ tilgængelige modeller med din nøgle. Vælg en ovenfor, og test igen.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "optModelsFetchedPartial": {
+    "message": "Fandt $N$ modeller (hastighedsbegrænset; listen kan være ufuldstændig — prøv igen senere)",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "optModelsCatalogStale": {
+    "message": "Fandt $N$ modeller (fjernkataloget er over 7 dage gammelt)",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "skinCustomRadio": {
+    "message": "Eget: $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "skinStudioToggle": {
+    "message": "Egne og fællesskabstemaer"
+  },
+  "skinStudioName": {
+    "message": "Temanavn"
+  },
+  "skinStudioNamePh": {
+    "message": "fx Midnight Jade"
+  },
+  "skinStudioBg": {
+    "message": "Sidebaggrund"
+  },
+  "skinStudioSurface": {
+    "message": "Kortbaggrund"
+  },
+  "skinStudioTxt": {
+    "message": "Tekstfarve"
+  },
+  "skinStudioAccent": {
+    "message": "Accentfarve"
+  },
+  "skinStudioHotUse": {
+    "message": "Brug sekundær aktiv farve"
+  },
+  "skinStudioSave": {
+    "message": "Gem og anvend"
+  },
+  "skinStudioCopyJson": {
+    "message": "Kopiér JSON"
+  },
+  "skinStudioSubmit": {
+    "message": "Send til fællesskabet"
+  },
+  "skinStudioImportLabel": {
+    "message": "Importér temapakke-JSON"
+  },
+  "skinStudioImportPh": {
+    "message": "Indsæt JSON for eget eller fællesskabstema…"
+  },
+  "skinStudioApplyOverlay": {
+    "message": "Anvend også anbefalede undertekstfarver"
+  },
+  "skinStudioImportBtn": {
+    "message": "Importér og anvend"
+  },
+  "skinStudioImportErr": {
+    "message": "Ugyldig JSON eller farveværdi. Tjek og prøv igen."
+  },
+  "skinStudioCheckPass": {
+    "message": "Kontrast OK: tekst $TXT$:1 · accent $ACCENT$:1 · statusfarver adskilt",
+    "placeholders": {
+      "txt": {
+        "content": "$1"
+      },
+      "accent": {
+        "content": "$2"
+      }
+    }
+  },
+  "skinStudioCheckWarn": {
+    "message": "Overvej justering: tekst $TXT$:1 · accent $ACCENT$:1 (sigt efter ≥ 4,5:1 og tydelig statusadskillelse)",
+    "placeholders": {
+      "txt": {
+        "content": "$1"
+      },
+      "accent": {
+        "content": "$2"
+      }
+    }
+  },
+  "skinStudioSaved": {
+    "message": "Eget tema gemt og anvendt."
+  },
+  "skinStudioCopied": {
+    "message": "Tema-JSON kopieret — klar til at dele eller sende."
+  },
+  "skinStudioImportOk": {
+    "message": "Importerede og anvendte “$NAME$”.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "skinCommunityTitle": {
+    "message": "Fællesskabstemaer"
+  },
+  "skinCommunityRefresh": {
+    "message": "Opdater fællesskabstemaer"
+  },
+  "skinCommunityHint": {
+    "message": "Open source-indsendelser på GitHub med automatisk kontrasttjek; hentes fra det offentlige indeks kun, når du klikker på Opdater."
+  },
+  "skinCommunityEmpty": {
+    "message": "Ingen fællesskabstemaer er listet endnu."
+  },
+  "skinCommunityUse": {
+    "message": "Anvend"
+  },
+  "skinCommunityApplied": {
+    "message": "Anvendte fællesskabstemaet “$NAME$”.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "skinCommunityLoading": {
+    "message": "Indlæser…"
+  },
+  "skinCommunityCount": {
+    "message": "Indlæste $N$ fællesskabstemaer",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "skinCommunityErr": {
+    "message": "Kunne ikke indlæse fællesskabstemaer. Prøv igen senere."
+  },
+  "poolCardTitle": {
+    "message": "Delte AI-oversættelser (valgfrit)"
+  },
+  "poolReadLabel": {
+    "message": "Brug delte AI-oversættelser, når de findes (gratis, slået fra som standard)"
+  },
+  "poolShareLabel": {
+    "message": "Del også AI-oversættelser fra min egen nøgle på offentlige videoer (slået fra som standard)"
+  },
+  "poolEndpointLabel": {
+    "message": "Server til delte oversættelser (Cloudflare Workers)"
+  },
+  "poolEndpointPh": {
+    "message": "https://ytds-subtitle-pool.example.workers.dev"
+  },
+  "poolStatsZero": {
+    "message": "Synkstatistik: 0 linjer delt · 0 linjer sparet"
+  },
+  "poolStatsFmt": {
+    "message": "Synkstatistik: $SHARED$ linjer delt · $SAVED$ linjer sparet",
+    "placeholders": {
+      "SHARED": {
+        "content": "$1"
+      },
+      "SAVED": {
+        "content": "$2"
+      }
+    }
+  },
+  "poolPrivacyNote": {
+    "message": "Slået fra som standard — ingen server kontaktes, før det slås til. Når delte oversættelser bruges, sendes kun de første 4 hex-tegn af video-ID’ets SHA-256-hash for at hente en anonym bucket. Når deling er slået til, uploades kun oversatte linjer og cue-fingeraftryk fra offentlige videoer — aldrig kildeundertekster, API-nøgler, private/ikke-offentlige/kun-for-medlemmer/live-videoer eller output fra egne prompts."
+  },
+  "poolEndpointBad": {
+    "message": "Kun https://*.workers.dev eller loopback-adresser accepteres."
+  },
+  "poolEndpointMissingHint": {
+    "message": "Indtast din Cloudflare Workers-URL for at slå delte AI-oversættelser til."
+  },
+  "poolMenuBadge": {
+    "message": "Skift oversættelse ($MODEL$)",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      }
+    }
+  },
+  "poolErrNoPerm": {
+    "message": "Der kræves tilladelse til dette domæne for at slå det til."
+  },
+  "poolMenuReport": {
+    "message": "Markér dårlig oversættelse"
+  },
+  "poolPromptTitle": {
+    "message": "Slå delte AI-oversættelser til?"
+  },
+  "poolPromptBody": {
+    "message": "Valgfrit (gratis): genbrug AI-oversættelser, som andre har delt til offentlige videoer, eller del også dine, når du bruger din egen nøgle (uploader aldrig kildeundertekster, titler eller nøgler)."
+  },
+  "poolPromptRead": {
+    "message": "Brug kun"
+  },
+  "poolPromptBoth": {
+    "message": "Brug og del"
+  },
+  "poolPromptNo": {
+    "message": "Hold slået fra"
+  },
+  "poolEndpointRequired": {
+    "message": "Indtast en gyldig Cloudflare Workers-URL, før du slår delte AI-oversættelser til."
+  },
+  "backendStatusPool": {
+    "message": "Denne video: delt AI-oversættelse ($MODEL$)",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      }
+    }
+  },
+  "poolBetaBadge": {
+    "message": "Beta"
+  },
+  "poolMenuResume": {
+    "message": "Tilbage til delt AI"
+  },
+  "poolMenuUpvote": {
+    "message": "Nyttig oversættelse"
+  },
+  "poolMenuUpvoted": {
+    "message": "Markeret som nyttig"
+  },
+  "poolToastSwitched": {
+    "message": "Skiftet til delt AI-oversættelse ($MODEL$)",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      }
+    }
+  },
+  "poolToastFallback": {
+    "message": "Ingen andre delte oversættelser — skiftet til lokal"
+  },
+  "poolToastFlagOk": {
+    "message": "Dårlig oversættelse markeret og skiftet"
+  },
+  "poolToastFlagErr": {
+    "message": "Skiftet (markering mislykkedes eller daglig grænse nået)"
+  },
+  "poolToastUpOk": {
+    "message": "Tak — denne delte oversættelse er markeret som nyttig"
+  },
+  "poolToastUpErr": {
+    "message": "Kunne ikke sende feedback — prøv igen senere"
+  },
+  "secTtsHint": {
+    "message": "Lydstyrke · Stemme"
+  },
+  "secLayoutHint": {
+    "message": "Rækkefølge · Placering · Linjeafstand"
+  },
+  "secExportHint": {
+    "message": "SRT"
+  },
+  "poolToastLoaded": {
+    "message": "Indlæst delt AI-oversættelse ($MODEL$) · skift eller giv feedback i afspillermenuen",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      }
+    }
+  },
+  "poolToastFlagPending": {
+    "message": "Skiftet væk — sender rapport om 5 s"
+  },
+  "poolToastUndo": {
+    "message": "Fortryd"
+  },
+  "poolToastFlagUndone": {
+    "message": "Rapport annulleret — gendannet delt AI-oversættelse"
+  },
+  "poolToastFlagCooldown": {
+    "message": "For hurtigt — vent et par sekunder (skiftet væk indtil videre)"
+  },
+  "poolCommunityStatsFmt": {
+    "message": "Fællesskabspulje: $VIDEOS$ videoer med delte AI-oversættelser ($CUES$ linjer)",
+    "placeholders": {
+      "VIDEOS": {
+        "content": "$1"
+      },
+      "CUES": {
+        "content": "$2"
+      }
+    }
+  },
+  "optNavPool": {
+    "message": "Delt AI"
+  },
+  "poolSecIntro": {
+    "message": "Genbrug offentlige AI-oversættelser delt af fællesskabet, eller del frivilligt dine egne. Slået fra som standard."
+  },
+  "optNavGeneral": {
+    "message": "Generelt og udseende"
+  },
+  "generalIntro": {
+    "message": "Grænsefladesprog, UI-skins, tastaturgenveje, hold → hastighed og JSON-sikkerhedskopi af indstillinger."
+  },
+  "optGeneralAppearance": {
+    "message": "Grænseflade og udseende"
+  },
+  "optGeneralShortcuts": {
+    "message": "Genveje og afspilning"
+  },
+  "optByoGlobalHeading": {
+    "message": "Globale indstillinger for egen nøgle"
+  },
+  "optPromptSub": {
+    "message": "Tilføj stilregler · Tilsidesæt systemprompt"
+  },
+  "startGoGeneral": {
+    "message": "Åbn Generelt og udseende →"
+  },
+  "otourPoolTitle": {
+    "message": "Delte AI-oversættelser (valgfrit, slået fra som standard)"
+  },
+  "otourPoolBody": {
+    "message": "Dedikeret fane til den valgfrie fællesskabspulje: • Brug delte oversættelser: Gratis og slået fra som standard; sender kun et 4-hex-præfiks af video-ID’ets SHA-256-hash. • Del offentlige oversættelser: Tilmeld dig for at uploade offentlige oversættelser med egen nøgle — aldrig kildeundertekster, API keys, private videoer, medlemsvideoer eller livevideoer eller output fra brugerdefinerede prompts. • Afspillerkontroller: Skift varianter, stem op eller rapportér med 5 sekunders Fortryd fra afspillermenuen."
+  },
+  "optModelPickPh": {
+    "message": "Vælg en model…"
+  },
+  "optModelAutoFetchedPick": {
+    "message": "Nøglen er gemt, og der er indlæst $N$ tilgængelige modeller — vælg én ovenfor, og tryk derefter på Gem og test.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
   }
 }

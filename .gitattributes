@@ -7,3 +7,6 @@ docs/** export-ignore
 .github/ export-ignore
 .gitignore export-ignore
 .gitattributes export-ignore
+scripts/ export-ignore
+worker/ export-ignore
+community-skins/ export-ignore

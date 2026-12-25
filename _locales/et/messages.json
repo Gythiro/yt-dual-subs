@@ -543,7 +543,7 @@
     "message": "Seadista tõlketeenus"
   },
   "aboutIntro": {
-    "message": "Mis see on ja kuhu sinu tekst läheb."
+    "message": "Versioon, privaatsusmärkmed, lingid ja tõrkeotsingu diagnostika."
   },
   "aboutVersion": {
     "message": "Versioon"
@@ -552,7 +552,7 @@
     "message": "Teine subtiitririda YouTube'ile: originaal ühel real, tõlge teisel; font, värv ja asukoht on sinu valida. Avatud lähtekood, tasuta, reklaamideta."
   },
   "aboutPrivacy": {
-    "message": "Laiendil ei ole meie serverit ja see ei kogu statistikat. Subtiitrite tekst saadetakse ainult sinu valitud teenustele: valitud tõlketeenusele ning, kui need sisse lülitad, ettelugemise kõneteenusepakkujale ja kokkuvõtete jaoks seadistatud teenusepakkujale. Oma võtme kasutamisel salvestatakse võti ainult sellele arvutile."
+    "message": "Vaikimisi ei võta see laiendus ühendust arendaja serveriga ega kogu statistikat. Subtiitritekst läheb ainult sinu valitud teenusesse (ja kui need sisse lülitad, siis valitud kõne- või kokkuvõtteteenuse pakkujale). Sinu API-võtmed jäävad sellesse seadmesse. Valikulised värskendusnupud Vertex mudelikataloogi ja kogukonna kestade jaoks loevad staatilist JSON-i aadressilt gythiro.github.io ainult klõpsamisel. Valikulised jagatud AI-tõlked (vaikimisi väljas) loevad k-anonüümseid 4-hex-eesliite ämbreid sinu seadistatud *.workers.dev lõpp-punktist ja ainult siis, kui nõustud jagamisega, laaditakse üles avalike videote tõlgitud read ja subtiitriridade sõrmejäljed — mitte kunagi tooreid lähtesubtiitreid ega API-võtmeid."
   },
   "aboutChangelog": {
     "message": "Muudatuste logi"
@@ -1362,9 +1362,6 @@
     "message": "Selle video jaoks ei leitud subtiitrirada, seega pole midagi näidata.",
     "description": "Popup: the engine status line when the page reported that the video has no caption track at all (the commonest support question)."
   },
-  "backendStatusNoVideo": {
-    "message": "Ava YouTube'i video ja kaks rida ilmuvad sellele. Kui sa juba oled videolehel, värskenda vahelehte."
-  },
   "popupSummarize": {
     "message": "Tee videost kokkuvõte",
     "description": "Popup, under the provider row: opens the summary panel in the player. The panel says which provider it will use and what it will cost before anything is sent."
@@ -1395,12 +1392,6 @@
   },
   "optHoldSpeedHint": {
     "message": "Hoia vaatamise ajal paremnoolt all kiirendamiseks ja lase lahti, et naasta eelmisele kiirusele. Lühike vajutus hüppab endiselt 5 sekundit edasi; ← ei muutu."
-  },
-  "optAdvTitle": {
-    "message": "Täpsemad valikud"
-  },
-  "optAdvSub": {
-    "message": "Seadete varukoopia · Kohandatud viip"
   },
   "optCfgBackupTitle": {
     "message": "Seadete varundamine ja taastamine"
@@ -1441,7 +1432,7 @@
     "message": "Lisatakse sisseehitatud joondusreeglite lõppu ridade nummerdust rikkumata. Kehtib oma võtmega vestlusmudelitele (DeepL ja tasuta mootorid ei kasuta viipasid)."
   },
   "optPromptRiskWarn": {
-    "message": "Kogu süsteemiviiba ülekirjutamine võib rikkuda ridade joondamise, käivitada tükeldatud kordused ja kulutada rohkem API-kvooti. Ekspordi enne ülal varukoopia."
+    "message": "Kogu süsteemiviiba asendamine võib rikkuda subtiitrite ridade joonduse, käivitada jagatud korduskatsed ja kulutada lisaks API kvooti. Varunda esmalt oma sätted allpool oleva nupuga \"Ekspordi sätted\"."
   },
   "optPromptUnlockLabel": {
     "message": "Mõistan riski ja olen seaded varundanud; ava süsteemiviiba täielik ülekirjutamine"
@@ -1450,7 +1441,7 @@
     "message": "Täielik süsteemiviip (asendab sisseehitatud reeglid)"
   },
   "optPromptSystemHint": {
-    "message": "Tühjaks jätmisel kasutatakse sisseehitatud viipa. Toetab kohatäiteid {{lang}} (sihtkeel) ja {{count}} (ridade arv); säilita vorming N|translation või G.K|translation."
+    "message": "Tühjaks jätmisel kasutatakse sisseehitatud viipa. Toetab kohatäiteid {{lang}} (sihtkeel) ja {{count}} (ridade arv); säilita vorming N|translation."
   },
   "optPromptReset": {
     "message": "Taasta vaikeviip"
@@ -1497,7 +1488,7 @@
     "message": "Kiirnupud pleieri ribal"
   },
   "tourS2Body": {
-    "message": "• Subtiitrite ikoon: Lülitab kakskeelsed subtiitrid ühe klõpsuga sisse või välja. • ▾ nool: Kiirmenüü valikutega „Vali tekst”, „Korda lauset” ja „Kokkuvõte”."
+    "message": "• Laienduse ikoon: klõpsa, et lülitada kakskeelsed subtiitrid sisse või välja. • ▾ nool: ava kiirmenüü valikute \"Vali kopeerimiseks\", \"Korda lauset\", \"Kokkuvõte\" jaoks või vaheta tõlget / märgi probleem jagatud AI-tõlgete kasutamisel."
   },
   "tourS3Title": {
     "message": "„Reastiil” ja „Paigutus” hüpikaknas"
@@ -1509,7 +1500,7 @@
     "message": "Tasuta tõlge ja „Oma võti”"
   },
   "tourS4Body": {
-    "message": "• Tasuta režiim: Vaikimisi kasutab mootor YouTube'i / Google'i tõlget (kvaliteet sõltub neist). • Oma võti: Loomulikuma AI-tõlke, kokkuvõtete või pilvehäälte jaoks ava hammasrattast Sätted ja lisa oma API-võti."
+    "message": "• Tasuta režiim: \"Mootor\" kasutab kohe YouTube / Google Translate (tõlkekvaliteet sõltub neist). • Jagatud AI-tõlked: valikuline (vaikimisi väljas) — lülita sisse hüpikaknast või Seadetest, et kasutada uuesti avalike videote jagatud AI-tõlkeid. • Oma võti: loomulikuma AI-tõlke, kokkuvõtete või pilvepõhise \"Loe ette\" jaoks ava Seaded hammasrattaikooniga ja lisa oma API-võti."
   },
   "tourS5Title": {
     "message": "SRT eksport, otseteed ja juhendi kordus"
@@ -1542,13 +1533,10 @@
     "message": "Subtiitrite eksport, kiirmenüü ja lisavõtted"
   },
   "startS5Body": {
-    "message": "Kasuta hüpikakna all «Eksport» (SRT), lülita pleieri ▾ menüüs «Teksti valimine» või «Kokkuvõte» ja sea kiirklahvid jaotises «Teave»."
+    "message": "Ekspordi SRT hüpikakna jalusest; kiirklahvid, kujundused ja hoidmine → kiirus asuvad jaotises Üldine ja välimus."
   },
   "startS5Alt": {
     "message": "Hüpikakna ja pleieri skeem: SRT ekspordinupp all ning kiirmenüü nool pleieri paremas alanurgas"
-  },
-  "startGoAbout": {
-    "message": "Ava «Teave» →"
   },
   "fontsStyleGuide": {
     "message": "Siin haldad ainult hüpikaknas pakutavate fontide nimekirja. Videotiitrite fondi, suuruse, värvi või tausta muutmiseks ava hüpikaken ja vali «Rea stiil»."
@@ -1561,12 +1549,6 @@
   },
   "ttsSectionGuide": {
     "message": "«Brauseri enda hääled» töötab ilma võtmeta. Pilvehäälte jaoks vali vasakult pakkuja, sisesta võti, klõpsa «Salvesta ja testi» ja lülita lugemine sisse all või hüpikaknas."
-  },
-  "aboutTourLabel": {
-    "message": "Kiirjuhend"
-  },
-  "aboutTourHint": {
-    "message": "Lülitub avatud YouTube'i vahelehele ja kuvab uuesti 5-sammulise juhendi."
   },
   "layoutMoreTitle": {
     "message": "Skaleerimise ja lohistamise valikud"
@@ -1581,7 +1563,7 @@
     "message": "Keel, mootor ja kokkuvõte"
   },
   "ptourS2Body": {
-    "message": "• Tõlkekeel: Vaheta praeguse video tõlkekeelt hetkega. • Mootor: Tasuta režiimid kasutavad YouTube'i / Google'i tõlget (kvaliteet sõltub neist); parema AI jaoks vali Oma võti. • Kokkuvõte: YouTube'i videol ilmub all ühe klõpsuga AI-kokkuvõte."
+    "message": "• Sihtkeel: vaheta praeguse video tõlkekeelt. • Mootor: tasuta režiimid kasutavad YouTube / Google Translate; saad ka lubada jagatud AI-tõlked või lülituda valikule \"Oma võti\" (kahe realine teenuse- ja mudelivalija). • Kokkuvõte: YouTube'i videol ilmub all ühe klõpsuga AI-kokkuvõte."
   },
   "ptourS3Title": {
     "message": "Asukoht, vahe ja lülitid"
@@ -1614,13 +1596,13 @@
     "message": "Tõlketeenus: oma võti ja kohalik AI"
   },
   "otourS2Body": {
-    "message": "Tasuta režiimid kasutavad otse YouTube'i või Google'i tõlget (kvaliteet sõltub neist); lisa siin oma võti parema AI-tõlke või kokkuvõtete jaoks: • Teenuste filter: Otsi nime järgi või filtreeri seadistatuid keskmises veerus — sirvimine ei muuda aktiivset mootorit. • Mudelid: Laadi mudelid oma võtmega või sisesta käsitsi. • Piirkonnad ja privaatsus: Mõned teenused eraldavad Hiina ja globaalsed kontod; aktiveerimiseks klõpsa Salvesta ja testi — võtmed jäävad ainult sellesse seadmesse."
+    "message": "Tasuta režiimid kasutavad otse YouTube või Google Translate (kvaliteet sõltub neist); lisa siia oma võti kvaliteetsema AI-tõlke või kokkuvõtete jaoks: • Filtreeri teenusepakkujaid: Otsi nime järgi või filtreeri keskmises veerus „Seadistatud” järgi — sirvimine ei vaheta aktiivset mootorit. • Mudelid ja mõtlemine: Klõpsa „Loetle mudelid minu võtmega” (sh Vertex AI võtme kontroll) ja lülita toetuse korral „Mõtlemisrežiim”, et vähendada viivitust ja kulu. • Piirkonnad ja privaatsus: Mõned teenusepakkujad eraldavad Hiina ja globaalsed saidid; aktiveerimiseks klõpsa „Salvesta ja testi” — võtmed jäävad sellesse seadmesse."
   },
   "otourS3Title": {
-    "message": "Peidetud säästulüliti: „Eeltõlge”"
+    "message": "Globaalsed oma võtme valikud: ettenägemine, arutlus ja viibad"
   },
   "otourS3Body": {
-    "message": "Tõlketeenuse kõige all, kehtib kõigile oma võtmega teenustele: • Standard: Tõlgib suuremal kiirusel kaugemale ette sujuvuse nimel. • Säästlik: Tõlgib vaid kaks järgmist lauset, vähendades päringuid ja kulu. • Tasuta mootorid: Jäävad vaikekäitumise juurde."
+    "message": "Tõlketeenuse allosas, kehtib kõigile oma võtme pakkujatele: • Ettenägemine: Vali Standard sujuvaks kiirenduseks või Lean (järgmised kaks rida), et vähendada API kulusid. • Arutlusrežiim: Keelab vaikimisi pikad mõtteahelad kiiremate ja odavamate subtiitrite jaoks. • Kohandatud tõlkeviibad: Lisa ohutud stiilireeglid või ava täielik süsteemiviiba asendus ühe klõpsuga lähtestamisega."
   },
   "otourS4Title": {
     "message": "Kohanda hüpikakna keelemenüüd"
@@ -1647,16 +1629,16 @@
     "message": "• Helitasakaal: Lülita ettelugemine siin sisse ja tasakaalusta kõne ning video heli. • Lõpeta iga lause: Kiirendusel lõigatakse pikad laused ära — see aeglustab videot vajadusel ja võtab pausides järele. • Lisasummutus: Suurel aeglustusel vaigistatakse originaalheli veelgi."
   },
   "otourS8Title": {
-    "message": "Teemad, 6 otseteed ja hoia →"
+    "message": "Üldine ja välimus: kujundused, kiirklahvid ja JSON-i varukoopia"
   },
   "otourS8Body": {
-    "message": "• Keel ja 6 teemat: Vaheta kasutajaliidese keelt ja teemat kohe, tõlkekeelest sõltumatult. • 6 Chrome'i otseteed: Vaikimisi tühjad — „Määra otseteed” seob subtiitrid/lugemise/tõlke ning korda/eelmine/järgmine. • Hoia →: Parem nool all annab 2×/3×, vabastamisel taastub (lühike vajutus +5 s). • Juhendid: Ava mõlemad juhendid siit."
+    "message": "• Keel ja kujundused: Vaheta UI keelt, 6 sisseehitatud teemat või ava kohandatud kujunduse stuudio ja kogukonna galerii. • Kiirklahvid ja hoidmine → kiirus: Seo kuni 6 Chrome'i kiirklahvi ja määra 2× või 3× taasesitus parema noole hoidmisel. • Sätete varukoopia: Ekspordi või taasta oma sätted JSON-ina igal ajal — API keys jäetakse vaikimisi välja."
   },
   "otourS9Title": {
-    "message": "Diagnostika ja peidetud „Täpsemad valikud”"
+    "message": "Teave ja ühe klõpsuga tõrkeotsingu diagnostika"
   },
   "otourS9Body": {
-    "message": "Teave allosas on kolm täpsemat tööriista (eelvaateks avatud): • Kopeeri diagnostika: Ülal olev nupp loob vea korral raporti. • JSON varukoopia: Ekspordi või impordi sünkroonitud seaded (API-võtmed vaikimisi väljas). • Kohandatud prompt: Lisa turvaliselt sõnastik/toon või ava täielik süsteemiprompti asendamine ühe klõpsuga lähtestusega."
+    "message": "• Versioon ja privaatsus: Kontrolli töötavat versiooni, privaatsuse kokkuvõtet, muudatuste logi ja teekaarti. • Kiire kontrollnimekiri: Kolm kontrolli, kui pealdised videol ei ilmu. • Kopeeri diagnostika: Loo turvaline aruanne (ilma API keys) probleemi või e-kirja juurde lisamiseks."
   },
   "optReplaySelfTour": {
     "message": "Korda sätete juhendit"
@@ -1687,5 +1669,376 @@
   },
   "backendFreeCta": {
     "message": "Oma API"
+  },
+  "poolFreeCta": {
+    "message": "Jagatud AI-tõlked"
+  },
+  "optModelsDocLink": {
+    "message": "Mudelite loend"
+  },
+  "optThinkingLabel": {
+    "message": "Mõtlemisrežiim"
+  },
+  "optThinkingOff": {
+    "message": "Väljas (kiirem, vähem tokeneid — soovitatav)"
+  },
+  "optThinkingAuto": {
+    "message": "Luba mõtlemine (aeglasem, rohkem tokeneid)"
+  },
+  "optThinkingHint": {
+    "message": "Mõned mudelid mõtlevad enne vastamist vaikimisi, jättes subtiitrid „…“ peale ja mitmekordistades väljundtokeneid. Väljas palub pakkujatel mõtlemise välja lülitada ja jätab parameetri automaatselt vahele, kui mudel selle tagasi lükkab."
+  },
+  "byoErrVertexRegion404": {
+    "message": "See mudel pole teie Vertexi võtme piirkonnas saadaval. Klõpsake ülal „Loetle mudelid minu võtmega“, et kontrollida saadaolevaid mudeleid, või kasutage Google Gemini pakkujat."
+  },
+  "optModelAutoRecovered": {
+    "message": "See mudel pole saadaval — teie võtmega leiti $N$ saadaolevat mudelit. Valige üks ülalt ja testige uuesti.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "optModelsFetchedPartial": {
+    "message": "Leiti $N$ mudelit (päringupiirang; loend võib olla puudulik — proovige hiljem uuesti)",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "optModelsCatalogStale": {
+    "message": "Leiti $N$ mudelit (kaugkataloog on üle 7 päeva vana)",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "skinCustomRadio": {
+    "message": "Kohandatud: $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "skinStudioToggle": {
+    "message": "Kohandatud ja kogukonna kujundused"
+  },
+  "skinStudioName": {
+    "message": "Kujunduse nimi"
+  },
+  "skinStudioNamePh": {
+    "message": "nt Midnight Jade"
+  },
+  "skinStudioBg": {
+    "message": "Lehe taust"
+  },
+  "skinStudioSurface": {
+    "message": "Kaardi taust"
+  },
+  "skinStudioTxt": {
+    "message": "Teksti värv"
+  },
+  "skinStudioAccent": {
+    "message": "Rõhuvärv"
+  },
+  "skinStudioHotUse": {
+    "message": "Luba teisene aktiivne värv"
+  },
+  "skinStudioSave": {
+    "message": "Salvesta ja rakenda"
+  },
+  "skinStudioCopyJson": {
+    "message": "Kopeeri JSON"
+  },
+  "skinStudioSubmit": {
+    "message": "Saada kogukonnale"
+  },
+  "skinStudioImportLabel": {
+    "message": "Impordi teemapaketi JSON"
+  },
+  "skinStudioImportPh": {
+    "message": "Kleebi kohandatud või kogukonna kujunduse JSON…"
+  },
+  "skinStudioApplyOverlay": {
+    "message": "Rakenda ka soovitatud subtiitrivärvid"
+  },
+  "skinStudioImportBtn": {
+    "message": "Impordi ja rakenda"
+  },
+  "skinStudioImportErr": {
+    "message": "Vigane JSON või värviväärtus. Kontrollige ja proovige uuesti."
+  },
+  "skinStudioCheckPass": {
+    "message": "Kontrast korras: tekst $TXT$:1 · rõhk $ACCENT$:1 · olekuvärvid eristuvad",
+    "placeholders": {
+      "txt": {
+        "content": "$1"
+      },
+      "accent": {
+        "content": "$2"
+      }
+    }
+  },
+  "skinStudioCheckWarn": {
+    "message": "Kaaluge kohandamist: tekst $TXT$:1 · rõhk $ACCENT$:1 (siht ≥ 4,5:1 ja selge olekute eristus)",
+    "placeholders": {
+      "txt": {
+        "content": "$1"
+      },
+      "accent": {
+        "content": "$2"
+      }
+    }
+  },
+  "skinStudioSaved": {
+    "message": "Kohandatud kujundus salvestatud ja rakendatud."
+  },
+  "skinStudioCopied": {
+    "message": "Teema JSON kopeeritud — valmis jagamiseks või saatmiseks."
+  },
+  "skinStudioImportOk": {
+    "message": "Imporditud ja rakendatud „$NAME$“.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "skinCommunityTitle": {
+    "message": "Kogukonna kujundused"
+  },
+  "skinCommunityRefresh": {
+    "message": "Värskenda kogukonna kujundusi"
+  },
+  "skinCommunityHint": {
+    "message": "Avatud lähtekoodiga GitHubi esildised automaatse kontrastkontrolliga; laaditakse avalikust indeksist ainult siis, kui klõpsate Värskenda."
+  },
+  "skinCommunityEmpty": {
+    "message": "Kogukonna kujundusi pole veel loetletud."
+  },
+  "skinCommunityUse": {
+    "message": "Rakenda"
+  },
+  "skinCommunityApplied": {
+    "message": "Rakendatud kogukonna kujundus „$NAME$“.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "skinCommunityLoading": {
+    "message": "Laadimine…"
+  },
+  "skinCommunityCount": {
+    "message": "Laaditud $N$ kogukonna kujundust",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "skinCommunityErr": {
+    "message": "Kogukonna kujundusi ei õnnestunud laadida. Proovige hiljem uuesti."
+  },
+  "poolCardTitle": {
+    "message": "Jagatud AI-tõlked (valikuline)"
+  },
+  "poolReadLabel": {
+    "message": "Kasuta jagatud AI-tõlkeid, kui need on saadaval (tasuta, vaikimisi väljas)"
+  },
+  "poolShareLabel": {
+    "message": "Jaga ka oma võtmega tehtud AI-tõlkeid avalikel videotel (vaikimisi väljas)"
+  },
+  "poolEndpointLabel": {
+    "message": "Jagatud tõlgete server (Cloudflare Workers)"
+  },
+  "poolEndpointPh": {
+    "message": "https://ytds-subtitle-pool.example.workers.dev"
+  },
+  "poolStatsZero": {
+    "message": "Sünkroonimine: 0 rida jagatud · 0 rida säästetud"
+  },
+  "poolStatsFmt": {
+    "message": "Sünkroonimine: $SHARED$ rida jagatud · $SAVED$ rida säästetud",
+    "placeholders": {
+      "SHARED": {
+        "content": "$1"
+      },
+      "SAVED": {
+        "content": "$2"
+      }
+    }
+  },
+  "poolPrivacyNote": {
+    "message": "Vaikimisi väljas — kuni sisselülitamiseni ei võeta ühegi serveriga ühendust. Jagatud tõlgete kasutamisel saadetakse anonüümse ämbri toomiseks ainult video ID SHA-256 räsi esimesed 4 hex-märki. Jagamise sisselülitamisel laaditakse üles ainult avalike videote tõlgitud read ja subtiitriridade sõrmejäljed — mitte kunagi lähtesubtiitreid, API-võtmeid, privaatseid/loetlemata/ainult liikmetele/otsevideoid ega kohandatud viiba väljundeid."
+  },
+  "poolEndpointBad": {
+    "message": "Aktsepteeritakse ainult https://*.workers.dev või loopback-aadresse."
+  },
+  "poolEndpointMissingHint": {
+    "message": "Jagatud AI-tõlgete lubamiseks sisesta oma Cloudflare Workers URL."
+  },
+  "poolMenuBadge": {
+    "message": "Vaheta tõlget ($MODEL$)",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      }
+    }
+  },
+  "poolErrNoPerm": {
+    "message": "Sisselülitamiseks on vaja luba selle domeeni jaoks."
+  },
+  "poolMenuReport": {
+    "message": "Märgi halb tõlge"
+  },
+  "poolPromptTitle": {
+    "message": "Lubada jagatud AI-tõlked?"
+  },
+  "poolPromptBody": {
+    "message": "Valikuline (tasuta): kasuta uuesti teiste jagatud avalike videote AI-tõlkeid või jaga ka enda omi, kui kasutad oma võtit (lähtesubtiitreid, pealkirju ega võtmeid ei laadita kunagi üles)."
+  },
+  "poolPromptRead": {
+    "message": "Ainult kasuta"
+  },
+  "poolPromptBoth": {
+    "message": "Kasuta ja jaga"
+  },
+  "poolPromptNo": {
+    "message": "Jäta välja"
+  },
+  "poolEndpointRequired": {
+    "message": "Enne jagatud AI-tõlgete lubamist sisesta kehtiv Cloudflare Workers URL."
+  },
+  "backendStatusPool": {
+    "message": "See video: jagatud AI-tõlge ($MODEL$)",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      }
+    }
+  },
+  "poolBetaBadge": {
+    "message": "Beta"
+  },
+  "poolMenuResume": {
+    "message": "Tagasi jagatud AI juurde"
+  },
+  "poolMenuUpvote": {
+    "message": "Kasulik tõlge"
+  },
+  "poolMenuUpvoted": {
+    "message": "Märgitud kasulikuks"
+  },
+  "poolToastSwitched": {
+    "message": "Lülituti jagatud AI tõlkele ($MODEL$)",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      }
+    }
+  },
+  "poolToastFallback": {
+    "message": "Muid jagatud tõlkeid pole — lülituti kohalikule"
+  },
+  "poolToastFlagOk": {
+    "message": "Halb tõlge märgiti ja vahetati"
+  },
+  "poolToastFlagErr": {
+    "message": "Vahetatud (märkimine ebaõnnestus või päevalimiit täis)"
+  },
+  "poolToastUpOk": {
+    "message": "Aitäh — see jagatud tõlge märgiti kasulikuks"
+  },
+  "poolToastUpErr": {
+    "message": "Tagasisidet ei saanud saata — proovi hiljem uuesti"
+  },
+  "secTtsHint": {
+    "message": "Helitugevus · Hääl"
+  },
+  "secLayoutHint": {
+    "message": "Järjekord · Asukoht · Vahe"
+  },
+  "secExportHint": {
+    "message": "SRT"
+  },
+  "poolToastLoaded": {
+    "message": "Jagatud AI-tõlge laaditud ($MODEL$) · vaheta või anna tagasisidet mängija menüüs",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      }
+    }
+  },
+  "poolToastFlagPending": {
+    "message": "Vahetatud — aruanne saadetakse 5 s pärast"
+  },
+  "poolToastUndo": {
+    "message": "Võta tagasi"
+  },
+  "poolToastFlagUndone": {
+    "message": "Aruanne tühistatud — jagatud AI-tõlge taastatud"
+  },
+  "poolToastFlagCooldown": {
+    "message": "Liiga kiire — palun oota paar sekundit (praegu vahetatud)"
+  },
+  "poolCommunityStatsFmt": {
+    "message": "Kogukonna kogum: $VIDEOS$ videot jagatud AI-tõlgetega ($CUES$ rida)",
+    "placeholders": {
+      "VIDEOS": {
+        "content": "$1"
+      },
+      "CUES": {
+        "content": "$2"
+      }
+    }
+  },
+  "optNavPool": {
+    "message": "Jagatud AI"
+  },
+  "poolSecIntro": {
+    "message": "Kasuta uuesti kogukonna jagatud avalikke AI-tõlkeid või jaga vabatahtlikult enda omi. Vaikimisi väljas."
+  },
+  "optNavGeneral": {
+    "message": "Üldine ja välimus"
+  },
+  "generalIntro": {
+    "message": "Liidese keel, UI kujundused, kiirklahvid, hoidmine → kiirus ja JSON-i sätete varukoopia."
+  },
+  "optGeneralAppearance": {
+    "message": "Liides ja välimus"
+  },
+  "optGeneralShortcuts": {
+    "message": "Kiirklahvid ja taasesitus"
+  },
+  "optByoGlobalHeading": {
+    "message": "Globaalsed oma võtme valikud"
+  },
+  "optPromptSub": {
+    "message": "Lisa stiilireeglid · Asenda süsteemiviip"
+  },
+  "startGoGeneral": {
+    "message": "Ava Üldine ja välimus →"
+  },
+  "otourPoolTitle": {
+    "message": "Jagatud AI-tõlked (valikuline, vaikimisi väljas)"
+  },
+  "otourPoolBody": {
+    "message": "Eraldi vahekaart valikulise kogukonnapuuli jaoks: • Kasuta jagatud tõlkeid: Tasuta ja vaikimisi väljas; saadab ainult video ID SHA-256 räsi 4-hex eesliite. • Jaga avalikke tõlkeid: Liitu, et üles laadida avalikud oma võtme tõlked — mitte kunagi lähte pealdisi, API keys, privaatseid/liikmete/otsevideoid ega kohandatud viiba väljundeid. • Mängija juhtnupud: Vaheta variante, hääleta poolt või teata 5-sekundilise tagasivõtmisega mängija menüüst."
+  },
+  "optModelPickPh": {
+    "message": "Vali mudel…"
+  },
+  "optModelAutoFetchedPick": {
+    "message": "Võti on salvestatud ja laaditi $N$ saadaolevat mudelit — vali üks ülalt ja vajuta seejärel Salvesta ja testi.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
   }
 }

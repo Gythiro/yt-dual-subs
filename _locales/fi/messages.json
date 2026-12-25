@@ -543,7 +543,7 @@
     "message": "Määritä käännöspalvelu"
   },
   "aboutIntro": {
-    "message": "Mikä tämä on ja minne tekstisi menee."
+    "message": "Versio, tietosuojahuomiot, linkit ja vianmäärityksen diagnostiikka."
   },
   "aboutVersion": {
     "message": "Versio"
@@ -552,7 +552,7 @@
     "message": "Toinen tekstitysrivi YouTubelle: alkuperäinen yhdellä rivillä, käännös toisella, fontti, väri ja sijainti ovat sinun valittavissasi. Avoin lähdekoodi, ilmainen, ei mainoksia."
   },
   "aboutPrivacy": {
-    "message": "Laajennuksella ei ole omaa palvelinta, eikä se kerää tilastoja. Tekstitysteksti lähetetään vain valitsemiisi palveluihin: valitsemaasi käännöspalveluun ja, jos otat ne käyttöön, ääneenlukemisen puhepalveluun sekä yhteenvetoja varten asettamaasi palveluun. Omalla avaimella avain tallennetaan vain tälle tietokoneelle."
+    "message": "Oletuksena tämä laajennus ei ota yhteyttä kehittäjän palvelimeen eikä kerää tilastoja. Tekstitysteksti menee vain valitsemaasi palveluun (ja, jos otat ne käyttöön, valitsemaasi puhe- tai yhteenvetopalveluun). API-avaimesi pysyvät tällä laitteella. Valinnaiset päivityspainikkeet Vertex-malliluettelolle ja yhteisön ulkoasuilla lukevat staattista JSON-dataa osoitteesta gythiro.github.io vain napsautettaessa. Valinnaiset jaetut AI-käännökset (oletuksena pois) lukevat k-anonyymejä 4-heksamerkin etuliiteryhmiä määrittämästäsi *.workers.dev-osoitteesta ja, vain jos otat jakamisen käyttöön, lataavat käännetyt rivit ja julkisten videoiden rivien sormenjäljet — ei koskaan raakoja lähdetekstejä tai API-avaimia."
   },
   "aboutChangelog": {
     "message": "Muutosloki"
@@ -1362,9 +1362,6 @@
     "message": "Tälle videolle ei löytynyt tekstitysraitaa, joten näytettävää ei ole.",
     "description": "Popup: the engine status line when the page reported that the video has no caption track at all (the commonest support question)."
   },
-  "backendStatusNoVideo": {
-    "message": "Avaa YouTube-video, niin kaksi riviä ilmestyy sille. Jos olet jo sellaisella, päivitä välilehti."
-  },
   "popupSummarize": {
     "message": "Tiivistä tämä video",
     "description": "Popup, under the provider row: opens the summary panel in the player. The panel says which provider it will use and what it will cost before anything is sent."
@@ -1395,12 +1392,6 @@
   },
   "optHoldSpeedHint": {
     "message": "Pidä oikeaa nuolinäppäintä pohjassa nopeuttaaksesi ja vapauta palataksesi aiempaan nopeuteen. Lyhyt painallus hyppää yhä 5 sekuntia eteenpäin; ← pysyy ennallaan."
-  },
-  "optAdvTitle": {
-    "message": "Lisäasetukset"
-  },
-  "optAdvSub": {
-    "message": "Asetusten varmuuskopio · Oma kehote"
   },
   "optCfgBackupTitle": {
     "message": "Asetusten varmuuskopiointi ja palautus"
@@ -1441,7 +1432,7 @@
     "message": "Lisätään sisäänrakennettujen kohdistussääntöjen perään rikkomatta rivinumerointia. Koskee oman avaimen chat-malleja (DeepL ja ilmaiset moottorit eivät käytä kehotteita)."
   },
   "optPromptRiskWarn": {
-    "message": "Koko järjestelmäkehotteen korvaaminen voi rikkoa rivinumeroinnin, aiheuttaa pilkottuja uusintayrityksiä ja kuluttaa enemmän API-kiintiötä. Vie varmuuskopio ylhäältä ensin."
+    "message": "Koko järjestelmäkehotteen korvaaminen voi rikkoa tekstitysrivien kohdistuksen, käynnistää jaetut uudelleenyritykset ja kuluttaa ylimääräistä API-kiintiötä. Varmuuskopioi asetuksesi ensin alla olevalla \"Vie asetukset\" -toiminnolla."
   },
   "optPromptUnlockLabel": {
     "message": "Ymmärrän riskin ja olen varmuuskopioinut asetukset; avaa järjestelmäkehotteen täysi korvaus"
@@ -1450,7 +1441,7 @@
     "message": "Täysi järjestelmäkehote (korvaa sisäänrakennetut säännöt)"
   },
   "optPromptSystemHint": {
-    "message": "Tyhjänä käytetään sisäänrakennettua kehotetta. Tukee paikkamerkkejä {{lang}} (kohdekieli) ja {{count}} (rivimäärä); säilytä muoto N|translation tai G.K|translation."
+    "message": "Tyhjänä käytetään sisäänrakennettua kehotetta. Tukee paikkamerkkejä {{lang}} (kohdekieli) ja {{count}} (rivimäärä); säilytä muoto N|translation."
   },
   "optPromptReset": {
     "message": "Palauta oletuskehote"
@@ -1497,7 +1488,7 @@
     "message": "Pikatoiminnot soittimen palkissa"
   },
   "tourS2Body": {
-    "message": "• Tekstityskuvake: Kytkee kaksikielisen tekstityksen päälle tai pois yhdellä klikkauksella. • ▾-nuoli: Pikavalikko toiminnoille ”Valitse teksti”, ”Toista lause” ja ”Tiivistelmä”."
+    "message": "• Laajennuksen kuvake: Napsauta kytkeäksesi kaksikieliset tekstitykset päälle tai pois. • ▾-nuoli: Avaa pikavalikko toiminnoille \"Valitse kopioitavaksi\", \"Toista lause\", \"Yhteenveto\" tai vaihda/merkitse ongelmia jaettuja AI-käännöksiä käytettäessä."
   },
   "tourS3Title": {
     "message": "”Rivin tyyli” ja ”Asettelu” ponnahdusikkunassa"
@@ -1509,7 +1500,7 @@
     "message": "Ilmainen käännös ja ”Oma avain”"
   },
   "tourS4Body": {
-    "message": "• Ilmaistila: Moottori käyttää oletuksena YouTube- / Google-käännöstä (laatu riippuu niistä). • Oma avain: Luonnollisempaa AI-käännöstä, tiivistelmiä tai pilviääniä varten avaa Asetukset rataskuvakkeesta ja lisää oma API-avain."
+    "message": "• Ilmainen tila: \"Moottori\" käyttää YouTube / Google Translate -palvelua heti (käännöksen laatu riippuu niistä). • Jaetut AI-käännökset: Valinnainen (oletuksena pois) — ota käyttöön ponnahdusikkunasta tai Asetuksista, jotta voit käyttää jaettuja julkisten videoiden AI-käännöksiä. • Oma avain: Luonnollisempaa AI-käännöstä, yhteenvetoja tai pilven \"Lue ääneen\" -toimintoa varten avaa Asetukset hammasrataskuvakkeesta ja lisää oma API-avaimesi."
   },
   "tourS5Title": {
     "message": "SRT-vienti, pikanäppäimet ja oppaan toisto"
@@ -1542,13 +1533,10 @@
     "message": "Tekstitysten vienti, pikavalikko ja lisävinkit"
   },
   "startS5Body": {
-    "message": "Käytä «Vie» (SRT) ponnahdusikkunan alaosassa, vaihda «Tekstin valinta» tai «Tiivistelmä» soittimen ▾-valikosta ja säädä pikanäppäimet kohdassa «Tietoja»."
+    "message": "Vie SRT ponnahdusikkunan alatunnisteesta; pikanäppäimet, ulkoasut ja pidä → nopeus löytyvät kohdasta Yleiset ja ulkoasu."
   },
   "startS5Alt": {
     "message": "Kaavio ponnahdusikkunasta ja soittimesta: SRT-vientipainike alhaalla ja pikavalikon nuoli soittimen oikeassa alakulmassa"
-  },
-  "startGoAbout": {
-    "message": "Avaa «Tietoja» →"
   },
   "fontsStyleGuide": {
     "message": "Täällä hallitset vain ponnahdusikkunan fonttivalikoimaa. Jos haluat muuttaa videon tekstitysten fonttia, kokoa, väriä tai taustaa, avaa laajennuksen ponnahdusikkuna ja siirry kohtaan «Rivityyli»."
@@ -1561,12 +1549,6 @@
   },
   "ttsSectionGuide": {
     "message": "«Selaimesi omat äänet» toimii ilman avainta. Pilviääniä varten valitse vasemmalta palvelu, syötä avain, paina «Tallenna ja testaa» ja kytke ääneenluku päälle alta tai ponnahdusikkunasta."
-  },
-  "aboutTourLabel": {
-    "message": "Pikaopas"
-  },
-  "aboutTourHint": {
-    "message": "Siirtyy avoimeen YouTube-välilehteen ja näyttää 5-vaiheisen oppaan uudelleen."
   },
   "layoutMoreTitle": {
     "message": "Skaalaus- ja vetoasetukset"
@@ -1581,7 +1563,7 @@
     "message": "Kieli, moottori ja tiivistelmä"
   },
   "ptourS2Body": {
-    "message": "• Käännöskieli: Vaihda nykyisen videon käännöskieli heti. • Moottori: Ilmaistilat käyttävät YouTube- / Google-käännöstä (laatu riippuu niistä); vaihda Omaan avaimeen parempaa tekoälyä varten. • Tiivistelmä: YouTube-videolla alla näkyy yhden klikkauksen AI-tiivistelmä."
+    "message": "• Kohdekieli: Vaihda nykyisen videon käännöskieli. • Moottori: Ilmaiset tilat käyttävät YouTube / Google Translate -palvelua; voit myös ottaa jaetut AI-käännökset käyttöön tai vaihtaa tilaan \"Oma avain\" (kaksirivinen palvelun ja mallin valitsin). • Yhteenveto: YouTube-videolla yhden napsautuksen AI-yhteenveto näkyy alla."
   },
   "ptourS3Title": {
     "message": "Sijainti, väli ja valinnat"
@@ -1614,13 +1596,13 @@
     "message": "Käännöspalvelu: oma avain ja paikallinen AI"
   },
   "otourS2Body": {
-    "message": "Ilmaistilat käyttävät suoraan YouTube- tai Google-käännöstä (laatu riippuu niistä); lisää avain tähän parempaa AI-käännöstä tai tiivistelmiä varten: • Suodata palvelut: Hae nimellä tai suodata määritetyt keskipalstasta — selaus ei vaihda aktiivista moottoria. • Mallit: Hae mallit avaimellasi tai syötä käsin. • Alueet ja tietosuoja: Osa palveluista erottaa Kiinan ja globaalit tilit; aktivoi Tallenna ja testaa -painikkeella — avaimet pysyvät vain tällä laitteella."
+    "message": "Ilmaiset tilat käyttävät YouTubea tai Google Translatea suoraan (laatu riippuu niistä); lisää oma avaimesi tähän laadukkaampaa AI-käännöstä tai yhteenvetoja varten: • Suodata palveluntarjoajat: Hae nimellä tai suodata keskimmäisessä sarakkeessa kohdalla \"Määritetty\" — selaus ei koskaan vaihda aktiivista moottoria. • Mallit ja päättely: Napsauta \"Hae mallit avaimellani\" (mukaan lukien Vertex AI -avaimen tarkistus) ja kytke \"Päättelytila\" päälle, kun sitä tuetaan, viiveen ja kustannusten vähentämiseksi. • Alueet ja tietosuoja: Jotkin palveluntarjoajat erottavat Kiinan ja globaalit sivustot; napsauta \"Tallenna ja testaa\" aktivoidaksesi — avaimet pysyvät tällä laitteella."
   },
   "otourS3Title": {
-    "message": "Piilotettu säästö: ”Ennakkoluku”"
+    "message": "Yleiset oman avaimen asetukset: ennakointi, päättely ja kehotteet"
   },
   "otourS3Body": {
-    "message": "Käännöspalvelun alalaidassa, koskee kaikkia oman avaimen palveluita: • Vakio: Kääntää pidemmälle suuremmalla nopeudella sujuvan toiston vuoksi. • Säästävä: Kääntää vain kaksi seuraavaa lausetta ja vähentää pyyntöjä ja kuluja. • Ilmaiset moottorit: Säilyttävät oletustoimintansa."
+    "message": "Käännöspalvelun alaosassa, koskee kaikkia oman avaimen palveluntarjoajia: • Ennakointi: Valitse Standard sujuviin nopeutuksiin tai Lean (seuraavat kaksi riviä) API-kulujen vähentämiseksi. • Päättelytila: Poistaa pitkät ajatusketjut oletuksena käytöstä nopeampien ja edullisempien tekstitysten vuoksi. • Mukautetut käännöskehotteet: Lisää turvallisia tyylisääntöjä tai avaa koko järjestelmäkehotteen ohitus yhdellä napsautuksella palautettavaksi."
   },
   "otourS4Title": {
     "message": "Muokkaa ponnahdusikkunan kielilistaa"
@@ -1647,16 +1629,16 @@
     "message": "• Äänitasapaino: Ota luku käyttöön tässä ja tasapainota puhe ja alkuperäinen ääni. • Lue jokainen lause loppuun: Nopeutettuna pitkät rivit katkeavat — asetus hidastaa videota tarpeen mukaan ja kirii tauoissa. • Lisävaimennus: Voimakkaassa hidastuksessa alkuperäinen ääni vaimenee lisää."
   },
   "otourS8Title": {
-    "message": "Teemat, 6 pikanäppäintä ja →-pito"
+    "message": "Yleiset ja ulkoasu: ulkoasut, pikanäppäimet ja JSON-varmuuskopio"
   },
   "otourS8Body": {
-    "message": "• Kieli & 6 teemaa: Vaihda käyttöliittymäkieli ja teema heti, erillään käännöskielestä. • 6 Chrome-pikanäppäintä: Oletuksena tyhjät — ”Aseta pikanäppäimet” sitoo tekstityksen/luvun/käännöksen sekä toiston/edellisen/seuraavan. • Pidä →: Pidä oikea nuoli pohjassa 2×/3×-nopeuteen, vapauta palauttaaksesi (lyhyt painallus +5 s). • Oppaat: Avaa molemmat oppaat tästä."
+    "message": "• Kieli ja ulkoasut: Vaihda UI-kieltä, 6 sisäänrakennettua teemaa tai avaa mukautetun ulkoasun studio ja yhteisögalleria. • Pikanäppäimet ja pidä → nopeus: Sido enintään 6 Chrome-pikanäppäintä ja aseta 2× tai 3× toisto pitämällä oikeaa nuolta. • Asetusten varmuuskopio: Vie tai palauta asetuksesi JSON-muodossa milloin tahansa — API keys jätetään oletuksena pois."
   },
   "otourS9Title": {
-    "message": "Diagnostiikka ja piilotetut ”Lisäasetukset”"
+    "message": "Tietoja ja yhden napsautuksen vianmääritysdiagnostiikka"
   },
   "otourS9Body": {
-    "message": "Tietoja-sivun alhaalla on kolme edistynyttä työkalua (avattu esikatseluun): • Kopioi diagnostiikka: Yllä oleva painike luo vikailmoituksen ongelmatilanteessa. • JSON-varmuuskopio: Vie tai tuo synkronoidut asetukset (API-avaimet poissa oletuksena). • Oma kehote: Lisää turvallisesti sanasto/sävy tai avaa täysi järjestelmäkehotteen korvaus yhden klikkauksen nollauksella."
+    "message": "• Versio ja tietosuoja: Tarkista käynnissä oleva versio, tietosuojan yhteenveto, muutosloki ja tiekartta. • Pikatarkistuslista: Kolme tarkistusta, kun tekstitykset eivät näy videolla. • Kopioi diagnostiikkatiedot: Luo turvallinen raportti (ei API keys) liitettäväksi ongelmaan tai sähköpostiin."
   },
   "optReplaySelfTour": {
     "message": "Toista asetusopas"
@@ -1687,5 +1669,376 @@
   },
   "backendFreeCta": {
     "message": "Oma API"
+  },
+  "poolFreeCta": {
+    "message": "Jaetut AI-käännökset"
+  },
+  "optModelsDocLink": {
+    "message": "Malliluettelo"
+  },
+  "optThinkingLabel": {
+    "message": "Päättelytila"
+  },
+  "optThinkingOff": {
+    "message": "Pois (nopeampi, vähemmän tokeneita — suositus)"
+  },
+  "optThinkingAuto": {
+    "message": "Salli päättely (hitaampi, enemmän tokeneita)"
+  },
+  "optThinkingHint": {
+    "message": "Jotkin mallit miettivät oletuksena ennen vastausta, jolloin tekstitykset jäävät merkkiin “…” ja tulostetokenit moninkertaistuvat. Pois pyytää palveluntarjoajia kytkemään miettimisen pois ja ohittaa parametrin automaattisesti, jos malli hylkää sen."
+  },
+  "byoErrVertexRegion404": {
+    "message": "Tämä malli ei ole saatavilla Vertex-avaimesi alueella. Napsauta yllä “Listaa mallit avaimellani” tarkistaaksesi saatavilla olevat mallit, tai käytä Google Gemini -palveluntarjoajaa."
+  },
+  "optModelAutoRecovered": {
+    "message": "Tämä malli ei ole saatavilla — haettiin $N$ saatavilla olevaa mallia avaimellasi. Valitse yksi yllä ja testaa uudelleen.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "optModelsFetchedPartial": {
+    "message": "Löytyi $N$ mallia (nopeusrajoitus; luettelo voi olla puutteellinen — yritä myöhemmin)",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "optModelsCatalogStale": {
+    "message": "Löytyi $N$ mallia (etäluettelo on yli 7 päivää vanha)",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "skinCustomRadio": {
+    "message": "Oma: $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "skinStudioToggle": {
+    "message": "Omat ja yhteisön ulkoasut"
+  },
+  "skinStudioName": {
+    "message": "Ulkoasun nimi"
+  },
+  "skinStudioNamePh": {
+    "message": "esim. Midnight Jade"
+  },
+  "skinStudioBg": {
+    "message": "Sivun tausta"
+  },
+  "skinStudioSurface": {
+    "message": "Kortin tausta"
+  },
+  "skinStudioTxt": {
+    "message": "Tekstin väri"
+  },
+  "skinStudioAccent": {
+    "message": "Korostusväri"
+  },
+  "skinStudioHotUse": {
+    "message": "Käytä toissijaista aktiiviväriä"
+  },
+  "skinStudioSave": {
+    "message": "Tallenna ja käytä"
+  },
+  "skinStudioCopyJson": {
+    "message": "Kopioi JSON"
+  },
+  "skinStudioSubmit": {
+    "message": "Lähetä yhteisölle"
+  },
+  "skinStudioImportLabel": {
+    "message": "Tuo teemapaketin JSON"
+  },
+  "skinStudioImportPh": {
+    "message": "Liitä oman tai yhteisön ulkoasun JSON…"
+  },
+  "skinStudioApplyOverlay": {
+    "message": "Käytä myös suositeltuja tekstitysvärejä"
+  },
+  "skinStudioImportBtn": {
+    "message": "Tuo ja käytä"
+  },
+  "skinStudioImportErr": {
+    "message": "Virheellinen JSON tai väriarvo. Tarkista ja yritä uudelleen."
+  },
+  "skinStudioCheckPass": {
+    "message": "Kontrasti OK: teksti $TXT$:1 · korostus $ACCENT$:1 · tilavärit erottuvat",
+    "placeholders": {
+      "txt": {
+        "content": "$1"
+      },
+      "accent": {
+        "content": "$2"
+      }
+    }
+  },
+  "skinStudioCheckWarn": {
+    "message": "Harkitse säätöä: teksti $TXT$:1 · korostus $ACCENT$:1 (tavoite ≥ 4.5:1 ja selvä tilojen erottelu)",
+    "placeholders": {
+      "txt": {
+        "content": "$1"
+      },
+      "accent": {
+        "content": "$2"
+      }
+    }
+  },
+  "skinStudioSaved": {
+    "message": "Oma ulkoasu tallennettu ja otettu käyttöön."
+  },
+  "skinStudioCopied": {
+    "message": "Teeman JSON kopioitu — valmis jaettavaksi tai lähetettäväksi."
+  },
+  "skinStudioImportOk": {
+    "message": "Tuotu ja otettu käyttöön “$NAME$”.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "skinCommunityTitle": {
+    "message": "Yhteisön ulkoasut"
+  },
+  "skinCommunityRefresh": {
+    "message": "Päivitä yhteisön ulkoasut"
+  },
+  "skinCommunityHint": {
+    "message": "Avoimen lähdekoodin GitHub-lähetykset automaattisilla kontrastitarkistuksilla; haetaan julkisesta hakemistosta vain, kun napsautat Päivitä."
+  },
+  "skinCommunityEmpty": {
+    "message": "Yhteisön ulkoasuja ei ole vielä listattu."
+  },
+  "skinCommunityUse": {
+    "message": "Käytä"
+  },
+  "skinCommunityApplied": {
+    "message": "Yhteisön ulkoasu “$NAME$” otettu käyttöön.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "skinCommunityLoading": {
+    "message": "Ladataan…"
+  },
+  "skinCommunityCount": {
+    "message": "Ladattu $N$ yhteisön ulkoasua",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "skinCommunityErr": {
+    "message": "Yhteisön ulkoasuja ei voitu ladata. Yritä myöhemmin uudelleen."
+  },
+  "poolCardTitle": {
+    "message": "Jaetut AI-käännökset (valinnainen)"
+  },
+  "poolReadLabel": {
+    "message": "Käytä jaettuja AI-käännöksiä, kun niitä on (ilmainen, oletuksena pois)"
+  },
+  "poolShareLabel": {
+    "message": "Jaa myös omalla avaimella tehdyt AI-käännökset julkisista videoista (oletuksena pois)"
+  },
+  "poolEndpointLabel": {
+    "message": "Jaetun käännöksen palvelin (Cloudflare Workers)"
+  },
+  "poolEndpointPh": {
+    "message": "https://ytds-subtitle-pool.example.workers.dev"
+  },
+  "poolStatsZero": {
+    "message": "Synkronointi: 0 riviä jaettu · 0 riviä säästetty"
+  },
+  "poolStatsFmt": {
+    "message": "Synkronointi: $SHARED$ riviä jaettu · $SAVED$ riviä säästetty",
+    "placeholders": {
+      "SHARED": {
+        "content": "$1"
+      },
+      "SAVED": {
+        "content": "$2"
+      }
+    }
+  },
+  "poolPrivacyNote": {
+    "message": "Oletuksena pois — palvelimeen ei oteta yhteyttä ennen käyttöönottoa. Jaettuja käännöksiä käytettäessä lähetetään vain videon tunnisteen SHA-256-tiivisteen 4 ensimmäistä heksamerkkiä anonyymin ryhmän hakemiseksi. Kun jakaminen on käytössä, ladataan vain käännetyt rivit ja julkisten videoiden rivien sormenjäljet — ei koskaan lähdetekstejä, API-avaimia, yksityisiä/listaamattomia/jäsenille tarkoitettuja/live-videoita tai mukautetun kehotteen tuloksia."
+  },
+  "poolEndpointBad": {
+    "message": "Vain https://*.workers.dev- tai loopback-osoitteet hyväksytään."
+  },
+  "poolEndpointMissingHint": {
+    "message": "Anna Cloudflare Workers -URL-osoitteesi ottaaksesi jaetut AI-käännökset käyttöön."
+  },
+  "poolMenuBadge": {
+    "message": "Vaihda käännös ($MODEL$)",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      }
+    }
+  },
+  "poolErrNoPerm": {
+    "message": "Tämän toimialueen käyttöoikeus tarvitaan, jotta asetus voidaan ottaa käyttöön."
+  },
+  "poolMenuReport": {
+    "message": "Merkitse huono käännös"
+  },
+  "poolPromptTitle": {
+    "message": "Otetaanko jaetut AI-käännökset käyttöön?"
+  },
+  "poolPromptBody": {
+    "message": "Valinnainen (ilmainen): käytä muiden jakamia AI-käännöksiä julkisista videoista tai jaa myös omasi, kun käytät omaa avainta (lähdetekstejä, otsikoita tai avaimia ei koskaan ladata)."
+  },
+  "poolPromptRead": {
+    "message": "Käytä vain"
+  },
+  "poolPromptBoth": {
+    "message": "Käytä ja jaa"
+  },
+  "poolPromptNo": {
+    "message": "Pidä pois"
+  },
+  "poolEndpointRequired": {
+    "message": "Anna kelvollinen Cloudflare Workers -URL-osoite ennen jaettujen AI-käännösten käyttöönottoa."
+  },
+  "backendStatusPool": {
+    "message": "Tämä video: jaettu AI-käännös ($MODEL$)",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      }
+    }
+  },
+  "poolBetaBadge": {
+    "message": "Beta"
+  },
+  "poolMenuResume": {
+    "message": "Takaisin jaettuun AI:hin"
+  },
+  "poolMenuUpvote": {
+    "message": "Hyödyllinen käännös"
+  },
+  "poolMenuUpvoted": {
+    "message": "Merkitty hyödylliseksi"
+  },
+  "poolToastSwitched": {
+    "message": "Vaihdettu jaettuun AI-käännökseen ($MODEL$)",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      }
+    }
+  },
+  "poolToastFallback": {
+    "message": "Muita jaettuja käännöksiä ei ole — vaihdettu paikalliseen"
+  },
+  "poolToastFlagOk": {
+    "message": "Huono käännös merkitty ja vaihdettu"
+  },
+  "poolToastFlagErr": {
+    "message": "Vaihdettu (merkintä epäonnistui tai päiväraja täynnä)"
+  },
+  "poolToastUpOk": {
+    "message": "Kiitos — tämä jaettu käännös merkitty hyödylliseksi"
+  },
+  "poolToastUpErr": {
+    "message": "Palautetta ei voitu lähettää — yritä myöhemmin uudelleen"
+  },
+  "secTtsHint": {
+    "message": "Äänenvoimakkuus · Ääni"
+  },
+  "secLayoutHint": {
+    "message": "Järjestys · Sijainti · Väli"
+  },
+  "secExportHint": {
+    "message": "SRT"
+  },
+  "poolToastLoaded": {
+    "message": "Jaettu AI-käännös ladattu ($MODEL$) · vaihda tai anna palautetta soittimen valikossa",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      }
+    }
+  },
+  "poolToastFlagPending": {
+    "message": "Vaihdettu — raportti lähetetään 5 s kuluttua"
+  },
+  "poolToastUndo": {
+    "message": "Kumoa"
+  },
+  "poolToastFlagUndone": {
+    "message": "Raportti peruttu — jaettu AI-käännös palautettu"
+  },
+  "poolToastFlagCooldown": {
+    "message": "Liian nopeasti — odota muutama sekunti (vaihdettu toistaiseksi)"
+  },
+  "poolCommunityStatsFmt": {
+    "message": "Yhteisön varanto: $VIDEOS$ videota jaetuilla AI-käännöksillä ($CUES$ riviä)",
+    "placeholders": {
+      "VIDEOS": {
+        "content": "$1"
+      },
+      "CUES": {
+        "content": "$2"
+      }
+    }
+  },
+  "optNavPool": {
+    "message": "Jaettu AI"
+  },
+  "poolSecIntro": {
+    "message": "Käytä uudelleen yhteisön jakamia julkisia AI-käännöksiä tai jaa vapaaehtoisesti omasi. Oletuksena pois."
+  },
+  "optNavGeneral": {
+    "message": "Yleiset ja ulkoasu"
+  },
+  "generalIntro": {
+    "message": "Käyttöliittymän kieli, UI-ulkoasut, pikanäppäimet, pidä → nopeus ja JSON-asetusten varmuuskopio."
+  },
+  "optGeneralAppearance": {
+    "message": "Käyttöliittymä ja ulkoasu"
+  },
+  "optGeneralShortcuts": {
+    "message": "Pikanäppäimet ja toisto"
+  },
+  "optByoGlobalHeading": {
+    "message": "Yleiset oman avaimen asetukset"
+  },
+  "optPromptSub": {
+    "message": "Lisää tyylisäännöt · Ohita järjestelmäkehote"
+  },
+  "startGoGeneral": {
+    "message": "Avaa Yleiset ja ulkoasu →"
+  },
+  "otourPoolTitle": {
+    "message": "Jaetut AI-käännökset (valinnainen, oletuksena pois)"
+  },
+  "otourPoolBody": {
+    "message": "Erillinen välilehti valinnaiselle yhteisöpoolille: • Käytä jaettuja käännöksiä: Ilmainen ja oletuksena pois; lähettää vain videon tunnisteen SHA-256-tiivisteen 4-hex-etuliitteen. • Jaa julkisia käännöksiä: Liity mukaan ladataksesi julkisia oman avaimen käännöksiä — ei koskaan lähdetekstityksiä, API keys, yksityisiä/jäsen-/live-videoita tai mukautettujen kehotteiden tulosteita. • Soittimen ohjaimet: Vaihda versioita, äänestä tai ilmoita 5 sekunnin Kumoa-toiminnolla soittimen valikosta."
+  },
+  "optModelPickPh": {
+    "message": "Valitse malli…"
+  },
+  "optModelAutoFetchedPick": {
+    "message": "Avain tallennettu ja ladattu $N$ saatavilla olevaa mallia — valitse yksi yllä ja paina sitten Tallenna ja testaa.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
   }
 }

@@ -125,9 +125,6 @@
     "message": "Inget undertextspår hittades för den här videon, så det finns inget att visa.",
     "description": "Popup: the engine status line when the page reported that the video has no caption track at all (the commonest support question)."
   },
-  "backendStatusNoVideo": {
-    "message": "Öppna en YouTube-video så visas de två raderna på den. Om du redan är på en, ladda om fliken."
-  },
   "secLayout": {
     "message": "Utformning"
   },
@@ -579,7 +576,7 @@
     "message": "Ställ in en översättningstjänst"
   },
   "aboutIntro": {
-    "message": "Vad det här är, och vart din text tar vägen."
+    "message": "Version, integritetsanteckningar, länkar och felsökningsdiagnostik."
   },
   "aboutVersion": {
     "message": "Version"
@@ -657,7 +654,7 @@
     "message": "En andra undertextrad för YouTube: originalet på en rad, översättningen på den andra, med typsnitt, färg och läge som du vill. Öppen källkod, gratis, inga annonser."
   },
   "aboutPrivacy": {
-    "message": "Tillägget har ingen server hos oss och samlar ingen statistik. Undertexten går bara till tjänster du valt: översättningstjänsten du väljer och, om du slår på dem, röstleverantören för uppläsning och den du ställt in för sammanfattningar. Med en egen nyckel lagras nyckeln bara på den här datorn."
+    "message": "Som standard kontaktar det här tillägget ingen utvecklarserver och samlar ingen statistik. Undertext skickas bara till tjänsten du valt (och, om du slår på dem, din valda tal- eller sammanfattningsleverantör). Dina API-nycklar stannar på den här datorn. Valfria uppdateringsknappar för Vertex-modellkatalogen och community-teman läser statisk JSON från gythiro.github.io bara när du klickar. Valfria delade AI-översättningar (av som standard) läser k-anonyma 4-hex-prefixbucketar från din konfigurerade *.workers.dev-slutpunkt och laddar, bara om du väljer att dela, upp översatta rader och cue-fingeravtryck för offentliga videor — aldrig råa källtexter eller API-nycklar."
   },
   "aboutChangelog": {
     "message": "Ändringslogg"
@@ -1400,12 +1397,6 @@
   "optHoldSpeedHint": {
     "message": "Håll högerpilen nere medan du tittar för att öka hastigheten och släpp för att återgå till din tidigare hastighet. Ett kort tryck hoppar fortfarande 5 sekunder framåt; ← är oförändrad."
   },
-  "optAdvTitle": {
-    "message": "Avancerade alternativ"
-  },
-  "optAdvSub": {
-    "message": "Säkerhetskopia · Anpassad prompt"
-  },
   "optCfgBackupTitle": {
     "message": "Säkerhetskopiering och återställning"
   },
@@ -1445,7 +1436,7 @@
     "message": "Läggs till efter de inbyggda justeringsreglerna utan att påverka radnumreringen. Gäller chattmodeller med egen nyckel (DeepL och gratismotorer använder inte prompter)."
   },
   "optPromptRiskWarn": {
-    "message": "Att ersätta hela systemprompten kan förstöra radjusteringen, utlösa uppdelade omförsök och förbruka extra API-kvot. Exportera en säkerhetskopia ovan först."
+    "message": "Att ersätta hela systemprompten kan bryta undertexternas radjustering, utlösa uppdelade omförsök och förbruka extra API-kvot. Säkerhetskopiera först dina inställningar med \"Exportera inställningar\" nedan."
   },
   "optPromptUnlockLabel": {
     "message": "Jag förstår risken och har säkerhetskopierat mina inställningar; lås upp fullständig åsidosättning"
@@ -1454,7 +1445,7 @@
     "message": "Fullständig systemprompt (ersätter inbyggda regler)"
   },
   "optPromptSystemHint": {
-    "message": "Om fältet lämnas tomt gäller den inbyggda prompten fortfarande. Stöder {{lang}} (målspråk) och {{count}} (antal rader); behåll reglerna N|translation eller G.K|translation."
+    "message": "Om fältet lämnas tomt gäller den inbyggda prompten fortfarande. Stöder {{lang}} (målspråk) och {{count}} (antal rader); behåll reglerna N|translation."
   },
   "optPromptReset": {
     "message": "Återställ standardprompt"
@@ -1501,7 +1492,7 @@
     "message": "Snabbknappar i spelarfältet"
   },
   "tourS2Body": {
-    "message": "• Textikon: Slår på eller av tvåspråkig textning med ett klick. • ▾-pil: Öppnar snabbmenyn för ”Markera text”, ”Spela upp meningen igen” och ”Sammanfattning”."
+    "message": "• Tilläggsikon: Klicka för att slå på eller av tvåspråkiga undertexter. • ▾-pil: Öppna snabbmenyn för \"Markera för att kopiera\", \"Spela om mening\", \"Sammanfatta\", eller byt/flagga problem när du använder delade AI-översättningar."
   },
   "tourS3Title": {
     "message": "”Radstil” och ”Layout” i popupen"
@@ -1513,7 +1504,7 @@
     "message": "Gratis översättning och ”Egen nyckel”"
   },
   "tourS4Body": {
-    "message": "• Gratisläge: Motorn använder YouTube / Google Översätt som standard (kvaliteten beror på dem). • Egen nyckel: För naturligare AI-översättning, sammanfattningar eller molnröster öppnar du Inställningar via kugghjulet och lägger till din API-nyckel."
+    "message": "• Gratis läge: \"Motor\" använder YouTube / Google Translate direkt (översättningskvaliteten beror på dem). • Delade AI-översättningar: Valfritt (av som standard) — slå på från popup-frågan eller Inställningar för att återanvända delade AI-översättningar för offentliga videor. • Egen nyckel: För mer naturlig AI-översättning, sammanfattningar eller molnbaserad \"Läs upp\", öppna Inställningar via kugghjulsikonen och lägg till din egen API-nyckel."
   },
   "tourS5Title": {
     "message": "SRT-export, kortkommandon och guide"
@@ -1546,13 +1537,10 @@
     "message": "Exportera textning, snabbmeny & fler tips"
   },
   "startS5Body": {
-    "message": "Använd «Export» (SRT) längst ned i popupen, växla «Markera text» eller «Sammanfattning» i spelarens ▾-meny och ställ in genvägar under «Om»."
+    "message": "Exportera SRT från popup-sidfoten; kortkommandon, teman och håll → hastighet finns under Allmänt och utseende."
   },
   "startS5Alt": {
     "message": "Skiss över popup och spelare: SRT-exportknapp längst ned och snabbmenypil nere till höger i spelaren"
-  },
-  "startGoAbout": {
-    "message": "Öppna «Om» →"
   },
   "fontsStyleGuide": {
     "message": "Här hanterar du bara listan med teckensnitt i popupen. För att ändra teckensnitt, storlek, färg eller bakgrund på undertexter öppnar du popupen under «Radstil»."
@@ -1565,12 +1553,6 @@
   },
   "ttsSectionGuide": {
     "message": "«Webbläsarens egna röster» fungerar utan nyckel. För molnröster väljer du leverantör till vänster, anger nyckeln, klickar på «Spara och testa» och slår på nedan eller i popupen."
-  },
-  "aboutTourLabel": {
-    "message": "Snabbguide"
-  },
-  "aboutTourHint": {
-    "message": "Växlar till en öppen YouTube-flik och visar 5-stegsguiden igen."
   },
   "layoutMoreTitle": {
     "message": "Skalnings- och dragalternativ"
@@ -1585,7 +1567,7 @@
     "message": "Språk, motor och sammanfattning"
   },
   "ptourS2Body": {
-    "message": "• Översättningsspråk: Byt språk för den aktuella videon direkt. • Motor: Gratislägen använder YouTube / Google Översätt (kvaliteten beror på dem); byt till Egen nyckel för bättre AI. • Sammanfatta: På YouTube-videor visas AI-sammanfattning med ett klick nedan."
+    "message": "• Målspråk: Byt översättningsspråk för aktuell video. • Motor: Gratis lägen använder YouTube / Google Translate; du kan också slå på delade AI-översättningar eller byta till \"Egen nyckel\" (tvåradig väljare för leverantör och modell). • Sammanfatta: På en YouTube-video visas en AI-sammanfattning med ett klick nedanför."
   },
   "ptourS3Title": {
     "message": "Placering, avstånd och reglage"
@@ -1618,13 +1600,13 @@
     "message": "Översättningstjänst: egen nyckel & lokal AI"
   },
   "otourS2Body": {
-    "message": "Gratislägen använder YouTube eller Google Översätt direkt (kvaliteten beror på dem); lägg till din nyckel här för bättre AI-översättning eller sammanfattningar: • Filtrera tjänster: Sök på namn eller filtrera efter Konfigurerade i mittkolumnen — att bläddra ändrar inte aktiv motor. • Modeller: Hämta modeller med din nyckel eller skriv in manuellt. • Regioner och integritet: Vissa tjänster skiljer på Kina- och globala konton; klicka Spara och testa för att aktivera — nycklar stannar på denna enhet."
+    "message": "Gratislägen använder YouTube eller Google Translate direkt (kvaliteten beror på dem); lägg till din egen nyckel här för AI-översättning eller sammanfattningar av högre kvalitet: • Filtrera leverantörer: Sök på namn eller filtrera på \"Konfigurerad\" i mittenkolumnen — att bläddra byter aldrig din aktiva motor. • Modeller och resonemang: Klicka på \"Hämta modeller med min nyckel\" (inklusive Vertex AI-nyckelkontroll) och slå på \"Resonemangsläge\" när det stöds för att minska fördröjning och kostnad. • Regioner och integritet: Vissa leverantörer har separata sajter för Kina och globalt; klicka på \"Spara och testa\" för att aktivera — nycklarna stannar på den här enheten."
   },
   "otourS3Title": {
-    "message": "Dold sparväxel: ”Förhandsläsning”"
+    "message": "Globala alternativ för egen nyckel: framförhållning, resonemang och promptar"
   },
   "otourS3Body": {
-    "message": "Längst ned i Översättningstjänst, gäller alla leverantörer med egen nyckel: • Standard: Översätter längre fram vid hög fart för mjukt flöde. • Snål: Översätter bara de två nästa meningarna och sparar anrop och kostnad. • Gratis motorer: Behåller sitt standardbeteende."
+    "message": "Längst ned i Översättningstjänst, gäller alla leverantörer med egen nyckel: • Framförhållning: Välj Standard för smidiga uppsnabbningar eller Snål (nästa två rader) för att minska API-kostnaden. • Resonemangsläge: Inaktiverar långa tankekedjor som standard för snabbare och billigare undertexter. • Anpassade översättningspromptar: Lägg till säkra stilregler, eller lås upp full åsidosättning av systemprompten med återställning med ett klick."
   },
   "otourS4Title": {
     "message": "Anpassa språklistan i popupen"
@@ -1651,16 +1633,16 @@
     "message": "• Ljudbalans: Slå på uppläsning här och balansera tal mot originalljud. • Läs klart varje mening: Vid snabb uppspelning klipps långa rader — aktivera så saktar videon ner lagom och tar igen i pauser. • Extra dämpning: Vid stark inbromsning sänks originalljudet ännu mer."
   },
   "otourS8Title": {
-    "message": "Teman, 6 kortkommandon & håll →"
+    "message": "Allmänt och utseende: teman, kortkommandon och JSON-säkerhetskopia"
   },
   "otourS8Body": {
-    "message": "• Språk & 6 teman: Byt gränssnittsspråk och tema direkt, skilt från översättningsspråk. • 6 Chrome-kortkommandon: Tomma som standard — ”Ange kortkommandon” binder text/uppläsning/översättning samt repetera/föreg./nästa. • Håll →: Håll högerpil för tillfällig 2×/3×, släpp för återgång (kort tryck +5 s). • Guider: Öppna båda guiderna här."
+    "message": "• Språk och teman: Byt gränssnittsspråk, 6 inbyggda teman, eller öppna studion för anpassade teman och communitygalleriet. • Kortkommandon och håll → hastighet: Bind upp till 6 Chrome-kortkommandon och ställ in 2× eller 3× uppspelning när högerpil hålls ned. • Säkerhetskopia av inställningar: Exportera eller återställ dina inställningar som JSON när som helst — API Key utesluts som standard."
   },
   "otourS9Title": {
-    "message": "Diagnostik och dolda ”Avancerade alternativ”"
+    "message": "Om och felsökningsdiagnostik med ett klick"
   },
   "otourS9Body": {
-    "message": "Längst ned under Om finns tre avancerade verktyg (öppnade som förhandsvisning): • Kopiera diagnostik: Knappen ovan skapar felsökningsrapport vid problem. • JSON-säkerhetskopia: Exportera eller importera synkade inställningar (API-nycklar utesluts). • Egen prompt: Lägg tryggt till ordlista/ton eller lås upp full ersättning med återställning i ett klick."
+    "message": "• Version och integritet: Kontrollera den körande versionen, integritetssammanfattning, ändringslogg och färdplan. • Snabb checklista: Tre kontroller när undertexter inte visas på en video. • Kopiera diagnostikinfo: Skapa en säker rapport (inga API Key) att bifoga till ett ärende eller e-post."
   },
   "optReplaySelfTour": {
     "message": "Spela om inställningsguiden"
@@ -1691,5 +1673,376 @@
   },
   "backendFreeCta": {
     "message": "Egen API"
+  },
+  "poolFreeCta": {
+    "message": "Delade AI-översättningar"
+  },
+  "optModelsDocLink": {
+    "message": "Modellista"
+  },
+  "optThinkingLabel": {
+    "message": "Resonemangsläge"
+  },
+  "optThinkingOff": {
+    "message": "Av (snabbare, färre tokens — rekommenderas)"
+  },
+  "optThinkingAuto": {
+    "message": "Tillåt resonemang (långsammare, fler tokens)"
+  },
+  "optThinkingHint": {
+    "message": "Vissa modeller tänker som standard innan de svarar, vilket lämnar undertexter på ”…” och mångdubblar utdata-tokens. Av ber leverantörer att stänga av tänkandet och hoppar automatiskt över parametern om en modell avvisar den."
+  },
+  "byoErrVertexRegion404": {
+    "message": "Den här modellen är inte tillgänglig i regionen för din Vertex-nyckel. Klicka på ”Lista modeller med min nyckel” ovan för att se tillgängliga modeller, eller använd Google Gemini-leverantören."
+  },
+  "optModelAutoRecovered": {
+    "message": "Den här modellen är otillgänglig — hämtade $N$ tillgängliga modeller med din nyckel. Välj en ovan och testa igen.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "optModelsFetchedPartial": {
+    "message": "Hittade $N$ modeller (hastighetsbegränsad; listan kan vara ofullständig — försök senare)",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "optModelsCatalogStale": {
+    "message": "Hittade $N$ modeller (fjärrkatalogen är över 7 dagar gammal)",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "skinCustomRadio": {
+    "message": "Anpassat: $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "skinStudioToggle": {
+    "message": "Egna & communityteman"
+  },
+  "skinStudioName": {
+    "message": "Temanamn"
+  },
+  "skinStudioNamePh": {
+    "message": "t.ex. Midnight Jade"
+  },
+  "skinStudioBg": {
+    "message": "Sidbakgrund"
+  },
+  "skinStudioSurface": {
+    "message": "Kortbakgrund"
+  },
+  "skinStudioTxt": {
+    "message": "Textfärg"
+  },
+  "skinStudioAccent": {
+    "message": "Accentfärg"
+  },
+  "skinStudioHotUse": {
+    "message": "Aktivera sekundär aktiv färg"
+  },
+  "skinStudioSave": {
+    "message": "Spara & använd"
+  },
+  "skinStudioCopyJson": {
+    "message": "Kopiera JSON"
+  },
+  "skinStudioSubmit": {
+    "message": "Skicka till communityn"
+  },
+  "skinStudioImportLabel": {
+    "message": "Importera temapaket-JSON"
+  },
+  "skinStudioImportPh": {
+    "message": "Klistra in JSON för eget eller communitytema…"
+  },
+  "skinStudioApplyOverlay": {
+    "message": "Använd även rekommenderade undertextfärger"
+  },
+  "skinStudioImportBtn": {
+    "message": "Importera & använd"
+  },
+  "skinStudioImportErr": {
+    "message": "Ogiltig JSON eller färgvärde. Kontrollera och försök igen."
+  },
+  "skinStudioCheckPass": {
+    "message": "Kontrast godkänd: text $TXT$:1 · accent $ACCENT$:1 · statusfärger åtskilda",
+    "placeholders": {
+      "txt": {
+        "content": "$1"
+      },
+      "accent": {
+        "content": "$2"
+      }
+    }
+  },
+  "skinStudioCheckWarn": {
+    "message": "Överväg att justera: text $TXT$:1 · accent $ACCENT$:1 (sikta på ≥ 4,5:1 och tydlig statusåtskillnad)",
+    "placeholders": {
+      "txt": {
+        "content": "$1"
+      },
+      "accent": {
+        "content": "$2"
+      }
+    }
+  },
+  "skinStudioSaved": {
+    "message": "Anpassat tema sparat och använt."
+  },
+  "skinStudioCopied": {
+    "message": "Tema-JSON kopierad — redo att dela eller skicka in."
+  },
+  "skinStudioImportOk": {
+    "message": "Importerade och använde ”$NAME$”.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "skinCommunityTitle": {
+    "message": "Communityteman"
+  },
+  "skinCommunityRefresh": {
+    "message": "Uppdatera communityteman"
+  },
+  "skinCommunityHint": {
+    "message": "Öppna GitHub-bidrag med automatiska kontrastkontroller; hämtas från det publika indexet bara när du klickar på Uppdatera."
+  },
+  "skinCommunityEmpty": {
+    "message": "Inga communityteman är listade ännu."
+  },
+  "skinCommunityUse": {
+    "message": "Använd"
+  },
+  "skinCommunityApplied": {
+    "message": "Använde communitytemat ”$NAME$”.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "skinCommunityLoading": {
+    "message": "Laddar…"
+  },
+  "skinCommunityCount": {
+    "message": "Laddade $N$ communityteman",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "skinCommunityErr": {
+    "message": "Kunde inte ladda communityteman. Försök igen senare."
+  },
+  "poolCardTitle": {
+    "message": "Delade AI-översättningar (valfritt)"
+  },
+  "poolReadLabel": {
+    "message": "Använd delade AI-översättningar när de finns (gratis, av som standard)"
+  },
+  "poolShareLabel": {
+    "message": "Dela även AI-översättningar från min egen nyckel på offentliga videor (av som standard)"
+  },
+  "poolEndpointLabel": {
+    "message": "Server för delade översättningar (Cloudflare Workers)"
+  },
+  "poolEndpointPh": {
+    "message": "https://ytds-subtitle-pool.example.workers.dev"
+  },
+  "poolStatsZero": {
+    "message": "Synkstatistik: 0 rader delade · 0 rader sparade"
+  },
+  "poolStatsFmt": {
+    "message": "Synkstatistik: $SHARED$ rader delade · $SAVED$ rader sparade",
+    "placeholders": {
+      "SHARED": {
+        "content": "$1"
+      },
+      "SAVED": {
+        "content": "$2"
+      }
+    }
+  },
+  "poolPrivacyNote": {
+    "message": "Av som standard — ingen server kontaktas förrän funktionen slås på. När delade översättningar används skickas bara de första 4 hex-tecknen i video-ID:ts SHA-256-hash för att hämta en anonym bucket. När delning är på laddas bara översatta rader och cue-fingeravtryck från offentliga videor upp — aldrig källtexter, API-nycklar, privata/olistade/medlems-/livevideor eller utdata från egna promptar."
+  },
+  "poolEndpointBad": {
+    "message": "Endast https://*.workers.dev eller loopback-adresser godtas."
+  },
+  "poolEndpointMissingHint": {
+    "message": "Ange din Cloudflare Workers-URL för att slå på delade AI-översättningar."
+  },
+  "poolMenuBadge": {
+    "message": "Byt översättning ($MODEL$)",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      }
+    }
+  },
+  "poolErrNoPerm": {
+    "message": "Behörighet för den domänen krävs för att aktivera detta."
+  },
+  "poolMenuReport": {
+    "message": "Flagga dålig översättning"
+  },
+  "poolPromptTitle": {
+    "message": "Slå på delade AI-översättningar?"
+  },
+  "poolPromptBody": {
+    "message": "Valfritt (gratis): återanvänd AI-översättningar som andra delat för offentliga videor, eller dela även dina när du använder din egen nyckel (laddar aldrig upp källtexter, titlar eller nycklar)."
+  },
+  "poolPromptRead": {
+    "message": "Bara använda"
+  },
+  "poolPromptBoth": {
+    "message": "Använd och dela"
+  },
+  "poolPromptNo": {
+    "message": "Låt vara av"
+  },
+  "poolEndpointRequired": {
+    "message": "Ange en giltig Cloudflare Workers-URL innan du slår på delade AI-översättningar."
+  },
+  "backendStatusPool": {
+    "message": "Den här videon: delad AI-översättning ($MODEL$)",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      }
+    }
+  },
+  "poolBetaBadge": {
+    "message": "Beta"
+  },
+  "poolMenuResume": {
+    "message": "Tillbaka till delad AI"
+  },
+  "poolMenuUpvote": {
+    "message": "Hjälpsam översättning"
+  },
+  "poolMenuUpvoted": {
+    "message": "Markerad som hjälpsam"
+  },
+  "poolToastSwitched": {
+    "message": "Bytte till delad AI-översättning ($MODEL$)",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      }
+    }
+  },
+  "poolToastFallback": {
+    "message": "Inga andra delade översättningar — bytte till lokal"
+  },
+  "poolToastFlagOk": {
+    "message": "Dålig översättning flaggad och bytte"
+  },
+  "poolToastFlagErr": {
+    "message": "Bytte (flaggning misslyckades eller daglig gräns)"
+  },
+  "poolToastUpOk": {
+    "message": "Tack — markerade denna delade översättning som hjälpsam"
+  },
+  "poolToastUpErr": {
+    "message": "Kunde inte skicka feedback — försök igen senare"
+  },
+  "secTtsHint": {
+    "message": "Volym · Röst"
+  },
+  "secLayoutHint": {
+    "message": "Ordning · Position · Avstånd"
+  },
+  "secExportHint": {
+    "message": "SRT"
+  },
+  "poolToastLoaded": {
+    "message": "Delad AI-översättning inläst ($MODEL$) · byt eller ge feedback i spelarmenyn",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      }
+    }
+  },
+  "poolToastFlagPending": {
+    "message": "Bytte bort — skickar rapport om 5 s"
+  },
+  "poolToastUndo": {
+    "message": "Ångra"
+  },
+  "poolToastFlagUndone": {
+    "message": "Rapport avbruten — delad AI-översättning återställd"
+  },
+  "poolToastFlagCooldown": {
+    "message": "För snabbt — vänta några sekunder (bytte bort tills vidare)"
+  },
+  "poolCommunityStatsFmt": {
+    "message": "Communitypool: $VIDEOS$ videor med delade AI-översättningar ($CUES$ rader)",
+    "placeholders": {
+      "VIDEOS": {
+        "content": "$1"
+      },
+      "CUES": {
+        "content": "$2"
+      }
+    }
+  },
+  "optNavPool": {
+    "message": "Delad AI"
+  },
+  "poolSecIntro": {
+    "message": "Återanvänd offentliga AI-översättningar som delas av communityn, eller dela frivilligt dina egna. Av som standard."
+  },
+  "optNavGeneral": {
+    "message": "Allmänt och utseende"
+  },
+  "generalIntro": {
+    "message": "Gränssnittsspråk, UI-teman, kortkommandon, håll → hastighet och JSON-säkerhetskopia av inställningar."
+  },
+  "optGeneralAppearance": {
+    "message": "Gränssnitt och utseende"
+  },
+  "optGeneralShortcuts": {
+    "message": "Kortkommandon och uppspelning"
+  },
+  "optByoGlobalHeading": {
+    "message": "Globala alternativ för egen nyckel"
+  },
+  "optPromptSub": {
+    "message": "Lägg till stilregler · Åsidosätt systemprompt"
+  },
+  "startGoGeneral": {
+    "message": "Öppna Allmänt och utseende →"
+  },
+  "otourPoolTitle": {
+    "message": "Delade AI-översättningar (valfritt, av som standard)"
+  },
+  "otourPoolBody": {
+    "message": "Dedikerad flik för den valfria communitypoolen: • Använd delade översättningar: Gratis och av som standard; skickar bara ett 4-hex-prefix av videons ID SHA-256-hash. • Dela offentliga översättningar: Välj att ladda upp offentliga översättningar med egen nyckel — aldrig källtexter, API Key, privata/medlems-/livevideor eller utdata från anpassade promptar. • Spelarkontroller: Byt variant, rösta upp eller rapportera med 5 sekunders Ångra från spelarmenyn."
+  },
+  "optModelPickPh": {
+    "message": "Välj en modell…"
+  },
+  "optModelAutoFetchedPick": {
+    "message": "Nyckeln sparades och $N$ tillgängliga modeller lästes in — välj en ovan och tryck sedan på Spara och testa.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
   }
 }

@@ -543,7 +543,7 @@
     "message": "Çeviri hizmeti kur"
   },
   "aboutIntro": {
-    "message": "Bu nedir ve metnin nereye gider."
+    "message": "Sürüm, gizlilik notları, bağlantılar ve sorun giderme tanılamaları."
   },
   "aboutVersion": {
     "message": "Sürüm"
@@ -552,7 +552,7 @@
     "message": "YouTube için ikinci bir altyazı satırı: bir satırda orijinal, diğerinde çeviri; yazı tipi, renk ve konum sana kalmış. Açık kaynak, ücretsiz, reklamsız."
   },
   "aboutPrivacy": {
-    "message": "Uzantının bize ait bir sunucusu yoktur ve istatistik toplamaz. Altyazı metni yalnızca seçtiğiniz hizmetlere gider: seçtiğiniz çeviri hizmetine ve, bunları açarsanız, sesli okuma için konuşma sağlayıcısına ve özetler için ayarladığınız sağlayıcıya. Kendi anahtarınız kullanıldığında anahtar yalnızca bu bilgisayarda saklanır."
+    "message": "Varsayılan olarak bu uzantı hiçbir geliştirici sunucusuna bağlanmaz ve istatistik toplamaz. Altyazı metni yalnızca seçtiğiniz hizmete gider (ve açarsanız, seçtiğiniz konuşma veya özet sağlayıcısına). API anahtarlarınız bu cihazda kalır. Vertex model kataloğu ve topluluk görünümleri için isteğe bağlı yenile düğmeleri, yalnızca tıklandığında gythiro.github.io adresinden statik JSON okur. İsteğe bağlı paylaşılan AI çevirileri (varsayılan kapalı), yapılandırdığınız *.workers.dev uç noktasından k-anonim 4 onaltılık önek kovalarını okur ve yalnızca paylaşmayı seçerseniz herkese açık videoların çevrilmiş satırlarını ve altyazı parmak izlerini yükler — ham kaynak altyazılar veya API anahtarları asla yüklenmez."
   },
   "aboutChangelog": {
     "message": "Sürüm notları"
@@ -1362,9 +1362,6 @@
     "message": "Bu video için altyazı izi bulunamadı, gösterilecek bir şey yok.",
     "description": "Popup: the engine status line when the page reported that the video has no caption track at all (the commonest support question)."
   },
-  "backendStatusNoVideo": {
-    "message": "Bir YouTube videosu açın, iki satır altyazı üzerinde belirecektir. Zaten bir videodaysanız sekmeyi yenileyin."
-  },
   "popupSummarize": {
     "message": "Bu videoyu özetle",
     "description": "Popup, under the provider row: opens the summary panel in the player. The panel says which provider it will use and what it will cost before anything is sent."
@@ -1395,12 +1392,6 @@
   },
   "optHoldSpeedHint": {
     "message": "İzlerken hızlandırmak için sağ ok tuşunu basılı tutun, önceki hızınıza dönmek için bırakın. Kısa basış yine 5 saniye ileri atlar; ← değişmez."
-  },
-  "optAdvTitle": {
-    "message": "Gelişmiş seçenekler"
-  },
-  "optAdvSub": {
-    "message": "Ayar yedeği · Özel istem"
   },
   "optCfgBackupTitle": {
     "message": "Yapılandırma yedekleme ve geri yükleme"
@@ -1441,7 +1432,7 @@
     "message": "Satır numaralandırma biçimini bozmadan yerleşik hizalama kurallarının sonuna eklenir. Kendi anahtarınızla kullanılan sohbet modelleri için geçerlidir (DeepL ve ücretsiz motorlar istem kullanmaz)."
   },
   "optPromptRiskWarn": {
-    "message": "Tüm sistem istemini değiştirmek satır numarası hizalamasını bozabilir, bölünmüş yeniden denemelere yol açabilir ve daha fazla API kotası harcayabilir. Önce yukarıdan yedek alın."
+    "message": "Sistem isteminin tamamını değiştirmek altyazı satır hizasını bozabilir, bölünmüş yeniden denemeleri tetikleyebilir ve ek API kotası harcayabilir. Önce aşağıdaki \"Ayarları dışa aktar\" ile ayarlarınızı yedekleyin."
   },
   "optPromptUnlockLabel": {
     "message": "Riski anladım ve ayarlarımı yedekledim; tam sistem istemi geçersiz kılmayı aç"
@@ -1450,7 +1441,7 @@
     "message": "Tam sistem istemi (yerleşik kuralları geçersiz kılar)"
   },
   "optPromptSystemHint": {
-    "message": "Boş bırakılırsa yerleşik istem kullanılmaya devam eder. {{lang}} (hedef dil) ve {{count}} (satır sayısı) yer tutucularını destekler; N|translation veya G.K|translation kurallarını koruyun."
+    "message": "Boş bırakılırsa yerleşik istem kullanılmaya devam eder. {{lang}} (hedef dil) ve {{count}} (satır sayısı) yer tutucularını destekler; N|translation kurallarını koruyun."
   },
   "optPromptReset": {
     "message": "İstemi varsayılana sıfırla"
@@ -1497,7 +1488,7 @@
     "message": "Oynatıcı çubuğunda hızlı erişim"
   },
   "tourS2Body": {
-    "message": "• Altyazı simgesi: Çift dilli altyazıyı tek tıkla açar veya kapatır. • ▾ oku: 'Metin seç', 'Cümleyi tekrarla' ve 'Özet' hızlı menüsünü açar."
+    "message": "• Uzantı simgesi: Çift dilli altyazıyı açmak veya kapatmak için tıklayın. • ▾ ok: \"Seçip kopyala\", \"Cümleyi tekrarla\", \"Özetle\" için hızlı menüyü açın veya paylaşılan AI çevirilerini kullanırken çeviriyi değiştirin ya da sorun işaretleyin."
   },
   "tourS3Title": {
     "message": "Açılır pencerede 'Satır stili' ve 'Düzen'"
@@ -1509,7 +1500,7 @@
     "message": "Ücretsiz çeviri ve 'Kendi anahtarın'"
   },
   "tourS4Body": {
-    "message": "• Ücretsiz mod: Motor varsayılan olarak YouTube / Google Çeviri kullanır (çeviri kalitesi bu servislere bağlıdır). • Kendi anahtarınız: Çok daha doğal yapay zekâ çevirisi, video özeti veya bulut sesli okuma için dişli simgesinden Ayarlar'ı açıp API anahtarınızı ekleyin."
+    "message": "• Ücretsiz mod: \"Motor\" kutudan çıktığı gibi YouTube / Google Translate kullanır (çeviri kalitesi bunlara bağlıdır). • Paylaşılan AI çevirileri: İsteğe bağlı (varsayılan kapalı) — paylaşılan herkese açık video AI çevirilerini yeniden kullanmak için açılır istemden veya Ayarlar'dan açın. • Kendi anahtarınız: Daha doğal AI çevirisi, özet veya bulut \"Sesli oku\" için dişli simgesinden Ayarlar'ı açıp kendi API anahtarınızı ekleyin."
   },
   "tourS5Title": {
     "message": "SRT dışa aktarma, kısayollar ve rehber"
@@ -1542,13 +1533,10 @@
     "message": "Altyazı dışa aktarma, hızlı menü ve ipuçları"
   },
   "startS5Body": {
-    "message": "Açılır pencere altında \"Dışa aktarma\" (SRT) kullanın, oynatıcı ▾ menüsünden \"Metin seçimi\" ve \"Özet\" değiştirin, kısayolları \"Hakkında\" bölümünden ayarlayın."
+    "message": "SRT dosyasını açılır pencere altbilgisinden dışa aktarın; kısayollar, kaplamalar ve basılı tut → hız, Genel ve görünüm bölümündedir."
   },
   "startS5Alt": {
     "message": "Açılır pencere ve oynatıcı şeması: altta SRT dışa aktarma düğmesi ve oynatıcının sağ altında hızlı menü oku"
-  },
-  "startGoAbout": {
-    "message": "\"Hakkında\" bölümünü aç →"
   },
   "fontsStyleGuide": {
     "message": "Burada yalnızca açılır pencerede listelenecek yazı tiplerini yönetirsiniz. Video altyazılarının yazı tipini, boyutunu, rengini veya arka planını değiştirmek için uzantı penceresinden \"Satır stili\" açın."
@@ -1561,12 +1549,6 @@
   },
   "ttsSectionGuide": {
     "message": "Varsayılan \"Tarayıcınızın kendi sesleri\" anahtar gerektirmeden çalışır. Bulut sesleri için soldan sağlayıcı seçin, anahtarı girin, \"Kaydet ve dene\" basın ve aşağıdan veya pencereden etkinleştirin."
-  },
-  "aboutTourLabel": {
-    "message": "Hızlı rehber"
-  },
-  "aboutTourHint": {
-    "message": "Açık bir YouTube sekmesine geçer ve 5 adımlı rehberi yeniden gösterir."
   },
   "layoutMoreTitle": {
     "message": "Ölçekleme ve sürükleme seçenekleri"
@@ -1581,7 +1563,7 @@
     "message": "Dil, motor ve özet"
   },
   "ptourS2Body": {
-    "message": "• Çeviri dili: İzlediğiniz videonun çeviri dilini anında değiştirin. • Motor: Ücretsiz modlar YouTube / Google Çeviri kullanır (kalite onlara bağlıdır); daha doğal yapay zekâ çevirisi için kendi anahtarınıza geçin. • Özetle: Bir YouTube videosunda tek tıkla yapay zekâ özeti aşağıda görünür."
+    "message": "• Hedef dil: Geçerli videonun çeviri dilini değiştirin. • Motor: Ücretsiz modlar YouTube / Google Translate kullanır; Paylaşılan AI çevirilerini de açabilir veya \"Kendi anahtarınız\"a geçebilirsiniz (iki satırlı sağlayıcı ve model seçici). • Özetle: YouTube videosunda tek tıkla AI özeti aşağıda görünür."
   },
   "ptourS3Title": {
     "message": "Konum, aralık ve seçenekler"
@@ -1614,13 +1596,13 @@
     "message": "Çeviri hizmeti: kendi anahtarın ve yerel AI"
   },
   "otourS2Body": {
-    "message": "Ücretsiz modlar doğrudan YouTube veya Google Çeviri kullanır (kalite onlara bağlıdır); daha doğal yapay zekâ çevirisi ve özetler için anahtarınızı buradan ekleyin: • Sağlayıcıları filtrele: Orta sütunda ada göre arayın veya yapılandırılmışları süzün — gezinmek etkin motoru değiştirmez. • Modeller: Anahtarınızla modelleri çekin veya Özel seçip elle yazın. • Bölgeler ve gizlilik: Bazı servisler Çin ve global hesapları ayırır; etkinleştirmek için Kaydet ve dene'ye tıklayın — anahtarlar yalnızca bu cihazda kalır."
+    "message": "Ücretsiz modlar doğrudan YouTube veya Google Translate kullanır (kalite onlara bağlıdır); daha yüksek kaliteli AI çevirisi veya özetler için kendi anahtarınızı buraya ekleyin: • Sağlayıcıları filtrele: Ortadaki sütunda ada göre arayın veya \"Yapılandırılmış\" ile filtreleyin — gezinmek etkin motorunuzu değiştirmez. • Modeller ve akıl yürütme: \"Modelleri anahtarımla getir\" seçeneğine tıklayın (Vertex AI anahtar denetimi dahil) ve destekleniyorsa gecikmeyi ve maliyeti azaltmak için \"Akıl yürütme modu\"nu açın. • Bölgeler ve gizlilik: Bazı sağlayıcılar Çin ve küresel siteleri ayırır; etkinleştirmek için \"Kaydet ve dene\"ye tıklayın — anahtarlar bu cihazda kalır."
   },
   "otourS3Title": {
-    "message": "Gizli tasarruf: 'İleriye dönük çeviri'"
+    "message": "Genel kendi anahtar seçenekleri: ileri bakış, akıl yürütme ve istemler"
   },
   "otourS3Body": {
-    "message": "Çeviri hizmeti en altında yer alır, tüm kendi anahtarlı sağlayıcılar için geçerlidir: • Standart: Yüksek hızda daha ilerisini çevirerek akışı korur. • Tasarruf: Yalnızca sonraki iki cümleyi çevirir, istek ve maliyeti azaltır. • Ücretsiz motorlar: Varsayılan davranışını korur."
+    "message": "Çeviri hizmetinin altında, tüm kendi anahtar sağlayıcılarına uygulanır: • İleri bakış: Akıcı hızlanmalar için Standard veya API harcamasını azaltmak için Lean (sonraki iki satır) seçin. • Akıl yürütme modu: Daha hızlı ve daha ucuz altyazılar için uzun düşünme zincirlerini varsayılan olarak kapatır. • Özel çeviri istemleri: Güvenli stil kuralları ekleyin veya tek tıkla sıfırlamayla tam sistem istemi geçersiz kılmayı açın."
   },
   "otourS4Title": {
     "message": "Açılır pencere dil listesini özelleştir"
@@ -1647,16 +1629,16 @@
     "message": "• Ses karışımı: Seslendirmeyi burada aç, konuşma ve video sesini dengele. • Her cümleyi bitir: Hızlı izlemede uzun cümleler kesilir — açıldığında okuma bitene dek yavaşlar, boşlukta toparlar. • Ekstra kısma: Çok yavaşladığında video sesi daha fazla kısılır."
   },
   "otourS8Title": {
-    "message": "Temalar, 6 kısayol ve → basılı tutma"
+    "message": "Genel ve görünüm: kaplamalar, kısayollar ve JSON yedeği"
   },
   "otourS8Body": {
-    "message": "• Dil ve 6 tema: Arayüz dilini ve görünümü çeviri dilinden ayrı olarak anında değiştir. • 6 Chrome kısayolu: Varsayılan boş; 'Kısayolları ayarla' ile altyazı/okuma/çeviri ve tekrar/önceki/sonraki cümle ata. • → basılı tut: Sağ oka basılı tutup geçici 2×/3× hızlan, bırakınca dön (kısa basış +5 sn). • Rehberler: İki rehberi buradan istediğin zaman aç."
+    "message": "• Dil ve kaplamalar: UI dilini değiştirin, 6 yerleşik temadan birini seçin veya Özel kaplama stüdyosu ve topluluk galerisini açın. • Kısayollar ve basılı tut → hız: En fazla 6 Chrome kısayolu bağlayın ve 2× veya 3× sağ ok basılı tutma oynatmasını ayarlayın. • Ayar yedeği: Ayarlarınızı istediğiniz zaman JSON olarak dışa aktarın veya geri yükleyin — API keys varsayılan olarak hariç tutulur."
   },
   "otourS9Title": {
-    "message": "Tanılama ve gizli 'Gelişmiş seçenekler'"
+    "message": "Hakkında ve tek tıkla sorun giderme tanılamaları"
   },
   "otourS9Body": {
-    "message": "Hakkında en altında üç gelişmiş araç bulunur (önizleme için açıldı): • Tanılama kopyala: Sorun yaşarsan yukarıdan tek tıkla rapor oluştur. • JSON yedeği: Eşitlenen ayarları dışa/içe aktar (API anahtarları varsayılan hariç). • Özel istem: Üstte sözlük/ton güvenle ekle veya onay sonrası tüm sistem istemini tek tıkla sıfırlanabilir biçimde değiştir."
+    "message": "• Sürüm ve gizlilik: Çalışan sürümü, gizlilik özetini, değişiklik günlüğünü ve yol haritasını kontrol edin. • Hızlı kontrol listesi: Altyazılar bir videoda görünmediğinde üç kontrol. • Tanılama bilgisini kopyala: Bir soruna veya e-postaya eklemek için güvenli bir rapor (API keys yok) oluşturun."
   },
   "optReplaySelfTour": {
     "message": "Ayarlar rehberini tekrar izle"
@@ -1687,5 +1669,376 @@
   },
   "backendFreeCta": {
     "message": "Kendi API'nizi ekleyin"
+  },
+  "poolFreeCta": {
+    "message": "Paylaşılan AI çevirileri"
+  },
+  "optModelsDocLink": {
+    "message": "Model listesi"
+  },
+  "optThinkingLabel": {
+    "message": "Akıl yürütme modu"
+  },
+  "optThinkingOff": {
+    "message": "Kapalı (daha hızlı, daha az token — önerilir)"
+  },
+  "optThinkingAuto": {
+    "message": "Akıl yürütmeye izin ver (daha yavaş, daha fazla token)"
+  },
+  "optThinkingHint": {
+    "message": "Bazı modeller varsayılan olarak yanıtlamadan önce düşünür; altyazılar “…” üzerinde kalır ve çıktı tokenları katlanır. Kapalı, sağlayıcılardan düşünmeyi kapatmalarını ister ve bir model parametreyi reddederse otomatik atlar."
+  },
+  "byoErrVertexRegion404": {
+    "message": "Bu model, Vertex anahtarınızın bölgesinde yok. Kullanılabilir modelleri görmek için yukarıdaki “Anahtarımla modelleri listele”ye tıklayın veya Google Gemini sağlayıcısını kullanın."
+  },
+  "optModelAutoRecovered": {
+    "message": "Bu model kullanılamıyor — anahtarınızla $N$ kullanılabilir model alındı. Yukarıdan birini seçip yeniden test edin.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "optModelsFetchedPartial": {
+    "message": "$N$ model bulundu (hız sınırı; liste eksik olabilir — sonra yeniden deneyin)",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "optModelsCatalogStale": {
+    "message": "$N$ model bulundu (uzak katalog 7 günden eski)",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "skinCustomRadio": {
+    "message": "Özel: $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "skinStudioToggle": {
+    "message": "Özel ve topluluk temaları"
+  },
+  "skinStudioName": {
+    "message": "Tema adı"
+  },
+  "skinStudioNamePh": {
+    "message": "örn. Midnight Jade"
+  },
+  "skinStudioBg": {
+    "message": "Sayfa arka planı"
+  },
+  "skinStudioSurface": {
+    "message": "Kart arka planı"
+  },
+  "skinStudioTxt": {
+    "message": "Metin rengi"
+  },
+  "skinStudioAccent": {
+    "message": "Vurgu rengi"
+  },
+  "skinStudioHotUse": {
+    "message": "İkincil etkin rengi aç"
+  },
+  "skinStudioSave": {
+    "message": "Kaydet ve uygula"
+  },
+  "skinStudioCopyJson": {
+    "message": "JSON kopyala"
+  },
+  "skinStudioSubmit": {
+    "message": "Topluluğa gönder"
+  },
+  "skinStudioImportLabel": {
+    "message": "Tema paketi JSON içe aktar"
+  },
+  "skinStudioImportPh": {
+    "message": "Özel veya topluluk tema JSON'unu yapıştırın…"
+  },
+  "skinStudioApplyOverlay": {
+    "message": "Önerilen altyazı renklerini de uygula"
+  },
+  "skinStudioImportBtn": {
+    "message": "İçe aktar ve uygula"
+  },
+  "skinStudioImportErr": {
+    "message": "Geçersiz JSON veya renk değeri. Kontrol edip yeniden deneyin."
+  },
+  "skinStudioCheckPass": {
+    "message": "Kontrast geçti: metin $TXT$:1 · vurgu $ACCENT$:1 · durum renkleri ayrı",
+    "placeholders": {
+      "txt": {
+        "content": "$1"
+      },
+      "accent": {
+        "content": "$2"
+      }
+    }
+  },
+  "skinStudioCheckWarn": {
+    "message": "Ayarlamayı düşünün: metin $TXT$:1 · vurgu $ACCENT$:1 (hedef ≥ 4.5:1 ve net durum ayrımı)",
+    "placeholders": {
+      "txt": {
+        "content": "$1"
+      },
+      "accent": {
+        "content": "$2"
+      }
+    }
+  },
+  "skinStudioSaved": {
+    "message": "Özel tema kaydedildi ve uygulandı."
+  },
+  "skinStudioCopied": {
+    "message": "Tema JSON kopyalandı — paylaşmaya veya göndermeye hazır."
+  },
+  "skinStudioImportOk": {
+    "message": "“$NAME$” içe aktarıldı ve uygulandı.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "skinCommunityTitle": {
+    "message": "Topluluk temaları"
+  },
+  "skinCommunityRefresh": {
+    "message": "Topluluk temalarını yenile"
+  },
+  "skinCommunityHint": {
+    "message": "Otomatik kontrast denetimli açık kaynak GitHub gönderileri; yalnızca Yenile'ye tıkladığınızda genel dizinden alınır."
+  },
+  "skinCommunityEmpty": {
+    "message": "Henüz listelenmiş topluluk teması yok."
+  },
+  "skinCommunityUse": {
+    "message": "Uygula"
+  },
+  "skinCommunityApplied": {
+    "message": "Topluluk teması “$NAME$” uygulandı.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "skinCommunityLoading": {
+    "message": "Yükleniyor…"
+  },
+  "skinCommunityCount": {
+    "message": "$N$ topluluk teması yüklendi",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "skinCommunityErr": {
+    "message": "Topluluk temaları yüklenemedi. Lütfen sonra yeniden deneyin."
+  },
+  "poolCardTitle": {
+    "message": "Paylaşılan AI çevirileri (isteğe bağlı)"
+  },
+  "poolReadLabel": {
+    "message": "Varsa paylaşılan AI çevirilerini kullan (ücretsiz, varsayılan kapalı)"
+  },
+  "poolShareLabel": {
+    "message": "Kendi anahtarımla yapılan AI çevirilerini herkese açık videolarda da paylaş (varsayılan kapalı)"
+  },
+  "poolEndpointLabel": {
+    "message": "Paylaşılan çeviri sunucusu (Cloudflare Workers)"
+  },
+  "poolEndpointPh": {
+    "message": "https://ytds-subtitle-pool.example.workers.dev"
+  },
+  "poolStatsZero": {
+    "message": "Eşitleme: 0 satır paylaşıldı · 0 satır kaydedildi"
+  },
+  "poolStatsFmt": {
+    "message": "Eşitleme: $SHARED$ satır paylaşıldı · $SAVED$ satır kaydedildi",
+    "placeholders": {
+      "SHARED": {
+        "content": "$1"
+      },
+      "SAVED": {
+        "content": "$2"
+      }
+    }
+  },
+  "poolPrivacyNote": {
+    "message": "Varsayılan olarak kapalıdır — açılana kadar hiçbir sunucuya bağlanılmaz. Paylaşılan çeviriler kullanılırken, anonim bir kova almak için yalnızca video kimliğinin SHA-256 özetinin ilk 4 onaltılık karakteri gönderilir. Paylaşım açıldığında yalnızca herkese açık videoların çevrilmiş satırları ve altyazı parmak izleri yüklenir — kaynak altyazılar, API anahtarları, gizli/listelenmemiş/üyelere özel/canlı videolar veya özel istem çıktıları asla yüklenmez."
+  },
+  "poolEndpointBad": {
+    "message": "Yalnızca https://*.workers.dev veya loopback adresleri kabul edilir."
+  },
+  "poolEndpointMissingHint": {
+    "message": "Paylaşılan AI çevirilerini açmak için Cloudflare Workers URL'nizi girin."
+  },
+  "poolMenuBadge": {
+    "message": "Çeviriyi değiştir ($MODEL$)",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      }
+    }
+  },
+  "poolErrNoPerm": {
+    "message": "Bunu açmak için bu alan adına izin verilmesi gerekir."
+  },
+  "poolMenuReport": {
+    "message": "Kötü çeviriyi işaretle"
+  },
+  "poolPromptTitle": {
+    "message": "Paylaşılan AI çevirileri açılsın mı?"
+  },
+  "poolPromptBody": {
+    "message": "İsteğe bağlı (ücretsiz): herkese açık videolar için başkalarının paylaştığı AI çevirilerini yeniden kullanın veya kendi anahtarınızı kullanırken sizinkileri de paylaşın (kaynak altyazı, başlık veya anahtar asla yüklenmez)."
+  },
+  "poolPromptRead": {
+    "message": "Yalnızca kullan"
+  },
+  "poolPromptBoth": {
+    "message": "Kullan ve paylaş"
+  },
+  "poolPromptNo": {
+    "message": "Kapalı kalsın"
+  },
+  "poolEndpointRequired": {
+    "message": "Paylaşılan AI çevirilerini açmadan önce geçerli bir Cloudflare Workers URL'si girin."
+  },
+  "backendStatusPool": {
+    "message": "Bu video: paylaşılan AI çevirisi ($MODEL$)",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      }
+    }
+  },
+  "poolBetaBadge": {
+    "message": "Beta"
+  },
+  "poolMenuResume": {
+    "message": "Paylaşılan AI'ya dön"
+  },
+  "poolMenuUpvote": {
+    "message": "Yararlı çeviri"
+  },
+  "poolMenuUpvoted": {
+    "message": "Yararlı işaretlendi"
+  },
+  "poolToastSwitched": {
+    "message": "Paylaşılan AI çevirisine geçildi ($MODEL$)",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      }
+    }
+  },
+  "poolToastFallback": {
+    "message": "Başka paylaşılan çeviri yok — yerele geçildi"
+  },
+  "poolToastFlagOk": {
+    "message": "Kötü çeviri bildirildi ve geçildi"
+  },
+  "poolToastFlagErr": {
+    "message": "Geçildi (bildirim başarısız veya günlük limite ulaşıldı)"
+  },
+  "poolToastUpOk": {
+    "message": "Teşekkürler — bu paylaşılan çeviri yararlı işaretlendi"
+  },
+  "poolToastUpErr": {
+    "message": "Geri bildirim gönderilemedi — daha sonra tekrar deneyin"
+  },
+  "secTtsHint": {
+    "message": "Ses düzeyi · Ses"
+  },
+  "secLayoutHint": {
+    "message": "Sıra · Konum · Boşluk"
+  },
+  "secExportHint": {
+    "message": "SRT"
+  },
+  "poolToastLoaded": {
+    "message": "Paylaşılan AI çevirisi yüklendi ($MODEL$) · oynatıcı menüsünden değiştirin veya geri bildirim verin",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      }
+    }
+  },
+  "poolToastFlagPending": {
+    "message": "Başka çeviriye geçildi — rapor 5 sn içinde gönderiliyor"
+  },
+  "poolToastUndo": {
+    "message": "Geri al"
+  },
+  "poolToastFlagUndone": {
+    "message": "Rapor iptal edildi — paylaşılan AI çevirisi geri yüklendi"
+  },
+  "poolToastFlagCooldown": {
+    "message": "Çok hızlı — lütfen birkaç saniye bekleyin (şimdilik başka çeviriye geçildi)"
+  },
+  "poolCommunityStatsFmt": {
+    "message": "Topluluk havuzu: paylaşılan AI çevirileri bulunan $VIDEOS$ video ($CUES$ satır)",
+    "placeholders": {
+      "VIDEOS": {
+        "content": "$1"
+      },
+      "CUES": {
+        "content": "$2"
+      }
+    }
+  },
+  "optNavPool": {
+    "message": "Paylaşılan AI"
+  },
+  "poolSecIntro": {
+    "message": "Topluluğun paylaştığı herkese açık AI çevirilerini yeniden kullanın veya kendi çevirilerinizi gönüllü olarak paylaşın. Varsayılan olarak kapalıdır."
+  },
+  "optNavGeneral": {
+    "message": "Genel ve görünüm"
+  },
+  "generalIntro": {
+    "message": "Arayüz dili, UI kaplamaları, klavye kısayolları, basılı tut → hız ve JSON ayar yedeği."
+  },
+  "optGeneralAppearance": {
+    "message": "Arayüz ve görünüm"
+  },
+  "optGeneralShortcuts": {
+    "message": "Kısayollar ve oynatma"
+  },
+  "optByoGlobalHeading": {
+    "message": "Genel kendi anahtar seçenekleri"
+  },
+  "optPromptSub": {
+    "message": "Stil kuralları ekle · Sistem istemini geçersiz kıl"
+  },
+  "startGoGeneral": {
+    "message": "Genel ve görünümü aç →"
+  },
+  "otourPoolTitle": {
+    "message": "Paylaşılan AI çevirileri (isteğe bağlı, varsayılan olarak kapalı)"
+  },
+  "otourPoolBody": {
+    "message": "İsteğe bağlı topluluk havuzu için ayrı sekme: • Paylaşılan çevirileri kullan: Ücretsizdir ve varsayılan olarak kapalıdır; yalnızca video kimliğinin SHA-256 özetinin 4 onaltılık önekini gönderir. • Herkese açık çevirileri paylaş: Herkese açık kendi anahtar çevirilerini yüklemek için katılın — kaynak altyazılar, API keys, özel/üye/canlı videolar veya özel istem çıktıları asla gönderilmez. • Oynatıcı denetimleri: Oynatıcı menüsünden varyant değiştirin, olumlu oy verin veya 5 saniyelik Geri Al ile bildirin."
+  },
+  "optModelPickPh": {
+    "message": "Bir model seçin…"
+  },
+  "optModelAutoFetchedPick": {
+    "message": "Anahtar kaydedildi ve $N$ kullanılabilir model yüklendi — yukarıdan birini seçin, ardından Kaydet ve dene düğmesine basın.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
   }
 }

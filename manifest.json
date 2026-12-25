@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "default_locale": "en",
   "name": "__MSG_extName__",
-  "version": "4.0.0",
+  "version": "4.1.0",
   "description": "__MSG_extDesc__",
   "minimum_chrome_version": "111",
   "permissions": [
@@ -37,7 +37,9 @@
     "https://api.elevenlabs.io/*",
     "http://localhost/*",
     "http://127.0.0.1/*",
-    "https://*.tts.speech.azure.cn/*"
+    "https://*.tts.speech.azure.cn/*",
+    "https://gythiro.github.io/*",
+    "https://*.workers.dev/*"
   ],
   "background": {
     "service_worker": "background.js"
@@ -64,6 +66,7 @@
       ],
       "js": [
         "fonts.js",
+        "pool.js",
         "content.js"
       ],
       "css": [

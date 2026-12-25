@@ -125,9 +125,6 @@
     "message": "Šiam vaizdo įrašui subtitrų takelio nerasta, tad nėra ką rodyti.",
     "description": "Popup: the engine status line when the page reported that the video has no caption track at all (the commonest support question)."
   },
-  "backendStatusNoVideo": {
-    "message": "Atidaryk YouTube vaizdo įrašą ir ant jo atsiras dvi eilutės. Jei jau esi viename, įkelk kortelę iš naujo."
-  },
   "secLayout": {
     "message": "Išdėstymas"
   },
@@ -579,7 +576,7 @@
     "message": "Nustatyti vertimo paslaugą"
   },
   "aboutIntro": {
-    "message": "Kas tai ir kur eina tavo tekstas."
+    "message": "Versija, privatumo pastabos, nuorodos ir trikčių šalinimo diagnostika."
   },
   "aboutVersion": {
     "message": "Versija"
@@ -657,7 +654,7 @@
     "message": "Antra subtitrų eilutė YouTube: originalas vienoje, vertimas kitoje, o šriftas, spalva ir vieta — tavo. Atviras kodas, nemokama, be reklamų."
   },
   "aboutPrivacy": {
-    "message": "Plėtinys neturi mūsų serverio ir nerenka statistikos. Subtitrų tekstas eina tik paslaugoms, kurias pasirinkai: vertimo paslaugai ir, jei jas įjungi, skaitymo balsu teikėjui ir santraukų teikėjui, kurį nustatėi. Su savu raktu raktas saugomas tik šiame kompiuteryje."
+    "message": "Pagal nutylėjimą šis plėtinys nesikreipia į kūrėjo serverį ir nerenka statistikos. Subtitrų tekstas siunčiamas tik į jūsų pasirinktą paslaugą (ir, jei įjungsite, į pasirinktą kalbos ar santraukos teikėją). Jūsų API raktai lieka šiame įrenginyje. Pasirinktiniai atnaujinimo mygtukai Vertex modelių katalogui ir bendruomenės apipavidalinimams nuskaito statinį JSON iš gythiro.github.io tik paspaudus. Pasirinktiniai bendri AI vertimai (pagal nutylėjimą išjungti) nuskaito k-anoniminius 4 šešioliktainių simbolių priešdėlio krepšelius iš jūsų sukonfigūruoto *.workers.dev adreso ir, tik jei sutinkate bendrinti, įkelia viešų vaizdo įrašų išverstas eilutes ir eilučių pirštų atspaudus — niekada neapdorotus šaltinio subtitrus ar API raktus."
   },
   "aboutChangelog": {
     "message": "Pakeitimų žurnalas"
@@ -1400,12 +1397,6 @@
   "optHoldSpeedHint": {
     "message": "Žiūrėdami laikykite dešinės rodyklės klavišą, kad pagreitintumėte, ir atleiskite, kad grįžtumėte į ankstesnį greitį. Trumpas paspaudimas vis tiek peršoka 5 sekundėmis; ← nesikeičia."
   },
-  "optAdvTitle": {
-    "message": "Išplėstinės parinktys"
-  },
-  "optAdvSub": {
-    "message": "Atsarginė kopija · Savas raginimas"
-  },
   "optCfgBackupTitle": {
     "message": "Konfigūracijos atsarginė kopija ir atkūrimas"
   },
@@ -1445,7 +1436,7 @@
     "message": "Pridedama po integruotų lygiavimo taisyklių nekeičiant eilučių numeravimo. Taikoma pokalbių modeliams su savo raktu (DeepL ir nemokami varikliai raginimų nenaudoja)."
   },
   "optPromptRiskWarn": {
-    "message": "Viso sistemos raginimo pakeitimas gali sugadinti eilučių lygiavimą, sukelti suskaidytus pakartojimus ir išnaudoti daugiau API kvotos. Pirmiausia aukščiau eksportuokite kopiją."
+    "message": "Pakeitus visą sistemos raginimą gali sutrikti subtitrų eilučių lygiavimas, įsijungti skaidymo pakartojimai ir sunaudoti papildoma API kvota. Pirmiausia sukurkite nustatymų atsarginę kopiją naudodami „Eksportuoti nustatymus“ žemiau."
   },
   "optPromptUnlockLabel": {
     "message": "Suprantu riziką ir sukūriau nustatymų kopiją; atrakinti visišką sistemos raginimo keitimą"
@@ -1454,7 +1445,7 @@
     "message": "Visas sistemos raginimas (pakeičia integruotas taisykles)"
   },
   "optPromptSystemHint": {
-    "message": "Palikus tuščią, toliau naudojamas integruotas raginimas. Palaikomi {{lang}} (tikslinė kalba) ir {{count}} (eilučių skaičius); išlaikykite N|translation arba G.K|translation taisykles."
+    "message": "Palikus tuščią, toliau naudojamas integruotas raginimas. Palaikomi {{lang}} (tikslinė kalba) ir {{count}} (eilučių skaičius); išlaikykite N|translation taisykles."
   },
   "optPromptReset": {
     "message": "Atkurti numatytąjį raginimą"
@@ -1501,7 +1492,7 @@
     "message": "Greiti mygtukai grotuvo juostoje"
   },
   "tourS2Body": {
-    "message": "• Subtitrų piktograma: Vienu spustelėjimu įjungia arba išjungia dvikalbius subtitrus. • ▾ rodyklė: Greitas meniu „Žymėti tekstą“, „Kartoti sakinį“ ir „Santrauka“."
+    "message": "• Plėtinio piktograma: spustelėkite, kad įjungtumėte arba išjungtumėte dvikalbius subtitrus. • ▾ rodyklė: atidarykite greitąjį meniu „Pažymėti ir kopijuoti“, „Pakartoti sakinį“, „Santrauka“ arba, naudojant bendrus AI vertimus, perjunkite vertimą ar pažymėkite problemas."
   },
   "tourS3Title": {
     "message": "„Eilutės stilius“ ir „Išdėstymas“ lange"
@@ -1513,7 +1504,7 @@
     "message": "Nemokamas vertimas ir „Savas raktas“"
   },
   "tourS4Body": {
-    "message": "• Nemokamas režimas: Numatytasis variklis naudoja YouTube / Google vertėją (kokybė priklauso nuo jų). • Savas raktas: Norėdami natūralesnio DI vertimo, santraukų ar debesies balsų, atverkite Nustatymus per krumpliaratį ir pridėkite savo API raktą."
+    "message": "• Nemokamas režimas: „Variklis“ iškart naudoja YouTube / Google Translate (vertimo kokybė priklauso nuo jų). • Bendri AI vertimai: pasirinktinai (pagal nutylėjimą išjungta) — įjunkite iš iššokančiojo lango arba Nustatymuose, kad galėtumėte naudoti bendrintus viešų vaizdo įrašų AI vertimus. • Savo raktas: natūralesniam AI vertimui, santraukoms ar debesų „Skaityti balsu“ atidarykite Nustatymus krumpliaračio piktograma ir pridėkite savo API raktą."
   },
   "tourS5Title": {
     "message": "SRT eksportas, spartieji klavišai ir gidas"
@@ -1546,13 +1537,10 @@
     "message": "Subtitrų eksportas, greitasis meniu ir patarimai"
   },
   "startS5Body": {
-    "message": "Naudokite «Eksportas» (SRT) lango apačioje, perjunkite «Žymėti tekstą» ar «Santrauka» grotuvo ▾ meniu ir nustatykite klavišus skiltyje «Apie»."
+    "message": "Eksportuokite SRT iš iššokančiojo lango poraštės; spartieji klavišai, apvalkalai ir laikymas → greitis yra skiltyje Bendrieji ir išvaizda."
   },
   "startS5Alt": {
     "message": "Iššokančio lango ir grotuvo schema: SRT eksporto mygtukas apačioje ir greitojo meniu rodyklė apačioje dešinėje"
-  },
-  "startGoAbout": {
-    "message": "Atidaryti «Apie» →"
   },
   "fontsStyleGuide": {
     "message": "Čia tvarkote tik iššokančiame lange siūlomų šriftų sąrašą. Norėdami pakeisti subtitrų šriftą, dydį, spalvą ar foną, atidarykite plėtinio langą skiltyje «Eilutės stilius»."
@@ -1565,12 +1553,6 @@
   },
   "ttsSectionGuide": {
     "message": "«Pačios naršyklės balsai» veikia be rakto. Debesijos balsams kairėje pasirinkite tiekėją, įveskite raktą, spustelėkite «Išsaugoti ir išbandyti» ir įjunkite žemiau arba lange."
-  },
-  "aboutTourLabel": {
-    "message": "Trumpas gidas"
-  },
-  "aboutTourHint": {
-    "message": "Perjungia į atidarytą YouTube skirtuką ir vėl parodo 5 žingsnių gidą."
   },
   "layoutMoreTitle": {
     "message": "Mastelio ir vilkimo parinktys"
@@ -1585,7 +1567,7 @@
     "message": "Kalba, variklis ir santrauka"
   },
   "ptourS2Body": {
-    "message": "• Vertimo kalba: Akimirksniu pakeiskite šio vaizdo įrašo vertimo kalbą. • Variklis: Nemokami režimai naudoja YouTube / Google vertėją (kokybė priklauso nuo jų); geresniam DI pasirinkite Savas raktas. • Santrauka: YouTube vaizdo įraše apačioje pasirodo DI santrauka vienu paspaudimu."
+    "message": "• Tikslinė kalba: perjunkite dabartinio vaizdo įrašo vertimo kalbą. • Variklis: nemokami režimai naudoja YouTube / Google Translate; taip pat galite įjungti bendrus AI vertimus arba pereiti prie „Savo raktas“ (dviejų eilučių teikėjo ir modelio parinkiklis). • Santrauka: YouTube vaizdo įraše žemiau pasirodo vieno spustelėjimo AI santrauka."
   },
   "ptourS3Title": {
     "message": "Vieta, tarpas ir jungikliai"
@@ -1618,13 +1600,13 @@
     "message": "Vertimo paslauga: savas raktas ir vietinis DI"
   },
   "otourS2Body": {
-    "message": "Nemokami režimai tiesiogiai naudoja YouTube arba Google vertėją (kokybė priklauso nuo jų); čia pridėkite savo raktą geresniam DI vertimui ar santraukoms: • Tiekėjų filtras: Ieškokite pagal pavadinimą arba filtruokite sukonfigūruotus viduriniame stulpelyje — naršymas nekeičia aktyvaus variklio. • Modeliai: Atsisiųskite modelius savo raktu arba įveskite rankiniu būdu. • Regionai ir privatumas: Kai kurios paslaugos skiria Kinijos ir pasaulines paskyras; suaktyvinkite paspaudę Išsaugoti ir išbandyti — raktai lieka tik šiame įrenginyje."
+    "message": "Nemokami režimai tiesiogiai naudoja YouTube arba Google Translate (kokybė priklauso nuo jų); čia pridėkite savo raktą kokybiškesniam AI vertimui ar santraukoms: • Filtruoti teikėjus: ieškokite pagal pavadinimą arba filtruokite pagal „Sukonfigūruota“ viduriniame stulpelyje — naršymas niekada neperjungia aktyvaus variklio. • Modeliai ir samprotavimas: spustelėkite „Gauti modelius su mano raktu“ (įskaitant Vertex AI rakto tikrinimą) ir, kai palaikoma, įjunkite „Samprotavimo režimą“, kad sumažintumėte delsą ir kainą. • Regionai ir privatumas: kai kurie teikėjai atskiria Kinijos ir pasaulines svetaines; spustelėkite „Išsaugoti ir išbandyti“, kad suaktyvintumėte — raktai lieka šiame įrenginyje."
   },
   "otourS3Title": {
-    "message": "Paslėptas taupymas: „Išankstinis vertimas“"
+    "message": "Bendrosios savo rakto parinktys: išankstinis skaitymas, samprotavimas ir raginimai"
   },
   "otourS3Body": {
-    "message": "Vertimo paslaugos apačioje, galioja visiems savo rakto teikėjams: • Standartinis: Didesniu greičiu verčia toliau į priekį sklandžiai peržiūrai. • Taupus: Verčia tik du kitus sakinius, mažindamas užklausas ir išlaidas. • Nemokami varikliai: Išlaiko numatytą veikimą."
+    "message": "Vertimo paslaugos apačioje, taikoma visiems tiekėjams su savo raktu: • Išankstinis skaitymas: Pasirinkite Standartinį sklandžiam pagreitinimui arba Taupų (kitos dvi eilutės), kad sumažintumėte API išlaidas. • Samprotavimo režimas: Pagal numatytuosius nustatymus išjungia ilgas mąstymo grandines, kad subtitrai būtų greitesni ir pigesni. • Pasirinktiniai vertimo raginimai: Pridėkite saugias stiliaus taisykles arba atrakinkite viso sistemos raginimo nepaisymą su atkūrimu vienu spustelėjimu."
   },
   "otourS4Title": {
     "message": "Tvarkykite lango kalbų sąrašą"
@@ -1651,16 +1633,16 @@
     "message": "• Garso balansas: Įjunkite skaitymą čia ir suderinkite balso bei originalaus garso lygį. • Užbaigti kiekvieną sakinį: Greitinant ilgi sakiniai nukerpami — parinktis kiek sulėtina vaizdą ir pasiveja pauzėse. • Papildomas prislopinimas: Labai sulėtinus originalus garsas dar labiau pritildomas."
   },
   "otourS8Title": {
-    "message": "Temos, 6 klavišai ir → laikymas"
+    "message": "Bendrieji ir išvaizda: apvalkalai, spartieji klavišai ir JSON atsarginė kopija"
   },
   "otourS8Body": {
-    "message": "• Kalba ir 6 temos: Keiskite sąsajos kalbą ir temą iškart, atskirai nuo vertimo kalbos. • 6 Chrome klavišai: Numatytai tušti — „Nustatyti klavišus“ priskiria subtitrus/skaitymą/vertimą ir kartoti/ankstesnį/kitą. • Laikyti →: Dešinė rodyklė suteikia laikiną 2×/3×, atleidus grįžta (trumpas paspaudimas +5 s). • Gidai: Abu atverkite čia."
+    "message": "• Kalba ir apvalkalai: Perjunkite sąsajos kalbą, 6 įtaisytas temas arba atidarykite pasirinktinio apvalkalo studiją ir bendruomenės galeriją. • Spartieji klavišai ir laikymas → greitis: Priskirkite iki 6 Chrome sparčiųjų klavišų ir nustatykite 2× arba 3× atkūrimą laikant dešinę rodyklę. • Nustatymų atsarginė kopija: Bet kada eksportuokite arba atkurkite nustatymus kaip JSON — API Key pagal numatytuosius nustatymus neįtraukiami."
   },
   "otourS9Title": {
-    "message": "Diagnostika ir paslėptos „Išplėstinės parinktys“"
+    "message": "Apie ir trikčių šalinimo diagnostika vienu spustelėjimu"
   },
   "otourS9Body": {
-    "message": "Apie skilties apačioje yra trys išplėstiniai įrankiai (atverta peržiūrai): • Kopijuoti diagnostiką: Mygtukas viršuje sukuria ataskaitą sutrikus subtitrams. • JSON atsarginė kopija: Eksportuokite arba importuokite sinchronizuotus nustatymus (API raktai neįtraukiami). • Pasirinktinis promptas: Saugiai pridėkite žodyną/stilių arba patvirtinę pakeiskite visą sisteminį promptą su atstatymu vienu paspaudimu."
+    "message": "• Versija ir privatumas: Patikrinkite veikiančią versiją, privatumo santrauką, pakeitimų žurnalą ir planą. • Greitas kontrolinis sąrašas: Trys patikros, kai vaizdo įraše nerodomi subtitrai. • Kopijuoti diagnostikos informaciją: Sukurkite saugią ataskaitą (be API Key), kurią galima pridėti prie problemos ar el. laiško."
   },
   "optReplaySelfTour": {
     "message": "Kartoti nustatymų gidą"
@@ -1691,5 +1673,376 @@
   },
   "backendFreeCta": {
     "message": "Savo API"
+  },
+  "poolFreeCta": {
+    "message": "Bendri AI vertimai"
+  },
+  "optModelsDocLink": {
+    "message": "Modelių sąrašas"
+  },
+  "optThinkingLabel": {
+    "message": "Samprotavimo režimas"
+  },
+  "optThinkingOff": {
+    "message": "Išjungta (greičiau, mažiau tokenų — rekomenduojama)"
+  },
+  "optThinkingAuto": {
+    "message": "Leisti samprotauti (lėčiau, daugiau tokenų)"
+  },
+  "optThinkingHint": {
+    "message": "Kai kurie modeliai pagal numatymą mąsto prieš atsakydami, todėl subtitrai lieka ties „…“ ir išvesties tokenų padaugėja. Išjungus teikėjų prašoma išjungti mąstymą, o jei modelis parametrą atmeta, jis praleidžiamas automatiškai."
+  },
+  "byoErrVertexRegion404": {
+    "message": "Šis modelis nepasiekiamas jūsų Vertex rakto regione. Spustelėkite „Išvardyti modelius su mano raktu“ aukščiau, kad patikrintumėte galimus modelius, arba naudokite Google Gemini teikėją."
+  },
+  "optModelAutoRecovered": {
+    "message": "Šis modelis nepasiekiamas — su jūsų raktu gauta $N$ galimų modelių. Pasirinkite vieną aukščiau ir bandykite dar kartą.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "optModelsFetchedPartial": {
+    "message": "Rasta $N$ modelių (taikomas užklausų limitas; sąrašas gali būti nepilnas — bandykite vėliau)",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "optModelsCatalogStale": {
+    "message": "Rasta $N$ modelių (nuotolinis katalogas senesnis nei 7 dienos)",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "skinCustomRadio": {
+    "message": "Pasirinktinė: $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "skinStudioToggle": {
+    "message": "Pasirinktinės ir bendruomenės temos"
+  },
+  "skinStudioName": {
+    "message": "Temos pavadinimas"
+  },
+  "skinStudioNamePh": {
+    "message": "pvz. Midnight Jade"
+  },
+  "skinStudioBg": {
+    "message": "Puslapio fonas"
+  },
+  "skinStudioSurface": {
+    "message": "Kortelės fonas"
+  },
+  "skinStudioTxt": {
+    "message": "Teksto spalva"
+  },
+  "skinStudioAccent": {
+    "message": "Akcento spalva"
+  },
+  "skinStudioHotUse": {
+    "message": "Įjungti antrinę aktyvią spalvą"
+  },
+  "skinStudioSave": {
+    "message": "Išsaugoti ir taikyti"
+  },
+  "skinStudioCopyJson": {
+    "message": "Kopijuoti JSON"
+  },
+  "skinStudioSubmit": {
+    "message": "Pateikti bendruomenei"
+  },
+  "skinStudioImportLabel": {
+    "message": "Importuoti temos paketo JSON"
+  },
+  "skinStudioImportPh": {
+    "message": "Įklijuokite pasirinktinės ar bendruomenės temos JSON…"
+  },
+  "skinStudioApplyOverlay": {
+    "message": "Taip pat taikyti rekomenduojamas subtitrų spalvas"
+  },
+  "skinStudioImportBtn": {
+    "message": "Importuoti ir taikyti"
+  },
+  "skinStudioImportErr": {
+    "message": "Netinkamas JSON arba spalvos reikšmė. Patikrinkite ir bandykite dar kartą."
+  },
+  "skinStudioCheckPass": {
+    "message": "Kontrastas tinkamas: tekstas $TXT$:1 · akcentas $ACCENT$:1 · būsenos spalvos skiriasi",
+    "placeholders": {
+      "txt": {
+        "content": "$1"
+      },
+      "accent": {
+        "content": "$2"
+      }
+    }
+  },
+  "skinStudioCheckWarn": {
+    "message": "Vertėtų pakoreguoti: tekstas $TXT$:1 · akcentas $ACCENT$:1 (siekti ≥ 4.5:1 ir aiškaus būsenų atskyrimo)",
+    "placeholders": {
+      "txt": {
+        "content": "$1"
+      },
+      "accent": {
+        "content": "$2"
+      }
+    }
+  },
+  "skinStudioSaved": {
+    "message": "Pasirinktinė tema išsaugota ir pritaikyta."
+  },
+  "skinStudioCopied": {
+    "message": "Temos JSON nukopijuotas — galima dalytis arba pateikti."
+  },
+  "skinStudioImportOk": {
+    "message": "Importuota ir pritaikyta „$NAME$“.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "skinCommunityTitle": {
+    "message": "Bendruomenės temos"
+  },
+  "skinCommunityRefresh": {
+    "message": "Atnaujinti bendruomenės temas"
+  },
+  "skinCommunityHint": {
+    "message": "Atvirojo kodo GitHub pateikimai su automatine kontrasto patikra; iš viešo indekso gaunami tik paspaudus Atnaujinti."
+  },
+  "skinCommunityEmpty": {
+    "message": "Bendruomenės temų dar nėra."
+  },
+  "skinCommunityUse": {
+    "message": "Taikyti"
+  },
+  "skinCommunityApplied": {
+    "message": "Pritaikyta bendruomenės tema „$NAME$“.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "skinCommunityLoading": {
+    "message": "Įkeliama…"
+  },
+  "skinCommunityCount": {
+    "message": "Įkelta $N$ bendruomenės temų",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "skinCommunityErr": {
+    "message": "Nepavyko įkelti bendruomenės temų. Bandykite vėliau."
+  },
+  "poolCardTitle": {
+    "message": "Bendri AI vertimai (pasirinktinai)"
+  },
+  "poolReadLabel": {
+    "message": "Naudoti bendrus AI vertimus, kai jie yra (nemokama, pagal nutylėjimą išjungta)"
+  },
+  "poolShareLabel": {
+    "message": "Taip pat bendrinti AI vertimus, sukurtus mano raktu, viešuose vaizdo įrašuose (pagal nutylėjimą išjungta)"
+  },
+  "poolEndpointLabel": {
+    "message": "Bendrų vertimų serveris (Cloudflare Workers)"
+  },
+  "poolEndpointPh": {
+    "message": "https://ytds-subtitle-pool.example.workers.dev"
+  },
+  "poolStatsZero": {
+    "message": "Sinchronizavimo statistika: 0 eilučių bendrinta · 0 eilučių sutaupyta"
+  },
+  "poolStatsFmt": {
+    "message": "Sinchronizavimo statistika: $SHARED$ eilučių bendrinta · $SAVED$ eilučių sutaupyta",
+    "placeholders": {
+      "SHARED": {
+        "content": "$1"
+      },
+      "SAVED": {
+        "content": "$2"
+      }
+    }
+  },
+  "poolPrivacyNote": {
+    "message": "Pagal nutylėjimą išjungta — kol neįjungsite, į jokį serverį nesikreipiama. Naudojant bendrus vertimus, anoniminiam krepšeliui gauti siunčiami tik pirmieji 4 vaizdo įrašo ID SHA-256 maišos šešioliktainiai simboliai. Įjungus bendrinimą, įkeliami tik viešų vaizdo įrašų išverstos eilutės ir eilučių pirštų atspaudai — niekada šaltinio subtitrai, API raktai, privatūs, nerodomi, tik nariams ar tiesioginiai vaizdo įrašai, taip pat pasirinktinio raginimo rezultatai."
+  },
+  "poolEndpointBad": {
+    "message": "Priimami tik https://*.workers.dev arba loopback adresai."
+  },
+  "poolEndpointMissingHint": {
+    "message": "Įveskite savo Cloudflare Workers URL, kad įjungtumėte bendrus AI vertimus."
+  },
+  "poolMenuBadge": {
+    "message": "Keisti vertimą ($MODEL$)",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      }
+    }
+  },
+  "poolErrNoPerm": {
+    "message": "Norint įjungti, reikia leidimo šiam domenui."
+  },
+  "poolMenuReport": {
+    "message": "Pažymėti prastą vertimą"
+  },
+  "poolPromptTitle": {
+    "message": "Įjungti bendrus AI vertimus?"
+  },
+  "poolPromptBody": {
+    "message": "Pasirinktinai (nemokama): naudokite kitų bendrintus AI vertimus viešiems vaizdo įrašams arba, naudodami savo raktą, bendrinkite ir savuosius (niekada neįkeliami šaltinio subtitrai, pavadinimai ar raktai)."
+  },
+  "poolPromptRead": {
+    "message": "Tik naudoti"
+  },
+  "poolPromptBoth": {
+    "message": "Naudoti ir bendrinti"
+  },
+  "poolPromptNo": {
+    "message": "Palikti išjungta"
+  },
+  "poolEndpointRequired": {
+    "message": "Prieš įjungdami bendrus AI vertimus įveskite tinkamą Cloudflare Workers URL."
+  },
+  "backendStatusPool": {
+    "message": "Šis vaizdo įrašas: bendras AI vertimas ($MODEL$)",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      }
+    }
+  },
+  "poolBetaBadge": {
+    "message": "Beta"
+  },
+  "poolMenuResume": {
+    "message": "Grįžti prie bendrinamo AI"
+  },
+  "poolMenuUpvote": {
+    "message": "Naudingas vertimas"
+  },
+  "poolMenuUpvoted": {
+    "message": "Pažymėta naudinga"
+  },
+  "poolToastSwitched": {
+    "message": "Perjungta į bendrinamą AI vertimą ($MODEL$)",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      }
+    }
+  },
+  "poolToastFallback": {
+    "message": "Kitų bendrinamų vertimų nėra — perjungta į vietinį"
+  },
+  "poolToastFlagOk": {
+    "message": "Pažymėtas blogas vertimas ir perjungta"
+  },
+  "poolToastFlagErr": {
+    "message": "Perjungta (žymėjimas nepavyko arba pasiektas dienos limitas)"
+  },
+  "poolToastUpOk": {
+    "message": "Ačiū — šis bendrinamas vertimas pažymėtas kaip naudingas"
+  },
+  "poolToastUpErr": {
+    "message": "Nepavyko pateikti atsiliepimo — bandykite vėliau"
+  },
+  "secTtsHint": {
+    "message": "Garsumas · Balsas"
+  },
+  "secLayoutHint": {
+    "message": "Tvarka · Padėtis · Tarpas"
+  },
+  "secExportHint": {
+    "message": "SRT"
+  },
+  "poolToastLoaded": {
+    "message": "Įkeltas bendrinamas AI vertimas ($MODEL$) · perjunkite arba pateikite atsiliepimą grotuvo meniu",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      }
+    }
+  },
+  "poolToastFlagPending": {
+    "message": "Perjungta — pranešimas bus išsiųstas po 5 s"
+  },
+  "poolToastUndo": {
+    "message": "Anuliuoti"
+  },
+  "poolToastFlagUndone": {
+    "message": "Pranešimas atšauktas — atkurtas bendrinamas AI vertimas"
+  },
+  "poolToastFlagCooldown": {
+    "message": "Per greitai — palaukite kelias sekundes (kol kas perjungta)"
+  },
+  "poolCommunityStatsFmt": {
+    "message": "Bendruomenės rinkinys: $VIDEOS$ vaizdo įrašų su bendrais AI vertimais ($CUES$ eilučių)",
+    "placeholders": {
+      "VIDEOS": {
+        "content": "$1"
+      },
+      "CUES": {
+        "content": "$2"
+      }
+    }
+  },
+  "optNavPool": {
+    "message": "Bendras AI"
+  },
+  "poolSecIntro": {
+    "message": "Pakartotinai naudokite bendruomenės pasidalytus viešus AI vertimus arba savanoriškai dalinkitės savais. Pagal nutylėjimą išjungta."
+  },
+  "optNavGeneral": {
+    "message": "Bendrieji ir išvaizda"
+  },
+  "generalIntro": {
+    "message": "Sąsajos kalba, UI apvalkalai, spartieji klavišai, laikymas → greitis ir JSON nustatymų atsarginė kopija."
+  },
+  "optGeneralAppearance": {
+    "message": "Sąsaja ir išvaizda"
+  },
+  "optGeneralShortcuts": {
+    "message": "Spartieji klavišai ir atkūrimas"
+  },
+  "optByoGlobalHeading": {
+    "message": "Bendrosios savo rakto parinktys"
+  },
+  "optPromptSub": {
+    "message": "Pridėti stiliaus taisykles · Nepaisyti sistemos raginimo"
+  },
+  "startGoGeneral": {
+    "message": "Atidaryti Bendrieji ir išvaizda →"
+  },
+  "otourPoolTitle": {
+    "message": "Bendri AI vertimai (pasirenkama, pagal numatytuosius nustatymus išjungta)"
+  },
+  "otourPoolBody": {
+    "message": "Skirtas skirtukas pasirenkamam bendruomenės fondui: • Naudoti bendrus vertimus: Nemokama ir pagal numatytuosius nustatymus išjungta; siunčia tik 4 šešioliktainių simbolių vaizdo įrašo ID SHA-256 maišos priešdėlį. • Bendrinti viešus vertimus: Įjunkite, kad įkeltumėte viešus vertimus su savo raktu — niekada šaltinio subtitrų, API Key, privačių, narių ar tiesioginių vaizdo įrašų arba pasirinktinių raginimų rezultatų. • Grotuvo valdikliai: Perjunkite variantus, balsuokite arba praneškite su 5 sekundžių anuliuoti iš grotuvo meniu."
+  },
+  "optModelPickPh": {
+    "message": "Pasirinkite modelį…"
+  },
+  "optModelAutoFetchedPick": {
+    "message": "Raktas išsaugotas ir įkelta $N$ prieinamų modelių — pasirinkite vieną aukščiau, tada paspauskite Išsaugoti ir išbandyti.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
   }
 }

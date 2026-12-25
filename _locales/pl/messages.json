@@ -543,7 +543,7 @@
     "message": "Skonfiguruj usługę tłumaczeń"
   },
   "aboutIntro": {
-    "message": "Czym to jest i dokąd trafia tekst."
+    "message": "Wersja, informacje o prywatności, linki i diagnostyka rozwiązywania problemów."
   },
   "aboutVersion": {
     "message": "Wersja"
@@ -552,7 +552,7 @@
     "message": "Druga linia napisów na YouTube: oryginał w jednej, tłumaczenie w drugiej — czcionka, kolor i pozycja zależą od Ciebie. Otwarty kod, darmowe, bez reklam."
   },
   "aboutPrivacy": {
-    "message": "Rozszerzenie nie ma naszego serwera i nie zbiera statystyk. Tekst napisów trafia wyłącznie do usług, które wybierzesz: usługi tłumaczenia oraz, jeśli je włączysz, dostawcy syntezy mowy do odczytu na głos i dostawcy podsumowań. Własny klucz jest przechowywany wyłącznie na tym komputerze."
+    "message": "Domyślnie to rozszerzenie nie łączy się z serwerem dewelopera i nie zbiera statystyk. Tekst napisów trafia tylko do wybranej usługi (oraz, jeśli je włączysz, do wybranego dostawcy mowy lub podsumowań). Klucze API zostają na tym urządzeniu. Opcjonalne przyciski odświeżania katalogu modeli Vertex i skórek społeczności odczytują statyczny JSON z gythiro.github.io tylko po kliknięciu. Opcjonalne udostępnione tłumaczenia AI (domyślnie wyłączone) odczytują k-anonimowe kubełki z 4-znakowym prefiksem hex z skonfigurowanego punktu *.workers.dev i, tylko jeśli włączysz udostępnianie, wysyłają przetłumaczone linie oraz odciski cue dla filmów publicznych — nigdy surowe napisy źródłowe ani klucze API."
   },
   "aboutChangelog": {
     "message": "Dziennik zmian"
@@ -1362,9 +1362,6 @@
     "message": "Nie znaleziono ścieżki napisów dla tego filmu, więc nie ma nic do wyświetlenia.",
     "description": "Popup: the engine status line when the page reported that the video has no caption track at all (the commonest support question)."
   },
-  "backendStatusNoVideo": {
-    "message": "Otwórz film na YouTube, a pojawią się na nim dwie linijki. Jeśli już na nim jesteś, odśwież kartę."
-  },
   "popupSummarize": {
     "message": "Podsumuj ten film",
     "description": "Popup, under the provider row: opens the summary panel in the player. The panel says which provider it will use and what it will cost before anything is sent."
@@ -1395,12 +1392,6 @@
   },
   "optHoldSpeedHint": {
     "message": "Przytrzymaj strzałkę w prawo podczas oglądania, aby przyspieszyć, a puść, aby wrócić do poprzedniej prędkości. Krótkie naciśnięcie nadal przewija o 5 sekund; ← bez zmian."
-  },
-  "optAdvTitle": {
-    "message": "Opcje zaawansowane"
-  },
-  "optAdvSub": {
-    "message": "Kopia konfiguracji · Własny prompt"
   },
   "optCfgBackupTitle": {
     "message": "Kopia zapasowa i przywracanie konfiguracji"
@@ -1441,7 +1432,7 @@
     "message": "Dopisywane na końcu wbudowanych reguł wyrównywania bez naruszania numeracji linii. Dotyczy modeli czatu z własnym kluczem (DeepL i darmowe silniki nie używają promptów)."
   },
   "optPromptRiskWarn": {
-    "message": "Zastąpienie całego promptu systemowego może zepsuć dopasowanie numerów linii, wymusić dzielone ponowienia i zużyć więcej limitu API. Najpierw wyeksportuj kopię powyżej."
+    "message": "Zastąpienie całego promptu systemowego może zepsuć wyrównanie linii napisów, wywołać ponowne próby z podziałem i zużyć dodatkową pulę API. Najpierw utwórz kopię ustawień za pomocą „Eksportuj ustawienia” poniżej."
   },
   "optPromptUnlockLabel": {
     "message": "Rozumiem ryzyko i wykonałem kopię zapasową; odblokuj pełne zastąpienie promptu systemowego"
@@ -1450,7 +1441,7 @@
     "message": "Pełny prompt systemowy (nadpisuje wbudowane reguły)"
   },
   "optPromptSystemHint": {
-    "message": "Puste pole nadal używa promptu wbudowanego. Obsługuje {{lang}} (język docelowy) oraz {{count}} (liczba linii); zachowaj format N|translation lub G.K|translation."
+    "message": "Puste pole nadal używa promptu wbudowanego. Obsługuje {{lang}} (język docelowy) oraz {{count}} (liczba linii); zachowaj format N|translation."
   },
   "optPromptReset": {
     "message": "Przywróć domyślny prompt"
@@ -1497,7 +1488,7 @@
     "message": "Szybkie sterowanie w pasku odtwarzacza"
   },
   "tourS2Body": {
-    "message": "• Ikona napisów: Włącza lub wyłącza napisy dwujęzyczne jednym kliknięciem. • Strzałka ▾: Otwiera menu dla „Zaznacz tekst”, „Powtórz zdanie” i „Podsumowanie”."
+    "message": "• Ikona rozszerzenia: Kliknij, aby włączyć lub wyłączyć napisy dwujęzyczne. • Strzałka ▾: Otwórz szybkie menu „Zaznacz, aby skopiować”, „Odtwórz zdanie ponownie”, „Podsumuj” albo przełącz lub oznacz problemy przy udostępnionych tłumaczeniach AI."
   },
   "tourS3Title": {
     "message": "„Styl linii” i „Układ” w oknie"
@@ -1509,7 +1500,7 @@
     "message": "Darmowe tłumaczenie i „Własny klucz”"
   },
   "tourS4Body": {
-    "message": "• Tryb darmowy: Silnik domyślnie używa YouTube / Tłumacza Google (jakość zależy od nich). • Własny klucz: Aby uzyskać naturalniejsze tłumaczenia AI, podsumowania lub głosy w chmurze, otwórz Ustawienia ikoną koła zębatego i dodaj swój klucz API."
+    "message": "• Tryb darmowy: „Silnik” od razu używa YouTube / Google Translate (jakość tłumaczenia zależy od nich). • Udostępnione tłumaczenia AI: Opcjonalne (domyślnie wyłączone) — włącz z monitu w oknie lub z Ustawień, aby ponownie używać udostępnionych tłumaczeń AI filmów publicznych. • Własny klucz: Aby uzyskać naturalniejsze tłumaczenie AI, podsumowania lub chmurowe „Czytaj na głos”, otwórz Ustawienia ikoną koła zębatego i dodaj własny klucz API."
   },
   "tourS5Title": {
     "message": "Eksport SRT, skróty i powrót do przewodnika"
@@ -1542,13 +1533,10 @@
     "message": "Eksport napisów, szybkie menu i wskazówki"
   },
   "startS5Body": {
-    "message": "Użyj „Eksport” (SRT) na dole okna, przełączaj „Zaznaczanie tekstu” i „Podsumowanie” w menu ▾ odtwarzacza oraz skonfiguruj skróty w „Informacje”."
+    "message": "Eksportuj SRT ze stopki okna podręcznego; skróty, skórki i przytrzymaj → prędkość są w sekcji Ogólne i wygląd."
   },
   "startS5Alt": {
     "message": "Schemat okna i odtwarzacza: przycisk eksportu SRT na dole i strzałka szybkiego menu w prawym dolnym rogu odtwarzacza"
-  },
-  "startGoAbout": {
-    "message": "Przejdź do „Informacje” →"
   },
   "fontsStyleGuide": {
     "message": "Tutaj zarządzasz tylko listą czcionek widoczną w oknie. Aby zmienić czcionkę, rozmiar, kolor lub tło napisów na filmie, otwórz okno rozszerzenia i wejdź w „Styl wiersza”."
@@ -1561,12 +1549,6 @@
   },
   "ttsSectionGuide": {
     "message": "„Głosy Twojej przeglądarki” działa bez klucza. Dla głosów z chmury wybierz dostawcę po lewej, wpisz klucz, kliknij „Zapisz i przetestuj” i włącz czytanie poniżej lub w oknie."
-  },
-  "aboutTourLabel": {
-    "message": "Szybki przewodnik"
-  },
-  "aboutTourHint": {
-    "message": "Przełącza na otwartą kartę YouTube i ponownie wyświetla 5-etapowy przewodnik."
   },
   "layoutMoreTitle": {
     "message": "Opcje skalowania i przeciągania"
@@ -1581,7 +1563,7 @@
     "message": "Język, silnik i podsumowanie"
   },
   "ptourS2Body": {
-    "message": "• Język tłumaczenia: Szybko zmień język dla bieżącego filmu. • Silnik: Tryby darmowe używają YouTube / Tłumacza Google (jakość zależy od nich); przełącz na Własny klucz dla lepszego AI. • Podsumuj: Na filmie YouTube poniżej pojawi się przycisk podsumowania AI."
+    "message": "• Język tłumaczenia: Zmień język tłumaczenia bieżącego filmu. • Silnik: Tryby darmowe używają YouTube / Google Translate; możesz też włączyć udostępnione tłumaczenia AI lub przełączyć na „Własny klucz” (dwurzędowy wybór dostawcy i modelu). • Podsumuj: Na filmie YouTube poniżej pojawi się podsumowanie AI jednym kliknięciem."
   },
   "ptourS3Title": {
     "message": "Pozycja, odstęp i przełączniki"
@@ -1614,13 +1596,13 @@
     "message": "Usługa tłumaczenia: własny klucz i lokalne AI"
   },
   "otourS2Body": {
-    "message": "Tryby darmowe korzystają z YouTube lub Tłumacza Google (jakość zależy od nich); tu dodasz własny klucz do tłumaczeń AI i podsumowań: • Filtrowanie dostawców: Szukaj po nazwie lub filtruj skonfigurowanych w środkowej kolumnie — przeglądanie nie zmienia aktywnego silnika. • Modele: Pobierz listę swoim kluczem lub wpisz nazwę ręcznie. • Regiony i prywatność: Część usług rozdziela konta chińskie i globalne; kliknij Zapisz i przetestuj, aby aktywować — klucze zostają tylko na tym komputerze."
+    "message": "Tryby darmowe korzystają bezpośrednio z YouTube lub Google Translate (jakość zależy od nich); tu dodasz własny klucz do lepszych tłumaczeń AI lub podsumowań: • Filtruj dostawców: Szukaj po nazwie lub filtruj według „Skonfigurowano” w środkowej kolumnie — przeglądanie nigdy nie przełącza aktywnego silnika. • Modele i rozumowanie: Kliknij „Pobierz listę modeli kluczem” (w tym sprawdzanie klucza Vertex AI) i włącz „Tryb rozumowania”, gdy jest obsługiwany, aby zmniejszyć opóźnienie i koszt. • Regiony i prywatność: Niektórzy dostawcy rozdzielają strony chińskie i globalne; kliknij „Zapisz i przetestuj”, aby aktywować — klucze zostają na tym urządzeniu."
   },
   "otourS3Title": {
-    "message": "Ukryta oszczędność: „Tłumaczenie z wyprzedzeniem”"
+    "message": "Globalne opcje własnego klucza: wyprzedzenie, rozumowanie i prompty"
   },
   "otourS3Body": {
-    "message": "Na samym dole Usługi tłumaczenia — działa dla wszystkich dostawców z własnym kluczem: • Standard: Przy wyższej prędkości tłumaczy dalej naprzód dla płynności. • Oszczędny: Tłumaczy tylko dwa następne zdania, zmniejszając liczbę zapytań i koszt. • Darmowe silniki: Zachowują domyślne działanie."
+    "message": "Na dole sekcji Usługa tłumaczenia, dla wszystkich dostawców z własnym kluczem: • Wyprzedzenie: Wybierz Standard dla płynnych przyspieszeń lub Lean (następne dwie linie), aby ograniczyć koszty API. • Tryb rozumowania: Domyślnie wyłącza długie łańcuchy myślenia, aby napisy były szybsze i tańsze. • Własne prompty tłumaczenia: Dopisz bezpieczne reguły stylu albo odblokuj pełne nadpisanie promptu systemowego z resetem jednym kliknięciem."
   },
   "otourS4Title": {
     "message": "Dostosuj listę języków w oknie"
@@ -1647,16 +1629,16 @@
     "message": "• Balans audio: Włącz tu lektora i dopasuj głośność mowy oraz dźwięku filmu. • Dokończ każde zdanie: Przy przyspieszeniu długie zdania się urywają — ta opcja zwalnia wideo na czas odczytu i nadrabia w przerwach. • Mocniejsze ściszenie: Przy dużym spowolnieniu oryginał cichnie jeszcze bardziej."
   },
   "otourS8Title": {
-    "message": "Motywy, 6 skrótów i przytrzymanie →"
+    "message": "Ogólne i wygląd: skórki, skróty i kopia JSON"
   },
   "otourS8Body": {
-    "message": "• Język i 6 motywów: Zmiana języka interfejsu i motywu na żywo, osobno od języka tłumaczenia. • 6 skrótów Chrome: Domyślnie puste — „Ustaw skróty” przypisuje napisy/lektora/tłumaczenie oraz powtórzenie/poprzednie/następne zdanie. • Przytrzymaj →: Przytrzymanie prawej strzałki daje 2×/3×, puszczenie przywraca (krótkie kliknięcie +5 s). • Powtórz przewodniki: Oba przewodniki otworzysz tutaj."
+    "message": "• Język i skórki: Zmień język interfejsu, 6 wbudowanych motywów albo otwórz studio własnych skórek i galerię społeczności. • Skróty i przytrzymaj → prędkość: Przypisz do 6 skrótów Chrome i ustaw odtwarzanie 2× lub 3× przy przytrzymaniu strzałki w prawo. • Kopia ustawień: Eksportuj lub przywróć ustawienia jako JSON w dowolnej chwili — API Key są domyślnie pomijane."
   },
   "otourS9Title": {
-    "message": "Diagnostyka i ukryte „Opcje zaawansowane”"
+    "message": "Informacje i diagnostyka jednym kliknięciem"
   },
   "otourS9Body": {
-    "message": "U dołu sekcji O rozszerzeniu są trzy zaawansowane narzędzia (rozwinięte do podglądu): • Kopiuj diagnostykę: Przycisk wyżej tworzy raport w razie kłopotów z napisami. • Kopia JSON: Eksport i import ustawień (klucze API domyślnie pominięte). • Własny prompt: Bezpiecznie dopisz słownik lub styl albo po potwierdzeniu zastąp cały prompt systemowy z resetem jednym kliknięciem."
+    "message": "• Wersja i prywatność: Sprawdź działającą wersję, podsumowanie prywatności, listę zmian i plan rozwoju. • Szybka lista kontrolna: Trzy sprawdzenia, gdy napisy nie pojawiają się na filmie. • Kopiuj informacje diagnostyczne: Utwórz bezpieczny raport (bez API Key), aby dołączyć go do zgłoszenia lub e-maila."
   },
   "optReplaySelfTour": {
     "message": "Otwórz przewodnik ustawień"
@@ -1687,5 +1669,376 @@
   },
   "backendFreeCta": {
     "message": "Własne API"
+  },
+  "poolFreeCta": {
+    "message": "Udostępnione tłumaczenia AI"
+  },
+  "optModelsDocLink": {
+    "message": "Lista modeli"
+  },
+  "optThinkingLabel": {
+    "message": "Tryb rozumowania"
+  },
+  "optThinkingOff": {
+    "message": "Wył. (szybciej, mniej tokenów — zalecane)"
+  },
+  "optThinkingAuto": {
+    "message": "Zezwól na rozumowanie (wolniej, więcej tokenów)"
+  },
+  "optThinkingHint": {
+    "message": "Niektóre modele domyślnie myślą przed odpowiedzią, przez co napisy zostają na „…” i mnożą się tokeny wyjściowe. Wyłączenie prosi dostawców o wyłączenie myślenia i automatycznie pomija parametr, jeśli model go odrzuci."
+  },
+  "byoErrVertexRegion404": {
+    "message": "Ten model nie jest dostępny w regionie Twojego klucza Vertex. Kliknij powyżej „Lista modeli z moim kluczem”, aby sprawdzić dostępne modele, albo użyj dostawcy Google Gemini."
+  },
+  "optModelAutoRecovered": {
+    "message": "Ten model jest niedostępny — pobrano $N$ dostępnych modeli Twoim kluczem. Wybierz jeden powyżej i przetestuj ponownie.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "optModelsFetchedPartial": {
+    "message": "Znaleziono $N$ modeli (limit zapytań; lista może być niepełna — spróbuj później)",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "optModelsCatalogStale": {
+    "message": "Znaleziono $N$ modeli (zdalny katalog ma ponad 7 dni)",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "skinCustomRadio": {
+    "message": "Własna: $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "skinStudioToggle": {
+    "message": "Własne i społecznościowe skórki"
+  },
+  "skinStudioName": {
+    "message": "Nazwa skórki"
+  },
+  "skinStudioNamePh": {
+    "message": "np. Midnight Jade"
+  },
+  "skinStudioBg": {
+    "message": "Tło strony"
+  },
+  "skinStudioSurface": {
+    "message": "Tło karty"
+  },
+  "skinStudioTxt": {
+    "message": "Kolor tekstu"
+  },
+  "skinStudioAccent": {
+    "message": "Kolor akcentu"
+  },
+  "skinStudioHotUse": {
+    "message": "Włącz drugi kolor aktywny"
+  },
+  "skinStudioSave": {
+    "message": "Zapisz i zastosuj"
+  },
+  "skinStudioCopyJson": {
+    "message": "Kopiuj JSON"
+  },
+  "skinStudioSubmit": {
+    "message": "Zgłoś społeczności"
+  },
+  "skinStudioImportLabel": {
+    "message": "Importuj JSON pakietu motywu"
+  },
+  "skinStudioImportPh": {
+    "message": "Wklej JSON własnej lub społecznościowej skórki…"
+  },
+  "skinStudioApplyOverlay": {
+    "message": "Zastosuj też zalecane kolory napisów"
+  },
+  "skinStudioImportBtn": {
+    "message": "Importuj i zastosuj"
+  },
+  "skinStudioImportErr": {
+    "message": "Nieprawidłowy JSON lub wartość koloru. Sprawdź i spróbuj ponownie."
+  },
+  "skinStudioCheckPass": {
+    "message": "Kontrast OK: tekst $TXT$:1 · akcent $ACCENT$:1 · kolory statusu rozróżnialne",
+    "placeholders": {
+      "txt": {
+        "content": "$1"
+      },
+      "accent": {
+        "content": "$2"
+      }
+    }
+  },
+  "skinStudioCheckWarn": {
+    "message": "Warto poprawić: tekst $TXT$:1 · akcent $ACCENT$:1 (cel: ≥ 4.5:1 i wyraźne rozróżnienie statusów)",
+    "placeholders": {
+      "txt": {
+        "content": "$1"
+      },
+      "accent": {
+        "content": "$2"
+      }
+    }
+  },
+  "skinStudioSaved": {
+    "message": "Własna skórka zapisana i zastosowana."
+  },
+  "skinStudioCopied": {
+    "message": "JSON motywu skopiowany — gotowy do udostępnienia lub zgłoszenia."
+  },
+  "skinStudioImportOk": {
+    "message": "Zaimportowano i zastosowano „$NAME$”.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "skinCommunityTitle": {
+    "message": "Skórki społeczności"
+  },
+  "skinCommunityRefresh": {
+    "message": "Odśwież skórki społeczności"
+  },
+  "skinCommunityHint": {
+    "message": "Otwarte zgłoszenia z GitHub z automatyczną kontrolą kontrastu; pobierane z publicznego indeksu tylko po kliknięciu Odśwież."
+  },
+  "skinCommunityEmpty": {
+    "message": "Brak jeszcze skórek społeczności."
+  },
+  "skinCommunityUse": {
+    "message": "Zastosuj"
+  },
+  "skinCommunityApplied": {
+    "message": "Zastosowano skórkę społeczności „$NAME$”.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "skinCommunityLoading": {
+    "message": "Wczytywanie…"
+  },
+  "skinCommunityCount": {
+    "message": "Wczytano $N$ skórek społeczności",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "skinCommunityErr": {
+    "message": "Nie udało się wczytać skórek społeczności. Spróbuj ponownie później."
+  },
+  "poolCardTitle": {
+    "message": "Udostępnione tłumaczenia AI (opcjonalnie)"
+  },
+  "poolReadLabel": {
+    "message": "Używaj udostępnionych tłumaczeń AI, gdy są dostępne (za darmo, domyślnie wył.)"
+  },
+  "poolShareLabel": {
+    "message": "Udostępniaj też tłumaczenia AI z mojego klucza przy filmach publicznych (domyślnie wył.)"
+  },
+  "poolEndpointLabel": {
+    "message": "Serwer udostępnionych tłumaczeń (Cloudflare Workers)"
+  },
+  "poolEndpointPh": {
+    "message": "https://ytds-subtitle-pool.example.workers.dev"
+  },
+  "poolStatsZero": {
+    "message": "Statystyki synchronizacji: 0 linii udostępnionych · 0 linii zaoszczędzonych"
+  },
+  "poolStatsFmt": {
+    "message": "Statystyki synchronizacji: $SHARED$ linii udostępnionych · $SAVED$ linii zaoszczędzonych",
+    "placeholders": {
+      "SHARED": {
+        "content": "$1"
+      },
+      "SAVED": {
+        "content": "$2"
+      }
+    }
+  },
+  "poolPrivacyNote": {
+    "message": "Domyślnie wyłączone — serwer nie jest kontaktowany, dopóki nie włączysz. Przy korzystaniu z udostępnionych tłumaczeń wysyłane są tylko pierwsze 4 znaki hex skrótu SHA-256 ID filmu, aby pobrać anonimowy kubełek. Gdy udostępnianie jest włączone, wysyłane są tylko przetłumaczone linie i odciski cue z filmów publicznych — nigdy napisy źródłowe, klucze API, filmy prywatne/niepubliczne/dla członków/na żywo ani wyniki własnego promptu."
+  },
+  "poolEndpointBad": {
+    "message": "Akceptowane są tylko adresy https://*.workers.dev lub loopback."
+  },
+  "poolEndpointMissingHint": {
+    "message": "Wpisz URL Cloudflare Workers, aby włączyć udostępnione tłumaczenia AI."
+  },
+  "poolMenuBadge": {
+    "message": "Przełącz tłumaczenie ($MODEL$)",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      }
+    }
+  },
+  "poolErrNoPerm": {
+    "message": "Aby włączyć, wymagane jest uprawnienie dla tej domeny."
+  },
+  "poolMenuReport": {
+    "message": "Oznacz słabe tłumaczenie"
+  },
+  "poolPromptTitle": {
+    "message": "Włączyć udostępnione tłumaczenia AI?"
+  },
+  "poolPromptBody": {
+    "message": "Opcjonalnie (za darmo): używaj ponownie tłumaczeń AI, które inni udostępnili dla filmów publicznych, albo udostępniaj też swoje przy własnym kluczu (nigdy nie wysyła napisów źródłowych, tytułów ani kluczy)."
+  },
+  "poolPromptRead": {
+    "message": "Tylko używaj"
+  },
+  "poolPromptBoth": {
+    "message": "Używaj i udostępniaj"
+  },
+  "poolPromptNo": {
+    "message": "Zostaw wyłączone"
+  },
+  "poolEndpointRequired": {
+    "message": "Przed włączeniem udostępnionych tłumaczeń AI wpisz prawidłowy URL Cloudflare Workers."
+  },
+  "backendStatusPool": {
+    "message": "Ten film: udostępnione tłumaczenie AI ($MODEL$)",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      }
+    }
+  },
+  "poolBetaBadge": {
+    "message": "Beta"
+  },
+  "poolMenuResume": {
+    "message": "Wróć do wspólnej AI"
+  },
+  "poolMenuUpvote": {
+    "message": "Pomocne tłumaczenie"
+  },
+  "poolMenuUpvoted": {
+    "message": "Oznaczono jako pomocne"
+  },
+  "poolToastSwitched": {
+    "message": "Przełączono na wspólne tłumaczenie AI ($MODEL$)",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      }
+    }
+  },
+  "poolToastFallback": {
+    "message": "Brak innych wspólnych tłumaczeń — przełączono na lokalne"
+  },
+  "poolToastFlagOk": {
+    "message": "Zgłoszono złe tłumaczenie i przełączono"
+  },
+  "poolToastFlagErr": {
+    "message": "Przełączono (zgłoszenie nieudane lub osiągnięto dzienny limit)"
+  },
+  "poolToastUpOk": {
+    "message": "Dziękujemy — oznaczono to wspólne tłumaczenie jako pomocne"
+  },
+  "poolToastUpErr": {
+    "message": "Nie udało się wysłać opinii — spróbuj ponownie później"
+  },
+  "secTtsHint": {
+    "message": "Głośność · Głos"
+  },
+  "secLayoutHint": {
+    "message": "Kolejność · Pozycja · Odstęp"
+  },
+  "secExportHint": {
+    "message": "SRT"
+  },
+  "poolToastLoaded": {
+    "message": "Wczytano wspólne tłumaczenie AI ($MODEL$) · przełącz lub prześlij opinię w menu odtwarzacza",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      }
+    }
+  },
+  "poolToastFlagPending": {
+    "message": "Przełączono — wysyłanie zgłoszenia za 5 s"
+  },
+  "poolToastUndo": {
+    "message": "Cofnij"
+  },
+  "poolToastFlagUndone": {
+    "message": "Zgłoszenie anulowane — przywrócono wspólne tłumaczenie AI"
+  },
+  "poolToastFlagCooldown": {
+    "message": "Za szybko — poczekaj kilka sekund (na razie przełączono)"
+  },
+  "poolCommunityStatsFmt": {
+    "message": "Pula społeczności: $VIDEOS$ filmów z udostępnionymi tłumaczeniami AI ($CUES$ wierszy)",
+    "placeholders": {
+      "VIDEOS": {
+        "content": "$1"
+      },
+      "CUES": {
+        "content": "$2"
+      }
+    }
+  },
+  "optNavPool": {
+    "message": "Wspólne AI"
+  },
+  "poolSecIntro": {
+    "message": "Korzystaj ponownie z publicznych tłumaczeń AI udostępnionych przez społeczność lub dobrowolnie udostępnij własne. Domyślnie wyłączone."
+  },
+  "optNavGeneral": {
+    "message": "Ogólne i wygląd"
+  },
+  "generalIntro": {
+    "message": "Język interfejsu, skórki UI, skróty klawiszowe, przytrzymaj → prędkość oraz kopia zapasowa ustawień w JSON."
+  },
+  "optGeneralAppearance": {
+    "message": "Interfejs i wygląd"
+  },
+  "optGeneralShortcuts": {
+    "message": "Skróty i odtwarzanie"
+  },
+  "optByoGlobalHeading": {
+    "message": "Globalne opcje własnego klucza"
+  },
+  "optPromptSub": {
+    "message": "Dopisz reguły stylu · Nadpisz prompt systemowy"
+  },
+  "startGoGeneral": {
+    "message": "Otwórz Ogólne i wygląd →"
+  },
+  "otourPoolTitle": {
+    "message": "Wspólne tłumaczenia AI (opcjonalne, domyślnie wyłączone)"
+  },
+  "otourPoolBody": {
+    "message": "Osobna karta opcjonalnej puli społeczności: • Używaj wspólnych tłumaczeń: Bezpłatne i domyślnie wyłączone; wysyła tylko 4-znakowy szesnastkowy prefiks skrótu SHA-256 identyfikatora filmu. • Udostępniaj publiczne tłumaczenia: Włącz, aby przesyłać publiczne tłumaczenia z własnym kluczem — nigdy napisów źródłowych, API Key, filmów prywatnych, dla członków ani na żywo, ani wyników własnych promptów. • Sterowanie w odtwarzaczu: Przełączaj warianty, głosuj w górę lub zgłaszaj z 5-sekundowym Cofnij z menu odtwarzacza."
+  },
+  "optModelPickPh": {
+    "message": "Wybierz model…"
+  },
+  "optModelAutoFetchedPick": {
+    "message": "Klucz zapisany i wczytano $N$ dostępnych modeli — wybierz jeden powyżej, a następnie naciśnij Zapisz i przetestuj.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
   }
 }

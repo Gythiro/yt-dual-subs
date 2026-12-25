@@ -125,9 +125,6 @@
     "message": "Pre toto video sa nenašla stopa titulkov, takže nie je čo ukázať.",
     "description": "Popup: the engine status line when the page reported that the video has no caption track at all (the commonest support question)."
   },
-  "backendStatusNoVideo": {
-    "message": "Otvor YouTube video a na ňom sa objavia dva riadky. Ak už na nejakom si, znova načítaj kartu."
-  },
   "secLayout": {
     "message": "Rozloženie"
   },
@@ -579,7 +576,7 @@
     "message": "Nastaviť prekladovú službu"
   },
   "aboutIntro": {
-    "message": "O čo ide a kam mieri tvoj text."
+    "message": "Verzia, poznámky o súkromí, odkazy a diagnostika na riešenie problémov."
   },
   "aboutVersion": {
     "message": "Verzia"
@@ -657,7 +654,7 @@
     "message": "Druhý riadok titulkov na YouTube: originál na jednom, preklad na druhom, písmo, farba aj pozícia podľa teba. Open source, zadarmo, bez reklám."
   },
   "aboutPrivacy": {
-    "message": "Rozšírenie nemá žiadny náš server a nezbiera štatistiky. Text titulkov sa odosiela len službám, ktoré si zvolil: prekladovej službe, ktorú vyberieš, a ak ich zapneš, poskytovateľovi hlasu na čítanie nahlas a poskytovateľovi, ktorého nastavíš na zhrnutia. Vlastný kľúč sa ukladá len v tomto počítači."
+    "message": "Predvolene toto rozšírenie nekontaktuje žiadny server vývojára a nezbiera štatistiky. Text titulkov ide len do vami zvolenej služby (a ak ich zapnete, k vami zvolenému poskytovateľovi reči alebo zhrnutia). Vaše API kľúče ostávajú v tomto zariadení. Voliteľné tlačidlá obnovenia katalógu modelov Vertex a komunitných vzhľadov načítajú statický JSON z gythiro.github.io len po kliknutí. Voliteľné zdieľané AI preklady (predvolene vypnuté) čítajú k-anonymné skupiny so 4-hex prefixom z vami nastaveného koncového bodu *.workers.dev a, len ak sa rozhodnete zdieľať, nahrajú preložené riadky a odtlačky cue pre verejné videá — nikdy surové zdrojové titulky ani API kľúče."
   },
   "aboutChangelog": {
     "message": "Zoznam zmien"
@@ -1400,12 +1397,6 @@
   "optHoldSpeedHint": {
     "message": "Podržaním šípky doprava počas sledovania video zrýchlite a pustením sa vrátite na pôvodnú rýchlosť. Krátke stlačenie naďalej posunie o 5 sekúnd; ← zostáva bez zmeny."
   },
-  "optAdvTitle": {
-    "message": "Rozšírené možnosti"
-  },
-  "optAdvSub": {
-    "message": "Záloha nastavení · Vlastný prompt"
-  },
   "optCfgBackupTitle": {
     "message": "Záloha a obnovenie konfigurácie"
   },
@@ -1445,7 +1436,7 @@
     "message": "Pripojí sa za vstavané pravidlá zarovnania bez narušenia číslovania riadkov. Platí pre chatové modely s vlastným kľúčom (DeepL a bezplatné nástroje prompty nepoužívajú)."
   },
   "optPromptRiskWarn": {
-    "message": "Prepísanie celého systémového promptu môže rozbiť zarovnanie riadkov, vyvolať delené opakovania a spotrebovať viac kvóty API. Najprv si vyššie exportujte zálohu."
+    "message": "Nahradenie celého systémového promptu môže narušiť zarovnanie riadkov titulkov, spustiť opakované pokusy o rozdelenie a minúť ďalšiu kvótu API. Najprv si zálohujte nastavenia pomocou „Exportovať nastavenia“ nižšie."
   },
   "optPromptUnlockLabel": {
     "message": "Rozumiem riziku a zálohoval(a) som nastavenia; odomknúť úplné prepísanie systémového promptu"
@@ -1454,7 +1445,7 @@
     "message": "Úplný systémový prompt (prepíše vstavané pravidlá)"
   },
   "optPromptSystemHint": {
-    "message": "Ak zostane prázdny, použije sa vstavaný prompt. Podporuje zástupné symboly {{lang}} (cieľový jazyk) a {{count}} (počet riadkov); zachovajte formát N|translation alebo G.K|translation."
+    "message": "Ak zostane prázdny, použije sa vstavaný prompt. Podporuje zástupné symboly {{lang}} (cieľový jazyk) a {{count}} (počet riadkov); zachovajte formát N|translation."
   },
   "optPromptReset": {
     "message": "Obnoviť predvolený prompt"
@@ -1501,7 +1492,7 @@
     "message": "Rýchle ovládanie v lište prehrávača"
   },
   "tourS2Body": {
-    "message": "• Ikona titulkov: Jedným kliknutím zapne alebo vypne dvojjazyčné titulky. • Šípka ▾: Rýchla ponuka pre „Vybrať text“, „Zopakovať vetu“ a „Zhrnutie“."
+    "message": "• Ikona rozšírenia: Kliknutím zapnete alebo vypnete dvojjazyčné titulky. • Šípka ▾: Otvorí rýchlu ponuku pre „Výber textu“, „Prehrať vetu znova“, „Zhrnutie“ alebo prepnutie či označenie problémov pri zdieľaných AI prekladoch."
   },
   "tourS3Title": {
     "message": "„Štýl riadku“ a „Rozloženie“ v okne"
@@ -1513,7 +1504,7 @@
     "message": "Bezplatný preklad a „Vlastný kľúč“"
   },
   "tourS4Body": {
-    "message": "• Bezplatný režim: Engine predvolene používa YouTube / Prekladač Google (kvalita závisí od nich). • Vlastný kľúč: Pre prirodzenejší AI preklad, zhrnutia alebo cloudové čítanie otvorte Nastavenia cez ozubené koliesko a pridajte svoj API kľúč."
+    "message": "• Bezplatný režim: „Prekladač“ predvolene používa YouTube / Google Translate (kvalita prekladu závisí od nich). • Zdieľané AI preklady: Voliteľné (predvolene vypnuté) — zapnite ich vo výzve v okne alebo v Nastaveniach a znova použite zdieľané AI preklady verejných videí. • Vlastný kľúč: Pre prirodzenejší AI preklad, zhrnutia alebo cloudové „Čítať nahlas“ otvorte Nastavenia cez ozubené koliesko a pridajte svoj API kľúč."
   },
   "tourS5Title": {
     "message": "Export SRT, skratky a zopakovanie sprievodcu"
@@ -1546,13 +1537,10 @@
     "message": "Export titulkov, rýchle menu a ďalšie tipy"
   },
   "startS5Body": {
-    "message": "Použite «Export» (SRT) dole v okne, prepínajte «Výber textu» či «Zhrnutie» v ▾ ponuke prehrávača a nastavte skratky v «O»."
+    "message": "Exportujte SRT z päty vyskakovacieho okna; skratky, vzhľady a podržanie → rýchlosť sú v časti Všeobecné a vzhľad."
   },
   "startS5Alt": {
     "message": "Schéma okna a prehrávača: tlačidlo exportu SRT dole a šípka rýchleho menu vpravo dole v prehrávači"
-  },
-  "startGoAbout": {
-    "message": "Otvoriť «O» →"
   },
   "fontsStyleGuide": {
     "message": "Tu spravujete iba zoznam písiem pre vyskakovacie okno. Písmo, veľkosť, farbu alebo pozadie titulkov vo videu zmeníte v okne rozšírenia pod «Štýl riadka»."
@@ -1565,12 +1553,6 @@
   },
   "ttsSectionGuide": {
     "message": "«Vlastné hlasy prehliadača» funguje bez kľúča. Pre cloudové hlasy vyberte vľavo poskytovateľa, zadajte kľúč, kliknite na «Uložiť a otestovať» a čítanie zapnite nižšie alebo v okne."
-  },
-  "aboutTourLabel": {
-    "message": "Rýchly sprievodca"
-  },
-  "aboutTourHint": {
-    "message": "Prepne na otvorenú kartu YouTube a znova zobrazí 5-krokového sprievodcu."
   },
   "layoutMoreTitle": {
     "message": "Možnosti mierky a ťahania"
@@ -1585,7 +1567,7 @@
     "message": "Jazyk, engine a zhrnutie"
   },
   "ptourS2Body": {
-    "message": "• Jazyk prekladu: Okamžite prepnite jazyk pre aktuálne video. • Engine: Bezplatné režimy využívajú YouTube / Prekladač Google (kvalita závisí od nich); pre lepšiu AI prepnite na Vlastný kľúč. • Zhrnutie: Pri videu YouTube sa dole zobrazí AI zhrnutie jedným kliknutím."
+    "message": "• Jazyk prekladu: Prepnite jazyk prekladu pre aktuálne video. • Prekladač: Bezplatné režimy používajú YouTube / Google Translate; môžete tiež zapnúť Zdieľané AI preklady alebo prepnúť na „Vlastný kľúč“ (dvojriadkový výber poskytovateľa a modelu). • Zhrnúť: Pri videu YouTube sa dole zobrazí AI zhrnutie jedným kliknutím."
   },
   "ptourS3Title": {
     "message": "Pozícia, rozostup a prepínače"
@@ -1618,13 +1600,13 @@
     "message": "Prekladová služba: vlastný kľúč a lokálne AI"
   },
   "otourS2Body": {
-    "message": "Bezplatné režimy využívajú priamo YouTube alebo Prekladač Google (kvalita závisí od nich); tu nastavíte vlastný kľúč pre AI preklad a zhrnutia: • Filter služieb: Hľadajte podľa názvu alebo filtrujte nastavené v strednom stĺpci — prehliadanie nemení aktívny engine. • Modely: Načítajte modely vlastným kľúčom alebo zadajte názov ručne. • Regióny a súkromie: Niektoré služby oddeľujú čínske a globálne účty; aktivujte kliknutím na Uložiť a otestovať — kľúče ostávajú len na tomto zariadení."
+    "message": "Bezplatné režimy používajú priamo YouTube alebo Google Translate (kvalita závisí od nich); tu pridajte vlastný kľúč pre kvalitnejší AI preklad alebo zhrnutia: • Filter služieb: Hľadajte podľa názvu alebo filtrujte podľa „Nastavené“ v strednom stĺpci — prehliadanie nikdy neprepne aktívny prekladač. • Modely a uvažovanie: Kliknite na „Vypísať modely mojím kľúčom“ (vrátane overenia kľúča Vertex AI) a ak je podporovaný, zapnite „Režim uvažovania“, aby ste znížili oneskorenie a náklady. • Regióny a súkromie: Niektorí poskytovatelia oddeľujú čínske a globálne weby; aktivujte kliknutím na „Uložiť a otestovať“ — kľúče ostávajú na tomto zariadení."
   },
   "otourS3Title": {
-    "message": "Skrytá úspora: „Predbežný preklad“"
+    "message": "Globálne možnosti vlastného kľúča: predstih, uvažovanie a prompty"
   },
   "otourS3Body": {
-    "message": "Úplne dole v Prekladovej službe, platí pre všetkých poskytovateľov s vlastným kľúčom: • Štandardný: Pri vyššej rýchlosti prekladá ďalej dopredu pre plynulosť. • Úsporný: Prekladá len dve ďalšie vety, šetrí požiadavky a náklady. • Bezplatné enginy: Zachovávajú predvolené správanie."
+    "message": "V spodnej časti sekcie Prekladová služba, platí pre všetkých poskytovateľov s vlastným kľúčom: • Predstih: Zvoľte Standard pre plynulé zrýchlenie alebo Lean (ďalšie dva riadky) na zníženie výdavkov na API. • Režim uvažovania: Predvolene vypína dlhé reťazce uvažovania pre rýchlejšie a lacnejšie titulky. • Vlastné prekladové prompty: Pridajte bezpečné pravidlá štýlu alebo odomknite úplné prepísanie systémového promptu s resetom jedným kliknutím."
   },
   "otourS4Title": {
     "message": "Úprava zoznamu jazykov v okne"
@@ -1651,16 +1633,16 @@
     "message": "• Vyváženie zvuku: Zapnite tu predčítanie a zlaďte hlasitosť reči aj originálu. • Dočítať každú vetu: Pri zrýchlení sa dlhé vety odrežú — táto voľba video mierne spomalí a v pauzách dobehne. • Extra stíšenie: Pri silnom spomalení sa originál stíši ešte viac."
   },
   "otourS8Title": {
-    "message": "Vzhľady, 6 skratiek a podržanie →"
+    "message": "Všeobecné a vzhľad: vzhľady, skratky a záloha JSON"
   },
   "otourS8Body": {
-    "message": "• Jazyk a 6 vzhľadov: Zmena jazyka rozhrania aj témy okamžite, nezávisle od jazyka prekladu. • 6 skratiek Chrome: Predvolene prázdne — „Nastaviť skratky“ priradí titulky/čítanie/preklad a zopakovanie/predchádzajúcu/ďalšiu vetu. • Podržať →: Podržaním šípky vpravo dočasne 2×/3×, pustením späť (krátke stlačenie +5 s). • Sprievodcovia: Oboch sprievodcov spustíte tu."
+    "message": "• Jazyk a vzhľady: Zmeňte jazyk rozhrania, vyberte jednu zo 6 vstavaných tém alebo otvorte štúdio vlastného vzhľadu a komunitnú galériu. • Skratky a podržanie → rýchlosť: Priraďte až 6 skratiek Chrome a nastavte prehrávanie 2× alebo 3× pri podržaní šípky doprava. • Záloha nastavení: Kedykoľvek exportujte alebo obnovte nastavenia ako JSON — API Key sú predvolene vylúčené."
   },
   "otourS9Title": {
-    "message": "Diagnostika a skryté „Pokročilé možnosti“"
+    "message": "Informácie a diagnostika problémov jedným kliknutím"
   },
   "otourS9Body": {
-    "message": "Dole v sekcii O rozšírení sú tri pokročilé nástroje (otvorené pre náhľad): • Kopírovať diagnostiku: Tlačidlo vyššie vytvorí správu pri problémoch s titulkami. • Záloha JSON: Export a import synchronizovaných nastavení (API kľúče predvolene vynechané). • Vlastný prompt: Bezpečne pridajte slovník či tón, alebo po potvrdení prepíšte celý systémový prompt s resetom jedným klikom."
+    "message": "• Verzia a súkromie: Skontrolujte spustenú verziu, súhrn súkromia, zoznam zmien a plán vývoja. • Rýchly kontrolný zoznam: Tri kontroly, keď sa titulky na videu nezobrazia. • Kopírovať diagnostické údaje: Vytvorte bezpečnú správu (bez API Key) na priloženie k hláseniu alebo e-mailu."
   },
   "optReplaySelfTour": {
     "message": "Zopakovať sprievodcu nastaveniami"
@@ -1691,5 +1673,376 @@
   },
   "backendFreeCta": {
     "message": "Vlastné API"
+  },
+  "poolFreeCta": {
+    "message": "Zdieľané AI preklady"
+  },
+  "optModelsDocLink": {
+    "message": "Zoznam modelov"
+  },
+  "optThinkingLabel": {
+    "message": "Režim uvažovania"
+  },
+  "optThinkingOff": {
+    "message": "Vypnuté (rýchlejšie, menej tokenov — odporúčané)"
+  },
+  "optThinkingAuto": {
+    "message": "Povoliť uvažovanie (pomalšie, viac tokenov)"
+  },
+  "optThinkingHint": {
+    "message": "Niektoré modely predvolene uvažujú pred odpoveďou, titulky ostávajú na „…“ a počet výstupných tokenov sa násobí. Vypnutie požiada poskytovateľov o vypnutie uvažovania a parameter automaticky preskočí, ak ho model odmietne."
+  },
+  "byoErrVertexRegion404": {
+    "message": "Tento model nie je dostupný v regióne vášho kľúča Vertex. Kliknite vyššie na „Zobraziť modely s mojím kľúčom“ a skontrolujte dostupné modely, alebo použite poskytovateľa Google Gemini."
+  },
+  "optModelAutoRecovered": {
+    "message": "Tento model nie je dostupný — s vaším kľúčom sa načítalo $N$ dostupných modelov. Vyberte jeden vyššie a otestujte znova.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "optModelsFetchedPartial": {
+    "message": "Nájdených $N$ modelov (limit požiadaviek; zoznam môže byť neúplný — skúste neskôr)",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "optModelsCatalogStale": {
+    "message": "Nájdených $N$ modelov (vzdialený katalóg je starší ako 7 dní)",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "skinCustomRadio": {
+    "message": "Vlastný: $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "skinStudioToggle": {
+    "message": "Vlastné a komunitné vzhľady"
+  },
+  "skinStudioName": {
+    "message": "Názov vzhľadu"
+  },
+  "skinStudioNamePh": {
+    "message": "napr. Midnight Jade"
+  },
+  "skinStudioBg": {
+    "message": "Pozadie stránky"
+  },
+  "skinStudioSurface": {
+    "message": "Pozadie karty"
+  },
+  "skinStudioTxt": {
+    "message": "Farba textu"
+  },
+  "skinStudioAccent": {
+    "message": "Akcentová farba"
+  },
+  "skinStudioHotUse": {
+    "message": "Zapnúť sekundárnu aktívnu farbu"
+  },
+  "skinStudioSave": {
+    "message": "Uložiť a použiť"
+  },
+  "skinStudioCopyJson": {
+    "message": "Kopírovať JSON"
+  },
+  "skinStudioSubmit": {
+    "message": "Odoslať do komunity"
+  },
+  "skinStudioImportLabel": {
+    "message": "Importovať JSON balíka témy"
+  },
+  "skinStudioImportPh": {
+    "message": "Vložte JSON vlastného alebo komunitného vzhľadu…"
+  },
+  "skinStudioApplyOverlay": {
+    "message": "Použiť aj odporúčané farby titulkov"
+  },
+  "skinStudioImportBtn": {
+    "message": "Importovať a použiť"
+  },
+  "skinStudioImportErr": {
+    "message": "Neplatný JSON alebo hodnota farby. Skontrolujte a skúste znova."
+  },
+  "skinStudioCheckPass": {
+    "message": "Kontrast v poriadku: text $TXT$:1 · akcent $ACCENT$:1 · stavové farby odlíšené",
+    "placeholders": {
+      "txt": {
+        "content": "$1"
+      },
+      "accent": {
+        "content": "$2"
+      }
+    }
+  },
+  "skinStudioCheckWarn": {
+    "message": "Zvážte úpravu: text $TXT$:1 · akcent $ACCENT$:1 (cieľ ≥ 4.5:1 a jasné oddelenie stavov)",
+    "placeholders": {
+      "txt": {
+        "content": "$1"
+      },
+      "accent": {
+        "content": "$2"
+      }
+    }
+  },
+  "skinStudioSaved": {
+    "message": "Vlastný vzhľad uložený a použitý."
+  },
+  "skinStudioCopied": {
+    "message": "JSON témy skopírovaný — pripravený na zdieľanie alebo odoslanie."
+  },
+  "skinStudioImportOk": {
+    "message": "Importovaný a použitý „$NAME$“.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "skinCommunityTitle": {
+    "message": "Komunitné vzhľady"
+  },
+  "skinCommunityRefresh": {
+    "message": "Obnoviť komunitné vzhľady"
+  },
+  "skinCommunityHint": {
+    "message": "Open-source príspevky z GitHub s automatickou kontrolou kontrastu; načítajú sa z verejného indexu len po kliknutí na Obnoviť."
+  },
+  "skinCommunityEmpty": {
+    "message": "Zatiaľ nie sú uvedené žiadne komunitné vzhľady."
+  },
+  "skinCommunityUse": {
+    "message": "Použiť"
+  },
+  "skinCommunityApplied": {
+    "message": "Použitý komunitný vzhľad „$NAME$“.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "skinCommunityLoading": {
+    "message": "Načítava sa…"
+  },
+  "skinCommunityCount": {
+    "message": "Načítaných $N$ komunitných vzhľadov",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "skinCommunityErr": {
+    "message": "Komunitné vzhľady sa nepodarilo načítať. Skúste to neskôr."
+  },
+  "poolCardTitle": {
+    "message": "Zdieľané AI preklady (voliteľné)"
+  },
+  "poolReadLabel": {
+    "message": "Použiť zdieľané AI preklady, ak sú k dispozícii (zadarmo, predvolene vypnuté)"
+  },
+  "poolShareLabel": {
+    "message": "Tiež zdieľať AI preklady z môjho vlastného kľúča pri verejných videách (predvolene vypnuté)"
+  },
+  "poolEndpointLabel": {
+    "message": "Server zdieľaných prekladov (Cloudflare Workers)"
+  },
+  "poolEndpointPh": {
+    "message": "https://ytds-subtitle-pool.example.workers.dev"
+  },
+  "poolStatsZero": {
+    "message": "Štatistiky synchronizácie: 0 riadkov zdieľaných · 0 riadkov ušetrených"
+  },
+  "poolStatsFmt": {
+    "message": "Štatistiky synchronizácie: $SHARED$ riadkov zdieľaných · $SAVED$ riadkov ušetrených",
+    "placeholders": {
+      "SHARED": {
+        "content": "$1"
+      },
+      "SAVED": {
+        "content": "$2"
+      }
+    }
+  },
+  "poolPrivacyNote": {
+    "message": "Predvolene vypnuté — kým to nezapnete, nekontaktuje sa žiadny server. Pri použití zdieľaných prekladov sa odošlú len prvé 4 hex znaky SHA-256 hashu ID videa na načítanie anonymnej skupiny. Pri zapnutom zdieľaní sa nahrávajú len preložené riadky a odtlačky cue z verejných videí — nikdy zdrojové titulky, API kľúče, súkromné/nezaradené/členské/živé videá ani výstupy s vlastným promptom."
+  },
+  "poolEndpointBad": {
+    "message": "Prijímajú sa len adresy https://*.workers.dev alebo loopback."
+  },
+  "poolEndpointMissingHint": {
+    "message": "Zadajte URL Cloudflare Workers, aby ste zapli zdieľané AI preklady."
+  },
+  "poolMenuBadge": {
+    "message": "Prepnúť preklad ($MODEL$)",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      }
+    }
+  },
+  "poolErrNoPerm": {
+    "message": "Na zapnutie je potrebné povolenie pre túto doménu."
+  },
+  "poolMenuReport": {
+    "message": "Označiť zlý preklad"
+  },
+  "poolPromptTitle": {
+    "message": "Zapnúť zdieľané AI preklady?"
+  },
+  "poolPromptBody": {
+    "message": "Voliteľné (zadarmo): znova použite AI preklady, ktoré iní zdieľali pri verejných videách, alebo pri vlastnom kľúči zdieľajte aj svoje (nikdy nenahráva zdrojové titulky, názvy ani kľúče)."
+  },
+  "poolPromptRead": {
+    "message": "Len použiť"
+  },
+  "poolPromptBoth": {
+    "message": "Použiť a zdieľať"
+  },
+  "poolPromptNo": {
+    "message": "Nechať vypnuté"
+  },
+  "poolEndpointRequired": {
+    "message": "Pred zapnutím zdieľaných AI prekladov zadajte platnú URL Cloudflare Workers."
+  },
+  "backendStatusPool": {
+    "message": "Toto video: zdieľaný AI preklad ($MODEL$)",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      }
+    }
+  },
+  "poolBetaBadge": {
+    "message": "Beta"
+  },
+  "poolMenuResume": {
+    "message": "Späť na zdieľané AI"
+  },
+  "poolMenuUpvote": {
+    "message": "Užitočný preklad"
+  },
+  "poolMenuUpvoted": {
+    "message": "Označené ako užitočné"
+  },
+  "poolToastSwitched": {
+    "message": "Prepnuté na zdieľaný AI preklad ($MODEL$)",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      }
+    }
+  },
+  "poolToastFallback": {
+    "message": "Žiadne iné zdieľané preklady — prepnuté na lokálne"
+  },
+  "poolToastFlagOk": {
+    "message": "Zlý preklad nahlásený a prepnuté"
+  },
+  "poolToastFlagErr": {
+    "message": "Prepnuté (nahlásenie zlyhalo alebo denný limit)"
+  },
+  "poolToastUpOk": {
+    "message": "Ďakujeme — tento zdieľaný preklad označený ako užitočný"
+  },
+  "poolToastUpErr": {
+    "message": "Spätnú väzbu sa nepodarilo odoslať — skúste neskôr"
+  },
+  "secTtsHint": {
+    "message": "Hlasitosť · Hlas"
+  },
+  "secLayoutHint": {
+    "message": "Poradie · Pozícia · Medzera"
+  },
+  "secExportHint": {
+    "message": "SRT"
+  },
+  "poolToastLoaded": {
+    "message": "Načítaný zdieľaný AI preklad ($MODEL$) · v ponuke prehrávača môžete prepnúť alebo poslať spätnú väzbu",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      }
+    }
+  },
+  "poolToastFlagPending": {
+    "message": "Prepnuté — hlásenie sa odošle o 5 s"
+  },
+  "poolToastUndo": {
+    "message": "Vrátiť"
+  },
+  "poolToastFlagUndone": {
+    "message": "Hlásenie zrušené — obnovený zdieľaný AI preklad"
+  },
+  "poolToastFlagCooldown": {
+    "message": "Príliš rýchlo — počkajte niekoľko sekúnd (zatiaľ prepnuté)"
+  },
+  "poolCommunityStatsFmt": {
+    "message": "Komunitný fond: $VIDEOS$ videí so zdieľanými prekladmi AI ($CUES$ riadkov)",
+    "placeholders": {
+      "VIDEOS": {
+        "content": "$1"
+      },
+      "CUES": {
+        "content": "$2"
+      }
+    }
+  },
+  "optNavPool": {
+    "message": "Zdieľané AI"
+  },
+  "poolSecIntro": {
+    "message": "Znova použite verejné preklady AI zdieľané komunitou alebo dobrovoľne zdieľajte vlastné. Predvolene vypnuté."
+  },
+  "optNavGeneral": {
+    "message": "Všeobecné a vzhľad"
+  },
+  "generalIntro": {
+    "message": "Jazyk rozhrania, vzhľady UI, klávesové skratky, podržanie → rýchlosť a záloha nastavení JSON."
+  },
+  "optGeneralAppearance": {
+    "message": "Rozhranie a vzhľad"
+  },
+  "optGeneralShortcuts": {
+    "message": "Skratky a prehrávanie"
+  },
+  "optByoGlobalHeading": {
+    "message": "Globálne možnosti vlastného kľúča"
+  },
+  "optPromptSub": {
+    "message": "Pridať pravidlá štýlu · Prepísať systémový prompt"
+  },
+  "startGoGeneral": {
+    "message": "Otvoriť Všeobecné a vzhľad →"
+  },
+  "otourPoolTitle": {
+    "message": "Zdieľané AI preklady (voliteľné, predvolene vypnuté)"
+  },
+  "otourPoolBody": {
+    "message": "Samostatná karta pre voliteľný komunitný fond: • Použiť zdieľané preklady: Zadarmo a predvolene vypnuté; odosiela iba 4-hex prefix SHA-256 hashu ID videa. • Zdieľať verejné preklady: Zapnite nahrávanie verejných prekladov s vlastným kľúčom — nikdy zdrojové titulky, API Key, súkromné videá, videá pre členov, živé prenosy ani výstupy s vlastným promptom. • Ovládanie prehrávača: Prepínajte varianty, hlasujte alebo nahláste s 5-sekundovým Späť z ponuky prehrávača."
+  },
+  "optModelPickPh": {
+    "message": "Vyberte model…"
+  },
+  "optModelAutoFetchedPick": {
+    "message": "Kľúč bol uložený a načítalo sa $N$ dostupných modelov — vyberte jeden vyššie a potom stlačte Uložiť a otestovať.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
   }
 }

@@ -125,9 +125,6 @@
     "message": "Ehhez a videóhoz nem található feliratsáv, így nincs mit megjeleníteni.",
     "description": "Popup: the engine status line when the page reported that the video has no caption track at all (the commonest support question)."
   },
-  "backendStatusNoVideo": {
-    "message": "Nyiss meg egy YouTube videót, és a két sor megjelenik rajta. Ha már egy videónál vagy, frissítsd a lapot."
-  },
   "secLayout": {
     "message": "Elrendezés"
   },
@@ -579,7 +576,7 @@
     "message": "Fordítószolgáltatás beállítása"
   },
   "aboutIntro": {
-    "message": "Mi ez, és hova megy a szöveged."
+    "message": "Verzió, adatvédelmi megjegyzések, hivatkozások és hibaelhárítási diagnosztika."
   },
   "aboutVersion": {
     "message": "Verzió"
@@ -657,7 +654,7 @@
     "message": "Egy második feliratsor YouTube-hoz: az eredeti az egyik soron, a fordítás a másikon, betű, szín és helyzet a te döntésed. Nyílt forrású, ingyenes, reklám nélkül."
   },
   "aboutPrivacy": {
-    "message": "A bővítménynek nincs saját szerverünk, és nem gyűjt statisztikát. A felirat szövege csak a választott szolgáltatásokhoz megy: a fordítószolgáltatáshoz, amit kiválasztasz, és ha bekapcsolod őket, a felolvasás hangszolgáltatójához és az összefoglalóhoz beállított szolgáltatóhoz. Saját kulccsal a kulcs csak ezen a számítógépen tárolódik."
+    "message": "Alapértelmezés szerint ez a bővítmény nem lép kapcsolatba fejlesztői szerverrel, és nem gyűjt statisztikát. A feliratszöveg csak a választott szolgáltatáshoz kerül (és ha bekapcsolod, a választott beszéd- vagy összefoglalószolgáltatóhoz). Az API-kulcsaid ezen a gépen maradnak. A Vertex modellkatalógus és a közösségi témák opcionális frissítőgombjai csak kattintáskor olvasnak statikus JSON-t a gythiro.github.io oldalról. Az opcionális megosztott AI-fordítások (alapból ki) k-anonim, 4 hexadecimális előtagú tárolókat olvasnak a beállított *.workers.dev végpontról, és csak ha beleegyezel a megosztásba, töltik fel a nyilvános videók lefordított sorait és feliratsor-ujjlenyomatait — soha a nyers forrásfeliratokat vagy API-kulcsokat."
   },
   "aboutChangelog": {
     "message": "Változásnapló"
@@ -1400,12 +1397,6 @@
   "optHoldSpeedHint": {
     "message": "Tartsa lenyomva a jobbra nyilat lejátszás közben a gyorsításhoz, majd engedje fel az előző sebességhez való visszatéréshez. A rövid nyomás továbbra is 5 másodpercet ugrik előre; a ← változatlan."
   },
-  "optAdvTitle": {
-    "message": "Haladó beállítások"
-  },
-  "optAdvSub": {
-    "message": "Beállítások mentése · Egyéni prompt"
-  },
   "optCfgBackupTitle": {
     "message": "Beállítások mentése és visszaállítása"
   },
@@ -1445,7 +1436,7 @@
     "message": "A beépített igazítási szabályok végére fűződik a sorszámozás módosítása nélkül. Saját kulcsos csevegőmodellekre érvényes (a DeepL és az ingyenes motorok nem használnak promptot)."
   },
   "optPromptRiskWarn": {
-    "message": "A teljes rendszerprompt felülírása elronthatja a sorok igazítását, darabolt újrapróbálkozásokat okozhat, és több API-kvótát fogyaszthat. Előbb készítsen fent biztonsági mentést."
+    "message": "A teljes rendszerprompt cseréje megtörheti a feliratsorok igazítását, újrapróbálkozásokat indíthat, és extra API-kvótát fogyaszthat. Először készítsen biztonsági mentést a beállításairól az alábbi \"Beállítások exportálása\" gombbal."
   },
   "optPromptUnlockLabel": {
     "message": "Megértettem a kockázatot és mentettem a beállításokat; teljes rendszerprompt-felülírás feloldása"
@@ -1454,7 +1445,7 @@
     "message": "Teljes rendszerprompt (felülírja a beépített szabályokat)"
   },
   "optPromptSystemHint": {
-    "message": "Üresen hagyva a beépített prompt marad érvényben. Támogatja a {{lang}} (célnyelv) és {{count}} (sorok száma) helyőrzőket; tartsa meg az N|translation vagy G.K|translation formátumot."
+    "message": "Üresen hagyva a beépített prompt marad érvényben. Támogatja a {{lang}} (célnyelv) és {{count}} (sorok száma) helyőrzőket; tartsa meg az N|translation formátumot."
   },
   "optPromptReset": {
     "message": "Alapértelmezett prompt visszaállítása"
@@ -1501,7 +1492,7 @@
     "message": "Gyorsgombok a lejátszó sávjában"
   },
   "tourS2Body": {
-    "message": "• Felirat ikon: Egy kattintással ki- és bekapcsolja a kétnyelvű feliratot. • ▾ nyíl: Gyorsmenü a „Szöveg kijelölése”, „Mondat ismétlése” és „Összefoglaló” funkciókhoz."
+    "message": "• Bővítményikon: Kattints a kétnyelvű feliratok be- vagy kikapcsolásához. • ▾ nyíl: Megnyitja a gyorsmenüt a \"Másolás kijelöléssel\", \"Mondat újrajátszása\", \"Összefoglalás\" funkciókhoz, vagy váltáshoz/jelzéshez megosztott AI-fordítások használatakor."
   },
   "tourS3Title": {
     "message": "„Sorstílus” és „Elrendezés” a felugróban"
@@ -1513,7 +1504,7 @@
     "message": "Ingyenes fordítás és „Saját kulcs”"
   },
   "tourS4Body": {
-    "message": "• Ingyenes mód: A motor alapból a YouTube / Google Fordítót használja (a minőség tőlük függ). • Saját kulcs: Természetesebb AI-fordításhoz, összefoglalókhoz vagy felhős felolvasáshoz nyisd meg a Beállításokat a fogaskerékkel, és add meg saját API-kulcsod."
+    "message": "• Ingyenes mód: A \"Motor\" azonnal YouTube / Google Translate szolgáltatást használ (a fordítás minősége tőlük függ). • Megosztott AI-fordítások: Opcionális (alapból ki) — kapcsold be a felugró kérdésből vagy a Beállításokból a nyilvános videók megosztott AI-fordításainak újrafelhasználásához. • Saját kulcs: Természetesebb AI-fordításhoz, összefoglaláshoz vagy felhős \"Felolvasás\" funkcióhoz nyisd meg a Beállításokat a fogaskerék ikonnal, és add meg a saját API-kulcsodat."
   },
   "tourS5Title": {
     "message": "SRT-export, gyorsbillentyűk és útmutató"
@@ -1546,13 +1537,10 @@
     "message": "Felirat exportálása, gyorsmenü és tippek"
   },
   "startS5Body": {
-    "message": "Használd az «Export» (SRT) gombot alul, kapcsold a «Szövegkijelölés» és «Összefoglaló» funkciókat a lejátszó ▾ menüjében, a gyorsbillentyűket pedig a «Névjegy» alatt találod."
+    "message": "SRT exportálása a felugró ablak láblécéből; a parancsok, skinek és a tartás → sebesség az Általános és megjelenés alatt találhatók."
   },
   "startS5Alt": {
     "message": "A felugró ablak és a lejátszó vázlata: SRT exportálás alul és gyorsmenü nyíl a lejátszó jobb alsó sarkában"
-  },
-  "startGoAbout": {
-    "message": "Ugrás ide: «Névjegy» →"
   },
   "fontsStyleGuide": {
     "message": "Itt csak a felugró ablakban megjelenő betűtípus-listát kezeled. A videófeliratok betűtípusát, méretét, színét és hátterét a felugró ablak «Sorstílus» részében tudod módosítani."
@@ -1565,12 +1553,6 @@
   },
   "ttsSectionGuide": {
     "message": "Az alapértelmezett «A böngésződ saját hangjai» kulcs nélkül is működik. Felhős hangokhoz válassz balról szolgáltatót, adj meg kulcsot, kattints a «Mentés és teszt» gombra, majd kapcsold be alább vagy a felugró ablakban."
-  },
-  "aboutTourLabel": {
-    "message": "Gyors útmutató"
-  },
-  "aboutTourHint": {
-    "message": "Átvált egy nyitott YouTube-lapra, és újra megjeleníti az 5 lépéses útmutatót."
   },
   "layoutMoreTitle": {
     "message": "Méretezés és húzás beállításai"
@@ -1585,7 +1567,7 @@
     "message": "Nyelv, motor és összefoglaló"
   },
   "ptourS2Body": {
-    "message": "• Fordítás nyelve: Azonnal válthatsz nyelvet az aktuális videóhoz. • Motor: Az ingyenes módok a YouTube / Google Fordítót használják (a minőség tőlük függ); jobb AI-hoz válts Saját kulcsra. • Összefoglaló: YouTube-videón alul megjelenik az egykattintásos AI-összefoglaló."
+    "message": "• Célnyelv: A jelenlegi videó fordítási nyelvének váltása. • Motor: Az ingyenes módok YouTube / Google Translate szolgáltatást használnak; bekapcsolhatod a megosztott AI-fordításokat is, vagy átválthatsz a \"Saját kulcs\" módra (kétsoros szolgáltató- és modellválasztó). • Összefoglalás: YouTube-videón egy kattintással megjelenik az AI-összefoglaló alatta."
   },
   "ptourS3Title": {
     "message": "Pozíció, térköz és kapcsolók"
@@ -1618,13 +1600,13 @@
     "message": "Fordítási szolgáltatás: saját kulcs és helyi AI"
   },
   "otourS2Body": {
-    "message": "Az ingyenes módok közvetlenül a YouTube vagy a Google Fordítót használják (a minőség tőlük függ); itt add meg a kulcsod a jobb AI-fordításhoz és összefoglalókhoz: • Szolgáltatók szűrése: Keress névre vagy szűrj a beállítottakra a középső oszlopban — a böngészés nem váltja át az aktív motort. • Modellek: Kérd le a modelleket a kulcsoddal vagy adj meg egyéni nevet. • Régiók és adatvédelem: Egyes szolgáltatók külön kínai és globális fiókot használnak; az aktiváláshoz kattints a Mentés és teszt gombra — a kulcsok ezen az eszközön maradnak."
+    "message": "Az ingyenes módok közvetlenül a YouTube vagy a Google Translate szolgáltatást használják (a minőség tőlük függ); itt add meg a saját kulcsodat a jobb minőségű AI-fordításhoz vagy összefoglalókhoz: • Szolgáltatók szűrése: Keress név szerint, vagy szűrj a \"Beállítva\" szerint a középső oszlopban — a böngészés soha nem váltja az aktív motort. • Modellek és következtetés: Kattints a \"Modellek lekérése a kulcsommal\" gombra (beleértve a Vertex AI kulcsellenőrzést), és ha támogatott, kapcsold be a \"Következtetési mód\" opciót a késleltetés és a költség csökkentéséhez. • Régiók és adatvédelem: Egyes szolgáltatók külön kínai és globális oldalt használnak; az aktiváláshoz kattints a \"Mentés és tesztelés\" gombra — a kulcsok ezen az eszközön maradnak."
   },
   "otourS3Title": {
-    "message": "Rejtett spórolás: „Előreolvasás”"
+    "message": "Globális saját kulcs beállításai: előretekintés, gondolkodás és promptok"
   },
   "otourS3Body": {
-    "message": "A Fordítási szolgáltatás legalján található, minden saját kulcsos szolgáltatóra érvényes: • Normál: Gyors lejátszásnál előrébb fordít a sima váltásért. • Takarékos: Csak a következő két mondatot fordítja, csökkentve a kéréseket és költséget. • Ingyenes motorok: Megtartják alap működésüket."
+    "message": "A Fordítási szolgáltatás alján, minden saját kulcsos szolgáltatóra érvényes: • Előretekintés: Válassza a Standard módot a sima gyorsításhoz, vagy a Lean módot (következő két sor) az API-költség csökkentéséhez. • Gondolkodási mód: Alapból kikapcsolja a hosszú gondolkodási láncokat a gyorsabb, olcsóbb feliratokért. • Egyéni fordítási promptok: Fűzzön hozzá biztonságos stílusszabályokat, vagy oldja fel a teljes rendszerprompt-felülírást egykattintásos visszaállítással."
   },
   "otourS4Title": {
     "message": "Felugró nyelvlistájának testreszabása"
@@ -1651,16 +1633,16 @@
     "message": "• Hangegyensúly: Itt kapcsold be a felolvasást, állítsd a beszéd és eredeti hang arányát. • Minden mondat befejezése: Gyorsítva a hosszú sorok félbeszakadnak — bekapcsolva a videó lassít a mondat végéig, majd szünetben behozza. • Extra halkítás: Erős lassításnál az eredeti hang tovább halkul."
   },
   "otourS8Title": {
-    "message": "Témák, 6 gyorsbillentyű és → tartása"
+    "message": "Általános és megjelenés: skinek, parancsok és JSON-mentés"
   },
   "otourS8Body": {
-    "message": "• Nyelv és 6 téma: Felület nyelve és megjelenése azonnal váltható, a fordítási nyelvtől függetlenül. • 6 Chrome-gyorsbillentyű: Alapból üres — a „Gyorsbillentyűk” gombbal állítható felirat/felolvasás/fordítás és ismétlés/előző/következő. • → nyomva tartása: Jobb nyíl tartásával ideiglenes 2×/3×, elengedve visszatér (rövid nyomás +5 mp). • Útmutatók: Mindkettő innen indítható."
+    "message": "• Nyelv és skinek: Váltson felületnyelvet, 6 beépített témát, vagy nyissa meg az egyéni skinstúdiót és a közösségi galériát. • Parancsok és tartás → sebesség: Köthet legfeljebb 6 Chrome-parancsot, és beállíthatja a 2× vagy 3× lejátszást a jobb nyíl nyomva tartásával. • Beállításmentés: Bármikor exportálhatja vagy visszaállíthatja a beállításait JSON formátumban — az API Key értékek alapból kimaradnak."
   },
   "otourS9Title": {
-    "message": "Diagnosztika és rejtett „Haladó beállítások”"
+    "message": "Névjegy és egykattintásos hibaelhárítási diagnosztika"
   },
   "otourS9Body": {
-    "message": "A Névjegy alján három haladó eszköz van (előnézethez kinyitva): • Diagnosztika másolása: Hiba esetén a fenti gombbal egy kattintással jelentés készül. • JSON mentés: Szinkronizált beállítások exportja/importja (API-kulcsok alapból kizárva). • Egyéni prompt: Felül biztonságosan bővítsd szószedettel/stílussal, vagy megerősítés után írd felül a teljes rendszerpromptot egykattintásos visszaállítással."
+    "message": "• Verzió és adatvédelem: Ellenőrizze a futó verziót, az adatvédelmi összefoglalót, a változásnaplót és az ütemtervet. • Gyors ellenőrzőlista: Három ellenőrzés, ha a feliratok nem jelennek meg egy videón. • Diagnosztikai adatok másolása: Készítsen biztonságos jelentést (API Key nélkül), amelyet hibajegyhez vagy e-mailhez csatolhat."
   },
   "optReplaySelfTour": {
     "message": "Beállítási útmutató újra"
@@ -1691,5 +1673,376 @@
   },
   "backendFreeCta": {
     "message": "Saját API"
+  },
+  "poolFreeCta": {
+    "message": "Megosztott AI-fordítások"
+  },
+  "optModelsDocLink": {
+    "message": "Modellista"
+  },
+  "optThinkingLabel": {
+    "message": "Gondolkodási mód"
+  },
+  "optThinkingOff": {
+    "message": "Ki (gyorsabb, kevesebb token — ajánlott)"
+  },
+  "optThinkingAuto": {
+    "message": "Gondolkodás engedélyezése (lassabb, több token)"
+  },
+  "optThinkingHint": {
+    "message": "Egyes modellek alapból gondolkodnak a válasz előtt, így a felirat „…” marad, és megsokszorozódnak a kimeneti tokenek. A Ki kéri a szolgáltatót, hogy kapcsolja ki a gondolkodást, és automatikusan kihagyja a paramétert, ha a modell elutasítja."
+  },
+  "byoErrVertexRegion404": {
+    "message": "Ez a modell nem érhető el a Vertex-kulcsod régiójában. Kattints fent a „Modellek listázása a kulcsommal” gombra az elérhető modellek ellenőrzéséhez, vagy használd a Google Gemini szolgáltatót."
+  },
+  "optModelAutoRecovered": {
+    "message": "Ez a modell nem érhető el — a kulcsoddal $N$ elérhető modellt kértünk le. Válassz egyet fent, és teszteld újra.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "optModelsFetchedPartial": {
+    "message": "$N$ modell található (sebességkorlát; a lista hiányos lehet — próbáld később)",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "optModelsCatalogStale": {
+    "message": "$N$ modell található (a távoli katalógus 7 napnál régebbi)",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "skinCustomRadio": {
+    "message": "Egyéni: $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "skinStudioToggle": {
+    "message": "Egyéni és közösségi skinek"
+  },
+  "skinStudioName": {
+    "message": "Skin neve"
+  },
+  "skinStudioNamePh": {
+    "message": "pl. Midnight Jade"
+  },
+  "skinStudioBg": {
+    "message": "Oldal háttere"
+  },
+  "skinStudioSurface": {
+    "message": "Kártya háttere"
+  },
+  "skinStudioTxt": {
+    "message": "Szövegszín"
+  },
+  "skinStudioAccent": {
+    "message": "Kiemelőszín"
+  },
+  "skinStudioHotUse": {
+    "message": "Másodlagos aktív szín bekapcsolása"
+  },
+  "skinStudioSave": {
+    "message": "Mentés és alkalmazás"
+  },
+  "skinStudioCopyJson": {
+    "message": "JSON másolása"
+  },
+  "skinStudioSubmit": {
+    "message": "Beküldés a közösségnek"
+  },
+  "skinStudioImportLabel": {
+    "message": "Témacsomag JSON importálása"
+  },
+  "skinStudioImportPh": {
+    "message": "Illeszd be az egyéni vagy közösségi skin JSON-t…"
+  },
+  "skinStudioApplyOverlay": {
+    "message": "Ajánlott feliratszínek alkalmazása is"
+  },
+  "skinStudioImportBtn": {
+    "message": "Import és alkalmazás"
+  },
+  "skinStudioImportErr": {
+    "message": "Érvénytelen JSON vagy színérték. Ellenőrizd, és próbáld újra."
+  },
+  "skinStudioCheckPass": {
+    "message": "Kontraszt rendben: szöveg $TXT$:1 · kiemelő $ACCENT$:1 · állapotszínek elkülönülnek",
+    "placeholders": {
+      "txt": {
+        "content": "$1"
+      },
+      "accent": {
+        "content": "$2"
+      }
+    }
+  },
+  "skinStudioCheckWarn": {
+    "message": "Érdemes igazítani: szöveg $TXT$:1 · kiemelő $ACCENT$:1 (cél: ≥ 4.5:1 és egyértelmű állapotelkülönítés)",
+    "placeholders": {
+      "txt": {
+        "content": "$1"
+      },
+      "accent": {
+        "content": "$2"
+      }
+    }
+  },
+  "skinStudioSaved": {
+    "message": "Egyéni skin mentve és alkalmazva."
+  },
+  "skinStudioCopied": {
+    "message": "Téma-JSON másolva — megosztható vagy beküldhető."
+  },
+  "skinStudioImportOk": {
+    "message": "Importálva és alkalmazva: „$NAME$”.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "skinCommunityTitle": {
+    "message": "Közösségi skinek"
+  },
+  "skinCommunityRefresh": {
+    "message": "Közösségi skinek frissítése"
+  },
+  "skinCommunityHint": {
+    "message": "Nyílt forráskódú GitHub-beküldések automatikus kontrasztellenőrzéssel; a nyilvános indexből csak a Frissítés gombra kattintva töltődnek le."
+  },
+  "skinCommunityEmpty": {
+    "message": "Még nincs listázott közösségi skin."
+  },
+  "skinCommunityUse": {
+    "message": "Alkalmaz"
+  },
+  "skinCommunityApplied": {
+    "message": "Közösségi skin alkalmazva: „$NAME$”.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "skinCommunityLoading": {
+    "message": "Betöltés…"
+  },
+  "skinCommunityCount": {
+    "message": "$N$ közösségi skin betöltve",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "skinCommunityErr": {
+    "message": "A közösségi skinek nem tölthetők be. Próbáld később."
+  },
+  "poolCardTitle": {
+    "message": "Megosztott AI-fordítások (opcionális)"
+  },
+  "poolReadLabel": {
+    "message": "Megosztott AI-fordítások használata, ha elérhetők (ingyenes, alapból ki)"
+  },
+  "poolShareLabel": {
+    "message": "Saját kulccsal készült AI-fordítások megosztása nyilvános videókon is (alapból ki)"
+  },
+  "poolEndpointLabel": {
+    "message": "Megosztott fordítószerver (Cloudflare Workers)"
+  },
+  "poolEndpointPh": {
+    "message": "https://ytds-subtitle-pool.example.workers.dev"
+  },
+  "poolStatsZero": {
+    "message": "Szinkronstatisztika: 0 sor megosztva · 0 sor megtakarítva"
+  },
+  "poolStatsFmt": {
+    "message": "Szinkronstatisztika: $SHARED$ sor megosztva · $SAVED$ sor megtakarítva",
+    "placeholders": {
+      "SHARED": {
+        "content": "$1"
+      },
+      "SAVED": {
+        "content": "$2"
+      }
+    }
+  },
+  "poolPrivacyNote": {
+    "message": "Alapból ki van kapcsolva — a bekapcsolásig nem lép kapcsolatba szerverrel. Megosztott fordítások használatakor csak a videóazonosító SHA-256 hashének első 4 hexadecimális karaktere kerül elküldésre egy névtelen tároló lekéréséhez. Megosztás bekapcsolásakor csak a nyilvános videók lefordított sorai és feliratsor-ujjlenyomatai töltődnek fel — soha a forrásfeliratok, API-kulcsok, privát/nem listázott/csak tagoknak szóló/élő videók, vagy egyéni prompt kimenetei."
+  },
+  "poolEndpointBad": {
+    "message": "Csak https://*.workers.dev vagy loopback címek fogadhatók el."
+  },
+  "poolEndpointMissingHint": {
+    "message": "Add meg a Cloudflare Workers URL-címet a megosztott AI-fordítások bekapcsolásához."
+  },
+  "poolMenuBadge": {
+    "message": "Fordítás váltása ($MODEL$)",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      }
+    }
+  },
+  "poolErrNoPerm": {
+    "message": "A bekapcsoláshoz engedély szükséges ehhez a domainhez."
+  },
+  "poolMenuReport": {
+    "message": "Hibás fordítás jelzése"
+  },
+  "poolPromptTitle": {
+    "message": "Bekapcsolod a megosztott AI-fordításokat?"
+  },
+  "poolPromptBody": {
+    "message": "Opcionális (ingyenes): mások nyilvános videókhoz megosztott AI-fordításainak újrafelhasználása, vagy a sajátjaid megosztása saját kulcs használatakor (soha nem tölt fel forrásfeliratot, címet vagy kulcsot)."
+  },
+  "poolPromptRead": {
+    "message": "Csak használat"
+  },
+  "poolPromptBoth": {
+    "message": "Használat és megosztás"
+  },
+  "poolPromptNo": {
+    "message": "Maradjon ki"
+  },
+  "poolEndpointRequired": {
+    "message": "A megosztott AI-fordítások bekapcsolása előtt adj meg érvényes Cloudflare Workers URL-címet."
+  },
+  "backendStatusPool": {
+    "message": "Ez a videó: megosztott AI-fordítás ($MODEL$)",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      }
+    }
+  },
+  "poolBetaBadge": {
+    "message": "Béta"
+  },
+  "poolMenuResume": {
+    "message": "Vissza a megosztott AI-hoz"
+  },
+  "poolMenuUpvote": {
+    "message": "Hasznos fordítás"
+  },
+  "poolMenuUpvoted": {
+    "message": "Hasznosnak jelölve"
+  },
+  "poolToastSwitched": {
+    "message": "Átváltva megosztott AI-fordításra ($MODEL$)",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      }
+    }
+  },
+  "poolToastFallback": {
+    "message": "Nincs más megosztott fordítás — átváltva helyire"
+  },
+  "poolToastFlagOk": {
+    "message": "Hibás fordítás jelezve, és átváltva"
+  },
+  "poolToastFlagErr": {
+    "message": "Átváltva (a jelzés sikertelen, vagy elérte a napi korlátot)"
+  },
+  "poolToastUpOk": {
+    "message": "Köszönjük — ez a megosztott fordítás hasznosnak jelölve"
+  },
+  "poolToastUpErr": {
+    "message": "A visszajelzés nem küldhető el — próbálja később"
+  },
+  "secTtsHint": {
+    "message": "Hangerő · Hang"
+  },
+  "secLayoutHint": {
+    "message": "Sorrend · Pozíció · Térköz"
+  },
+  "secExportHint": {
+    "message": "SRT"
+  },
+  "poolToastLoaded": {
+    "message": "Megosztott AI-fordítás betöltve ($MODEL$) · váltson vagy küldjön visszajelzést a lejátszó menüjében",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      }
+    }
+  },
+  "poolToastFlagPending": {
+    "message": "Elváltva — jelentés küldése 5 mp múlva"
+  },
+  "poolToastUndo": {
+    "message": "Visszavonás"
+  },
+  "poolToastFlagUndone": {
+    "message": "Jelentés megszakítva — megosztott AI-fordítás visszaállítva"
+  },
+  "poolToastFlagCooldown": {
+    "message": "Túl gyors — várjon néhány másodpercet (egyelőre elváltva)"
+  },
+  "poolCommunityStatsFmt": {
+    "message": "Közösségi készlet: $VIDEOS$ videó megosztott AI fordításokkal ($CUES$ sor)",
+    "placeholders": {
+      "VIDEOS": {
+        "content": "$1"
+      },
+      "CUES": {
+        "content": "$2"
+      }
+    }
+  },
+  "optNavPool": {
+    "message": "Megosztott AI"
+  },
+  "poolSecIntro": {
+    "message": "Használd újra a közösség által megosztott nyilvános AI-fordításokat, vagy oszd meg önként a sajátjaidat. Alapból ki van kapcsolva."
+  },
+  "optNavGeneral": {
+    "message": "Általános és megjelenés"
+  },
+  "generalIntro": {
+    "message": "Felület nyelve, UI-skinek, billentyűparancsok, tartás → sebesség és JSON-beállításmentés."
+  },
+  "optGeneralAppearance": {
+    "message": "Felület és megjelenés"
+  },
+  "optGeneralShortcuts": {
+    "message": "Parancsok és lejátszás"
+  },
+  "optByoGlobalHeading": {
+    "message": "Globális saját kulcs beállításai"
+  },
+  "optPromptSub": {
+    "message": "Stílusszabályok hozzáfűzése · Rendszerprompt felülírása"
+  },
+  "startGoGeneral": {
+    "message": "Általános és megjelenés megnyitása →"
+  },
+  "otourPoolTitle": {
+    "message": "Megosztott AI-fordítások (opcionális, alapból kikapcsolva)"
+  },
+  "otourPoolBody": {
+    "message": "Külön lap az opcionális közösségi készlethez: • Megosztott fordítások használata: Ingyenes és alapból ki van kapcsolva; csak a videóazonosító SHA-256 kivonatának 4 hexadecimális előtagját küldi el. • Nyilvános fordítások megosztása: Kapcsolja be a nyilvános, saját kulcsos fordítások feltöltését — soha nem a forrásfeliratokat, API Key értékeket, privát/tagi/élő videókat vagy egyéni prompt kimeneteket. • Lejátszóvezérlők: Váltson változatot, szavazzon vagy jelentsen 5 másodperces Visszavonással a lejátszó menüjéből."
+  },
+  "optModelPickPh": {
+    "message": "Válasszon modellt…"
+  },
+  "optModelAutoFetchedPick": {
+    "message": "A kulcs elmentve, $N$ elérhető modell betöltve — válasszon egyet fent, majd nyomja meg a Mentés és teszt gombot.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
   }
 }

@@ -543,7 +543,7 @@
     "message": "Thiết lập dịch vụ dịch"
   },
   "aboutIntro": {
-    "message": "Đây là gì, và văn bản đi đâu."
+    "message": "Phiên bản, ghi chú quyền riêng tư, liên kết và chẩn đoán khắc phục sự cố."
   },
   "aboutVersion": {
     "message": "Phiên bản"
@@ -552,7 +552,7 @@
     "message": "Một dòng phụ đề thứ hai cho YouTube: bản gốc một dòng, bản dịch dòng kia, phông chữ, màu và vị trí do bạn chọn. Mã nguồn mở, miễn phí, không quảng cáo."
   },
   "aboutPrivacy": {
-    "message": "Tiện ích không có máy chủ của chúng tôi và không thu thập thống kê. Văn bản phụ đề chỉ được gửi tới các dịch vụ bạn chọn: dịch vụ dịch bạn chọn và, nếu bật, nhà cung cấp giọng nói cho đọc to cùng nhà cung cấp bạn thiết lập cho tóm tắt. Khi dùng khóa của riêng bạn, khóa chỉ được lưu trên máy tính này."
+    "message": "Mặc định, tiện ích này không liên hệ máy chủ nhà phát triển và không thu thập thống kê. Văn bản phụ đề chỉ gửi tới dịch vụ bạn chọn (và, nếu bạn bật, nhà cung cấp giọng nói hoặc tóm tắt bạn chọn). Khóa API của bạn ở lại máy này. Nút làm mới tùy chọn cho danh mục mô hình Vertex và giao diện cộng đồng chỉ đọc JSON tĩnh từ gythiro.github.io khi được nhấn. Bản dịch AI dùng chung tùy chọn (mặc định tắt) đọc các nhóm tiền tố 4 hex k-ẩn danh từ endpoint *.workers.dev bạn đã cấu hình và, chỉ khi bạn chọn chia sẻ, tải lên các dòng đã dịch cùng dấu vân tay cue cho video công khai — không bao giờ gồm phụ đề nguồn thô hay khóa API."
   },
   "aboutChangelog": {
     "message": "Nhật ký thay đổi"
@@ -1362,9 +1362,6 @@
     "message": "Không tìm thấy bản phụ đề cho video này nên không có gì để hiển thị.",
     "description": "Popup: the engine status line when the page reported that the video has no caption track at all (the commonest support question)."
   },
-  "backendStatusNoVideo": {
-    "message": "Mở một video YouTube và hai dòng phụ đề sẽ hiện lên. Nếu bạn đã ở trang video, hãy tải lại tab này."
-  },
   "popupSummarize": {
     "message": "Tóm tắt video này",
     "description": "Popup, under the provider row: opens the summary panel in the player. The panel says which provider it will use and what it will cost before anything is sent."
@@ -1395,12 +1392,6 @@
   },
   "optHoldSpeedHint": {
     "message": "Giữ phím mũi tên phải khi đang xem để tăng tốc, thả ra để quay lại tốc độ trước đó. Nhấn nhanh vẫn tua tới 5 giây; phím ← giữ nguyên."
-  },
-  "optAdvTitle": {
-    "message": "Tùy chọn nâng cao"
-  },
-  "optAdvSub": {
-    "message": "Sao lưu cấu hình · Prompt tùy chỉnh"
   },
   "optCfgBackupTitle": {
     "message": "Sao lưu & khôi phục cấu hình"
@@ -1441,7 +1432,7 @@
     "message": "Được nối sau quy tắc căn dòng có sẵn mà không phá vỡ định dạng số dòng. Áp dụng cho mô hình chat dùng khóa riêng (DeepL và công cụ miễn phí không dùng prompt)."
   },
   "optPromptRiskWarn": {
-    "message": "Ghi đè toàn bộ prompt hệ thống có thể làm hỏng căn chỉnh số dòng, kích hoạt chia nhỏ thử lại và tốn thêm hạn mức API. Hãy xuất bản sao lưu ở trên trước."
+    "message": "Thay toàn bộ prompt hệ thống có thể làm lệch căn dòng phụ đề, kích hoạt thử lại khi tách dòng và tốn thêm hạn mức API. Hãy sao lưu cài đặt trước bằng \"Xuất cài đặt\" bên dưới."
   },
   "optPromptUnlockLabel": {
     "message": "Tôi hiểu rủi ro và đã sao lưu cài đặt; mở khóa ghi đè toàn bộ prompt hệ thống"
@@ -1450,7 +1441,7 @@
     "message": "Prompt hệ thống đầy đủ (ghi đè quy tắc có sẵn)"
   },
   "optPromptSystemHint": {
-    "message": "Nếu để trống vẫn dùng prompt có sẵn. Hỗ trợ biến {{lang}} (ngôn ngữ đích) và {{count}} (số dòng); cần giữ quy tắc N|translation hoặc G.K|translation."
+    "message": "Nếu để trống vẫn dùng prompt có sẵn. Hỗ trợ biến {{lang}} (ngôn ngữ đích) và {{count}} (số dòng); cần giữ quy tắc N|translation."
   },
   "optPromptReset": {
     "message": "Khôi phục prompt mặc định"
@@ -1497,7 +1488,7 @@
     "message": "Nút nhanh trên thanh trình phát"
   },
   "tourS2Body": {
-    "message": "• Biểu tượng phụ đề: Bấm để bật hoặc tắt nhanh phụ đề song ngữ. • Mũi tên ▾: Mở menu nhanh cho 'Chọn văn bản', 'Nghe lại câu này' và 'Tóm tắt'."
+    "message": "• Biểu tượng tiện ích: Nhấp để bật hoặc tắt phụ đề song ngữ. • Mũi tên ▾: Mở menu nhanh cho \"Chọn để sao chép\", \"Phát lại câu\", \"Tóm tắt\", hoặc đổi/góp ý khi dùng bản dịch AI dùng chung."
   },
   "tourS3Title": {
     "message": "Chỉnh 'Kiểu dòng' và 'Bố cục' trong popup"
@@ -1509,7 +1500,7 @@
     "message": "Dịch miễn phí và 'Khóa riêng'"
   },
   "tourS4Body": {
-    "message": "• Chế độ miễn phí: Động cơ mặc định dùng YouTube / Google Dịch (chất lượng do họ quyết định). • Khóa riêng: Để dịch AI tự nhiên hơn, tóm tắt hoặc đọc giọng đám mây, bấm bánh răng mở Cài đặt và thêm khóa API riêng."
+    "message": "• Chế độ miễn phí: \"Công cụ\" dùng YouTube / Google Translate sẵn có (chất lượng dịch phụ thuộc vào chúng). • Bản dịch AI dùng chung: Tùy chọn (mặc định tắt) — bật từ lời nhắc popup hoặc Cài đặt để dùng lại bản dịch AI video công khai đã chia sẻ. • Khóa của bạn: Để có bản dịch AI, tóm tắt, hoặc \"Đọc to\" trên đám mây tự nhiên hơn, mở Cài đặt qua biểu tượng bánh răng để thêm khóa API của bạn."
   },
   "tourS5Title": {
     "message": "Xuất SRT, phím tắt và xem lại hướng dẫn"
@@ -1542,13 +1533,10 @@
     "message": "Xuất phụ đề, menu nhanh & mẹo thêm"
   },
   "startS5Body": {
-    "message": "Tải SRT ở mục \"Xuất\" cuối cửa sổ bật lên; cài phím tắt và giữ → tua nhanh trong \"Giới thiệu\"."
+    "message": "Xuất SRT từ chân popup; phím tắt, skin và giữ → tốc độ nằm trong Chung & giao diện."
   },
   "startS5Alt": {
     "message": "Minh họa cửa sổ và trình phát: nút xuất SRT ở dưới và mũi tên menu nhanh góc dưới phải trình phát"
-  },
-  "startGoAbout": {
-    "message": "Mở \"Giới thiệu\" →"
   },
   "fontsStyleGuide": {
     "message": "Trang này chỉ quản lý danh sách phông chữ hiện trong cửa sổ. Để đổi phông, cỡ chữ, màu hoặc nền phụ đề trên video, hãy mở cửa sổ tiện ích và vào \"Kiểu dòng\"."
@@ -1561,12 +1549,6 @@
   },
   "ttsSectionGuide": {
     "message": "Mặc định \"Giọng nói có sẵn trên trình duyệt\" dùng ngay không cần khóa. Muốn dùng giọng đọc đám mây, chọn nhà cung cấp bên trái, nhập khóa, bấm \"Lưu và kiểm tra\" rồi bật bên dưới hoặc trong cửa sổ."
-  },
-  "aboutTourLabel": {
-    "message": "Hướng dẫn nhanh"
-  },
-  "aboutTourHint": {
-    "message": "Chuyển sang tab video YouTube đang mở và hiển thị lại hướng dẫn tương tác 5 bước."
   },
   "layoutMoreTitle": {
     "message": "Tùy chọn thu phóng & kéo"
@@ -1581,7 +1563,7 @@
     "message": "Ngôn ngữ, công cụ và tóm tắt"
   },
   "ptourS2Body": {
-    "message": "• Ngôn ngữ dịch: Đổi nhanh ngôn ngữ dịch cho video đang xem. • Động cơ: Chế độ miễn phí dùng YouTube / Google Dịch (chất lượng do họ quyết định); chuyển sang Khóa riêng để dịch AI tốt hơn. • Tóm tắt: Trên video YouTube, nút tóm tắt AI hiện ngay bên dưới."
+    "message": "• Ngôn ngữ đích: Đổi ngôn ngữ dịch cho video hiện tại. • Công cụ: Chế độ miễn phí dùng YouTube / Google Translate; bạn cũng có thể bật Bản dịch AI dùng chung hoặc chuyển sang \"Khóa của bạn\" (bộ chọn nhà cung cấp và mô hình hai hàng). • Tóm tắt: Trên video YouTube, tóm tắt AI một lần nhấp hiện bên dưới."
   },
   "ptourS3Title": {
     "message": "Vị trí, khoảng cách và tùy chọn"
@@ -1614,13 +1596,13 @@
     "message": "Dịch vụ dịch: khóa riêng & AI cục bộ"
   },
   "otourS2Body": {
-    "message": "Chế độ miễn phí dùng trực tiếp YouTube hoặc Google Dịch (chất lượng do họ quyết định); cấu hình khóa riêng tại đây để dịch AI hay hơn hoặc tóm tắt: • Lọc nhà cung cấp: Tìm theo tên hoặc lọc mục Đã cấu hình ở cột giữa — xem thử không đổi động cơ đang dùng. • Mô hình: Tải danh sách mô hình bằng khóa của bạn hoặc nhập thủ công. • Khu vực & riêng tư: Một số dịch vụ tách tài khoản Trung Quốc và quốc tế; bấm Lưu và kiểm tra để kích hoạt — khóa chỉ lưu trên máy này."
+    "message": "Chế độ miễn phí dùng trực tiếp YouTube hoặc Google Translate (chất lượng phụ thuộc vào họ); thêm khóa riêng tại đây để dịch AI hoặc tóm tắt chất lượng cao hơn: • Lọc nhà cung cấp: Tìm theo tên hoặc lọc theo \"Đã cấu hình\" ở cột giữa — duyệt không đổi công cụ đang dùng. • Mô hình & suy luận: Bấm \"Liệt kê mô hình bằng khóa của tôi\" (gồm dò khóa Vertex AI) và bật \"Chế độ suy luận\" khi được hỗ trợ để giảm độ trễ và chi phí. • Khu vực & riêng tư: Một số nhà cung cấp tách trang Trung Quốc và toàn cầu; bấm \"Lưu và kiểm tra\" để kích hoạt — khóa ở lại trên thiết bị này."
   },
   "otourS3Title": {
-    "message": "Công tắc tiết kiệm ẩn: 'Dịch đón trước'"
+    "message": "Tùy chọn khóa riêng toàn cục: xem trước, suy luận & prompt"
   },
   "otourS3Body": {
-    "message": "Nằm dưới cùng mục Dịch vụ dịch, áp dụng cho mọi nhà cung cấp dùng khóa riêng: • Tiêu chuẩn: Tốc độ cao sẽ dịch xa hơn để chữ nối mượt. • Tiết kiệm: Chỉ dịch 2 câu tiếp theo để giảm yêu cầu và chi phí, tua nhanh đôi khi chờ nhẹ. • Công cụ miễn phí: Giữ cơ chế mặc định."
+    "message": "Ở cuối Dịch vụ dịch, áp dụng cho mọi nhà cung cấp dùng khóa riêng: • Xem trước: Chọn Standard để tăng tốc mượt hoặc Lean (hai dòng tiếp theo) để giảm chi phí API. • Chế độ suy luận: Mặc định tắt chuỗi suy nghĩ dài để phụ đề nhanh hơn và rẻ hơn. • Prompt dịch tùy chỉnh: Thêm quy tắc phong cách an toàn, hoặc mở khóa ghi đè toàn bộ prompt hệ thống với đặt lại một chạm."
   },
   "otourS4Title": {
     "message": "Tùy biến danh sách ngôn ngữ popup"
@@ -1647,16 +1629,16 @@
     "message": "• Cân bằng âm thanh: Bật đọc tại đây và chỉnh riêng âm lượng đọc với âm thanh gốc. • Đọc trọn từng câu: Tua nhanh hay bị câu sau cắt ngang — bật mục này để video tự chậm vừa đủ đọc hết câu rồi tăng lại ở khoảng trống. • Hạ âm gốc thêm: Khi chậm sâu, tiếng gốc sẽ tự giảm thấp hơn."
   },
   "otourS8Title": {
-    "message": "Giao diện, 6 phím tắt & giữ → tăng tốc"
+    "message": "Chung & giao diện: skin, phím tắt & sao lưu JSON"
   },
   "otourS8Body": {
-    "message": "• Ngôn ngữ & 6 giao diện: Đổi ngôn ngữ hiển thị và màu giao diện tức thì, tách riêng ngôn ngữ dịch. • 6 phím tắt Chrome: Mặc định chưa gán — bấm 'Đặt phím tắt' để gán bật/tắt phụ đề, đọc, dịch và nghe lại/câu trước/câu sau. • Giữ → tăng tốc: Giữ mũi tên phải để tạm chạy 2×/3×, thả ra về tốc độ cũ (bấm ngắn vẫn tua 5 giây). • Xem lại hướng dẫn: Mở lại cả hai hướng dẫn ngay đây."
+    "message": "• Ngôn ngữ & skin: Đổi ngôn ngữ giao diện, 6 chủ đề có sẵn, hoặc mở Xưởng skin tùy chỉnh & thư viện cộng đồng. • Phím tắt & giữ → tốc độ: Gán tối đa 6 phím tắt Chrome và đặt phát 2× hoặc 3× khi giữ mũi tên phải. • Sao lưu cài đặt: Xuất hoặc khôi phục cài đặt dạng JSON bất cứ lúc nào — API Key mặc định không được đưa vào."
   },
   "otourS9Title": {
-    "message": "Chẩn đoán & 'Tùy chọn nâng cao' ẩn"
+    "message": "Giới thiệu & chẩn đoán khắc phục sự cố một chạm"
   },
   "otourS9Body": {
-    "message": "Cuối mục Giới thiệu có 3 công cụ nâng cao (đã mở sẵn để xem trước): • Sao chép chẩn đoán: Bấm nút phía trên tạo báo cáo lỗi khi phụ đề trục trặc. • Sao lưu JSON: Xuất hoặc nhập cài đặt đồng bộ (mặc định không kèm khóa API). • Prompt dịch tùy chỉnh: Thêm thuật ngữ/văn phong an toàn ở ô trên, hoặc xác nhận để ghi đè toàn bộ prompt hệ thống kèm nút đặt lại một bấm."
+    "message": "• Phiên bản & quyền riêng tư: Xem phiên bản đang chạy, tóm tắt quyền riêng tư, nhật ký thay đổi và lộ trình. • Danh sách kiểm tra nhanh: Ba bước kiểm tra khi phụ đề không hiện trên video. • Sao chép thông tin chẩn đoán: Tạo báo cáo an toàn (không có API Key) để đính kèm vào issue hoặc email."
   },
   "optReplaySelfTour": {
     "message": "Xem lại hướng dẫn cài đặt"
@@ -1687,5 +1669,376 @@
   },
   "backendFreeCta": {
     "message": "Dùng API riêng"
+  },
+  "poolFreeCta": {
+    "message": "Bản dịch AI dùng chung"
+  },
+  "optModelsDocLink": {
+    "message": "Danh sách mô hình"
+  },
+  "optThinkingLabel": {
+    "message": "Chế độ suy luận"
+  },
+  "optThinkingOff": {
+    "message": "Tắt (nhanh hơn, ít token — khuyến nghị)"
+  },
+  "optThinkingAuto": {
+    "message": "Cho phép suy luận (chậm hơn, tốn token hơn)"
+  },
+  "optThinkingHint": {
+    "message": "Một số mô hình mặc định suy nghĩ trước khi trả lời, khiến phụ đề đứng ở “…” và nhân số token đầu ra. Tắt sẽ yêu cầu nhà cung cấp tắt suy nghĩ, và tự bỏ tham số nếu mô hình từ chối."
+  },
+  "byoErrVertexRegion404": {
+    "message": "Mô hình này không khả dụng ở vùng của khóa Vertex. Nhấn “Liệt kê mô hình bằng khóa của tôi” phía trên để xem mô hình khả dụng, hoặc dùng nhà cung cấp Google Gemini."
+  },
+  "optModelAutoRecovered": {
+    "message": "Mô hình này không khả dụng — đã lấy $N$ mô hình khả dụng bằng khóa của bạn. Chọn một mô hình ở trên rồi thử lại.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "optModelsFetchedPartial": {
+    "message": "Tìm thấy $N$ mô hình (bị giới hạn tốc độ; danh sách có thể chưa đủ — thử lại sau)",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "optModelsCatalogStale": {
+    "message": "Tìm thấy $N$ mô hình (danh mục từ xa đã quá 7 ngày)",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "skinCustomRadio": {
+    "message": "Tùy chỉnh: $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "skinStudioToggle": {
+    "message": "Giao diện tùy chỉnh & cộng đồng"
+  },
+  "skinStudioName": {
+    "message": "Tên giao diện"
+  },
+  "skinStudioNamePh": {
+    "message": "vd. Midnight Jade"
+  },
+  "skinStudioBg": {
+    "message": "Nền trang"
+  },
+  "skinStudioSurface": {
+    "message": "Nền thẻ"
+  },
+  "skinStudioTxt": {
+    "message": "Màu chữ"
+  },
+  "skinStudioAccent": {
+    "message": "Màu nhấn"
+  },
+  "skinStudioHotUse": {
+    "message": "Bật màu hoạt động phụ"
+  },
+  "skinStudioSave": {
+    "message": "Lưu & áp dụng"
+  },
+  "skinStudioCopyJson": {
+    "message": "Sao chép JSON"
+  },
+  "skinStudioSubmit": {
+    "message": "Gửi lên cộng đồng"
+  },
+  "skinStudioImportLabel": {
+    "message": "Nhập JSON gói giao diện"
+  },
+  "skinStudioImportPh": {
+    "message": "Dán JSON giao diện tùy chỉnh hoặc cộng đồng…"
+  },
+  "skinStudioApplyOverlay": {
+    "message": "Áp dụng luôn màu phụ đề đề xuất"
+  },
+  "skinStudioImportBtn": {
+    "message": "Nhập & áp dụng"
+  },
+  "skinStudioImportErr": {
+    "message": "JSON hoặc giá trị màu không hợp lệ. Kiểm tra rồi thử lại."
+  },
+  "skinStudioCheckPass": {
+    "message": "Độ tương phản đạt: chữ $TXT$:1 · nhấn $ACCENT$:1 · màu trạng thái tách biệt",
+    "placeholders": {
+      "txt": {
+        "content": "$1"
+      },
+      "accent": {
+        "content": "$2"
+      }
+    }
+  },
+  "skinStudioCheckWarn": {
+    "message": "Nên chỉnh: chữ $TXT$:1 · nhấn $ACCENT$:1 (nên ≥ 4.5:1 và tách rõ trạng thái)",
+    "placeholders": {
+      "txt": {
+        "content": "$1"
+      },
+      "accent": {
+        "content": "$2"
+      }
+    }
+  },
+  "skinStudioSaved": {
+    "message": "Đã lưu và áp dụng giao diện tùy chỉnh."
+  },
+  "skinStudioCopied": {
+    "message": "Đã sao chép JSON giao diện — sẵn sàng chia sẻ hoặc gửi."
+  },
+  "skinStudioImportOk": {
+    "message": "Đã nhập và áp dụng “$NAME$”.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "skinCommunityTitle": {
+    "message": "Giao diện cộng đồng"
+  },
+  "skinCommunityRefresh": {
+    "message": "Làm mới giao diện cộng đồng"
+  },
+  "skinCommunityHint": {
+    "message": "Bài gửi mã nguồn mở trên GitHub, có kiểm tra tương phản tự động; chỉ tải từ chỉ mục công khai khi bạn nhấn Làm mới."
+  },
+  "skinCommunityEmpty": {
+    "message": "Chưa có giao diện cộng đồng nào."
+  },
+  "skinCommunityUse": {
+    "message": "Áp dụng"
+  },
+  "skinCommunityApplied": {
+    "message": "Đã áp dụng giao diện cộng đồng “$NAME$”.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "skinCommunityLoading": {
+    "message": "Đang tải…"
+  },
+  "skinCommunityCount": {
+    "message": "Đã tải $N$ giao diện cộng đồng",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "skinCommunityErr": {
+    "message": "Không tải được giao diện cộng đồng. Vui lòng thử lại sau."
+  },
+  "poolCardTitle": {
+    "message": "Bản dịch AI dùng chung (tùy chọn)"
+  },
+  "poolReadLabel": {
+    "message": "Dùng bản dịch AI dùng chung khi có (miễn phí, mặc định tắt)"
+  },
+  "poolShareLabel": {
+    "message": "Đồng thời chia sẻ bản dịch AI từ khóa của tôi trên video công khai (mặc định tắt)"
+  },
+  "poolEndpointLabel": {
+    "message": "Máy chủ dịch dùng chung (Cloudflare Workers)"
+  },
+  "poolEndpointPh": {
+    "message": "https://ytds-subtitle-pool.example.workers.dev"
+  },
+  "poolStatsZero": {
+    "message": "Thống kê đồng bộ: 0 dòng đã chia sẻ · 0 dòng đã tiết kiệm"
+  },
+  "poolStatsFmt": {
+    "message": "Thống kê đồng bộ: $SHARED$ dòng đã chia sẻ · $SAVED$ dòng đã tiết kiệm",
+    "placeholders": {
+      "SHARED": {
+        "content": "$1"
+      },
+      "SAVED": {
+        "content": "$2"
+      }
+    }
+  },
+  "poolPrivacyNote": {
+    "message": "Mặc định tắt — không liên hệ máy chủ nào cho đến khi bật. Khi dùng bản dịch dùng chung, chỉ 4 ký tự hex đầu của mã băm SHA-256 của ID video được gửi để lấy một nhóm ẩn danh. Khi bật chia sẻ, chỉ các dòng đã dịch và dấu vân tay cue từ video công khai được tải lên — không bao giờ gồm phụ đề nguồn, khóa API, video riêng tư/không công khai/chỉ thành viên/trực tiếp, hoặc kết quả từ prompt tùy chỉnh."
+  },
+  "poolEndpointBad": {
+    "message": "Chỉ chấp nhận https://*.workers.dev hoặc địa chỉ loopback."
+  },
+  "poolEndpointMissingHint": {
+    "message": "Nhập URL Cloudflare Workers của bạn để bật bản dịch AI dùng chung."
+  },
+  "poolMenuBadge": {
+    "message": "Đổi bản dịch ($MODEL$)",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      }
+    }
+  },
+  "poolErrNoPerm": {
+    "message": "Cần cấp quyền cho tên miền này để bật tính năng."
+  },
+  "poolMenuReport": {
+    "message": "Góp ý bản dịch"
+  },
+  "poolPromptTitle": {
+    "message": "Bật bản dịch AI dùng chung?"
+  },
+  "poolPromptBody": {
+    "message": "Tùy chọn (miễn phí): dùng lại bản dịch AI người khác đã chia sẻ cho video công khai, hoặc chia sẻ bản của bạn khi dùng khóa riêng (không bao giờ tải lên phụ đề nguồn, tiêu đề hay khóa)."
+  },
+  "poolPromptRead": {
+    "message": "Chỉ dùng"
+  },
+  "poolPromptBoth": {
+    "message": "Dùng và chia sẻ"
+  },
+  "poolPromptNo": {
+    "message": "Giữ tắt"
+  },
+  "poolEndpointRequired": {
+    "message": "Nhập URL Cloudflare Workers hợp lệ trước khi bật bản dịch AI dùng chung."
+  },
+  "backendStatusPool": {
+    "message": "Video này: bản dịch AI dùng chung ($MODEL$)",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      }
+    }
+  },
+  "poolBetaBadge": {
+    "message": "Beta"
+  },
+  "poolMenuResume": {
+    "message": "Về AI dùng chung"
+  },
+  "poolMenuUpvote": {
+    "message": "Bản dịch hữu ích"
+  },
+  "poolMenuUpvoted": {
+    "message": "Đã đánh dấu hữu ích"
+  },
+  "poolToastSwitched": {
+    "message": "Đã chuyển sang bản dịch AI dùng chung ($MODEL$)",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      }
+    }
+  },
+  "poolToastFallback": {
+    "message": "Không còn bản dịch dùng chung khác — đã chuyển sang bản cục bộ"
+  },
+  "poolToastFlagOk": {
+    "message": "Đã gắn cờ bản dịch kém và chuyển"
+  },
+  "poolToastFlagErr": {
+    "message": "Đã chuyển (gắn cờ thất bại hoặc đã hết hạn mức ngày)"
+  },
+  "poolToastUpOk": {
+    "message": "Cảm ơn — đã đánh dấu bản dịch dùng chung này hữu ích"
+  },
+  "poolToastUpErr": {
+    "message": "Không gửi được phản hồi — hãy thử lại sau"
+  },
+  "secTtsHint": {
+    "message": "Âm lượng · Giọng"
+  },
+  "secLayoutHint": {
+    "message": "Thứ tự · Vị trí · Khoảng cách"
+  },
+  "secExportHint": {
+    "message": "SRT"
+  },
+  "poolToastLoaded": {
+    "message": "Đã tải bản dịch AI dùng chung ($MODEL$) · chuyển hoặc gửi phản hồi trong menu trình phát",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      }
+    }
+  },
+  "poolToastFlagPending": {
+    "message": "Đã chuyển đi — sẽ gửi báo cáo sau 5 giây"
+  },
+  "poolToastUndo": {
+    "message": "Hoàn tác"
+  },
+  "poolToastFlagUndone": {
+    "message": "Đã hủy báo cáo — đã khôi phục bản dịch AI dùng chung"
+  },
+  "poolToastFlagCooldown": {
+    "message": "Quá nhanh — vui lòng đợi vài giây (tạm thời đã chuyển đi)"
+  },
+  "poolCommunityStatsFmt": {
+    "message": "Kho cộng đồng: $VIDEOS$ video có bản dịch AI dùng chung ($CUES$ dòng)",
+    "placeholders": {
+      "VIDEOS": {
+        "content": "$1"
+      },
+      "CUES": {
+        "content": "$2"
+      }
+    }
+  },
+  "optNavPool": {
+    "message": "AI chung"
+  },
+  "poolSecIntro": {
+    "message": "Tái sử dụng bản dịch AI công khai do cộng đồng chia sẻ, hoặc tự nguyện chia sẻ bản dịch của bạn. Tắt theo mặc định."
+  },
+  "optNavGeneral": {
+    "message": "Chung & giao diện"
+  },
+  "generalIntro": {
+    "message": "Ngôn ngữ giao diện, skin giao diện, phím tắt, giữ → tốc độ và sao lưu cài đặt JSON."
+  },
+  "optGeneralAppearance": {
+    "message": "Giao diện & hiển thị"
+  },
+  "optGeneralShortcuts": {
+    "message": "Phím tắt & phát"
+  },
+  "optByoGlobalHeading": {
+    "message": "Tùy chọn khóa riêng toàn cục"
+  },
+  "optPromptSub": {
+    "message": "Thêm quy tắc phong cách · Ghi đè prompt hệ thống"
+  },
+  "startGoGeneral": {
+    "message": "Mở Chung & giao diện →"
+  },
+  "otourPoolTitle": {
+    "message": "Bản dịch AI dùng chung (tùy chọn, mặc định tắt)"
+  },
+  "otourPoolBody": {
+    "message": "Tab riêng cho kho cộng đồng tùy chọn: • Dùng bản dịch dùng chung: Miễn phí và mặc định tắt; chỉ gửi tiền tố 4 ký tự hex của mã băm SHA-256 của ID video. • Chia sẻ bản dịch công khai: Chọn tham gia để tải lên bản dịch công khai bằng khóa riêng — không bao giờ gửi phụ đề nguồn, API Key, video riêng tư/thành viên/trực tiếp, hoặc kết quả prompt tùy chỉnh. • Điều khiển trình phát: Đổi biến thể, bình chọn hoặc báo cáo kèm Hoàn tác 5 giây từ menu trình phát."
+  },
+  "optModelPickPh": {
+    "message": "Chọn một mô hình…"
+  },
+  "optModelAutoFetchedPick": {
+    "message": "Đã lưu khóa và tải $N$ mô hình khả dụng — chọn một mô hình ở trên, rồi nhấn Lưu và kiểm tra.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
   }
 }

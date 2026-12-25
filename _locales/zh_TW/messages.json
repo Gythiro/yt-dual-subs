@@ -125,9 +125,6 @@
     "message": "這支影片沒有找到字幕軌，所以什麼都顯示不了。",
     "description": "Popup: the engine status line when the page reported that the video has no caption track at all (the commonest support question)."
   },
-  "backendStatusNoVideo": {
-    "message": "打開一個 YouTube 影片，兩行字幕就會出現在上面。已經在影片頁上的話，重新整理這個分頁。"
-  },
   "secLayout": {
     "message": "版面配置"
   },
@@ -579,7 +576,7 @@
     "message": "去設定翻譯服務"
   },
   "aboutIntro": {
-    "message": "這是什麼，以及你的字幕會送到哪裡。"
+    "message": "版本資訊、隱私說明、相關連結與排錯診斷。"
   },
   "aboutVersion": {
     "message": "版本"
@@ -657,7 +654,7 @@
     "message": "為 YouTube 加上一層雙語字幕：原文一行、譯文一行，字型、顏色、位置都能自己調。開源、免費、無廣告。"
   },
   "aboutPrivacy": {
-    "message": "擴充功能沒有我們的伺服器，也不做任何統計。字幕文字只傳給你選的服務：你選的翻譯服務，以及在你開啟時，朗讀用的語音服務商和你為總結設定的那一家。用自帶 Key 時，Key 只儲存在這台電腦上。"
+    "message": "預設情況下，擴充功能不會連線至任何開發者伺服器，也不做統計。字幕文字只會傳送給你選擇的服務（以及開啟後你選的朗讀或摘要服務商）。API 金鑰只儲存在這台電腦上。只有當你點擊重新整理時，Vertex 模型目錄與社群主題才會從 gythiro.github.io 讀取公開的靜態 JSON。可選的共享 AI 譯文（預設關閉）開啟使用後僅向你設定的 *.workers.dev 網址傳送影片 ID 的 4 位雜湊前綴來取得匿名分桶；開啟共享僅上傳公開影片的譯文與字幕指紋，絕不上傳原文字幕或 API 金鑰。"
   },
   "aboutChangelog": {
     "message": "更新日誌"
@@ -1390,12 +1387,6 @@
   "optHoldSpeedHint": {
     "message": "播放影片時按住右方向鍵暫時加速，放開即恢復原倍速；短按仍是前進 5 秒，← 鍵不變。"
   },
-  "optAdvTitle": {
-    "message": "進階選項"
-  },
-  "optAdvSub": {
-    "message": "設定備份 · 自訂提示詞"
-  },
   "optCfgBackupTitle": {
     "message": "設定備份與還原"
   },
@@ -1435,7 +1426,7 @@
     "message": "附加在內建對齊規則末尾，不破壞字幕行號格式；適用於自備金鑰的聊天模型（DeepL 與免費引擎不使用提示詞）。"
   },
   "optPromptRiskWarn": {
-    "message": "改寫整段系統提示詞可能破壞字幕行號對齊、觸發拆分重試並消耗更多 API 額度。建議先點選上方「匯出設定」備份目前設定。"
+    "message": "改寫整段系統提示詞可能破壞字幕行號對齊、觸發拆分重試並消耗更多 API 額度。建議先點擊下方「匯出設定」備份目前設定。"
   },
   "optPromptUnlockLabel": {
     "message": "我已了解風險並已備份設定，解鎖整段系統提示詞覆寫"
@@ -1444,7 +1435,7 @@
     "message": "完整系統提示詞（覆寫內建規則）"
   },
   "optPromptSystemHint": {
-    "message": "留空時仍使用內建提示詞。支援 {{lang}}（目標語言）與 {{count}}（行數）預留位置；請自行保留 N|譯文 或 G.K|譯文 輸出規則。"
+    "message": "留空時仍使用內建提示詞。支援 {{lang}}（目標語言）與 {{count}}（行數）預留位置；請自行保留 N|譯文 輸出規則。"
   },
   "optPromptReset": {
     "message": "還原預設提示詞"
@@ -1491,7 +1482,7 @@
     "message": "播放器右下角快速入口"
   },
   "tourS2Body": {
-    "message": "• 擴充功能圖示：點一下直接開關雙語字幕。 • ▾ 小箭頭：展開快速選單，一鍵使用「選取複製」、「重聽這一句」與「總結」。"
+    "message": "• 擴充功能圖示：單擊直接開關雙語字幕。 • ▾ 小箭頭：展開快速選單，一鍵使用「選取複製」、「重聽這一句」、「摘要」，使用共享 AI 譯文時也可在此換一份或標記問題。"
   },
   "tourS3Title": {
     "message": "在彈窗調整「行樣式」與「版面配置」"
@@ -1503,7 +1494,7 @@
     "message": "免費翻譯與「自備 Key」"
   },
   "tourS4Body": {
-    "message": "• 免費模式：「翻譯引擎」預設使用 YouTube / Google 翻譯，免設定即用，譯文品質由其決定。 • 自備 Key：想要更自然的 AI 翻譯、影片總結或雲端「朗讀」，點彈窗齒輪進「翻譯服務」填好自己的 API Key 即可。"
+    "message": "• 免費模式：「翻譯引擎」預設呼叫 YouTube / Google 翻譯，開箱即用，譯文品質由其決定。 • 共享 AI 譯文：可選免費功能（預設關閉），可在彈窗提示或設定頁開啟，直接複用他人共享的公開影片 AI 譯文。 • 自帶金鑰：想要更自然的 AI 翻譯、影片摘要或雲端「朗讀」，點彈窗齒輪進「翻譯服務」設好自己的 API 金鑰即可。"
   },
   "tourS5Title": {
     "message": "匯出字幕、快速鍵與重看導覽"
@@ -1536,13 +1527,10 @@
     "message": "匯出字幕、快速選單與更多技巧"
   },
   "startS5Body": {
-    "message": "彈窗底部可「匯出字幕」（SRT），快速鍵與按住 → 倍速在「關於」設定。"
+    "message": "彈窗底部可「匯出字幕」（SRT），皮膚、快速鍵與按住 → 倍速在「一般與外觀」裡設。"
   },
   "startS5Alt": {
     "message": "播放器與彈窗示意圖：底部可匯出 SRT 字幕，播放器右下角小箭頭可展開快速選單"
-  },
-  "startGoAbout": {
-    "message": "前往「關於」查看 →"
   },
   "fontsStyleGuide": {
     "message": "這裡只管理彈窗裡顯示的字型清單；要調整影片譯文或原文的字型、字級、顏色與背景，請打開擴充功能彈窗進入「行樣式」。"
@@ -1555,12 +1543,6 @@
   },
   "ttsSectionGuide": {
     "message": "預設的「瀏覽器內建音色」免 Key 即可使用；想改用更自然的雲端語音，選左側雲端服務商填入 Key 並按「儲存並測試」，再於下方或彈窗開啟朗讀。"
-  },
-  "aboutTourLabel": {
-    "message": "新手導覽"
-  },
-  "aboutTourHint": {
-    "message": "切換到已開啟的 YouTube 影片分頁並重新顯示 5 步互動導覽。"
   },
   "layoutMoreTitle": {
     "message": "縮放與拖曳選項"
@@ -1575,7 +1557,7 @@
     "message": "譯文語言、引擎與總結"
   },
   "ptourS2Body": {
-    "message": "• 譯文語言：隨時切換目前影片的翻譯目標語言。 • 翻譯引擎：免費模式由 YouTube / Google 翻譯提供（品質由其決定）；想要更自然的 AI 譯文，切到「自備 Key」設定即可。 • 總結這支影片：開啟 YouTube 影片時，下方會出現一鍵 AI 總結。"
+    "message": "• 譯文語言：隨時切換目前影片的翻譯目標語言。 • 翻譯引擎：免費模式由 YouTube / Google 翻譯提供；也可開啟「共享 AI 譯文」或切到「自帶金鑰」（兩行選單方便切換服務商與模型）。 • 摘要此影片：開啟 YouTube 影片時，下方會出現一鍵 AI 摘要。"
   },
   "ptourS3Title": {
     "message": "位置、間距與行為開關"
@@ -1608,13 +1590,13 @@
     "message": "翻譯服務：自備 Key 與本機模型"
   },
   "otourS2Body": {
-    "message": "免費模式直接使用 YouTube 或 Google 翻譯（品質由其決定）；想要更自然的 AI 翻譯或「總結」，在這裡設定自己的金鑰： • 中欄篩選服務商：支援搜尋名稱或按「已設定」篩選，點擊只切設定面板，不會改動目前使用。 • 取得或手填模型：貼好金鑰可按「用我的 Key 取得模型」，或選「自訂…」手填模型名稱。 • 站點與隱私：部分服務商分中國大陸與國際站，金鑰不通用；按「儲存並測試」後啟用，金鑰僅存本機。"
+    "message": "免費模式直接使用 YouTube 或 Google 翻譯（品質由其決定）；想要更自然的 AI 翻譯或「總結」，在這裡設定自己的金鑰： • 中欄篩選服務商：支援搜尋名稱或按「已設定」篩選，點擊只切設定面板，不會改動目前使用。 • 取得模型與思考開關：貼好金鑰可按「用我的 Key 取得模型」（含 Vertex AI 依金鑰實測），部分模型可切換「深度思考模式」提速省費。 • 站點與隱私：部分服務商分中國大陸與國際站，金鑰不通用；按「儲存並測試」後啟用，金鑰僅存本機。"
   },
   "otourS3Title": {
-    "message": "隱藏省錢開關：「往前預讀」"
+    "message": "全域自帶 Key 選項：預讀、思考與提示詞"
   },
   "otourS3Body": {
-    "message": "藏在「翻譯服務」最底部，對所有「自備 Key」服務商生效： • 標準模式：倍速越高往前預翻越遠，連續觀看銜接更穩。 • 省流量模式：只預翻下兩句，明顯減少請求與額度消耗，跳著看時偶爾稍等。 • 免費引擎：維持預設策略。"
+    "message": "在「翻譯服務」底部，對所有自帶 Key 服務商生效： • 往前預讀：標準模式連看更穩，省流模式只翻下兩句更省額度。 • 深度思考模式：預設嘗試關閉長思維鏈，出字更快更省。 • 自訂翻譯提示詞：上欄安全追加術語風格，勾選確認後可覆寫完整系統提示詞並一鍵恢復預設。"
   },
   "otourS4Title": {
     "message": "精簡彈窗裡的「譯文語言列表」"
@@ -1641,16 +1623,16 @@
     "message": "• 音量平衡：在這裡開啟朗讀，分別調整「朗讀音量」與「朗讀時的原聲音量」。 • 盡量每句讀完：倍速時長句常被下一句截斷；勾選後畫面會依需求自動放慢到唸完，空檔處再追回原速。 • 自動壓低原音：畫面放很慢時，原音會進一步壓低，避免干擾聽感。"
   },
   "otourS8Title": {
-    "message": "外觀皮膚、6 項快速鍵與「按住 → 鍵倍速」"
+    "message": "一般與外觀：皮膚、快速鍵與設定備份"
   },
   "otourS8Body": {
-    "message": "• 介面語言與 6 套皮膚：獨立於譯文語言，點選即刻換膚。 • 6 項鍵盤快速鍵：由 Chrome 管理、預設未綁定，點「設定快速鍵」可綁開關字幕/朗讀/譯文，及重聽/上下句。 • 按住 → 鍵倍速：長按右方向鍵暫時 2× 或 3× 加速，放開恢復（短按仍快進 5 秒）。 • 重看導覽：隨時可在這裡重看設定頁或影片頁導覽。"
+    "message": "• 語言與外觀：獨立切換介面語言、6 套內建皮膚，或展開「自訂皮膚與社群皮膚」。 • 快速鍵與倍速：綁定 6 項 Chrome 快速鍵與「按住 → 鍵倍速」。 • 設定備份與還原：直接匯出或匯入 JSON 設定（預設不含 API Key），換裝置更省心。"
   },
   "otourS9Title": {
-    "message": "排錯診斷與收合的「進階選項」"
+    "message": "關於與一鍵排錯診斷"
   },
   "otourS9Body": {
-    "message": "滑到「關於」底部還有三項進階入口（已為你展開預覽）： • 複製診斷資訊：字幕異常時點上方按鈕，一鍵產生排錯報告。 • JSON 設定備份：匯出或還原同步設定，預設不含 API 金鑰，換機更安心。 • 自訂翻譯提示詞：上欄安全附加術語風格；勾選確認後解鎖完整系統提示詞覆寫，支援一鍵還原預設。"
+    "message": "• 版本與隱私：查看目前版本、隱私說明、更新日誌與開發計畫。 • 排錯三步自查：字幕未出現時按步驟快速定位原因。 • 複製診斷資訊：一鍵產生不含金鑰的排錯報告，方便回報問題。"
   },
   "optReplaySelfTour": {
     "message": "重看設定頁導覽"
@@ -1681,5 +1663,376 @@
   },
   "backendFreeCta": {
     "message": "自備 API"
+  },
+  "poolFreeCta": {
+    "message": "共享 AI 譯文"
+  },
+  "optModelsDocLink": {
+    "message": "模型清單"
+  },
+  "optThinkingLabel": {
+    "message": "深度思考模式"
+  },
+  "optThinkingOff": {
+    "message": "關閉（更快更省，建議）"
+  },
+  "optThinkingAuto": {
+    "message": "允許模型思考（較慢、耗更多 Token）"
+  },
+  "optThinkingHint": {
+    "message": "部分 AI 模型預設開啟長思維鏈，會導致字幕長時間顯示「…」且輸出倍增。預設自動嘗試關閉；若服務商或模型不支援該參數會自動相容略過。"
+  },
+  "byoErrVertexRegion404": {
+    "message": "此模型在你這組 Vertex 金鑰所屬區域暫未開放。可點上方「用我的金鑰拉取模型」查看目前區域可用清單，或改用 Google Gemini 介面。"
+  },
+  "optModelAutoRecovered": {
+    "message": "目前模型已不可用——已透過你的金鑰取得 $N$ 個可用模型，請在上方重選後再測試。",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "optModelsFetchedPartial": {
+    "message": "取得 $N$ 個模型（觸發限流，清單可能不完整，稍後可重試）",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "optModelsCatalogStale": {
+    "message": "取得 $N$ 個模型（遠端候選目錄超過 7 天未更新）",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "skinCustomRadio": {
+    "message": "自訂：$NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "skinStudioToggle": {
+    "message": "自訂外觀與社群外觀"
+  },
+  "skinStudioName": {
+    "message": "外觀名稱"
+  },
+  "skinStudioNamePh": {
+    "message": "例如：Midnight Jade"
+  },
+  "skinStudioBg": {
+    "message": "頁面底色"
+  },
+  "skinStudioSurface": {
+    "message": "卡片底色"
+  },
+  "skinStudioTxt": {
+    "message": "內文文字"
+  },
+  "skinStudioAccent": {
+    "message": "強調色"
+  },
+  "skinStudioHotUse": {
+    "message": "啟用第二啟用色"
+  },
+  "skinStudioSave": {
+    "message": "儲存並套用"
+  },
+  "skinStudioCopyJson": {
+    "message": "複製分享 JSON"
+  },
+  "skinStudioSubmit": {
+    "message": "投稿至社群"
+  },
+  "skinStudioImportLabel": {
+    "message": "匯入 JSON 主題包"
+  },
+  "skinStudioImportPh": {
+    "message": "貼上自訂或社群外觀 JSON…"
+  },
+  "skinStudioApplyOverlay": {
+    "message": "同時套用建議字幕配色"
+  },
+  "skinStudioImportBtn": {
+    "message": "匯入並套用"
+  },
+  "skinStudioImportErr": {
+    "message": "JSON 格式或色碼無效，請檢查後再試。"
+  },
+  "skinStudioCheckPass": {
+    "message": "可讀性達標：內文 $TXT$:1 · 強調 $ACCENT$:1 · 狀態色不混淆",
+    "placeholders": {
+      "txt": {
+        "content": "$1"
+      },
+      "accent": {
+        "content": "$2"
+      }
+    }
+  },
+  "skinStudioCheckWarn": {
+    "message": "建議微調：內文 $TXT$:1 · 強調 $ACCENT$:1（需 ≥ 4.5:1 且與紅綠狀態色區分）",
+    "placeholders": {
+      "txt": {
+        "content": "$1"
+      },
+      "accent": {
+        "content": "$2"
+      }
+    }
+  },
+  "skinStudioSaved": {
+    "message": "已儲存並套用自訂外觀。"
+  },
+  "skinStudioCopied": {
+    "message": "已複製外觀 JSON，可分享或投稿至社群。"
+  },
+  "skinStudioImportOk": {
+    "message": "已匯入並套用外觀「$NAME$」。",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "skinCommunityTitle": {
+    "message": "社群外觀庫"
+  },
+  "skinCommunityRefresh": {
+    "message": "重新整理社群外觀"
+  },
+  "skinCommunityHint": {
+    "message": "由 GitHub 開源社群投稿並自動校驗對比度，點擊重新整理時才從公開索引讀取。"
+  },
+  "skinCommunityEmpty": {
+    "message": "社群外觀庫中暫時還沒有項目。"
+  },
+  "skinCommunityUse": {
+    "message": "套用"
+  },
+  "skinCommunityApplied": {
+    "message": "已套用社群外觀「$NAME$」。",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "skinCommunityLoading": {
+    "message": "讀取中…"
+  },
+  "skinCommunityCount": {
+    "message": "已載入 $N$ 套社群外觀",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "skinCommunityErr": {
+    "message": "讀取社群外觀失敗，請稍後再試。"
+  },
+  "poolCardTitle": {
+    "message": "共享 AI 譯文（可選）"
+  },
+  "poolReadLabel": {
+    "message": "優先使用共享 AI 譯文（免費，預設關閉）"
+  },
+  "poolShareLabel": {
+    "message": "同時共享我用自帶金鑰翻譯的公開影片譯文（預設關閉）"
+  },
+  "poolEndpointLabel": {
+    "message": "共享譯文服務網址（Cloudflare Workers）"
+  },
+  "poolEndpointPh": {
+    "message": "https://ytds-subtitle-pool.example.workers.dev"
+  },
+  "poolStatsZero": {
+    "message": "累計統計：已共享 0 句 · 為你省下 0 句"
+  },
+  "poolStatsFmt": {
+    "message": "累計統計：已共享 $SHARED$ 句 · 為你省下 $SAVED$ 句",
+    "placeholders": {
+      "SHARED": {
+        "content": "$1"
+      },
+      "SAVED": {
+        "content": "$2"
+      }
+    }
+  },
+  "poolPrivacyNote": {
+    "message": "預設完全關閉，開啟前不會連線至任何伺服器。開啟使用後僅傳送影片 ID 的 SHA-256 前 4 位前綴來取得匿名分桶；開啟共享後僅上傳公開影片的譯文與字幕指紋，絕不上傳原文字幕、API 金鑰、非公開/會員/直播影片或自訂提示詞譯文。"
+  },
+  "poolEndpointBad": {
+    "message": "只接受 https://*.workers.dev 或本機迴圈位址。"
+  },
+  "poolEndpointMissingHint": {
+    "message": "請填入有效的 Cloudflare Workers 網址以啟用共享 AI 譯文。"
+  },
+  "poolMenuBadge": {
+    "message": "換一份譯文（$MODEL$）",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      }
+    }
+  },
+  "poolErrNoPerm": {
+    "message": "需要授予該網域存取權限才能啟用。"
+  },
+  "poolMenuReport": {
+    "message": "譯文有問題"
+  },
+  "poolPromptTitle": {
+    "message": "開啟共享 AI 譯文？"
+  },
+  "poolPromptBody": {
+    "message": "可選免費功能：直接複用他人共享的公開影片 AI 譯文；自帶金鑰時也可順手共享譯文（絕不上傳原字幕、標題或金鑰）。"
+  },
+  "poolPromptRead": {
+    "message": "僅使用"
+  },
+  "poolPromptBoth": {
+    "message": "使用並共享"
+  },
+  "poolPromptNo": {
+    "message": "暫不開啟"
+  },
+  "poolEndpointRequired": {
+    "message": "請先填寫有效的 Cloudflare Workers 網址再開啟共享 AI 譯文。"
+  },
+  "backendStatusPool": {
+    "message": "本影片：共享 AI 譯文（$MODEL$）",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      }
+    }
+  },
+  "poolBetaBadge": {
+    "message": "測試版"
+  },
+  "poolMenuResume": {
+    "message": "切回共享譯文"
+  },
+  "poolMenuUpvote": {
+    "message": "譯文不錯"
+  },
+  "poolMenuUpvoted": {
+    "message": "已按讚譯文"
+  },
+  "poolToastSwitched": {
+    "message": "已切換至共享 AI 譯文（$MODEL$）",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      }
+    }
+  },
+  "poolToastFallback": {
+    "message": "暫無其他共享譯文，已切回本機翻譯"
+  },
+  "poolToastFlagOk": {
+    "message": "已標記該譯文有問題，並為你切換"
+  },
+  "poolToastFlagErr": {
+    "message": "已為你切換（回饋送出失敗或已達今日上限）"
+  },
+  "poolToastUpOk": {
+    "message": "感謝回饋，已標記該共享譯文不錯"
+  },
+  "poolToastUpErr": {
+    "message": "回饋送出失敗，請稍後再試"
+  },
+  "secTtsHint": {
+    "message": "音量 · 音色"
+  },
+  "secLayoutHint": {
+    "message": "順序 · 位置 · 間距"
+  },
+  "secExportHint": {
+    "message": "SRT"
+  },
+  "poolToastLoaded": {
+    "message": "已載入共享 AI 譯文（$MODEL$）· 可於右下角選單切換或回報",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      }
+    }
+  },
+  "poolToastFlagPending": {
+    "message": "已切離此譯文，5 秒後送出回報"
+  },
+  "poolToastUndo": {
+    "message": "復原"
+  },
+  "poolToastFlagUndone": {
+    "message": "已復原，恢復共享 AI 譯文"
+  },
+  "poolToastFlagCooldown": {
+    "message": "操作過快，請稍候再試（已暫時切離此譯文）"
+  },
+  "poolCommunityStatsFmt": {
+    "message": "全網共享池：已有 $VIDEOS$ 部影片共享了 AI 譯文（共 $CUES$ 句）",
+    "placeholders": {
+      "VIDEOS": {
+        "content": "$1"
+      },
+      "CUES": {
+        "content": "$2"
+      }
+    }
+  },
+  "optNavPool": {
+    "message": "共享 AI 譯文"
+  },
+  "poolSecIntro": {
+    "message": "重複使用社群共享的公開影片 AI 譯文，或自願分享你以自備金鑰翻譯的譯文。預設關閉。"
+  },
+  "optNavGeneral": {
+    "message": "一般與外觀"
+  },
+  "generalIntro": {
+    "message": "介面語言、外觀皮膚、快速鍵、按住 → 倍速與 JSON 設定備份。"
+  },
+  "optGeneralAppearance": {
+    "message": "介面與外觀"
+  },
+  "optGeneralShortcuts": {
+    "message": "快捷操作"
+  },
+  "optByoGlobalHeading": {
+    "message": "全域自帶 Key 選項"
+  },
+  "optPromptSub": {
+    "message": "補充術語風格 · 覆寫系統提示詞"
+  },
+  "startGoGeneral": {
+    "message": "前往「一般與外觀」看看 →"
+  },
+  "otourPoolTitle": {
+    "message": "共享 AI 譯文（可選，預設關閉）"
+  },
+  "otourPoolBody": {
+    "message": "獨立分區的社群共享池（預設完全關閉）： • 優先使用共享譯文：免費且預設關閉，開啟後僅傳送影片 ID 的 4 位雜湊前綴拉取匿名桶。 • 自願共享公開譯文：僅上傳公開影片譯文與句指紋，絕不傳送原文字幕、API Key、非公開/會員/直播影片或自訂提示詞譯文。 • 播放頁控制：在播放器選單可換候選、按讚或標記有問題（支援 5 秒復原）。"
+  },
+  "optModelPickPh": {
+    "message": "請選擇一個模型…"
+  },
+  "optModelAutoFetchedPick": {
+    "message": "已儲存金鑰並取得 $N$ 個可用模型——請在上方選一個，再點「儲存並測試」。",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
   }
 }

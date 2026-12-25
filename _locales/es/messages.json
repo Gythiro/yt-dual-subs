@@ -543,7 +543,7 @@
     "message": "Configurar un servicio de traducción"
   },
   "aboutIntro": {
-    "message": "Qué es esto y a dónde va tu texto."
+    "message": "Versión, notas de privacidad, enlaces y diagnósticos de solución de problemas."
   },
   "aboutVersion": {
     "message": "Versión"
@@ -552,7 +552,7 @@
     "message": "Una segunda línea de subtítulos para YouTube: el original en una, la traducción en la otra, con fuente, color y posición a tu gusto. Código abierto, gratis, sin anuncios."
   },
   "aboutPrivacy": {
-    "message": "La extensión no tiene ningún servidor propio y no recopila estadísticas. El texto de los subtítulos solo se envía a los servicios que elijas: el de traducción que selecciones y, si los activas, el proveedor de voz para la lectura en voz alta y el que configures para los resúmenes. Si usas tu propia clave, esta se guarda solo en este ordenador."
+    "message": "De forma predeterminada, esta extensión no contacta ningún servidor del desarrollador ni recopila estadísticas. El texto de los subtítulos solo se envía al servicio que elegiste (y, si los activas, a tu proveedor de voz o de resúmenes). Tus claves API permanecen en este equipo. Los botones opcionales para actualizar el catálogo de modelos de Vertex y los skins de la comunidad leen JSON estático de gythiro.github.io solo al pulsarlos. Las traducciones de IA compartidas opcionales (desactivadas por defecto) leen buckets de prefijo de 4 caracteres hexadecimales k-anónimos desde el endpoint *.workers.dev que configures y, solo si aceptas compartir, suben las líneas traducidas y las huellas de los cues de vídeos públicos; nunca los subtítulos originales en bruto ni las claves API."
   },
   "aboutChangelog": {
     "message": "Registro de cambios"
@@ -1362,9 +1362,6 @@
     "message": "No se ha encontrado ninguna pista de subtítulos para este vídeo, así que no hay nada que mostrar.",
     "description": "Popup: the engine status line when the page reported that the video has no caption track at all (the commonest support question)."
   },
-  "backendStatusNoVideo": {
-    "message": "Abre un vídeo de YouTube y aparecerán las dos líneas. Si ya estás en uno, recarga la pestaña."
-  },
   "popupSummarize": {
     "message": "Resumir este vídeo",
     "description": "Popup, under the provider row: opens the summary panel in the player. The panel says which provider it will use and what it will cost before anything is sent."
@@ -1395,12 +1392,6 @@
   },
   "optHoldSpeedHint": {
     "message": "Mantén pulsada la flecha derecha al ver el vídeo para acelerar y suéltala para volver a tu velocidad anterior. Un toque corto sigue avanzando 5 segundos; ← no cambia."
-  },
-  "optAdvTitle": {
-    "message": "Opciones avanzadas"
-  },
-  "optAdvSub": {
-    "message": "Copia de seguridad · Prompt personalizado"
   },
   "optCfgBackupTitle": {
     "message": "Copia de seguridad y restauración"
@@ -1441,7 +1432,7 @@
     "message": "Se añade al final de las reglas de alineación integradas sin alterar la numeración. Se aplica a modelos de chat con clave propia (DeepL y motores gratuitos no usan prompts)."
   },
   "optPromptRiskWarn": {
-    "message": "Reemplazar todo el prompt del sistema puede romper la alineación por líneas, provocar reintentos divididos y gastar más cuota de API. Exporta antes una copia arriba."
+    "message": "Sustituir el prompt completo del sistema puede romper la alineación de las líneas de subtítulos, provocar reintentos por división y consumir cuota extra de API. Haz primero una copia de tus ajustes con \"Exportar ajustes\" más abajo."
   },
   "optPromptUnlockLabel": {
     "message": "Entiendo el riesgo y respaldé mis ajustes; desbloquear sustitución completa del prompt"
@@ -1450,7 +1441,7 @@
     "message": "Prompt del sistema completo (reemplaza reglas integradas)"
   },
   "optPromptSystemHint": {
-    "message": "Si queda vacío, se seguirá usando el prompt integrado. Admite {{lang}} (idioma destino) y {{count}} (líneas); conserva el formato N|translation o G.K|translation."
+    "message": "Si queda vacío, se seguirá usando el prompt integrado. Admite {{lang}} (idioma destino) y {{count}} (líneas); conserva el formato N|translation."
   },
   "optPromptReset": {
     "message": "Restablecer prompt predeterminado"
@@ -1497,7 +1488,7 @@
     "message": "Accesos rápidos en el reproductor"
   },
   "tourS2Body": {
-    "message": "• Icono de subtítulos: Activa o desactiva los subtítulos bilingües con un clic. • Flecha ▾: Abre el menú rápido para «Seleccionar texto», «Repetir frase» y «Resumen»."
+    "message": "• Icono de la extensión: haz clic para activar o desactivar los subtítulos bilingües. • Flecha ▾: abre el menú rápido para \"Seleccionar para copiar\", \"Repetir frase\", \"Resumir\", o cambiar o señalar problemas al usar traducciones de IA compartidas."
   },
   "tourS3Title": {
     "message": "«Estilo de línea» y «Diseño» en el popup"
@@ -1509,7 +1500,7 @@
     "message": "Traducción gratuita y «Tu propia clave»"
   },
   "tourS4Body": {
-    "message": "• Modo gratuito: El motor usa YouTube / Google Translate de serie (la calidad depende de ellos). • Tu propia clave: Para traducciones IA más naturales, resúmenes o voz en la nube, abre Ajustes desde el engranaje y añade tu clave API."
+    "message": "• Modo gratuito: \"Motor\" usa YouTube / Google Translate de inmediato (la calidad de la traducción depende de ellos). • Traducciones de IA compartidas: opcional (desactivado por defecto); actívalo desde el aviso del popup o Ajustes para reutilizar traducciones de IA compartidas de vídeos públicos. • Tu propia clave: para una traducción de IA más natural, resúmenes o \"Leer en voz alta\" en la nube, abre Ajustes con el icono de engranaje y añade tu propia clave API."
   },
   "tourS5Title": {
     "message": "Exportar SRT, atajos y volver a ver"
@@ -1542,13 +1533,10 @@
     "message": "Exportar subtítulos, menú rápido y más trucos"
   },
   "startS5Body": {
-    "message": "Descarga archivos SRT en \"Exportar\" abajo del popup; ajusta atajos y mantener → en \"Acerca de\"."
+    "message": "Exporta SRT desde el pie del popup; los atajos, skins y mantener → velocidad están en General y apariencia."
   },
   "startS5Alt": {
     "message": "Esquema del popup y reproductor: botón de exportar SRT abajo y flecha del menú rápido abajo a la derecha"
-  },
-  "startGoAbout": {
-    "message": "Ir a \"Acerca de\" →"
   },
   "fontsStyleGuide": {
     "message": "Aquí solo gestionas las fuentes disponibles en el popup. Para cambiar la fuente, tamaño, color o fondo de los subtítulos, abre el popup y ve a \"Estilo de línea\"."
@@ -1561,12 +1549,6 @@
   },
   "ttsSectionGuide": {
     "message": "\"Voces de tu navegador\" funciona sin clave. Para voces en la nube, elige un proveedor a la izquierda, introduce tu clave, pulsa \"Guardar y probar\" y activa la lectura abajo o en el popup."
-  },
-  "aboutTourLabel": {
-    "message": "Guía rápida"
-  },
-  "aboutTourHint": {
-    "message": "Salta a una pestaña de YouTube abierta y muestra de nuevo la guía interactiva de 5 pasos."
   },
   "layoutMoreTitle": {
     "message": "Opciones de escala y arrastre"
@@ -1581,7 +1563,7 @@
     "message": "Idioma, motor y resumen"
   },
   "ptourS2Body": {
-    "message": "• Idioma destino: Cambia el idioma de traducción del video actual. • Motor: Los modos gratis usan YouTube / Google Translate (su calidad depende de ellos); cambia a tu propia clave para mejor IA. • Resumir: En un video de YouTube, abajo aparece el resumen IA en un clic."
+    "message": "• Idioma de destino: cambia el idioma de traducción del vídeo actual. • Motor: los modos gratuitos usan YouTube / Google Translate; también puedes activar las traducciones de IA compartidas o cambiar a \"Tu propia clave\" (selector de proveedor y modelo en dos filas). • Resumir: en un vídeo de YouTube, el resumen de IA con un clic aparece debajo."
   },
   "ptourS3Title": {
     "message": "Posición, espaciado e interruptores"
@@ -1614,13 +1596,13 @@
     "message": "Servicio de traducción: clave propia e IA local"
   },
   "otourS2Body": {
-    "message": "Los modos gratis usan YouTube o Google Translate (su calidad depende de ellos); configura aquí tu clave para mejor traducción IA o resúmenes: • Filtrar proveedores: Busca por nombre o filtra por configurados en la columna central — explorar no cambia tu motor activo. • Modelos: Carga modelos con tu clave o elige Personalizado para escribirlo a mano. • Regiones y privacidad: Algunos servicios separan cuentas de China y globales; pulsa Guardar y probar para activar — las claves quedan solo en este equipo."
+    "message": "Los modos gratuitos usan YouTube o Google Translate directamente (la calidad depende de ellos); añade aquí tu propia clave para una traducción IA o resúmenes de mayor calidad: • Filtrar proveedores: Busca por nombre o filtra por \"Configurado\" en la columna central — explorar nunca cambia el motor activo. • Modelos y razonamiento: Haz clic en \"Obtener modelos con mi clave\" (incluye la comprobación de clave de Vertex AI) y activa \"Modo de razonamiento\" cuando esté disponible para reducir retraso y coste. • Regiones y privacidad: Algunos proveedores separan sitios de China y globales; haz clic en \"Guardar y probar\" para activar — las claves se quedan en este dispositivo."
   },
   "otourS3Title": {
-    "message": "Ahorro oculto: «Prelectura»"
+    "message": "Opciones globales de clave propia: anticipación, razonamiento y prompts"
   },
   "otourS3Body": {
-    "message": "Al final de Servicio de traducción, aplica a todos los proveedores con clave propia: • Estándar: Traduce más adelante a mayor velocidad para una lectura continua. • Ahorro: Traduce solo las dos frases siguientes para reducir peticiones y gasto. • Motores gratuitos: Mantienen su comportamiento predeterminado."
+    "message": "En la parte inferior de Servicio de traducción, se aplica a todos los proveedores con clave propia: • Anticipación: Elige Estándar para aceleraciones fluidas o Lean (las dos líneas siguientes) para reducir el gasto de API. • Modo de razonamiento: Desactiva por defecto las cadenas largas de pensamiento para subtítulos más rápidos y baratos. • Prompts de traducción personalizados: Añade reglas de estilo seguras o desbloquea la anulación completa del prompt del sistema con restablecimiento en un clic."
   },
   "otourS4Title": {
     "message": "Personaliza el menú de idiomas"
@@ -1647,16 +1629,16 @@
     "message": "• Mezcla de audio: Activa la lectura aquí y equilibra voz y audio original. • Terminar cada frase: A gran velocidad las frases largas se cortan; actívalo para frenar lo justo y recuperar ritmo en las pausas. • Atenuación extra: Si frena mucho, el audio original baja aún más."
   },
   "otourS8Title": {
-    "message": "Temas, 6 atajos y mantener →"
+    "message": "General y apariencia: skins, atajos y copia JSON"
   },
   "otourS8Body": {
-    "message": "• Idioma y 6 temas: Cambia idioma de interfaz y tema al instante, aparte del idioma traducido. • 6 atajos de Chrome: Libres por defecto; en «Configurar atajos» asigna subtítulos/lectura/traducción y repetir/anterior/siguiente. • Mantener →: Mantén flecha derecha para 2×/3× temporal y suelta para volver (toque corto salta 5 s). • Repetir guías: Vuelve a abrir ambas guías aquí."
+    "message": "• Idioma y skins: Cambia el idioma de la UI, 6 temas integrados o abre el estudio de skin personalizado y la galería de la comunidad. • Atajos y mantener → velocidad: Asigna hasta 6 atajos de Chrome y define reproducción 2× o 3× al mantener la flecha derecha. • Copia de ajustes: Exporta o restaura tus ajustes como JSON en cualquier momento — las API keys se excluyen por defecto."
   },
   "otourS9Title": {
-    "message": "Diagnóstico y «Opciones avanzadas»"
+    "message": "Acerca de y diagnósticos de solución de problemas en un clic"
   },
   "otourS9Body": {
-    "message": "Al final de Acerca de hay tres utilidades avanzadas (abiertas para vista previa): • Copiar diagnóstico: Genera un informe arriba en un clic si los subtítulos fallan. • Copia JSON: Exporta o importa ajustes sincronizados (claves API excluidas por defecto). • Prompt personalizado: Añade glosario o tono sin riesgo, o desbloquea el reemplazo completo con reinicio en un clic."
+    "message": "• Versión y privacidad: Consulta la versión en ejecución, el resumen de privacidad, el registro de cambios y la hoja de ruta. • Lista rápida: Tres comprobaciones cuando los subtítulos no aparecen en un vídeo. • Copiar información de diagnóstico: Genera un informe seguro (sin API keys) para adjuntarlo a un issue o un correo."
   },
   "optReplaySelfTour": {
     "message": "Ver guía de ajustes"
@@ -1687,5 +1669,376 @@
   },
   "backendFreeCta": {
     "message": "Usar tu propia API"
+  },
+  "poolFreeCta": {
+    "message": "Traducciones de IA compartidas"
+  },
+  "optModelsDocLink": {
+    "message": "Lista de modelos"
+  },
+  "optThinkingLabel": {
+    "message": "Modo de razonamiento"
+  },
+  "optThinkingOff": {
+    "message": "Desactivado (más rápido, menos tokens — recomendado)"
+  },
+  "optThinkingAuto": {
+    "message": "Permitir razonamiento (más lento, usa más tokens)"
+  },
+  "optThinkingHint": {
+    "message": "Algunos modelos piensan antes de responder de forma predeterminada, dejando los subtítulos en «…» y multiplicando los tokens de salida. Desactivado pide a los proveedores que desactiven el pensamiento y omite el parámetro automáticamente si un modelo lo rechaza."
+  },
+  "byoErrVertexRegion404": {
+    "message": "Este modelo no está disponible en la región de tu clave Vertex. Pulsa «Listar modelos con mi clave» arriba para ver los modelos disponibles, o usa el proveedor Google Gemini."
+  },
+  "optModelAutoRecovered": {
+    "message": "Este modelo no está disponible: se obtuvieron $N$ modelos disponibles con tu clave. Elige uno arriba y vuelve a probar.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "optModelsFetchedPartial": {
+    "message": "Se encontraron $N$ modelos (límite de tasa; la lista puede estar incompleta — reintenta más tarde)",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "optModelsCatalogStale": {
+    "message": "Se encontraron $N$ modelos (el catálogo remoto tiene más de 7 días)",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "skinCustomRadio": {
+    "message": "Personalizada: $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "skinStudioToggle": {
+    "message": "Skins personalizadas y de la comunidad"
+  },
+  "skinStudioName": {
+    "message": "Nombre de la skin"
+  },
+  "skinStudioNamePh": {
+    "message": "p. ej. Midnight Jade"
+  },
+  "skinStudioBg": {
+    "message": "Fondo de página"
+  },
+  "skinStudioSurface": {
+    "message": "Fondo de tarjeta"
+  },
+  "skinStudioTxt": {
+    "message": "Color del texto"
+  },
+  "skinStudioAccent": {
+    "message": "Color de acento"
+  },
+  "skinStudioHotUse": {
+    "message": "Activar color activo secundario"
+  },
+  "skinStudioSave": {
+    "message": "Guardar y aplicar"
+  },
+  "skinStudioCopyJson": {
+    "message": "Copiar JSON"
+  },
+  "skinStudioSubmit": {
+    "message": "Enviar a la comunidad"
+  },
+  "skinStudioImportLabel": {
+    "message": "Importar JSON de paquete de tema"
+  },
+  "skinStudioImportPh": {
+    "message": "Pega el JSON de una skin personalizada o de la comunidad…"
+  },
+  "skinStudioApplyOverlay": {
+    "message": "Aplicar también los colores de subtítulos recomendados"
+  },
+  "skinStudioImportBtn": {
+    "message": "Importar y aplicar"
+  },
+  "skinStudioImportErr": {
+    "message": "JSON o valor de color no válido. Revisa e inténtalo de nuevo."
+  },
+  "skinStudioCheckPass": {
+    "message": "Contraste correcto: texto $TXT$:1 · acento $ACCENT$:1 · colores de estado distintos",
+    "placeholders": {
+      "txt": {
+        "content": "$1"
+      },
+      "accent": {
+        "content": "$2"
+      }
+    }
+  },
+  "skinStudioCheckWarn": {
+    "message": "Conviene ajustar: texto $TXT$:1 · acento $ACCENT$:1 (objetivo ≥ 4.5:1 y separación clara de estados)",
+    "placeholders": {
+      "txt": {
+        "content": "$1"
+      },
+      "accent": {
+        "content": "$2"
+      }
+    }
+  },
+  "skinStudioSaved": {
+    "message": "Skin personalizada guardada y aplicada."
+  },
+  "skinStudioCopied": {
+    "message": "JSON del tema copiado — listo para compartir o enviar."
+  },
+  "skinStudioImportOk": {
+    "message": "Se importó y aplicó «$NAME$».",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "skinCommunityTitle": {
+    "message": "Skins de la comunidad"
+  },
+  "skinCommunityRefresh": {
+    "message": "Actualizar skins de la comunidad"
+  },
+  "skinCommunityHint": {
+    "message": "Envíos de código abierto en GitHub con comprobaciones automáticas de contraste; se obtienen del índice público solo al pulsar Actualizar."
+  },
+  "skinCommunityEmpty": {
+    "message": "Aún no hay skins de la comunidad."
+  },
+  "skinCommunityUse": {
+    "message": "Aplicar"
+  },
+  "skinCommunityApplied": {
+    "message": "Se aplicó la skin de la comunidad «$NAME$».",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "skinCommunityLoading": {
+    "message": "Cargando…"
+  },
+  "skinCommunityCount": {
+    "message": "Se cargaron $N$ skins de la comunidad",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "skinCommunityErr": {
+    "message": "No se pudieron cargar las skins de la comunidad. Inténtalo más tarde."
+  },
+  "poolCardTitle": {
+    "message": "Traducciones de IA compartidas (opcional)"
+  },
+  "poolReadLabel": {
+    "message": "Usar traducciones de IA compartidas si están disponibles (gratis, desactivado por defecto)"
+  },
+  "poolShareLabel": {
+    "message": "Compartir también las traducciones de IA de mi propia clave en vídeos públicos (desactivado por defecto)"
+  },
+  "poolEndpointLabel": {
+    "message": "Servidor de traducción compartida (Cloudflare Workers)"
+  },
+  "poolEndpointPh": {
+    "message": "https://ytds-subtitle-pool.example.workers.dev"
+  },
+  "poolStatsZero": {
+    "message": "Estadísticas de sincronización: 0 líneas compartidas · 0 líneas ahorradas"
+  },
+  "poolStatsFmt": {
+    "message": "Estadísticas de sincronización: $SHARED$ líneas compartidas · $SAVED$ líneas ahorradas",
+    "placeholders": {
+      "SHARED": {
+        "content": "$1"
+      },
+      "SAVED": {
+        "content": "$2"
+      }
+    }
+  },
+  "poolPrivacyNote": {
+    "message": "Desactivado por defecto: no se contacta ningún servidor hasta activarlo. Al usar traducciones compartidas, solo se envían los primeros 4 caracteres hexadecimales del hash SHA-256 del ID del vídeo para obtener un bucket anónimo. Si se activa el uso compartido, solo se suben las líneas traducidas y las huellas de los cues de vídeos públicos; nunca los subtítulos originales, las claves API, los vídeos privados, no listados, solo para miembros o en directo, ni las salidas de prompts personalizados."
+  },
+  "poolEndpointBad": {
+    "message": "Solo se aceptan https://*.workers.dev o direcciones de bucle local."
+  },
+  "poolEndpointMissingHint": {
+    "message": "Introduce tu URL de Cloudflare Workers para activar las traducciones de IA compartidas."
+  },
+  "poolMenuBadge": {
+    "message": "Cambiar traducción ($MODEL$)",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      }
+    }
+  },
+  "poolErrNoPerm": {
+    "message": "Se requiere permiso para ese dominio para activarlo."
+  },
+  "poolMenuReport": {
+    "message": "Señalar traducción incorrecta"
+  },
+  "poolPromptTitle": {
+    "message": "¿Activar traducciones de IA compartidas?"
+  },
+  "poolPromptBody": {
+    "message": "Opcional (gratis): reutiliza las traducciones de IA que otros compartieron de vídeos públicos, o comparte también las tuyas si usas tu propia clave (nunca se suben subtítulos originales, títulos ni claves)."
+  },
+  "poolPromptRead": {
+    "message": "Solo usar"
+  },
+  "poolPromptBoth": {
+    "message": "Usar y compartir"
+  },
+  "poolPromptNo": {
+    "message": "Dejar desactivado"
+  },
+  "poolEndpointRequired": {
+    "message": "Introduce una URL válida de Cloudflare Workers antes de activar las traducciones de IA compartidas."
+  },
+  "backendStatusPool": {
+    "message": "Este vídeo: traducción de IA compartida ($MODEL$)",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      }
+    }
+  },
+  "poolBetaBadge": {
+    "message": "Beta"
+  },
+  "poolMenuResume": {
+    "message": "Volver a AI compartida"
+  },
+  "poolMenuUpvote": {
+    "message": "Traducción útil"
+  },
+  "poolMenuUpvoted": {
+    "message": "Marcada como útil"
+  },
+  "poolToastSwitched": {
+    "message": "Cambiado a traducción AI compartida ($MODEL$)",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      }
+    }
+  },
+  "poolToastFallback": {
+    "message": "No hay otras traducciones compartidas — se cambió a local"
+  },
+  "poolToastFlagOk": {
+    "message": "Traducción mala marcada y se cambió"
+  },
+  "poolToastFlagErr": {
+    "message": "Cambiado (falló el marcado o se alcanzó el límite diario)"
+  },
+  "poolToastUpOk": {
+    "message": "Gracias — esta traducción compartida se marcó como útil"
+  },
+  "poolToastUpErr": {
+    "message": "No se pudo enviar el comentario — inténtalo más tarde"
+  },
+  "secTtsHint": {
+    "message": "Volumen · Voz"
+  },
+  "secLayoutHint": {
+    "message": "Orden · Posición · Espacio"
+  },
+  "secExportHint": {
+    "message": "SRT"
+  },
+  "poolToastLoaded": {
+    "message": "Se cargó la traducción AI compartida ($MODEL$) · cambia o envía comentarios en el menú del reproductor",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      }
+    }
+  },
+  "poolToastFlagPending": {
+    "message": "Se cambió — enviando el informe en 5 s"
+  },
+  "poolToastUndo": {
+    "message": "Deshacer"
+  },
+  "poolToastFlagUndone": {
+    "message": "Informe cancelado — se restauró la traducción AI compartida"
+  },
+  "poolToastFlagCooldown": {
+    "message": "Demasiado rápido — espera unos segundos (se cambió por ahora)"
+  },
+  "poolCommunityStatsFmt": {
+    "message": "Pool de la comunidad: $VIDEOS$ videos con traducciones AI compartidas ($CUES$ líneas)",
+    "placeholders": {
+      "VIDEOS": {
+        "content": "$1"
+      },
+      "CUES": {
+        "content": "$2"
+      }
+    }
+  },
+  "optNavPool": {
+    "message": "AI compartida"
+  },
+  "poolSecIntro": {
+    "message": "Reutiliza las traducciones de AI públicas compartidas por la comunidad, o comparte voluntariamente las tuyas. Desactivado por defecto."
+  },
+  "optNavGeneral": {
+    "message": "General y apariencia"
+  },
+  "generalIntro": {
+    "message": "Idioma de la interfaz, skins de la UI, atajos de teclado, mantener → velocidad y copia de seguridad JSON de los ajustes."
+  },
+  "optGeneralAppearance": {
+    "message": "Interfaz y apariencia"
+  },
+  "optGeneralShortcuts": {
+    "message": "Atajos y reproducción"
+  },
+  "optByoGlobalHeading": {
+    "message": "Opciones globales de clave propia"
+  },
+  "optPromptSub": {
+    "message": "Añadir reglas de estilo · Anular el prompt del sistema"
+  },
+  "startGoGeneral": {
+    "message": "Abrir General y apariencia →"
+  },
+  "otourPoolTitle": {
+    "message": "Traducciones AI compartidas (opcional, desactivado por defecto)"
+  },
+  "otourPoolBody": {
+    "message": "Pestaña dedicada al grupo comunitario opcional: • Usar traducciones compartidas: Gratis y desactivado por defecto; envía solo un prefijo de 4 caracteres hex del hash SHA-256 del ID del vídeo. • Compartir traducciones públicas: Activa la subida de traducciones públicas con clave propia — nunca subtítulos de origen, API keys, vídeos privados, de miembros o en directo, ni resultados de prompts personalizados. • Controles del reproductor: Cambia variantes, vota a favor o informa con Deshacer de 5 segundos desde el menú del reproductor."
+  },
+  "optModelPickPh": {
+    "message": "Selecciona un modelo…"
+  },
+  "optModelAutoFetchedPick": {
+    "message": "Clave guardada y se cargaron $N$ modelos disponibles — elige uno arriba y luego pulsa Guardar y probar.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
   }
 }

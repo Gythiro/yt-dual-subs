@@ -125,9 +125,6 @@
     "message": "Hakuna mkondo wa manukuu uliopatikana kwa video hii, kwa hiyo hakuna cha kuonyesha.",
     "description": "Popup: the engine status line when the page reported that the video has no caption track at all (the commonest support question)."
   },
-  "backendStatusNoVideo": {
-    "message": "Fungua video ya YouTube na mistari miwili itatokea juu yake. Kama tayari uko kwenye video, pakia upya kichupo."
-  },
   "secLayout": {
     "message": "Muundo"
   },
@@ -579,7 +576,7 @@
     "message": "Sanidi huduma ya tafsiri"
   },
   "aboutIntro": {
-    "message": "Hiki ni nini, na maandishi yako yanaenda wapi."
+    "message": "Toleo, madokezo ya faragha, viungo, na uchunguzi wa utatuzi wa matatizo."
   },
   "aboutVersion": {
     "message": "Toleo"
@@ -657,7 +654,7 @@
     "message": "Mstari wa pili wa manukuu kwa YouTube: asili kwenye mstari mmoja, tafsiri kwenye mwingine; fonti, rangi na nafasi unazichagua wewe. Chanzo huria, bila malipo, bila matangazo."
   },
   "aboutPrivacy": {
-    "message": "Kiendelezi hakina seva yetu wala hakikusanyi takwimu. Maandishi ya manukuu huenda tu kwa huduma ulizochagua: huduma ya tafsiri unayochagua na, ukiziwasha, mtoa huduma wa sauti kwa kusoma kwa sauti na mtoa huduma uliyemweka kwa muhtasari. Ukiwa na ufunguo wako, ufunguo huhifadhiwa kwenye kompyuta hii tu."
+    "message": "Kwa chaguo-msingi, kiendelezi hiki hakiwasiliani na seva ya msanidi na hakikusanyi takwimu. Maandishi ya manukuu huenda tu kwa huduma uliyochagua (na, ukiziwasha, mtoa huduma wa sauti au muhtasari uliyemchagua). Funguo zako za API zinabaki kwenye kompyuta hii. Vitufe vya hiari vya kuonyesha upya katalogi ya modeli za Vertex AI na ngozi za jamii husoma JSON tuli kutoka gythiro.github.io unapobofya tu. Tafsiri shiriki za AI za hiari (zimezimwa kwa chaguo-msingi) husoma ndoo za k-anonymous za kiambishi cha hex 4 kutoka kwenye endpoint yako iliyosanidiwa ya *.workers.dev na, ukichagua kushiriki tu, hupakia mistari iliyotafsiriwa na alama za cue kwa video za umma — kamwe si manukuu ghafi ya chanzo wala funguo za API."
   },
   "aboutChangelog": {
     "message": "Orodha ya mabadiliko"
@@ -1400,12 +1397,6 @@
   "optHoldSpeedHint": {
     "message": "Shikilia kitufe cha mshale wa kulia unapotazama ili kuharakisha, kisha achilia urudi kwenye kasi yako ya awali. Kubonyeza kwa ufupi bado kunaruka sekunde 5 mbele; ← haibadiliki."
   },
-  "optAdvTitle": {
-    "message": "Chaguo za kina"
-  },
-  "optAdvSub": {
-    "message": "Nakala rudufu · Maelekezo maalum"
-  },
   "optCfgBackupTitle": {
     "message": "Hifadhi nakala na rejesha mipangilio"
   },
@@ -1445,7 +1436,7 @@
     "message": "Huongezwa mwishoni mwa kanuni zilizojengwa ndani bila kuharibu mpangilio wa namba za mistari. Hutumika kwa mifumo ya gumzo yenye ufunguo wako (DeepL na injini za bure hazitumii maelekezo)."
   },
   "optPromptRiskWarn": {
-    "message": "Kubadilisha maelekezo yote ya mfumo kunaweza kuharibu mpangilio wa mistari, kusababisha majaribio ya kugawanya na kutumia mgao wa ziada wa API. Hamisha nakala rudufu hapo juu kwanza."
+    "message": "Kubadilisha kidokezo kamili cha mfumo kunaweza kuvunja mpangilio wa mistari ya manukuu, kusababisha majaribio ya kugawanya tena, na kutumia ziada ya mgao wa API. Hifadhi kwanza mipangilio yako kwa \"Hamisha mipangilio\" hapa chini."
   },
   "optPromptUnlockLabel": {
     "message": "Naelewa hatari na nimehifadhi nakala ya mipangilio; fungua kubadilisha maelekezo yote ya mfumo"
@@ -1454,7 +1445,7 @@
     "message": "Maelekezo kamili ya mfumo (hubadilisha kanuni za ndani)"
   },
   "optPromptSystemHint": {
-    "message": "Ikiachwa wazi, maelekezo ya ndani bado hutumika. Inasaidia {{lang}} (lugha lengwa) na {{count}} (idadi ya mistari); hifadhi muundo wa N|translation au G.K|translation."
+    "message": "Ikiachwa wazi, maelekezo ya ndani bado hutumika. Inasaidia {{lang}} (lugha lengwa) na {{count}} (idadi ya mistari); hifadhi muundo wa N|translation."
   },
   "optPromptReset": {
     "message": "Rejesha maelekezo chaguo-msingi"
@@ -1501,7 +1492,7 @@
     "message": "Vidhibiti vya haraka kwenye upau wa kichezaji"
   },
   "tourS2Body": {
-    "message": "• Ikoni ya manukuu: Washa au zima manukuu ya lugha mbili kwa kubofya mara moja. • Mshale ▾: Menyu ya haraka ya 'Chagua maandishi', 'Rudia sentensi', na 'Muhtasari'."
+    "message": "• Ikoni ya kiendelezi: Bofya kuwasha au kuzima manukuu ya lugha mbili. • Mshale ▾: Fungua menyu ya haraka ya \"Chagua maandishi\", \"Rudia sentensi\", \"Muhtasari\", au kubadilisha/kuonyesha tatizo unapotumia tafsiri shiriki za AI."
   },
   "tourS3Title": {
     "message": "'Mtindo wa mstari' na 'Mpangilio' kwenye popup"
@@ -1513,7 +1504,7 @@
     "message": "Tafsiri bure na 'Ufunguo wako'"
   },
   "tourS4Body": {
-    "message": "• Hali ya bure: Injini hutumia YouTube / Google Tafsiri kwa chaguo-msingi (ubora unategemea wao). • Ufunguo wako: Kwa tafsiri asilia zaidi za AI, muhtasari au sauti za wingu, fungua Mipangilio kupitia ikoni ya gia na uweke ufunguo wako wa API."
+    "message": "• Hali ya bure: \"Injini\" hutumia YouTube / Google Translate moja kwa moja (ubora wa tafsiri unategemea hizo). • Tafsiri shiriki za AI: Hiari (zimezimwa kwa chaguo-msingi) — washa kutoka kidirisha cha ibukizi au Mipangilio ili kutumia tena tafsiri za AI za video za umma zilizoshirikiwa. • Ufunguo wako: Kwa tafsiri ya AI asilia zaidi, muhtasari, au \"Soma kwa sauti\" ya wingu, fungua Mipangilio kupitia ikoni ya gia ili kuongeza ufunguo wako wa API."
   },
   "tourS5Title": {
     "message": "Hamisha SRT, njia za mkato na mwongozo"
@@ -1546,13 +1537,10 @@
     "message": "Hamisha manukuu, menyu ya haraka na vidokezo"
   },
   "startS5Body": {
-    "message": "Tumia \"Hamisha\" (SRT) chini ya dirisha, badilisha \"Chagua maandishi\" au \"Muhtasari\" kwenye menyu ya ▾ ya kichezaji na weka mikato katika \"Kuhusu\"."
+    "message": "Hamisha SRT kutoka chini ya dirisha ibukizi; njia za mkato, ngozi, na shikilia → kasi ziko katika Jumla na mwonekano."
   },
   "startS5Alt": {
     "message": "Mchoro wa dirisha ibukizi na kichezaji: kitufe cha kuhamisha SRT chini na mshale wa menyu ya haraka chini kulia"
-  },
-  "startGoAbout": {
-    "message": "Fungua \"Kuhusu\" →"
   },
   "fontsStyleGuide": {
     "message": "Hapa unasimamia orodha ya fonti zinazoonekana kwenye dirisha ibukizi pekee. Ili kubadili fonti, ukubwa, rangi au usuli wa manukuu, fungua dirisha ibukizi chini ya \"Mtindo wa mstari\"."
@@ -1565,12 +1553,6 @@
   },
   "ttsSectionGuide": {
     "message": "\"Sauti za kivinjari chako\" hufanya kazi bila ufunguo. Kwa sauti za wingu, chagua mtoa huduma kushoto, weka ufunguo, bofya \"Hifadhi na ujaribu\" kisha washa chini au kwenye dirisha ibukizi."
-  },
-  "aboutTourLabel": {
-    "message": "Mwongozo wa haraka"
-  },
-  "aboutTourHint": {
-    "message": "Huhamia kwenye kichupo cha YouTube kilicho wazi na kuonyesha tena mwongozo wa hatua 5."
   },
   "layoutMoreTitle": {
     "message": "Chaguo za ukubwa na kuburuta"
@@ -1585,7 +1567,7 @@
     "message": "Lugha, injini na muhtasari"
   },
   "ptourS2Body": {
-    "message": "• Lugha ya tafsiri: Badilisha lugha ya video ya sasa papo hapo. • Injini: Hali za bure hutumia YouTube / Google Tafsiri (ubora unategemea wao); badili kwenda Ufunguo wako kwa AI bora. • Muhtasari: Kwenye video ya YouTube, kitufe cha muhtasari wa AI huonekana chini."
+    "message": "• Lugha lengwa: Badilisha lugha ya tafsiri ya video ya sasa. • Injini: Hali za bure hutumia YouTube / Google Translate; unaweza pia kuwasha Tafsiri shiriki za AI au kubadilisha hadi \"Ufunguo wako\" (kichagua cha safu mbili cha mtoa huduma na modeli). • Muhtasari: Kwenye video ya YouTube, muhtasari wa AI kwa mbofyo mmoja huonekana chini."
   },
   "ptourS3Title": {
     "message": "Nafasi, mwanya na swichi"
@@ -1618,13 +1600,13 @@
     "message": "Huduma ya tafsiri: ufunguo wako na AI ya ndani"
   },
   "otourS2Body": {
-    "message": "Hali za bure hutumia YouTube au Google Tafsiri moja kwa moja (ubora unategemea wao); weka ufunguo wako hapa kwa tafsiri bora za AI au muhtasari: • Chuja watoa huduma: Tafuta kwa jina au chuja waliosanidiwa kwenye safu ya kati — kutazama hakubadilishi injini inayotumika. • Miundo: Pakua orodha ya miundo kwa ufunguo wako au andika mwenyewe. • Kanda na faragha: Baadhi ya huduma hutenganisha akaunti za China na kimataifa; bofya Hifadhi na ujaribu kuwasha — funguo hubaki kwenye kifaa hiki pekee."
+    "message": "Hali za bure hutumia YouTube au Google Translate moja kwa moja (ubora unategemea hizo); ongeza ufunguo wako hapa kwa tafsiri au muhtasari wa AI wa ubora wa juu: • Chuja watoa huduma: Tafuta kwa jina au chuja kwa \"Imesanidiwa\" katika safu ya kati — kuvinjari hakubadilishi injini yako inayotumika. • Modeli na kufikiri: Bofya \"Pata modeli kwa ufunguo wangu\" (pamoja na ukaguzi wa ufunguo wa Vertex AI) na washa \"Hali ya kufikiri\" inapoungwa mkono ili kupunguza ucheleweshaji na gharama. • Maeneo na faragha: Baadhi ya watoa huduma hutenganisha tovuti za China na za kimataifa; bofya \"Hifadhi na ujaribu\" ili kuwasha — funguo hubaki kwenye kifaa hiki."
   },
   "otourS3Title": {
-    "message": "Swichi ya kuokoa iliyofichwa: 'Tafsiri mapema'"
+    "message": "Chaguo za kimataifa za ufunguo wako: kuangalia mbele, hoja na vidokezo"
   },
   "otourS3Body": {
-    "message": "Iko chini kabisa ya Huduma ya tafsiri kwa watoa huduma wote wa ufunguo wako: • Kawaida: Hutafsiri mbali zaidi kwa kasi ya juu ili mtiririko uwe laini. • Kiuchumi: Hutafsiri sentensi mbili zijazo tu ili kupunguza maombi na gharama. • Injini za bure: Hubaki na utaratibu wa kawaida."
+    "message": "Chini ya Huduma ya tafsiri, ikitumika kwa watoa huduma wote wa ufunguo wako: • Angalia mbele: Chagua Kawaida kwa kasi laini au Nyepesi (mistari miwili inayofuata) ili kupunguza matumizi ya API. • Hali ya hoja: Huzima minyororo mirefu ya kufikiri kwa chaguo-msingi kwa manukuu ya haraka na nafuu. • Vidokezo maalum vya tafsiri: Ongeza sheria salama za mtindo, au fungua ubatilishaji kamili wa kidokezo cha mfumo kwa kuweka upya kwa mbofyo mmoja."
   },
   "otourS4Title": {
     "message": "Rekebisha orodha ya lugha za popup"
@@ -1651,16 +1633,16 @@
     "message": "• Uwiano wa sauti: Washa usomaji hapa na ulinganishe sauti ya kusoma na sauti asili. • Maliza kila sentensi: Kwa kasi kubwa sentensi ndefu hukatwa — chaguo hili hupunguza kasi ya video kiasi na kufidia kwenye mapengo. • Kupunguza zaidi: Video ikipungua sana, sauti asili hushuka zaidi."
   },
   "otourS8Title": {
-    "message": "Mandhari, njia 6 za mkato na shikilia →"
+    "message": "Jumla na mwonekano: ngozi, njia za mkato na hifadhi rudufu ya JSON"
   },
   "otourS8Body": {
-    "message": "• Lugha & mandhari 6: Badilisha lugha ya kiolesura na mandhari mara moja, tofauti na lugha ya tafsiri. • Njia 6 za Chrome: Hazijawekwa awali — 'Weka njia za mkato' huunganisha manukuu/usomaji/tafsiri na rudia/iliyotangulia/inayofuata. • Shikilia →: Shikilia mshale wa kulia kwa 2×/3× ya muda, achia kurudi (bonyeza fupi +5 s). • Miongozo: Fungua miongozo yote miwili hapa."
+    "message": "• Lugha na ngozi: Badilisha lugha ya kiolesura, mandhari 6 zilizojengwa ndani, au fungua studio ya ngozi maalum na ghala la jamii. • Njia za mkato na shikilia → kasi: Funga hadi njia 6 za mkato za Chrome na weka uchezaji wa 2× au 3× kwa kushikilia mshale wa kulia. • Hifadhi rudufu ya mipangilio: Hamisha au rejesha mipangilio yako kama JSON wakati wowote — API Key huachwa nje kwa chaguo-msingi."
   },
   "otourS9Title": {
-    "message": "Uchunguzi na 'Chaguo za juu' zilizofichwa"
+    "message": "Kuhusu na uchunguzi wa utatuzi wa matatizo kwa mbofyo mmoja"
   },
   "otourS9Body": {
-    "message": "Chini ya Kuhusu kuna zana tatu za juu (zimefunguliwa kwa hakikisho): • Nakili uchunguzi: Kitufe juu hutengeneza ripoti manukuu yakikwama. • Hifadhi ya JSON: Hamisha au ingiza mipangilio iliyosawazishwa (funguo za API zimetengwa kwa chaguomsingi). • Prompt maalum: Ongeza kamusi/mtindo kwa usalama, au thibitisha kubadilisha prompt yote ya mfumo na kurejesha kwa mbofyo mmoja."
+    "message": "• Toleo na faragha: Angalia toleo linaloendeshwa, muhtasari wa faragha, kumbukumbu ya mabadiliko, na ramani ya njia. • Orodha ya ukaguzi wa haraka: Ukaguzi tatu wakati manukuu hayaonyeshwi kwenye video. • Nakili maelezo ya uchunguzi: Tengeneza ripoti salama (bila API Key) ya kuambatisha kwenye tatizo au barua pepe."
   },
   "optReplaySelfTour": {
     "message": "Rudia mwongozo wa mipangilio"
@@ -1691,5 +1673,376 @@
   },
   "backendFreeCta": {
     "message": "Tumia API yako"
+  },
+  "poolFreeCta": {
+    "message": "Tafsiri shiriki za AI"
+  },
+  "optModelsDocLink": {
+    "message": "Orodha ya modeli"
+  },
+  "optThinkingLabel": {
+    "message": "Hali ya kufikiri"
+  },
+  "optThinkingOff": {
+    "message": "Zima (haraka, tokeni chache — inapendekezwa)"
+  },
+  "optThinkingAuto": {
+    "message": "Ruhusu kufikiri (polepole, hutumia tokeni nyingi)"
+  },
+  "optThinkingHint": {
+    "message": "Baadhi ya modeli hufikiri kwanza kabla ya kujibu kwa chaguo-msingi, na kuacha manukuu kwenye “…” na kuzidisha tokeni za matokeo. Zima huwaomba watoa huduma kuzima kufikiri na huruka kigezo chenyewe ikiwa modeli inakikataa."
+  },
+  "byoErrVertexRegion404": {
+    "message": "Modeli hii haipatikani katika eneo la ufunguo wako wa Vertex. Bonyeza “Orodhesha modeli kwa ufunguo wangu” hapo juu kuangalia modeli zilizopo, au tumia mtoa huduma wa Google Gemini."
+  },
+  "optModelAutoRecovered": {
+    "message": "Modeli hii haipatikani — imeleta modeli $N$ zilizopo kwa ufunguo wako. Chagua moja hapo juu na ujaribu tena.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "optModelsFetchedPartial": {
+    "message": "Imepata modeli $N$ (kasi imezuiwa; orodha inaweza kuwa haijakamilika — jaribu tena baadaye)",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "optModelsCatalogStale": {
+    "message": "Imepata modeli $N$ (katalogi ya mbali ina zaidi ya siku 7)",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "skinCustomRadio": {
+    "message": "Maalum: $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "skinStudioToggle": {
+    "message": "Mandhari maalum na za jamii"
+  },
+  "skinStudioName": {
+    "message": "Jina la mandhari"
+  },
+  "skinStudioNamePh": {
+    "message": "k.m. Midnight Jade"
+  },
+  "skinStudioBg": {
+    "message": "Usuli wa ukurasa"
+  },
+  "skinStudioSurface": {
+    "message": "Usuli wa kadi"
+  },
+  "skinStudioTxt": {
+    "message": "Rangi ya maandishi"
+  },
+  "skinStudioAccent": {
+    "message": "Rangi ya msisitizo"
+  },
+  "skinStudioHotUse": {
+    "message": "Washa rangi ya pili ya hali hai"
+  },
+  "skinStudioSave": {
+    "message": "Hifadhi na utumie"
+  },
+  "skinStudioCopyJson": {
+    "message": "Nakili JSON"
+  },
+  "skinStudioSubmit": {
+    "message": "Wasilisha kwa jamii"
+  },
+  "skinStudioImportLabel": {
+    "message": "Ingiza JSON ya kifurushi cha mandhari"
+  },
+  "skinStudioImportPh": {
+    "message": "Bandika JSON ya mandhari maalum au ya jamii…"
+  },
+  "skinStudioApplyOverlay": {
+    "message": "Tumia pia rangi za manukuu zinazopendekezwa"
+  },
+  "skinStudioImportBtn": {
+    "message": "Ingiza na utumie"
+  },
+  "skinStudioImportErr": {
+    "message": "JSON au thamani ya rangi si sahihi. Tafadhali kagua na ujaribu tena."
+  },
+  "skinStudioCheckPass": {
+    "message": "Utofautishaji umefaulu: maandishi $TXT$:1 · msisitizo $ACCENT$:1 · rangi za hali zimetofautiana",
+    "placeholders": {
+      "txt": {
+        "content": "$1"
+      },
+      "accent": {
+        "content": "$2"
+      }
+    }
+  },
+  "skinStudioCheckWarn": {
+    "message": "Fikiria kurekebisha: maandishi $TXT$:1 · msisitizo $ACCENT$:1 (lenga ≥ 4.5:1 na utengano wazi wa hali)",
+    "placeholders": {
+      "txt": {
+        "content": "$1"
+      },
+      "accent": {
+        "content": "$2"
+      }
+    }
+  },
+  "skinStudioSaved": {
+    "message": "Mandhari maalum imehifadhiwa na kutumika."
+  },
+  "skinStudioCopied": {
+    "message": "JSON ya mandhari imenakiliwa — tayari kushiriki au kuwasilisha."
+  },
+  "skinStudioImportOk": {
+    "message": "Imeingiza na kutumia “$NAME$”.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "skinCommunityTitle": {
+    "message": "Mandhari za jamii"
+  },
+  "skinCommunityRefresh": {
+    "message": "Onyesha upya mandhari za jamii"
+  },
+  "skinCommunityHint": {
+    "message": "Mawasilisho ya GitHub ya chanzo huria yenye ukaguzi wa kiotomatiki wa utofautishaji; huchukuliwa kutoka kwenye faharasa ya umma unapobofya Onyesha upya tu."
+  },
+  "skinCommunityEmpty": {
+    "message": "Bado hakuna mandhari za jamii zilizoorodheshwa."
+  },
+  "skinCommunityUse": {
+    "message": "Tumia"
+  },
+  "skinCommunityApplied": {
+    "message": "Imetumia mandhari ya jamii “$NAME$”.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "skinCommunityLoading": {
+    "message": "Inapakia…"
+  },
+  "skinCommunityCount": {
+    "message": "Imepakia mandhari $N$ za jamii",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "skinCommunityErr": {
+    "message": "Haikuweza kupakia mandhari za jamii. Tafadhali jaribu tena baadaye."
+  },
+  "poolCardTitle": {
+    "message": "Tafsiri shiriki za AI (hiari)"
+  },
+  "poolReadLabel": {
+    "message": "Tumia tafsiri shiriki za AI zinapopatikana (bure, zimezimwa kwa chaguo-msingi)"
+  },
+  "poolShareLabel": {
+    "message": "Pia shiriki tafsiri za AI za ufunguo wangu kwenye video za umma (zimezimwa kwa chaguo-msingi)"
+  },
+  "poolEndpointLabel": {
+    "message": "Seva ya tafsiri shiriki (Cloudflare Workers)"
+  },
+  "poolEndpointPh": {
+    "message": "https://ytds-subtitle-pool.example.workers.dev"
+  },
+  "poolStatsZero": {
+    "message": "Takwimu za usawazishaji: mistari 0 imeshirikiwa · mistari 0 imehifadhiwa"
+  },
+  "poolStatsFmt": {
+    "message": "Takwimu za usawazishaji: mistari $SHARED$ imeshirikiwa · mistari $SAVED$ imehifadhiwa",
+    "placeholders": {
+      "SHARED": {
+        "content": "$1"
+      },
+      "SAVED": {
+        "content": "$2"
+      }
+    }
+  },
+  "poolPrivacyNote": {
+    "message": "Imezimwa kwa chaguo-msingi — hakuna seva inayowasiliana hadi iwashwe. Unapotumia tafsiri shiriki, herufi 4 za kwanza za hex za SHA-256 ya kitambulisho cha video pekee ndizo zinatumwa ili kupata ndoo isiyojulikana. Ushiriki unapowashwa, mistari iliyotafsiriwa na alama za cue za video za umma pekee ndizo zinapakiwa — kamwe si manukuu ya chanzo, funguo za API, video za faragha/zisizo orodheshwa/za wanachama pekee/za moja kwa moja, wala matokeo ya prompt maalum."
+  },
+  "poolEndpointBad": {
+    "message": "Anwani za https://*.workers.dev au loopback pekee ndizo zinazokubaliwa."
+  },
+  "poolEndpointMissingHint": {
+    "message": "Weka URL yako ya Cloudflare Workers ili kuwasha tafsiri shiriki za AI."
+  },
+  "poolMenuBadge": {
+    "message": "Badilisha tafsiri ($MODEL$)",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      }
+    }
+  },
+  "poolErrNoPerm": {
+    "message": "Ruhusa kwa kikoa hicho inahitajika ili kuwasha hii."
+  },
+  "poolMenuReport": {
+    "message": "Alamisha tafsiri mbaya"
+  },
+  "poolPromptTitle": {
+    "message": "Washa tafsiri shiriki za AI?"
+  },
+  "poolPromptBody": {
+    "message": "Hiari (bure): tumia tena tafsiri za AI ambazo wengine walishiriki kwa video za umma, au pia shiriki zako unapotumia ufunguo wako (haipakii kamwe manukuu ya chanzo, vichwa, au funguo)."
+  },
+  "poolPromptRead": {
+    "message": "Tumia tu"
+  },
+  "poolPromptBoth": {
+    "message": "Tumia na shiriki"
+  },
+  "poolPromptNo": {
+    "message": "Acha zimezimwa"
+  },
+  "poolEndpointRequired": {
+    "message": "Weka URL halali ya Cloudflare Workers kabla ya kuwasha tafsiri shiriki za AI."
+  },
+  "backendStatusPool": {
+    "message": "Video hii: tafsiri shiriki ya AI ($MODEL$)",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      }
+    }
+  },
+  "poolBetaBadge": {
+    "message": "Beta"
+  },
+  "poolMenuResume": {
+    "message": "Rudi kwenye AI shiriki"
+  },
+  "poolMenuUpvote": {
+    "message": "Tafsiri yenye manufaa"
+  },
+  "poolMenuUpvoted": {
+    "message": "Imewekwa kuwa na manufaa"
+  },
+  "poolToastSwitched": {
+    "message": "Imebadilishwa hadi tafsiri ya AI ya pamoja ($MODEL$)",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      }
+    }
+  },
+  "poolToastFallback": {
+    "message": "Hakuna tafsiri nyingine za pamoja — imebadilishwa hadi ya ndani"
+  },
+  "poolToastFlagOk": {
+    "message": "Tafsiri mbaya imeripotiwa na imebadilishwa"
+  },
+  "poolToastFlagErr": {
+    "message": "Imebadilishwa (kuripoti kumeshindikana au kikomo cha siku)"
+  },
+  "poolToastUpOk": {
+    "message": "Asante — tafsiri hii ya pamoja imewekwa kuwa na manufaa"
+  },
+  "poolToastUpErr": {
+    "message": "Imeshindwa kutuma maoni — jaribu tena baadaye"
+  },
+  "secTtsHint": {
+    "message": "Kiwango · Sauti"
+  },
+  "secLayoutHint": {
+    "message": "Mpangilio · Mahali · Pengo"
+  },
+  "secExportHint": {
+    "message": "SRT"
+  },
+  "poolToastLoaded": {
+    "message": "Tafsiri ya AI iliyoshirikiwa imepakiwa ($MODEL$) · badilisha au toa maoni kwenye menyu ya kichezaji",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      }
+    }
+  },
+  "poolToastFlagPending": {
+    "message": "Umebadilisha — ripoti inatumwa baada ya sekunde 5"
+  },
+  "poolToastUndo": {
+    "message": "Tendua"
+  },
+  "poolToastFlagUndone": {
+    "message": "Ripoti imeghairiwa — tafsiri ya AI iliyoshirikiwa imerejeshwa"
+  },
+  "poolToastFlagCooldown": {
+    "message": "Haraka mno — tafadhali subiri sekunde chache (imebadilishwa kwa sasa)"
+  },
+  "poolCommunityStatsFmt": {
+    "message": "Hifadhi ya jamii: video $VIDEOS$ zenye tafsiri za AI zilizoshirikiwa (mistari $CUES$)",
+    "placeholders": {
+      "VIDEOS": {
+        "content": "$1"
+      },
+      "CUES": {
+        "content": "$2"
+      }
+    }
+  },
+  "optNavPool": {
+    "message": "AI Pamoja"
+  },
+  "poolSecIntro": {
+    "message": "Tumia tena tafsiri za umma za AI zilizoshirikiwa na jamii, au shiriki zako mwenyewe kwa hiari. Imezimwa kwa chaguo-msingi."
+  },
+  "optNavGeneral": {
+    "message": "Jumla na mwonekano"
+  },
+  "generalIntro": {
+    "message": "Lugha ya kiolesura, ngozi za UI, njia za mkato za kibodi, shikilia → kasi, na hifadhi rudufu ya mipangilio ya JSON."
+  },
+  "optGeneralAppearance": {
+    "message": "Kiolesura na mwonekano"
+  },
+  "optGeneralShortcuts": {
+    "message": "Njia za mkato na uchezaji"
+  },
+  "optByoGlobalHeading": {
+    "message": "Chaguo za kimataifa za ufunguo wako"
+  },
+  "optPromptSub": {
+    "message": "Ongeza sheria za mtindo · Batilisha kidokezo cha mfumo"
+  },
+  "startGoGeneral": {
+    "message": "Fungua Jumla na mwonekano →"
+  },
+  "otourPoolTitle": {
+    "message": "Tafsiri za AI zilizoshirikiwa (hiari, zimezimwa kwa chaguo-msingi)"
+  },
+  "otourPoolBody": {
+    "message": "Kichupo maalum kwa bwawa la hiari la jamii: • Tumia tafsiri zilizoshirikiwa: Bure na zimezimwa kwa chaguo-msingi; hutuma tu kiambishi awali cha heksi 4 cha hashi ya SHA-256 ya kitambulisho cha video. • Shiriki tafsiri za umma: Chagua kupakia tafsiri za umma za ufunguo wako — kamwe manukuu chanzo, API Key, video za faragha/wanachama/moja kwa moja, au matokeo ya kidokezo maalum. • Vidhibiti vya kichezaji: Badilisha lahaja, piga kura, au ripoti ukiwa na Tendua ya sekunde 5 kutoka menyu ya kichezaji."
+  },
+  "optModelPickPh": {
+    "message": "Chagua modeli…"
+  },
+  "optModelAutoFetchedPick": {
+    "message": "Ufunguo umehifadhiwa na modeli $N$ zinazopatikana zimepakiwa — chagua moja hapo juu, kisha bonyeza Hifadhi na ujaribu.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
   }
 }

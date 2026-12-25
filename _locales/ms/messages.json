@@ -125,9 +125,6 @@
     "message": "Tiada trek kapsyen dijumpai untuk video ni, jadi tiada apa nak ditunjukkan.",
     "description": "Popup: the engine status line when the page reported that the video has no caption track at all (the commonest support question)."
   },
-  "backendStatusNoVideo": {
-    "message": "Buka video YouTube dan dua baris tu akan muncul. Kalau kamu dah ada di video, muat semula tab tu."
-  },
   "secLayout": {
     "message": "Susun atur"
   },
@@ -579,7 +576,7 @@
     "message": "Setkan perkhidmatan terjemahan"
   },
   "aboutIntro": {
-    "message": "Apa ni, dan ke mana teks kamu pergi."
+    "message": "Versi, nota privasi, pautan, dan diagnostik penyelesaian masalah."
   },
   "aboutVersion": {
     "message": "Versi"
@@ -657,7 +654,7 @@
     "message": "Baris sari kata kedua untuk YouTube: asal pada satu baris, terjemahan pada yang lain, dengan fon, warna dan kedudukan ikut kamu. Sumber terbuka, percuma, tiada iklan."
   },
   "aboutPrivacy": {
-    "message": "Sambungan ni tiada pelayan kami dan tak kumpul statistik. Teks sari kata hanya pergi ke perkhidmatan yang kamu pilih: perkhidmatan terjemahan yang kamu pilih dan, kalau kamu hidupkan, penyedia pertuturan untuk baca kuat dan penyedia yang kamu set untuk rumusan. Dengan kunci sendiri, kunci disimpan pada komputer ni sahaja."
+    "message": "Secara lalai, sambungan ini tidak menghubungi pelayan pembangun dan tidak mengumpul statistik. Teks sari kata hanya dihantar kepada perkhidmatan yang anda pilih (dan, jika dihidupkan, penyedia pertuturan atau ringkasan pilihan anda). Kunci API anda kekal pada mesin ini. Butang muat semula pilihan untuk katalog model Vertex dan kulit komuniti hanya membaca JSON statik daripada gythiro.github.io apabila diklik. Terjemahan AI dikongsi pilihan (mati secara lalai) membaca bakul awalan 4-heks k-anonymous daripada titik akhir *.workers.dev yang anda konfigurasi dan, hanya jika anda memilih untuk berkongsi, memuat naik baris terjemahan dan cap jari isyarat untuk video awam — tidak pernah sari kata sumber mentah atau kunci API."
   },
   "aboutChangelog": {
     "message": "Log perubahan"
@@ -1400,12 +1397,6 @@
   "optHoldSpeedHint": {
     "message": "Tahan kekunci anak panah kanan semasa menonton untuk melajukan, kemudian lepaskan untuk kembali ke kelajuan asal. Tekanan ringkas masih melompat 5 saat ke hadapan; ← tidak berubah."
   },
-  "optAdvTitle": {
-    "message": "Pilihan lanjutan"
-  },
-  "optAdvSub": {
-    "message": "Sandaran konfigurasi · Prompt tersuai"
-  },
   "optCfgBackupTitle": {
     "message": "Sandaran & pulihkan konfigurasi"
   },
@@ -1445,7 +1436,7 @@
     "message": "Ditambah selepas peraturan penjajaran terbina dalam tanpa mengubah penomboran baris. Terpakai untuk model sembang kunci sendiri (DeepL dan enjin percuma tidak menggunakan prompt)."
   },
   "optPromptRiskWarn": {
-    "message": "Menggantikan keseluruhan prompt sistem boleh merosakkan penjajaran nombor baris, mencetuskan cubaan semula berpecah dan menggunakan lebih kuota API. Eksport sandaran di atas dahulu."
+    "message": "Menggantikan gesaan sistem penuh boleh merosakkan penjajaran baris sari kata, mencetuskan percubaan semula pemisahan, dan membakar kuota API tambahan. Sandarkan tetapan anda dahulu dengan \"Eksport tetapan\" di bawah."
   },
   "optPromptUnlockLabel": {
     "message": "Saya faham risikonya dan telah menyandarkan tetapan; buka kunci penggantian penuh prompt sistem"
@@ -1454,7 +1445,7 @@
     "message": "Prompt sistem penuh (menggantikan peraturan terbina dalam)"
   },
   "optPromptSystemHint": {
-    "message": "Jika dibiarkan kosong, prompt terbina dalam masih digunakan. Menyokong pemegang tempat {{lang}} (bahasa sasaran) dan {{count}} (bilangan baris); kekalkan format N|translation atau G.K|translation."
+    "message": "Jika dibiarkan kosong, prompt terbina dalam masih digunakan. Menyokong pemegang tempat {{lang}} (bahasa sasaran) dan {{count}} (bilangan baris); kekalkan format N|translation."
   },
   "optPromptReset": {
     "message": "Tetapkan semula prompt lalai"
@@ -1501,7 +1492,7 @@
     "message": "Kawalan pantas pada bar pemain"
   },
   "tourS2Body": {
-    "message": "• Ikon sarikata: Klik untuk hidup atau matikan sarikata dwibahasa. • Anak panah ▾: Buka menu pantas untuk 'Pilih teks', 'Ulang ayat ini', dan 'Ringkasan'."
+    "message": "• Ikon sambungan: Klik untuk hidupkan atau matikan sari kata dwibahasa. • Anak panah ▾: Buka menu pantas untuk \"Pilih teks\", \"Main semula ayat ini\", \"Rumusan\", atau tukar/tanda isu bila guna terjemahan AI dikongsi."
   },
   "tourS3Title": {
     "message": "Laraskan 'Gaya baris' & 'Susun atur' di popup"
@@ -1513,7 +1504,7 @@
     "message": "Terjemahan percuma & 'Kunci sendiri'"
   },
   "tourS4Body": {
-    "message": "• Mod percuma: Enjin lalai menggunakan YouTube / Google Translate (kualiti bergantung pada mereka). • Kunci sendiri: Untuk terjemahan AI lebih semula jadi, ringkasan atau suara awan, buka Tetapan melalui ikon gear untuk tambah kunci API anda."
+    "message": "• Mod percuma: \"Enjin\" guna YouTube / Google Translate terus (kualiti terjemahan bergantung padanya). • Terjemahan AI dikongsi: Pilihan (mati secara lalai) — hidupkan dari gesaan pop timbul atau Tetapan untuk guna semula terjemahan AI video awam yang dikongsi. • Kunci sendiri: Untuk terjemahan AI, rumusan, atau \"Baca kuat\" awan yang lebih semula jadi, buka Tetapan melalui ikon gear untuk tambah kunci API sendiri."
   },
   "tourS5Title": {
     "message": "Eksport SRT, pintasan & ulang panduan"
@@ -1546,13 +1537,10 @@
     "message": "Eksport sari kata, menu pantas & petua lain"
   },
   "startS5Body": {
-    "message": "Gunakan \"Eksport\" (SRT) di bawah pop timbul, tukar \"Pilih teks\" atau \"Rumusan\" dalam menu ▾ pemain dan tetapkan pintasan di \"Perihal\"."
+    "message": "Eksport SRT dari pengaki pop timbul; pintasan, kulit, dan tahan → kelajuan berada dalam Umum & penampilan."
   },
   "startS5Alt": {
     "message": "Rajah pop timbul dan pemain: butang eksport SRT di bawah dan anak panah menu pantas di kanan bawah pemain"
-  },
-  "startGoAbout": {
-    "message": "Buka \"Perihal\" →"
   },
   "fontsStyleGuide": {
     "message": "Halaman ini hanya mengurus senarai fon dalam pemilih pop timbul. Untuk menukar fon, saiz, warna atau latar sari kata video, buka pop timbul sambungan di \"Gaya baris\"."
@@ -1565,12 +1553,6 @@
   },
   "ttsSectionGuide": {
     "message": "\"Suara sendiri pelayar kamu\" berfungsi tanpa kunci. Untuk suara awan, pilih penyedia di kiri, masukkan kunci, klik \"Simpan dan uji\" dan aktifkan di bawah atau dalam pop timbul."
-  },
-  "aboutTourLabel": {
-    "message": "Panduan pantas"
-  },
-  "aboutTourHint": {
-    "message": "Bertukar ke tab video YouTube yang terbuka dan memaparkan semula panduan 5 langkah."
   },
   "layoutMoreTitle": {
     "message": "Pilihan skala & seret"
@@ -1585,7 +1567,7 @@
     "message": "Bahasa, enjin & ringkasan"
   },
   "ptourS2Body": {
-    "message": "• Bahasa terjemahan: Tukar bahasa terjemahan bagi video semasa bila-bila masa. • Enjin: Mod percuma guna YouTube / Google Translate (kualiti bergantung pada mereka); tukar ke Kunci sendiri untuk AI lebih baik. • Ringkas: Pada video YouTube, butang ringkasan AI muncul di bawah."
+    "message": "• Bahasa sasaran: Tukar bahasa terjemahan untuk video semasa. • Enjin: Mod percuma guna YouTube / Google Translate; anda juga boleh hidupkan Terjemahan AI dikongsi atau tukar ke \"Kunci sendiri\" (pemilih penyedia dan model dua baris). • Rumuskan: Pada video YouTube, rumusan AI satu klik muncul di bawah."
   },
   "ptourS3Title": {
     "message": "Kedudukan, jarak & suis"
@@ -1618,13 +1600,13 @@
     "message": "Perkhidmatan terjemahan: kunci sendiri & AI tempatan"
   },
   "otourS2Body": {
-    "message": "Mod percuma guna YouTube atau Google Translate terus (kualiti bergantung pada mereka); tambah kunci anda di sini untuk terjemahan AI lebih baik atau ringkasan: • Tapis pembekal: Cari mengikut nama atau tapis Dikonfigurasi di lajur tengah — menyemak tidak menukar enjin aktif. • Model: Dapatkan senarai model dengan kunci anda atau masukkan sendiri. • Wilayah & privasi: Sesetengah pembekal memisahkan akaun China dan global; klik Simpan dan uji untuk aktifkan — kunci kekal pada peranti ini."
+    "message": "Mod percuma menggunakan YouTube atau Google Translate secara terus (kualiti bergantung padanya); tambah kunci anda sendiri di sini untuk terjemahan AI atau ringkasan berkualiti lebih tinggi: • Tapis penyedia: Cari mengikut nama atau tapis mengikut \"Dikonfigurasi\" di lajur tengah — melayari tidak menukar enjin aktif anda. • Model & penaakulan: Klik \"Ambil model dengan kunci saya\" (termasuk semakan kunci Vertex AI) dan togol \"Mod penaakulan\" apabila disokong untuk mengurangkan kelewatan dan kos. • Wilayah & privasi: Sesetengah penyedia memisahkan tapak China dan global; klik \"Simpan dan uji\" untuk mengaktifkan — kunci kekal pada peranti ini."
   },
   "otourS3Title": {
-    "message": "Penjimat tersembunyi: 'Pra-baca'"
+    "message": "Pilihan kunci sendiri global: lihat ke hadapan, penaakulan & gesaan"
   },
   "otourS3Body": {
-    "message": "Di bahagian paling bawah Perkhidmatan terjemahan untuk semua penyedia kunci sendiri: • Standard: Menterjemah lebih jauh pada kelajuan tinggi agar lancar. • Jimat: Hanya menterjemah dua ayat seterusnya untuk kurangkan permintaan dan kos. • Enjin percuma: Kekalkan kelakuan lalai."
+    "message": "Di bahagian bawah Perkhidmatan terjemahan, terpakai kepada semua penyedia kunci sendiri: • Lihat ke hadapan: Pilih Standard untuk pecutan lancar atau Jimat (dua baris seterusnya) untuk mengurangkan perbelanjaan API. • Mod penaakulan: Melumpuhkan rantaian pemikiran panjang secara lalai untuk sari kata yang lebih pantas dan murah. • Gesaan terjemahan tersuai: Tambah peraturan gaya yang selamat, atau buka kunci ganti gesaan sistem penuh dengan tetapan semula satu klik."
   },
   "otourS4Title": {
     "message": "Sesuaikan menu bahasa popup"
@@ -1651,16 +1633,16 @@
     "message": "• Imbangan audio: Hidupkan bacaan di sini dan laras suara bacaan dengan audio asal. • Habiskan setiap ayat: Pada kelajuan tinggi ayat panjang terpotong — aktifkan untuk perlahankan video secukupnya lalu kejar semula semasa jeda. • Redam tambahan: Apabila sangat perlahan, audio asal direndahkan lagi."
   },
   "otourS8Title": {
-    "message": "Tema, 6 pintasan & tahan → untuk laju"
+    "message": "Umum & penampilan: kulit, pintasan & sandaran JSON"
   },
   "otourS8Body": {
-    "message": "• Bahasa & 6 tema: Tukar bahasa antaramuka dan tema serta-merta, berasingan daripada bahasa terjemahan. • 6 pintasan Chrome: Kosong secara lalai — klik 'Tetapkan pintasan' untuk sarikata/bacaan/terjemahan serta ulang/sebelum/seterusnya. • Tahan →: Tahan anak panah kanan untuk 2×/3× sementara, lepas untuk kembali (tekan singkat +5 saat). • Ulang panduan: Buka semula kedua-dua panduan di sini."
+    "message": "• Bahasa & kulit: Tukar bahasa UI, 6 tema terbina dalam, atau buka studio kulit tersuai & galeri komuniti. • Pintasan & tahan → kelajuan: Ikat sehingga 6 pintasan Chrome dan tetapkan main balik 2× atau 3× dengan menahan anak panah kanan. • Sandaran tetapan: Eksport atau pulihkan tetapan anda sebagai JSON bila-bila masa — API Key dikecualikan secara lalai."
   },
   "otourS9Title": {
-    "message": "Diagnostik & 'Pilihan lanjutan' terlipat"
+    "message": "Perihal & diagnostik penyelesaian masalah satu klik"
   },
   "otourS9Body": {
-    "message": "Di bawah sekali Perihal terdapat tiga alat lanjutan (dibuka untuk pratonton): • Salin diagnostik: Jana laporan masalah di atas jika sarikata bermasalah. • Sandaran JSON: Eksport atau import tetapan disegerak (kunci API dikecualikan secara lalai). • Prompt tersuai: Tambah glosari atau gaya dengan selamat, atau buka ganti prompt sistem penuh dengan tetapan semula satu klik."
+    "message": "• Versi & privasi: Semak versi yang berjalan, ringkasan privasi, log perubahan, dan peta jalan. • Senarai semak pantas: Tiga semakan apabila sari kata tidak muncul pada video. • Salin maklumat diagnostik: Hasilkan laporan selamat (tanpa API Key) untuk dilampirkan pada isu atau e-mel."
   },
   "optReplaySelfTour": {
     "message": "Main semula panduan tetapan"
@@ -1691,5 +1673,376 @@
   },
   "backendFreeCta": {
     "message": "Guna API sendiri"
+  },
+  "poolFreeCta": {
+    "message": "Terjemahan AI dikongsi"
+  },
+  "optModelsDocLink": {
+    "message": "Senarai model"
+  },
+  "optThinkingLabel": {
+    "message": "Mod penaakulan"
+  },
+  "optThinkingOff": {
+    "message": "Mati (lebih pantas, kurang token — disyorkan)"
+  },
+  "optThinkingAuto": {
+    "message": "Benarkan penaakulan (lebih perlahan, guna lebih token)"
+  },
+  "optThinkingHint": {
+    "message": "Sesetengah model berfikir dahulu secara lalai, menyebabkan sari kata kekal pada “…” dan menggandakan token output. Mati meminta penyedia mematikan pemikiran dan melangkau parameter secara automatik jika model menolaknya."
+  },
+  "byoErrVertexRegion404": {
+    "message": "Model ini tidak tersedia di rantau kunci Vertex anda. Klik “Senaraikan model dengan kunci saya” di atas untuk semak model yang tersedia, atau gunakan penyedia Google Gemini."
+  },
+  "optModelAutoRecovered": {
+    "message": "Model ini tidak tersedia — $N$ model tersedia diambil dengan kunci anda. Pilih satu di atas dan uji semula.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "optModelsFetchedPartial": {
+    "message": "Ditemui $N$ model (kadar terhad; senarai mungkin tidak lengkap — cuba lagi kemudian)",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "optModelsCatalogStale": {
+    "message": "Ditemui $N$ model (katalog jauh berusia lebih 7 hari)",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "skinCustomRadio": {
+    "message": "Tersuai: $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "skinStudioToggle": {
+    "message": "Kulit tersuai & komuniti"
+  },
+  "skinStudioName": {
+    "message": "Nama kulit"
+  },
+  "skinStudioNamePh": {
+    "message": "cth. Midnight Jade"
+  },
+  "skinStudioBg": {
+    "message": "Latar halaman"
+  },
+  "skinStudioSurface": {
+    "message": "Latar kad"
+  },
+  "skinStudioTxt": {
+    "message": "Warna teks"
+  },
+  "skinStudioAccent": {
+    "message": "Warna aksen"
+  },
+  "skinStudioHotUse": {
+    "message": "Hidupkan warna aktif sekunder"
+  },
+  "skinStudioSave": {
+    "message": "Simpan & guna"
+  },
+  "skinStudioCopyJson": {
+    "message": "Salin JSON"
+  },
+  "skinStudioSubmit": {
+    "message": "Hantar ke komuniti"
+  },
+  "skinStudioImportLabel": {
+    "message": "Import JSON pek tema"
+  },
+  "skinStudioImportPh": {
+    "message": "Tampal JSON kulit tersuai atau komuniti…"
+  },
+  "skinStudioApplyOverlay": {
+    "message": "Guna juga warna sari kata yang disyorkan"
+  },
+  "skinStudioImportBtn": {
+    "message": "Import & guna"
+  },
+  "skinStudioImportErr": {
+    "message": "JSON atau nilai warna tidak sah. Sila semak dan cuba lagi."
+  },
+  "skinStudioCheckPass": {
+    "message": "Kontras lulus: teks $TXT$:1 · aksen $ACCENT$:1 · warna status berbeza",
+    "placeholders": {
+      "txt": {
+        "content": "$1"
+      },
+      "accent": {
+        "content": "$2"
+      }
+    }
+  },
+  "skinStudioCheckWarn": {
+    "message": "Pertimbangkan pelarasan: teks $TXT$:1 · aksen $ACCENT$:1 (sasaran ≥ 4.5:1 dan pemisahan status yang jelas)",
+    "placeholders": {
+      "txt": {
+        "content": "$1"
+      },
+      "accent": {
+        "content": "$2"
+      }
+    }
+  },
+  "skinStudioSaved": {
+    "message": "Kulit tersuai disimpan dan digunakan."
+  },
+  "skinStudioCopied": {
+    "message": "JSON tema disalin — sedia dikongsi atau dihantar."
+  },
+  "skinStudioImportOk": {
+    "message": "“$NAME$” diimport dan digunakan.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "skinCommunityTitle": {
+    "message": "Kulit komuniti"
+  },
+  "skinCommunityRefresh": {
+    "message": "Muat semula kulit komuniti"
+  },
+  "skinCommunityHint": {
+    "message": "Sumbangan GitHub sumber terbuka dengan semakan kontras automatik; diambil daripada indeks awam hanya apabila anda klik Muat semula."
+  },
+  "skinCommunityEmpty": {
+    "message": "Belum ada kulit komuniti yang disenaraikan."
+  },
+  "skinCommunityUse": {
+    "message": "Guna"
+  },
+  "skinCommunityApplied": {
+    "message": "Kulit komuniti “$NAME$” digunakan.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "skinCommunityLoading": {
+    "message": "Memuatkan…"
+  },
+  "skinCommunityCount": {
+    "message": "Dimuatkan $N$ kulit komuniti",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "skinCommunityErr": {
+    "message": "Tidak dapat memuatkan kulit komuniti. Sila cuba lagi kemudian."
+  },
+  "poolCardTitle": {
+    "message": "Terjemahan AI dikongsi (pilihan)"
+  },
+  "poolReadLabel": {
+    "message": "Guna terjemahan AI dikongsi bila ada (percuma, mati secara lalai)"
+  },
+  "poolShareLabel": {
+    "message": "Kongsi juga terjemahan AI dari kunci sendiri pada video awam (mati secara lalai)"
+  },
+  "poolEndpointLabel": {
+    "message": "Pelayan terjemahan dikongsi (Cloudflare Workers)"
+  },
+  "poolEndpointPh": {
+    "message": "https://ytds-subtitle-pool.example.workers.dev"
+  },
+  "poolStatsZero": {
+    "message": "Statistik segerak: 0 baris dikongsi · 0 baris dijimatkan"
+  },
+  "poolStatsFmt": {
+    "message": "Statistik segerak: $SHARED$ baris dikongsi · $SAVED$ baris dijimatkan",
+    "placeholders": {
+      "SHARED": {
+        "content": "$1"
+      },
+      "SAVED": {
+        "content": "$2"
+      }
+    }
+  },
+  "poolPrivacyNote": {
+    "message": "Mati secara lalai — tiada pelayan dihubungi sehingga dihidupkan. Bila guna terjemahan dikongsi, hanya 4 aksara heks pertama hash SHA-256 ID video dihantar untuk mengambil bakul tanpa nama. Bila perkongsian dihidupkan, hanya baris terjemahan dan cap jari isyarat daripada video awam dimuat naik — tidak pernah sari kata sumber, kunci API, video peribadi/tidak tersenarai/ahli sahaja/langsung, atau hasil prompt tersuai."
+  },
+  "poolEndpointBad": {
+    "message": "Hanya https://*.workers.dev atau alamat loopback diterima."
+  },
+  "poolEndpointMissingHint": {
+    "message": "Masukkan URL Cloudflare Workers anda untuk hidupkan terjemahan AI dikongsi."
+  },
+  "poolMenuBadge": {
+    "message": "Tukar terjemahan ($MODEL$)",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      }
+    }
+  },
+  "poolErrNoPerm": {
+    "message": "Kebenaran untuk domain tersebut diperlukan untuk mengaktifkannya."
+  },
+  "poolMenuReport": {
+    "message": "Terjemahan ada isu"
+  },
+  "poolPromptTitle": {
+    "message": "Hidupkan terjemahan AI dikongsi?"
+  },
+  "poolPromptBody": {
+    "message": "Pilihan (percuma): guna semula terjemahan AI yang dikongsi orang lain untuk video awam, atau kongsi juga milik anda bila guna kunci sendiri (tidak pernah muat naik sari kata sumber, tajuk, atau kunci)."
+  },
+  "poolPromptRead": {
+    "message": "Guna sahaja"
+  },
+  "poolPromptBoth": {
+    "message": "Guna & kongsi"
+  },
+  "poolPromptNo": {
+    "message": "Kekal mati"
+  },
+  "poolEndpointRequired": {
+    "message": "Masukkan URL Cloudflare Workers yang sah sebelum hidupkan terjemahan AI dikongsi."
+  },
+  "backendStatusPool": {
+    "message": "Video ni: terjemahan AI dikongsi ($MODEL$)",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      }
+    }
+  },
+  "poolBetaBadge": {
+    "message": "Beta"
+  },
+  "poolMenuResume": {
+    "message": "Kembali ke AI kongsi"
+  },
+  "poolMenuUpvote": {
+    "message": "Terjemahan membantu"
+  },
+  "poolMenuUpvoted": {
+    "message": "Ditanda membantu"
+  },
+  "poolToastSwitched": {
+    "message": "Beralih kepada terjemahan AI kongsi ($MODEL$)",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      }
+    }
+  },
+  "poolToastFallback": {
+    "message": "Tiada terjemahan kongsi lain — beralih kepada tempatan"
+  },
+  "poolToastFlagOk": {
+    "message": "Terjemahan buruk ditanda dan ditukar"
+  },
+  "poolToastFlagErr": {
+    "message": "Ditukar (tanda gagal atau had harian dicapai)"
+  },
+  "poolToastUpOk": {
+    "message": "Terima kasih — terjemahan kongsi ini ditanda membantu"
+  },
+  "poolToastUpErr": {
+    "message": "Tidak dapat menghantar maklum balas — cuba lagi kemudian"
+  },
+  "secTtsHint": {
+    "message": "Kelantangan · Suara"
+  },
+  "secLayoutHint": {
+    "message": "Susunan · Kedudukan · Jurang"
+  },
+  "secExportHint": {
+    "message": "SRT"
+  },
+  "poolToastLoaded": {
+    "message": "Terjemahan AI dikongsi ($MODEL$) dimuatkan · tukar atau beri maklum balas dalam menu pemain",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      }
+    }
+  },
+  "poolToastFlagPending": {
+    "message": "Ditukar — menghantar laporan dalam 5s"
+  },
+  "poolToastUndo": {
+    "message": "Buat asal"
+  },
+  "poolToastFlagUndone": {
+    "message": "Laporan dibatalkan — terjemahan AI dikongsi dipulihkan"
+  },
+  "poolToastFlagCooldown": {
+    "message": "Terlalu pantas — sila tunggu beberapa saat (ditukar buat sementara)"
+  },
+  "poolCommunityStatsFmt": {
+    "message": "Kolam komuniti: $VIDEOS$ video dengan terjemahan AI dikongsi ($CUES$ baris)",
+    "placeholders": {
+      "VIDEOS": {
+        "content": "$1"
+      },
+      "CUES": {
+        "content": "$2"
+      }
+    }
+  },
+  "optNavPool": {
+    "message": "AI Dikongsi"
+  },
+  "poolSecIntro": {
+    "message": "Guna semula terjemahan AI awam yang dikongsi komuniti, atau kongsi milik anda secara sukarela. Dimatikan secara lalai."
+  },
+  "optNavGeneral": {
+    "message": "Umum & penampilan"
+  },
+  "generalIntro": {
+    "message": "Bahasa antara muka, kulit UI, pintasan papan kekunci, tahan → kelajuan, dan sandaran tetapan JSON."
+  },
+  "optGeneralAppearance": {
+    "message": "Antara muka & penampilan"
+  },
+  "optGeneralShortcuts": {
+    "message": "Pintasan & main balik"
+  },
+  "optByoGlobalHeading": {
+    "message": "Pilihan kunci sendiri global"
+  },
+  "optPromptSub": {
+    "message": "Tambah peraturan gaya · Ganti gesaan sistem"
+  },
+  "startGoGeneral": {
+    "message": "Buka Umum & penampilan →"
+  },
+  "otourPoolTitle": {
+    "message": "Terjemahan AI dikongsi (pilihan, dimatikan secara lalai)"
+  },
+  "otourPoolBody": {
+    "message": "Tab khusus untuk kumpulan komuniti pilihan: • Guna terjemahan dikongsi: Percuma dan dimatikan secara lalai; hanya menghantar awalan 4-heks bagi cincangan SHA-256 ID video. • Kongsi terjemahan awam: Pilih untuk memuat naik terjemahan kunci sendiri yang awam — jangan sekali-kali sari kata sumber, API Key, video peribadi/ahli/langsung, atau output gesaan tersuai. • Kawalan pemain: Tukar varian, undi naik, atau laporkan dengan Buat asal 5 saat dari menu pemain."
+  },
+  "optModelPickPh": {
+    "message": "Pilih model…"
+  },
+  "optModelAutoFetchedPick": {
+    "message": "Kunci disimpan dan $N$ model tersedia dimuatkan — pilih satu di atas, kemudian tekan Simpan dan uji.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
   }
 }
