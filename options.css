@@ -456,7 +456,11 @@ a { text-underline-offset: 3px; }
    a page-level setting. */
 .ofont-look { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 0 0 18px; }
 .ofont-look .ohint { margin: 0; white-space: nowrap; }
-.ofont-look select { flex: 1 1 200px; max-width: 50%; min-width: 0; padding: 6px 28px 6px 9px; }
+.ofont-look select {
+  flex: 1 1 200px; max-width: 50%; min-width: 0;
+  padding: 6px 34px 6px 9px;
+  background-position: right 10px center;
+}
 .ofont-look .ochk { white-space: nowrap; }
 /* Which font the mirror is trying: one muted line under it, only while a
    font is being tried (the wash on the row alone is too faint to be the
@@ -534,7 +538,61 @@ a { text-underline-offset: 3px; }
 .oskin-sw i { display: block; width: 12px; height: 18px; }
 .oskin-name { color: var(--txt); font-size: 14px; }
 
+.oskin-studio { display: flex; flex-direction: column; gap: 10px; }
+.oskin-studio-toggle { align-self: flex-start; }
+.oskin-studio-body {
+  display: flex; flex-direction: column; gap: 12px;
+  padding-top: 14px; border-top: 1px solid var(--line);
+}
+.oskin-studio-body[hidden] { display: none; }
+.oskin-pickers {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 12px;
+}
+.oskin-pick {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 6px 10px; border-radius: 8px;
+  background: var(--bg); border: 1px solid var(--line);
+  font-size: 13px; color: var(--txt); min-height: 36px;
+}
+.oskin-pick input[type="color"] {
+  width: 34px; height: 24px; padding: 0; border: 1px solid var(--line-hi);
+  border-radius: 5px; background: transparent; cursor: pointer;
+}
+.oskin-pick-hot { grid-column: 1 / -1; justify-content: flex-start; }
+.oskin-pick-hot input[type="checkbox"] {
+  appearance: none; -webkit-appearance: none; margin: 0;
+  width: 16px; height: 16px; cursor: pointer; flex: none;
+  background: var(--surface-2); border: 1px solid #4a4e53; border-radius: 4px;
+  display: inline-grid; place-items: center;
+}
+.oskin-pick-hot input[type="checkbox"]:hover:not(:checked) { border-color: var(--muted); }
+.oskin-pick-hot input[type="checkbox"]:checked { background: var(--accent); border-color: var(--accent); }
+.oskin-pick-hot input[type="checkbox"]:checked::after {
+  content: "✓"; font-size: 11px; font-weight: 700; line-height: 1; color: #06121f;
+}
+.oskin-pick-hot input[type="color"] { margin-left: auto; }
+.oskin-pick-hot input[type="color"]:disabled { opacity: .4; cursor: default; }
+.oskin-comm { display: flex; flex-direction: column; gap: 8px; }
+.oskin-comm-title { font-size: 13.5px; color: var(--txt); font-weight: 600; }
+.oskin-comm-list { display: flex; flex-direction: column; gap: 6px; }
+.oskin-comm-item {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  padding: 8px 10px; border-radius: 8px;
+  background: var(--bg); border: 1px solid var(--line);
+}
+.oskin-comm-meta { flex: 1; min-width: 120px; display: flex; flex-direction: column; gap: 2px; }
+.oskin-comm-name { font-size: 13.5px; font-weight: 600; color: var(--txt); }
+.oskin-comm-author { font-size: 12px; color: var(--muted); }
+
 .olabel-n { margin-left: .3em; color: var(--muted); font-weight: 500; letter-spacing: 0; text-transform: none; }
+.beta-pill {
+  display: inline-flex; align-items: center;
+  margin-left: 6px; padding: 1px 7px; border-radius: 999px;
+  font-size: 10.5px; font-weight: 600; letter-spacing: .3px;
+  text-transform: none; vertical-align: middle;
+  background: var(--accent-dim); color: var(--accent);
+  border: 1px solid color-mix(in srgb, var(--accent) 42%, transparent);
+}
 /* A long name in a wide face must not push the column: the grid stays 1fr
    1fr and the name wraps to two lines at most. */
 .olang-col { min-width: 0; }
@@ -579,9 +637,10 @@ a { text-underline-offset: 3px; }
 #secAbout p:not(.ohint) { max-width: 62ch; font-size: 13.5px; }
 .oabout-privacy { color: var(--muted); }
 /* the hint sits right under its control, not a full card-gap away */
+#secGeneral .orow + .ohint,
 #secAbout .orow + .ohint { margin-top: -8px; }
 /* Subtle property-row hairline dividers in the Settings card */
-.osettings > .ohint:not(#optShortcutsFail):not(#aboutReplayHint) {
+.osettings > .ohint:not(#optShortcutsFail):not(:last-child) {
   padding-bottom: 14px;
   border-bottom: 1px solid var(--line);
 }
@@ -594,6 +653,58 @@ a { text-underline-offset: 3px; }
   overflow-wrap: break-word;
 }
 .oadv { gap: 0; }
+.obyo-global {
+  margin-top: 6px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.oadv-inline {
+  margin-top: 2px;
+  padding-top: 0;
+  border-top: 0;
+}
+.oadv-inline .oadv-toggle {
+  padding: 10px 14px 10px 11px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  transition: border-color .14s, background .14s;
+}
+.oadv-inline .oadv-toggle:hover {
+  border-color: var(--line-hi);
+  background: var(--surface-2);
+}
+.oadv-inline .oadv-toggle:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-dim);
+}
+.oadv-inline .oadv-toggle[aria-expanded="true"] {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+}
+.oadv-inline .oadv-toggle .olabel {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--txt);
+  opacity: 1;
+  text-transform: none;
+  letter-spacing: 0;
+}
+.oadv-inline .oadv-chev { color: var(--txt); opacity: .75; }
+.oadv-inline .oadv-toggle:hover .oadv-chev,
+.oadv-inline .oadv-toggle[aria-expanded="true"] .oadv-chev {
+  color: var(--accent);
+  opacity: 1;
+}
+.oadv-dot {
+  width: 7px; height: 7px; border-radius: 50%; flex: none;
+  background: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-dim);
+}
+.oadv-dot[hidden] { display: none; }
 .oadv-toggle {
   display: flex; align-items: center; gap: 10px; width: 100%;
   padding: 0; border: 0; background: transparent; color: var(--txt);
@@ -739,6 +850,13 @@ a { text-underline-offset: 3px; }
   padding-top: 16px;
   border-top: 1px solid var(--line);
 }
+.opool-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.opool-panel .olabel,
+.opool-panel .ohint { margin: 0; }
 /* An author `display` beats the UA's `[hidden] { display: none }`, so anything
    toggled by the hidden attribute has to say so itself — the section switch
    showed all three panels stacked without this. */
@@ -797,9 +915,21 @@ a { text-underline-offset: 3px; }
 
 input[type="text"], input[type="url"], input[type="password"], select, textarea {
   width: 100%; padding: 9px 11px; font-size: 13px;
-  background: var(--bg); color: var(--txt);
+  background-color: var(--bg); color: var(--txt);
   border: 1px solid var(--line); border-radius: 8px;
   transition: border-color .14s, box-shadow .14s;
+}
+/* Unified 16x16 thin round-cap SVG chevron across every dropdown and
+   disclosure control — never mix OS-native arrows with custom SVG chevrons. */
+select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 38px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='16' height='16' fill='none' stroke='%23b6b9be' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  background-size: 16px 16px;
+  cursor: pointer;
 }
 textarea { resize: vertical; line-height: 1.5; min-height: 70px; max-width: 100%; }
 /* The same two lines the popup has (popup.css): a field that answers the
@@ -996,11 +1126,13 @@ input[hidden] { display: none; }
   box-shadow: 0 0 0 2px var(--accent), 0 0 0 6px var(--accent-dim), 0 12px 32px rgba(0, 0, 0, .55);
 }
 .ofield.otour-focus,
-.otts-use.otour-focus {
+.otts-use.otour-focus,
+.oadv-inline.otour-focus {
   background: var(--surface);
   margin: -10px -12px;
   padding: 10px 12px;
 }
+.oadv-inline.otour-focus { border-top: 0; }
 .onav.otour-focus {
   background: var(--surface);
   margin: -4px;

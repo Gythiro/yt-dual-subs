@@ -63,6 +63,14 @@
           </svg>
           <span class="onav-lbl" data-i18n="optNavSetup">翻译服务</span>
         </button>
+        <button type="button" class="onav-item" data-sec="pool">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
+            <path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+          <span class="onav-lbl" data-i18n="optNavPool">共享 AI 译文</span>
+        </button>
         <button type="button" class="onav-item" data-sec="langs">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -83,6 +91,14 @@
             <path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/>
           </svg>
           <span class="onav-lbl" data-i18n="optNavReadaloud">朗读</span>
+        </button>
+        <button type="button" class="onav-item" data-sec="general">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 6h4m4 0h8M4 12h10m4 0h2M4 18h6m4 0h6"/>
+            <circle cx="10" cy="6" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="12" cy="18" r="2"/>
+          </svg>
+          <span class="onav-lbl" data-i18n="optNavGeneral">通用与外观</span>
         </button>
         <button type="button" class="onav-item" data-sec="about">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
@@ -169,6 +185,7 @@
       <p class="olinks">
         <a id="pKeyLink" target="_blank" rel="noopener" data-i18n="byoGetKey" hidden>去申请 Key</a>
         <a id="pPricingLink" target="_blank" rel="noopener" data-i18n="optPricingLink" hidden>资费与免费额度</a>
+        <a id="pModelsLink" target="_blank" rel="noopener" data-i18n="optModelsDocLink" hidden>模型列表</a>
         <a id="pGuideLink" target="_blank" rel="noopener" data-i18n="byoGuide">还不会配？看教程</a>
       </p>
       <p class="onote" id="setupGuide" data-i18n="setupGuide">免费模式调用 YouTube 或 Google 翻译，译文质量由它们决定。想要更自然的 AI 译文、自定义提示词或视频「总结」，选左侧服务商粘贴 Key，点「保存并测通」即可。</p>
@@ -244,17 +261,95 @@
         配好之后回到扩展弹窗，把「翻译引擎」切到「自带 Key」。
       </p>
 
-      <!-- How far ahead own-key translation looks. One setting for every
-           own-key provider, shown on the provider pane because that is where
-           the spending is decided; the free engine always looks the standard
-           distance, so it offers nothing to choose. -->
-      <div class="ofield" id="prefetchRow">
-        <label for="byoPrefetch" data-i18n="optPrefetchLabel">往前预读</label>
-        <select id="byoPrefetch">
-          <option value="standard" data-i18n="optPrefetchStandard">标准：倍速越快翻得越远</option>
-          <option value="lean" data-i18n="optPrefetchLean">省流：只翻下两句</option>
-        </select>
-        <p class="ohint" data-i18n="optPrefetchHint">对所有自带 Key 的服务商生效。省流请求更少、花得更少，代价是跳着看的时候偶尔要等一下；免费引擎不受影响。</p>
+      <!-- Global options for every own-key provider, kept inside #detail so
+           .owrap stays a clean 2-column grid alongside #plistWrap. -->
+      <div class="obyo-global" id="byoGlobal">
+        <h2 class="olabel" data-i18n="optByoGlobalHeading">全局自带 Key 选项</h2>
+        <div class="ofield" id="prefetchRow">
+          <label for="byoPrefetch" data-i18n="optPrefetchLabel">往前预读</label>
+          <select id="byoPrefetch">
+            <option value="standard" data-i18n="optPrefetchStandard">标准：倍速越快翻得越远</option>
+            <option value="lean" data-i18n="optPrefetchLean">省流：只翻下两句</option>
+          </select>
+          <p class="ohint" data-i18n="optPrefetchHint">对所有自带 Key 的服务商生效。省流请求更少、花得更少，代价是跳着看的时候偶尔要等一下；免费引擎不受影响。</p>
+        </div>
+        <div class="ofield" id="thinkingRow">
+          <label for="byoThinking" data-i18n="optThinkingLabel">深度思考模式</label>
+          <select id="byoThinking">
+            <option value="off" data-i18n="optThinkingOff">关闭（更快更省，推荐）</option>
+            <option value="auto" data-i18n="optThinkingAuto">允许模型思考（更慢、耗更多 Token）</option>
+          </select>
+          <p class="ohint" data-i18n="optThinkingHint">部分 AI 模型默认开启长思维链，会导致字幕长时间显示「…」且输出翻倍。默认自动尝试关闭；若服务商或模型不支持该参数会自动兼容跳过。</p>
+        </div>
+
+        <div class="oadv oadv-inline" id="aboutAdvanced">
+          <button type="button" class="oadv-toggle" id="advToggle"
+                  aria-expanded="false" aria-controls="advBody">
+            <span class="olabel" data-i18n="optPromptTitle">自定义翻译提示词</span>
+            <span class="oadv-dot" id="promptActiveDot" aria-hidden="true" hidden></span>
+            <span class="oadv-sub" data-i18n="optPromptSub">补充术语风格 · 覆写系统提示词</span>
+            <svg class="oadv-chev" viewBox="0 0 24 24" width="16" height="16" fill="none"
+                 stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                 stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+          </button>
+
+          <div class="oadv-body" id="advBody" hidden>
+            <div class="oadv-group">
+              <div class="ofield" id="promptExtraRow">
+                <label for="byoPromptExtra" data-i18n="optPromptExtraLabel">补充翻译指令（安全追加）</label>
+                <textarea id="byoPromptExtra" rows="3" maxlength="1500" spellcheck="false"
+                          placeholder="例如：保留专业术语与代码英文；译文更贴近口语。"
+                          data-i18n-ph="optPromptExtraPh"></textarea>
+                <p class="ohint" data-i18n="optPromptExtraHint">追加在内置对齐规则末尾，不破坏字幕行号格式；对自带 Key 的聊天模型生效（DeepL 与免费引擎不使用提示词）。</p>
+              </div>
+
+              <p class="oneed oadv-warn" id="promptRiskNote" data-i18n="optPromptRiskWarn">改写整段系统提示词可能破坏字幕行号对齐、触发拆分重试并消耗更多 API 额度。建议先点击下方「导出配置」备份当前设置。</p>
+              <div class="orow oadv-actions">
+                <button type="button" class="obtn ghost" id="promptQuickBackup" data-i18n="optCfgExport">导出配置 (JSON)</button>
+              </div>
+              <label class="ochk ochk-primary oadv-chk">
+                <input type="checkbox" id="byoPromptOverride" />
+                <span data-i18n="optPromptUnlockLabel">我已了解风险并已备份配置，解锁整段系统提示词覆盖</span>
+              </label>
+
+              <div class="ofield" id="byoPromptSystemWrap" hidden>
+                <label for="byoPromptSystem" data-i18n="optPromptSystemLabel">完整系统提示词（覆盖内置规则）</label>
+                <textarea id="byoPromptSystem" rows="6" maxlength="2000" spellcheck="false"></textarea>
+                <p class="ohint" data-i18n="optPromptSystemHint">留空时仍使用内置提示词。支持 {{lang}}（目标语言）与 {{count}}（行数）占位符；请自行保留 N|译文 输出规则。</p>
+              </div>
+
+              <div class="orow oadv-actions">
+                <button type="button" class="obtn ghost" id="byoPromptReset" data-i18n="optPromptReset">恢复默认提示词</button>
+              </div>
+              <p class="omsg" id="promptMsg" role="status" aria-live="polite" hidden></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- --------------------------------- pool ----------------------------- -->
+    <section class="odetail" id="secPool" hidden>
+      <div class="opool-panel" id="poolCard">
+        <h2 class="olabel"><span data-i18n="poolCardTitle">共享 AI 译文（可选）</span><span class="beta-pill" data-i18n="poolBetaBadge">测试版</span></h2>
+        <label class="ochk oadv-chk">
+          <input type="checkbox" id="poolReadChk" />
+          <span data-i18n="poolReadLabel">优先使用共享 AI 译文（免费，默认关闭）</span>
+        </label>
+        <label class="ochk oadv-chk">
+          <input type="checkbox" id="poolShareChk" />
+          <span data-i18n="poolShareLabel">同时共享我用自带 Key 翻译的公开视频译文（默认关闭）</span>
+        </label>
+        <div class="ofield">
+          <label for="poolEndpointIn" data-i18n="poolEndpointLabel">共享译文服务地址（Cloudflare Workers）</label>
+          <input type="url" id="poolEndpointIn" spellcheck="false" autocomplete="off"
+                 placeholder="https://ytds-subtitle-pool.example.workers.dev"
+                 data-i18n-ph="poolEndpointPh" />
+        </div>
+        <p class="ohint" id="poolStatsLine" data-i18n="poolStatsZero">累计统计：已共享 0 句 · 为你省下 0 句</p>
+        <p class="ohint" id="poolCommunityLine" hidden></p>
+        <p class="ohint" data-i18n="poolPrivacyNote">默认完全关闭，开启前不会连接任何服务器。开启使用后仅发送视频 ID 的 SHA-256 前 4 位前缀拉取匿名桶；开启共享后仅上传公开视频的译文与句指纹，绝不上传原文字幕、API Key、非公开/会员/直播视频或自定义提示词译文。</p>
+        <p class="omsg" id="poolMsg" role="status" aria-live="polite" hidden></p>
       </div>
     </section>
 
@@ -464,9 +559,9 @@
           <div class="ostep-txt">
             <span class="ostep-n" aria-hidden="true">5</span>
             <h2 data-i18n="startS5Title">导出字幕、快捷菜单与更多技巧</h2>
-            <p data-i18n="startS5Body">弹窗底部可「导出字幕」（SRT），快捷键与按住 → 倍速在「关于」里设。</p>
-            <button type="button" class="obtn ghost ostart-cta" id="startToAbout"
-                    data-i18n="startGoAbout">去「关于」里看看 →</button>
+            <p data-i18n="startS5Body">弹窗底部可「导出字幕」（SRT），皮肤、快捷键与按住 → 倍速在「通用与外观」里设。</p>
+            <button type="button" class="obtn ghost ostart-cta" id="startToGeneral"
+                    data-i18n="startGoGeneral">去「通用与外观」里看看 →</button>
           </div>
           <div class="ostep-art">
             <div class="odemo" role="img" data-i18n-aria="startS5Alt"
@@ -767,57 +862,126 @@
          weight and nobody could tell a setting's footnote from the privacy
          statement. The card titles reuse the keys the nav and the popup
          already carry, so no locale changes hands. -->
-    <section class="oplain" id="secAbout" hidden>
-      <div class="odetail osettings">
-      <h2 class="olabel" data-i18n="openOptions">设置</h2>
-      <div class="orow">
-        <label for="uiLocaleSel" data-i18n="uiLocaleLabel">界面语言</label>
-        <select id="uiLocaleSel"></select>
-      </div>
-      <p class="ohint" data-i18n="uiLocaleHint">只影响这个扩展自己的菜单和设置。画在视频上的少数几个标签仍然跟随浏览器语言。译文语言在弹窗里选；「译文语言列表」那一面只决定弹窗里列出哪些语言。</p>
-      <div class="orow">
-        <!-- span, not label: it labels no control of its own — the radiogroup
-             takes its name from it through aria-labelledby. .orow styles no
-             label specially, so this renders identically. -->
-        <span id="uiSkinLabel" data-i18n="uiSkinLabel">界面外观</span>
-        <!-- 单选，不是下拉：两项，而且挑的是「看起来怎么样」。每行左边三块色
-             是辨认（哪三块由 skins.js 的名单定：底、强调，再加那一套自己的第三个
-             颜色），右边的名字才是名字——光色块读屏念不出来，长词语言也没有落点。
-             选中即生效，不要「应用」按钮。 -->
-        <div class="oskins" id="uiSkinList" role="radiogroup" aria-labelledby="uiSkinLabel"></div>
-      </div>
-      <p class="ohint" data-i18n="uiSkinHint">只影响这个扩展自己的弹窗和设置页。视频上那两行字幕的字体、颜色、字号，在弹窗的「行样式」里调。</p>
-      <!-- Keyboard shortcuts live here and not in the popup: they are bound
-           once and never touched again; the popup is for what changes per video.
-           The keys themselves belong to Chrome — this row is a door to its
-           page, plus one sentence saying nothing is bound until you bind it,
-           which is the only thing a page with no default keys must say. -->
-      <div class="orow">
-        <label for="optShortcuts" data-i18n="optShortcutsLabel">键盘快捷键</label>
-        <button type="button" class="obtn ghost" id="optShortcuts" data-i18n="optShortcutsOpen">设置快捷键</button>
-      </div>
-      <p class="ohint" data-i18n="optShortcutsHint">快捷键由 Chrome 管，不在这个扩展里。默认一个都没绑；能绑的有六件：开关字幕、开关朗读、开关译文行，以及重听这一句、上一句、下一句。</p>
-      <p class="ohint warn" id="optShortcutsFail" hidden data-i18n="optShortcutsFallback">这一页从这里打不开。把 chrome://extensions/shortcuts 粘到地址栏。</p>
-      <div class="orow">
-        <label for="holdSpeedSel" data-i18n="optHoldSpeedLabel">按住 → 键倍速</label>
-        <select id="holdSpeedSel">
-          <option value="0" data-i18n="optHoldSpeedOff">关闭（保持 YouTube 原样）</option>
-          <option value="2" data-i18n="optHoldSpeed2x">2 倍速</option>
-          <option value="3" data-i18n="optHoldSpeed3x">3 倍速</option>
-        </select>
-      </div>
-      <p class="ohint" data-i18n="optHoldSpeedHint">播放视频时按住右方向键临时加速，松开恢复原倍速；短按仍是前进 5 秒，← 键不变。</p>
-      <div class="orow">
-        <label for="aboutReplayTour" data-i18n="aboutTourLabel">新手指引</label>
-        <div class="otour-actions">
-          <button type="button" class="obtn ghost" id="aboutReplayOptTour" data-i18n="optReplaySelfTour">重看设置页引导</button>
-          <button type="button" class="obtn ghost" id="aboutReplayTour" data-i18n="replayTourBtn">在视频页重看引导</button>
+    <section class="oplain" id="secGeneral" hidden>
+      <div class="odetail osettings" id="generalAppearanceCard">
+        <h2 class="olabel" data-i18n="optGeneralAppearance">界面与外观</h2>
+        <div class="orow">
+          <label for="uiLocaleSel" data-i18n="uiLocaleLabel">界面语言</label>
+          <select id="uiLocaleSel"></select>
         </div>
-      </div>
-      <p class="ohint" id="aboutReplayHint" data-i18n="aboutTourHint">跳转到已打开的 YouTube 视频页并重新显示 5 步交互引导。</p>
-      <p class="omsg" id="aboutReplayMsg" role="status" aria-live="polite" hidden></p>
+        <p class="ohint" data-i18n="uiLocaleHint">只影响这个扩展自己的菜单和设置。画在视频上的少数几个标签仍然跟随浏览器语言。译文语言在弹窗里选；「译文语言列表」那一面只决定弹窗里列出哪些语言。</p>
+        <div class="orow">
+          <!-- span, not label: it labels no control of its own — the radiogroup
+               takes its name from it through aria-labelledby. .orow styles no
+               label specially, so this renders identically. -->
+          <span id="uiSkinLabel" data-i18n="uiSkinLabel">界面外观</span>
+          <!-- 单选，不是下拉：两项，而且挑的是「看起来怎么样」。每行左边三块色
+               是辨认（哪三块由 skins.js 的名单定：底、强调，再加那一套自己的第三个
+               颜色），右边的名字才是名字——光色块读屏念不出来，长词语言也没有落点。
+               选中即生效，不要「应用」按钮。 -->
+          <div class="oskins" id="uiSkinList" role="radiogroup" aria-labelledby="uiSkinLabel"></div>
+        </div>
+        <p class="ohint" data-i18n="uiSkinHint">只影响这个扩展自己的弹窗和设置页。视频上那两行字幕的字体、颜色、字号，在弹窗的「行样式」里调。</p>
       </div>
 
+      <div class="odetail oskin-studio" id="skinStudio">
+        <button type="button" class="obtn ghost oskin-studio-toggle" id="skinStudioToggle"
+                aria-expanded="false" aria-controls="skinStudioBody" data-i18n="skinStudioToggle">自定义皮肤与社区皮肤</button>
+        <div class="oskin-studio-body" id="skinStudioBody" hidden>
+          <div class="ofield">
+            <label for="skinNameIn" data-i18n="skinStudioName">皮肤名称</label>
+            <input type="text" id="skinNameIn" maxlength="40" spellcheck="false"
+                   placeholder="例如：Midnight Jade" data-i18n-ph="skinStudioNamePh" />
+          </div>
+          <div class="oskin-pickers">
+            <label class="oskin-pick"><span data-i18n="skinStudioBg">页面底色</span><input type="color" id="skinBgIn" value="#0e0f11" /></label>
+            <label class="oskin-pick"><span data-i18n="skinStudioSurface">卡片底色</span><input type="color" id="skinSurfaceIn" value="#17181b" /></label>
+            <label class="oskin-pick"><span data-i18n="skinStudioTxt">正文文字</span><input type="color" id="skinTxtIn" value="#f1f1f1" /></label>
+            <label class="oskin-pick"><span data-i18n="skinStudioAccent">强调色</span><input type="color" id="skinAccentIn" value="#3ea6ff" /></label>
+            <label class="oskin-pick oskin-pick-hot">
+              <input type="checkbox" id="skinHotUse" />
+              <span data-i18n="skinStudioHotUse">启用第二激活色</span>
+              <input type="color" id="skinHotIn" value="#e06b4f" disabled />
+            </label>
+          </div>
+          <p class="ohint" id="skinCheckMsg" role="status" aria-live="polite"></p>
+          <div class="orow oadv-actions">
+            <button type="button" class="obtn primary" id="skinSaveBtn" data-i18n="skinStudioSave">保存并应用</button>
+            <button type="button" class="obtn ghost" id="skinCopyJsonBtn" data-i18n="skinStudioCopyJson">复制分享 JSON</button>
+            <button type="button" class="obtn ghost" id="skinSubmitBtn" data-i18n="skinStudioSubmit">投稿到社区</button>
+          </div>
+
+          <hr class="oadv-sep" />
+
+          <div class="ofield">
+            <label for="skinImportText" data-i18n="skinStudioImportLabel">导入 JSON 主题包</label>
+            <textarea id="skinImportText" rows="3" spellcheck="false"
+                      placeholder="粘贴自定义或社区皮肤 JSON…" data-i18n-ph="skinStudioImportPh"></textarea>
+            <label class="ochk oadv-chk" id="skinOverlayOptWrap" hidden>
+              <input type="checkbox" id="skinApplyOverlay" />
+              <span data-i18n="skinStudioApplyOverlay">同时套用推荐字幕配色</span>
+            </label>
+            <div class="orow oadv-actions">
+              <button type="button" class="obtn ghost" id="skinImportBtn" data-i18n="skinStudioImportBtn">导入并应用</button>
+            </div>
+          </div>
+
+          <hr class="oadv-sep" />
+
+          <div class="oskin-comm">
+            <div class="orow oadv-actions">
+              <strong class="oskin-comm-title" data-i18n="skinCommunityTitle">社区皮肤库</strong>
+              <span class="ospacer"></span>
+              <button type="button" class="obtn ghost" id="skinCommRefresh" data-i18n="skinCommunityRefresh">刷新社区皮肤</button>
+            </div>
+            <p class="ohint" data-i18n="skinCommunityHint">由 GitHub 开源社区投稿并自动校验对比度，点击刷新时才从公开索引拉取。</p>
+            <label class="ochk oadv-chk" id="skinCommOverlayWrap" hidden>
+              <input type="checkbox" id="skinCommApplyOverlay" />
+              <span data-i18n="skinStudioApplyOverlay">同时套用推荐字幕配色</span>
+            </label>
+            <div class="oskin-comm-list" id="skinCommList"></div>
+          </div>
+          <p class="omsg" id="skinStudioMsg" role="status" aria-live="polite" hidden></p>
+        </div>
+      </div>
+
+      <div class="odetail osettings" id="generalShortcutsCard">
+        <h2 class="olabel" data-i18n="optGeneralShortcuts">快捷操作</h2>
+        <!-- Keyboard shortcuts live here and not in the popup: they are bound
+             once and never touched again; the popup is for what changes per video.
+             The keys themselves belong to Chrome — this row is a door to its
+             page, plus one sentence saying nothing is bound until you bind it,
+             which is the only thing a page with no default keys must say. -->
+        <div class="orow">
+          <label for="optShortcuts" data-i18n="optShortcutsLabel">键盘快捷键</label>
+          <button type="button" class="obtn ghost" id="optShortcuts" data-i18n="optShortcutsOpen">设置快捷键</button>
+        </div>
+        <p class="ohint" data-i18n="optShortcutsHint">快捷键由 Chrome 管，不在这个扩展里。默认一个都没绑；能绑的有六件：开关字幕、开关朗读、开关译文行，以及重听这一句、上一句、下一句。</p>
+        <p class="ohint warn" id="optShortcutsFail" hidden data-i18n="optShortcutsFallback">这一页从这里打不开。把 chrome://extensions/shortcuts 粘到地址栏。</p>
+        <div class="orow">
+          <label for="holdSpeedSel" data-i18n="optHoldSpeedLabel">按住 → 键倍速</label>
+          <select id="holdSpeedSel">
+            <option value="0" data-i18n="optHoldSpeedOff">关闭（保持 YouTube 原样）</option>
+            <option value="2" data-i18n="optHoldSpeed2x">2 倍速</option>
+            <option value="3" data-i18n="optHoldSpeed3x">3 倍速</option>
+          </select>
+        </div>
+        <p class="ohint" data-i18n="optHoldSpeedHint">播放视频时按住右方向键临时加速，松开恢复原倍速；短按仍是前进 5 秒，← 键不变。</p>
+      </div>
+
+      <div class="odetail" id="cfgBackupCard">
+        <h2 class="olabel" data-i18n="optCfgBackupTitle">配置备份与还原</h2>
+        <p class="ohint" data-i18n="optCfgBackupHint">导出或导入当前设置（JSON 文件）。默认不包含 API Key，避免密钥以明文保存。</p>
+        <div class="orow oadv-actions">
+          <button type="button" class="obtn ghost" id="cfgExportBtn" data-i18n="optCfgExport">导出配置 (JSON)</button>
+          <button type="button" class="obtn ghost" id="cfgImportBtn" data-i18n="optCfgImport">导入配置 (JSON)</button>
+          <input type="file" id="cfgImportFile" accept=".json,application/json" hidden />
+        </div>
+        <p class="omsg" id="cfgBackupMsg" role="status" aria-live="polite" hidden></p>
+      </div>
+    </section>
+
+    <section class="oplain" id="secAbout" hidden>
       <div class="odetail">
       <h2 class="olabel" data-i18n="optNavAbout">关于</h2>
       <p class="oabout-ver">
@@ -827,7 +991,7 @@
       <p data-i18n="aboutBlurb">
         给 YouTube 加一层双语字幕：原文一行、译文一行，字体、颜色、位置都能自己调。开源、免费、无广告。
       </p>
-      <p class="oabout-privacy" data-i18n="aboutPrivacy">扩展没有我们的服务器，也不做任何统计。字幕文本只发往你选的服务：你选的翻译服务，以及在你开启时，朗读用的语音服务商和你为总结配置的那一家。用自带 Key 时，Key 只保存在这台电脑上。</p>
+      <p class="oabout-privacy" data-i18n="aboutPrivacy">默认情况下，扩展不会连接任何开发者服务器，也不做统计。字幕文本只发往你选的服务（以及开启后你选的朗读或总结服务商）。API Key 只保存在这台电脑上。只有当你点击刷新时，Vertex 模型目录和社区皮肤才会从 gythiro.github.io 读取公开的静态 JSON。可选的共享 AI 译文（默认关闭）开启使用后仅向你配置的 *.workers.dev 地址发送视频 ID 的 4 位哈希前缀拉取匿名桶；开启共享仅上传公开视频的译文与句指纹，绝不上传原文字幕或 API Key。</p>
       <p class="olinks">
         <a id="aboutSite" target="_blank" rel="noopener" data-i18n="ftSiteLabel">官网</a>
         <a id="aboutGithub" target="_blank" rel="noopener">GitHub</a>
@@ -860,60 +1024,6 @@
           <button type="button" class="obtn ghost" id="aboutDiag" data-i18n="diagCopy">复制诊断信息</button>
           <a class="olink-out" id="troubleFeedback" target="_blank" rel="noopener"
              data-i18n="optFeedbackLink">反馈问题</a>
-        </div>
-      </div>
-
-      <div class="odetail oadv" id="aboutAdvanced">
-        <button type="button" class="oadv-toggle" id="advToggle"
-                aria-expanded="false" aria-controls="advBody">
-          <span class="olabel" data-i18n="optAdvTitle">高级选项</span>
-          <span class="oadv-sub" data-i18n="optAdvSub">配置备份 · 自定义提示词</span>
-          <svg class="oadv-chev" viewBox="0 0 24 24" width="16" height="16" fill="none"
-               stroke="currentColor" stroke-width="2" stroke-linecap="round"
-               stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-        </button>
-
-        <div class="oadv-body" id="advBody" hidden>
-          <div class="oadv-group">
-            <h3 class="oadv-hd" data-i18n="optCfgBackupTitle">配置备份与还原</h3>
-            <p class="ohint" data-i18n="optCfgBackupHint">导出或导入当前设置（JSON 文件）。默认不包含 API Key，避免密钥以明文保存。</p>
-            <div class="orow oadv-actions">
-              <button type="button" class="obtn ghost" id="cfgExportBtn" data-i18n="optCfgExport">导出配置 (JSON)</button>
-              <button type="button" class="obtn ghost" id="cfgImportBtn" data-i18n="optCfgImport">导入配置 (JSON)</button>
-              <input type="file" id="cfgImportFile" accept=".json,application/json" hidden />
-            </div>
-            <p class="omsg" id="cfgBackupMsg" role="status" aria-live="polite" hidden></p>
-          </div>
-
-          <hr class="oadv-sep" />
-
-          <div class="oadv-group">
-            <h3 class="oadv-hd" data-i18n="optPromptTitle">自定义翻译提示词</h3>
-            <div class="ofield" id="promptExtraRow">
-              <label for="byoPromptExtra" data-i18n="optPromptExtraLabel">补充翻译指令（安全追加）</label>
-              <textarea id="byoPromptExtra" rows="3" maxlength="1500" spellcheck="false"
-                        placeholder="例如：保留专业术语与代码英文；译文更贴近口语。"
-                        data-i18n-ph="optPromptExtraPh"></textarea>
-              <p class="ohint" data-i18n="optPromptExtraHint">追加在内置对齐规则末尾，不破坏字幕行号格式；对自带 Key 的聊天模型生效（DeepL 与免费引擎不使用提示词）。</p>
-            </div>
-
-            <p class="oneed oadv-warn" id="promptRiskNote" data-i18n="optPromptRiskWarn">改写整段系统提示词可能破坏字幕行号对齐、触发拆分重试并消耗更多 API 额度。建议先点击上方「导出配置」备份当前设置。</p>
-            <label class="ochk ochk-primary oadv-chk">
-              <input type="checkbox" id="byoPromptOverride" />
-              <span data-i18n="optPromptUnlockLabel">我已了解风险并已备份配置，解锁整段系统提示词覆盖</span>
-            </label>
-
-            <div class="ofield" id="byoPromptSystemWrap" hidden>
-              <label for="byoPromptSystem" data-i18n="optPromptSystemLabel">完整系统提示词（覆盖内置规则）</label>
-              <textarea id="byoPromptSystem" rows="6" maxlength="2000" spellcheck="false"></textarea>
-              <p class="ohint" data-i18n="optPromptSystemHint">留空时仍使用内置提示词。支持 {{lang}}（目标语言）与 {{count}}（行数）占位符；请自行保留 N|译文 或 G.K|译文 输出规则。</p>
-            </div>
-
-            <div class="orow oadv-actions">
-              <button type="button" class="obtn ghost" id="byoPromptReset" data-i18n="optPromptReset">恢复默认提示词</button>
-            </div>
-            <p class="omsg" id="promptMsg" role="status" aria-live="polite" hidden></p>
-          </div>
         </div>
       </div>
     </section>
@@ -984,6 +1094,7 @@
   <script src="languages.js"></script>
   <script src="fonts.js"></script>
   <script src="providers.js"></script>
+  <script src="pool.js"></script>
   <script src="provider-icons.js"></script>
   <script src="i18n-runtime.js"></script>
   <script src="diag.js"></script>

@@ -375,10 +375,19 @@ function renderModelField(p) {
   const choices = modelChoices(p);
 
   sel.textContent = "";
+  const saved = modelFor(p.id) || p.defaultModel;
+  const known = saved && choices.includes(saved);
+  if (choices.length && !saved) {
+    const ph = document.createElement("option");
+    ph.value = "";
+    ph.disabled = true;
+    ph.textContent = t("optModelPickPh", "请选择一个模型…");
+    sel.appendChild(ph);
+  }
   for (const id of choices) {
     const o = document.createElement("option");
     o.value = id;
-    o.textContent = id + (id === p.defaultModel ? "  ·  " + t("optRecommended", "推荐") : "");
+    o.textContent = id + (p.defaultModel && id === p.defaultModel ? "  ·  " + t("optRecommended", "推荐") : "");
     sel.appendChild(o);
   }
   const customOpt = document.createElement("option");
@@ -386,9 +395,7 @@ function renderModelField(p) {
   customOpt.textContent = t("optModelCustom", "自定义…");
   sel.appendChild(customOpt);
 
-  const saved = modelFor(p.id) || p.defaultModel;
-  const known = saved && choices.includes(saved);
-  sel.value = known ? saved : CUSTOM_MODEL;
+  sel.value = known ? saved : (choices.length && !saved ? "" : CUSTOM_MODEL);
   sel.hidden = false;
 
   const typing = sel.value === CUSTOM_MODEL;
@@ -635,6 +642,11 @@ function renderDetail() {
   const priceLink = $("pPricingLink");
   priceLink.hidden = !pricingUrl;
   if (pricingUrl) priceLink.href = pricingUrl;
+  const modelsLink = $("pModelsLink");
+  if (modelsLink) {
+    modelsLink.hidden = !p.modelsDocUrl;
+    if (p.modelsDocUrl) modelsLink.href = p.modelsDocUrl;
+  }
   // The guide's sections are named after the provider, except the custom one:
   // there is no #custom section and never was, so choosing it and pressing
   // "see the guide" landed at the top of the page. What that reader wants is
@@ -674,9 +686,14 @@ function showMsg(text, kind, detail) {
 // The rate-limit sentence promises the extension is already retrying, which is
 // true of the translation lane and false of a button the reader just pressed:
 // nothing retries a probe. Same code, different room, different sentence.
-function testErrText(code, provider) {
+function testErrText(code, provider, detail) {
   if (code === "limited") {
     return t("byoErrLimitedTest", "服务商正在限流。等一会儿再按一次。");
+  }
+  if (provider && provider.id === "vertex" && code === "badRequest" &&
+      /\/locations\/[a-z0-9-]+\//i.test(String(detail || ""))) {
+    return t("byoErrVertexRegion404",
+      "该模型在你这把 Vertex Key 所属区域暂未开放。可点上方「用我的 Key 拉取模型」查看当前区域可用列表，或改用 Google Gemini 接口。");
   }
   return errText(code, provider);
 }
@@ -872,13 +889,23 @@ function withSetup(btn, busyLabel, onError, run, adopt) {
   // use" tick. Asking here costs nothing and changes nothing on the way out.
   // Guarded on adopt: fetching the model list is exactly the case where the
   // model is legitimately still empty.
-  if (adopt !== false && pl.provider.kind === "llm" && !pl.model) {
-    // Nine of the twelve ship no model list, so "choose one from the list"
-    // points at a dropdown holding nothing but "Custom…". Name the door that
-    // is actually there.
-    const canPick = (pl.provider.models && pl.provider.models.length) ||
-      (fetchedModels[pl.provider.id] || []).length;
-    onError(canPick ? "noModel" : "noModelEmpty"); return;
+  let effectiveAdopt = adopt !== false;
+  let effectiveRun = run;
+  if (effectiveAdopt && pl.provider.kind === "llm" && !pl.model) {
+    const choices = modelChoices(pl.provider);
+    if (!choices.length && !pl.provider.noModelList && !pl.provider.modelIsEndpointId) {
+      // No model chosen and no list yet: save the key without switching the
+      // active provider, fetch the live list, and let the user pick explicitly
+      // instead of billing a test request to an arbitrary model.
+      effectiveAdopt = false;
+      effectiveRun = autoFetchBeforeTest;
+    } else {
+      onError(choices.length ? "noModel" : "noModelEmpty");
+      const target = (choices.length && $("modelSel").value !== CUSTOM_MODEL)
+        ? $("modelSel") : $("modelInput");
+      if (target && !target.hidden) { try { target.focus(); } catch (_e) { /* ignore */ } }
+      return;
+    }
   }
 
   const label = btn.textContent;
@@ -893,13 +920,13 @@ function withSetup(btn, busyLabel, onError, run, adopt) {
     // model list must not CLEAR one either: its button stays live while a test
     // is in flight, and clearing the snapshot there left a failed test with
     // nothing to put back.
-    if (adopt !== false) {
+    if (effectiveAdopt) {
       byoInUseBeforeTest = {
         provider: state.byoProvider, model: state.byoModel, baseUrl: state.byoBaseUrl
       };
     }
-    (adopt === false ? persistForProvider(pl) : persist(pl))
-      .then(() => run(pl))
+    (effectiveAdopt ? persist(pl) : persistForProvider(pl))
+      .then(() => effectiveRun(pl))
       // A rejection here would otherwise be swallowed and read as a no-op.
       .catch((err) => onError((err && err.code) || "failed"))
       .then(done, done);
@@ -924,6 +951,30 @@ function withSetup(btn, busyLabel, onError, run, adopt) {
   }
 }
 
+function isModelNotFoundResp(resp) {
+  if (!resp || resp.ok) return false;
+  if (resp.status === 404) return true;
+  if (resp.code === "badRequest" && resp.detail) {
+    return /model.{0,32}(not found|does not exist|deprecated|retired|unsupported|no longer available)|not_found/i
+      .test(String(resp.detail));
+  }
+  return false;
+}
+
+async function recoverModelsOnNotFound(p) {
+  if (!p || p.kind !== "llm" || p.noModelList) return;
+  try {
+    const resp = await sendToBackground({ type: "byoModels", provider: p.id, force: true });
+    if (!resp || !resp.ok || !resp.models || !resp.models.length) return;
+    if (current() !== p) return;
+    fetchedModels[p.id] = resp.models;
+    catalogSave("m", p.id, resp, resp.models, null);
+    renderModelField(p);
+    showModelMsg(tsub("optModelAutoRecovered", [String(resp.models.length)],
+      "当前模型已不可用——已用你的 Key 拉到 " + resp.models.length + " 个可用模型，请在上方重选后再测。"), "warn");
+  } catch (_e) { /* best-effort recovery */ }
+}
+
 async function runTest(pl) {
   showMsg("", null);
   try {
@@ -938,7 +989,34 @@ async function runTest(pl) {
     } else {
       markVerified(pl.provider.id, false);
       restoreByoAfterFailedTest(pl);
-      showMsg(testErrText(resp && resp.code, pl.provider), "err", resp && resp.detail);
+      showMsg(testErrText(resp && resp.code, pl.provider, resp && resp.detail), "err", resp && resp.detail);
+      if (isModelNotFoundResp(resp)) recoverModelsOnNotFound(pl.provider);
+    }
+  } finally {
+    paintKeyField(pl.provider);
+    renderList();
+  }
+}
+
+async function autoFetchBeforeTest(pl) {
+  showMsg("", null);
+  try {
+    const resp = await sendToBackground({ type: "byoModels", provider: pl.provider.id, force: true });
+    if (resp && resp.ok && resp.models && resp.models.length) {
+      fetchedModels[pl.provider.id] = resp.models;
+      catalogSave("m", pl.provider.id, resp, resp.models, null);
+      if (current() === pl.provider) renderModelField(pl.provider);
+      showModelMsg("", null);
+      const n = String(resp.models.length);
+      showMsg(tsub("optModelAutoFetchedPick", [n],
+        "已保存 Key 并拉到 " + n + " 个可用模型——请在上方选一个，再点「保存并测通」。"),
+        resp.rateLimited ? "warn" : "ok");
+      const sel = $("modelSel");
+      if (sel && !sel.hidden) { try { sel.focus(); } catch (_e) { /* ignore */ } }
+    } else {
+      showMsg(resp && resp.code
+        ? listErrText(resp.code, pl.provider)
+        : t("optModelsFailed", "拉取失败——可以直接手填模型名。"), "err");
     }
   } finally {
     paintKeyField(pl.provider);
@@ -952,13 +1030,21 @@ async function runFetchModels(pl) {
     // Name the provider being asked about. Without it the worker answers for
     // whichever one the extension is translating with, which is why this used
     // to switch over first.
-    const resp = await sendToBackground({ type: "byoModels", provider: pl.provider.id });
+    const resp = await sendToBackground({ type: "byoModels", provider: pl.provider.id, force: true });
     if (resp && resp.ok && resp.models && resp.models.length) {
       fetchedModels[pl.provider.id] = resp.models;
       catalogSave("m", pl.provider.id, resp, resp.models, null);
       renderModelField(pl.provider);
-      showModelMsg(tsub("optModelsFetched", [String(resp.models.length)],
-        "拉到 " + resp.models.length + " 个模型"), "ok");
+      const n = String(resp.models.length);
+      if (resp.rateLimited) {
+        showModelMsg(tsub("optModelsFetchedPartial", [n],
+          "拉到 " + n + " 个模型（触发限流，列表可能不全，稍后可重试）"), "warn");
+      } else if (resp.catalogStale) {
+        showModelMsg(tsub("optModelsCatalogStale", [n],
+          "拉到 " + n + " 个模型（远端候选目录超过 7 天未更新）"), "warn");
+      } else {
+        showModelMsg(tsub("optModelsFetched", [n], "拉到 " + n + " 个模型"), "ok");
+      }
     } else {
       showModelMsg(resp && resp.code
         ? listErrText(resp.code, pl.provider)
@@ -986,7 +1072,7 @@ async function runFetchModels(pl) {
 // failure into a hard one for those keys: no default, no list, no way forward
 // but typing a name the reader does not know.
 function freshenModels(p) {
-  if (!p || p.kind !== "llm" || p.custom || p.noKey || p.noModelList) return;
+  if (!p || p.kind !== "llm" || p.custom || p.noKey || p.noModelList || p.vertexModelProbe) return;
   sendToBackground({ type: "byoModels", provider: p.id })
     .then((resp) => {
       if (!resp || !resp.ok || !resp.models || !resp.models.length) return;   // silent
@@ -1154,11 +1240,15 @@ function removeLang(code) {
 const SECTIONS = {
   start: { el: "secStart", title: "optNavStart", crumb: "optNavStart", intro: "startIntro" },
   setup: { el: "detail", title: "optTitle", crumb: "optNavSetup", intro: "optIntro" },
+  pool: { el: "secPool", title: "poolCardTitle", crumb: "optNavPool", intro: "poolSecIntro" },
   langs: { el: "secLangs", title: "optNavLangs", crumb: "optNavLangs", intro: "langsIntro" },
   fonts: { el: "secFonts", title: "optNavFonts", crumb: "optNavFonts", intro: "fontsIntro" },
   readaloud: { el: "secReadaloud", title: "optNavReadaloud", crumb: "optNavReadaloud", intro: "ttsIntro" },
+  general: { el: "secGeneral", title: "optNavGeneral", crumb: "optNavGeneral", intro: "generalIntro" },
   about: { el: "secAbout", title: "optNavAbout", crumb: "optNavAbout", intro: "aboutIntro" }
 };
+let refreshPoolCommunityStats = () => {};
+let setSkinStudioOpen = () => {};
 
 function showSection(name) {
   const sec = SECTIONS[name] ? name : "setup";
@@ -1174,6 +1264,7 @@ function showSection(name) {
   $("plistWrap").hidden = sec !== "setup" && sec !== "readaloud";
   if (!$("plistWrap").hidden) renderList();
   if (sec === "readaloud") ttsKeysRefresh();
+  if (sec === "pool") refreshPoolCommunityStats();
   // The font list is read (and probed) only once someone opens this pane —
   // the probe measures every installed font, which is not free.
   if (sec === "fonts") wantFonts();
@@ -1917,11 +2008,11 @@ const DEFAULT_SYSTEM_PROMPT =
   "- Keep names, numbers and code as-is. Natural spoken register, no honorific padding.";
 
 const CFG_EXPORT_KEYS = [
-  "enabled", "targetLang", "uiLocale", "uiSkin",
+  "enabled", "targetLang", "uiLocale", "uiSkin", "uiCustomSkin",
   "ttsEnabled", "ttsVolume", "ttsDuckPct", "ttsProvider", "ttsVoice",
   "ttsRegion", "ttsBaseUrl", "ttsComplete", "ttsModelBy",
   "langShown", "engine", "byoProvider", "byoModel", "byoBaseUrl",
-  "byoModelBy", "byoSiteBy", "byoPrefetch",
+  "byoModelBy", "byoSiteBy", "byoPrefetch", "byoThinking",
   "byoPromptExtra", "byoPromptOverride", "byoPromptSystem",
   "updateNotes", "holdSpeed",
   "order", "rowGap", "position", "posMode",
@@ -1998,6 +2089,8 @@ function sanitizeConfigObject(raw) {
       if (v === "preset" || v === "custom") out[k] = v;
     } else if (k === "byoPrefetch") {
       if (v === "standard" || v === "lean") out[k] = v;
+    } else if (k === "byoThinking") {
+      if (v === "off" || v === "auto") out[k] = v;
     } else if (k === "uiLocale") {
       const names = self.YTDS_I18N && self.YTDS_I18N.SELF_NAMES;
       if (v === "auto" || (typeof v === "string" && names && Object.prototype.hasOwnProperty.call(names, v))) {
@@ -2005,9 +2098,14 @@ function sanitizeConfigObject(raw) {
       }
     } else if (k === "uiSkin") {
       const S = self.YTDS_SKINS;
-      if (typeof v === "string" && S && Array.isArray(S.list) && S.list.some((s) => s.id === v)) {
+      if (typeof v === "string" && S && (v === S.CUSTOM_ID ||
+          (Array.isArray(S.list) && S.list.some((s) => s.id === v)))) {
         out[k] = v;
       }
+    } else if (k === "uiCustomSkin") {
+      const S = self.YTDS_SKINS;
+      const checked = S && S.validateThemePack ? S.validateThemePack(v) : null;
+      if (checked && checked.ok) out[k] = checked.pack;
     } else if (k === "targetLang") {
       if (typeof v === "string" && LANGS && LANGS.get(v)) out[k] = v;
     } else if (k === "langShown") {
@@ -2082,7 +2180,8 @@ function sanitizeConfigObject(raw) {
   return count > 0 ? { ok: true, settings: out, count } : { ok: false };
 }
 
-function exportConfigBackup() {
+function exportConfigBackup(msgId) {
+  const targetMsg = msgId || "cfgBackupMsg";
   chrome.storage.sync.get(null, (got) => {
     const src = got || {};
     const settings = {};
@@ -2109,7 +2208,7 @@ function exportConfigBackup() {
     a.click();
     a.remove();
     setTimeout(() => { try { URL.revokeObjectURL(url); } catch (_e) { /* ignore */ } }, 1000);
-    showAdvMsg("cfgBackupMsg", t("optCfgExported", "已导出配置备份（不含 API Key）。"), "ok");
+    showAdvMsg(targetMsg, t("optCfgExported", "已导出配置备份（不含 API Key）。"), "ok");
   });
 }
 
@@ -2132,7 +2231,13 @@ async function importConfigBackup(file) {
   }
   const next = res.settings;
   await new Promise((resolve) => chrome.storage.sync.set(next, resolve));
-  if (next.uiSkin && self.YTDS_SKINS) self.YTDS_SKINS.set(next.uiSkin);
+  if (self.YTDS_SKINS) {
+    if (next.uiSkin === self.YTDS_SKINS.CUSTOM_ID && next.uiCustomSkin) {
+      await self.YTDS_SKINS.setCustom(next.uiCustomSkin);
+    } else if (next.uiSkin) {
+      await self.YTDS_SKINS.set(next.uiSkin);
+    }
+  }
   if ("byoProvider" in next) state.byoProvider = next.byoProvider;
   if ("byoModel" in next) state.byoModel = next.byoModel;
   if ("byoBaseUrl" in next) state.byoBaseUrl = next.byoBaseUrl;
@@ -2140,12 +2245,22 @@ async function importConfigBackup(file) {
   if ("byoSiteBy" in next) siteBy = Object.assign(Object.create(null), next.byoSiteBy);
   if ("holdSpeed" in next && $("holdSpeedSel")) $("holdSpeedSel").value = String(next.holdSpeed);
   if ("byoPrefetch" in next && $("byoPrefetch")) $("byoPrefetch").value = next.byoPrefetch;
+  if ("byoThinking" in next && $("byoThinking")) $("byoThinking").value = next.byoThinking;
   if ("uiLocale" in next && $("uiLocaleSel")) $("uiLocaleSel").value = next.uiLocale;
   paintPromptFields(next);
   renderList();
   renderDetail();
   showAdvMsg("cfgBackupMsg",
     tsub("optCfgImported", [String(res.count)], "已导入 " + res.count + " 项设置（不含 API Key）。"), "ok");
+}
+
+function syncPromptActiveDot() {
+  const dot = $("promptActiveDot");
+  const extraEl = $("byoPromptExtra");
+  const overEl = $("byoPromptOverride");
+  if (!dot || !extraEl || !overEl) return;
+  const active = (extraEl.value || "").trim().length > 0 || !!overEl.checked;
+  dot.hidden = !active;
 }
 
 function paintPromptFields(src) {
@@ -2166,6 +2281,7 @@ function paintPromptFields(src) {
   } else if (on && !sysEl.value.trim()) {
     sysEl.value = DEFAULT_SYSTEM_PROMPT;
   }
+  syncPromptActiveDot();
 }
 
 function setAdvancedOpen(open) {
@@ -2184,7 +2300,9 @@ function initAdvanced() {
   }
 
   const expBtn = $("cfgExportBtn");
-  if (expBtn) expBtn.addEventListener("click", exportConfigBackup);
+  if (expBtn) expBtn.addEventListener("click", () => exportConfigBackup("cfgBackupMsg"));
+  const quickExpBtn = $("promptQuickBackup");
+  if (quickExpBtn) quickExpBtn.addEventListener("click", () => exportConfigBackup("promptMsg"));
   const impBtn = $("cfgImportBtn");
   const impFile = $("cfgImportFile");
   if (impBtn && impFile) {
@@ -2222,8 +2340,12 @@ function initAdvanced() {
   extraEl.addEventListener("input", () => {
     clearTimeout(extraTimer);
     extraTimer = setTimeout(saveExtra, 250);
+    syncPromptActiveDot();
   });
-  extraEl.addEventListener("change", saveExtra);
+  extraEl.addEventListener("change", () => {
+    saveExtra();
+    syncPromptActiveDot();
+  });
 
   sysEl.addEventListener("input", () => {
     clearTimeout(sysTimer);
@@ -2238,6 +2360,7 @@ function initAdvanced() {
       sysEl.value = DEFAULT_SYSTEM_PROMPT;
     }
     chrome.storage.sync.set({ byoPromptOverride: on });
+    syncPromptActiveDot();
   });
 
   resetBtn.addEventListener("click", () => {
@@ -2252,6 +2375,7 @@ function initAdvanced() {
       byoPromptOverride: false,
       byoPromptSystem: ""
     });
+    syncPromptActiveDot();
     showAdvMsg("promptMsg", t("optPromptResetDone", "已恢复默认提示词。"), "ok");
   });
 }
@@ -2269,8 +2393,10 @@ function initAbout() {
   }
   initUiLocale();
   initPrefetch();
+  initThinking();
   initHoldSpeed();
   initUiSkin();
+  initPool();
   initAdvanced();
   wireTablistKeys($("plist"), ".pitem");
   nameSkipLinks();
@@ -3679,7 +3805,19 @@ function initUiSkin() {
 
   const paint = (cur) => {
     box.textContent = "";
-    for (const sk of S.list) {
+    const items = S.list.slice();
+    const customPack = S.getCustom && S.getCustom();
+    if (customPack) {
+      const v = S.validateThemePack ? S.validateThemePack(customPack) : null;
+      if (v && v.ok) {
+        items.push({
+          id: S.CUSTOM_ID,
+          name: tsub("skinCustomRadio", [v.pack.name], "自定义：" + v.pack.name),
+          swatch: v.swatch
+        });
+      }
+    }
+    for (const sk of items) {
       const row = document.createElement("label");
       row.className = "oskin" + (sk.id === cur ? " on" : "");
       const input = document.createElement("input");
@@ -3710,16 +3848,298 @@ function initUiSkin() {
     }
   };
 
-  chrome.storage.sync.get({ [S.KEY]: S.DEFAULT }, (got) => paint(S.get(got && got[S.KEY]).id));
-  // Changed elsewhere (a second settings tab, or a reset from the popup):
-  // skins.js has already repainted the page — this only keeps the radio from
-  // disagreeing with what the reader is looking at.
+  chrome.storage.sync.get({ [S.KEY]: S.DEFAULT, [S.CUSTOM_KEY]: null }, () => paint(S.current()));
+  // Changed elsewhere (a second settings tab, custom skin save, or popup reset).
   try {
     chrome.storage.onChanged.addListener((ch, area) => {
-      if (area !== "sync" || !ch[S.KEY]) return;
-      mark(S.get(ch[S.KEY].newValue).id);
+      if (area !== "sync") return;
+      if (ch[S.CUSTOM_KEY]) {
+        paint(S.current());
+        return;
+      }
+      if (ch[S.KEY]) mark(S.get(ch[S.KEY].newValue).id);
     });
   } catch (_e) { /* ignore */ }
+  initSkinStudio(paint);
+}
+
+const COMMUNITY_SKINS_INDEX_URL = "https://gythiro.github.io/yt-dual-subs/skins/index.json";
+const SKIN_SUBMIT_ISSUE_URL = "https://github.com/Gythiro/yt-dual-subs/issues/new?template=submit_skin.yml";
+
+async function sha256HexText(str) {
+  const buf = new TextEncoder().encode(String(str || ""));
+  const dig = await crypto.subtle.digest("SHA-256", buf);
+  return [...new Uint8Array(dig)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+function initSkinStudio(repaintRadios) {
+  const S = self.YTDS_SKINS;
+  const toggleBtn = $("skinStudioToggle");
+  const body = $("skinStudioBody");
+  if (!S || !toggleBtn || !body) return;
+
+  const nameIn = $("skinNameIn");
+  const bgIn = $("skinBgIn");
+  const surfIn = $("skinSurfaceIn");
+  const txtIn = $("skinTxtIn");
+  const accIn = $("skinAccentIn");
+  const hotUse = $("skinHotUse");
+  const hotIn = $("skinHotIn");
+  const checkMsg = $("skinCheckMsg");
+  const saveBtn = $("skinSaveBtn");
+  const copyBtn = $("skinCopyJsonBtn");
+  const submitBtn = $("skinSubmitBtn");
+  const importText = $("skinImportText");
+  const overlayWrap = $("skinOverlayOptWrap");
+  const applyOverlayChk = $("skinApplyOverlay");
+  const importBtn = $("skinImportBtn");
+  const commRefreshBtn = $("skinCommRefresh");
+  const commOverlayWrap = $("skinCommOverlayWrap");
+  const commApplyOverlayChk = $("skinCommApplyOverlay");
+  const commList = $("skinCommList");
+
+  const buildDraftPack = () => {
+    const nm = (nameIn.value || "").trim() || "My Theme";
+    const id = nm.toLowerCase().replace(/[^a-z0-9-]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40) || "my-theme";
+    const ui = {
+      bg: bgIn.value,
+      surface: surfIn.value,
+      txt: txtIn.value,
+      accent: accIn.value
+    };
+    if (hotUse.checked) ui.hot = hotIn.value;
+    return { schema: 1, id, name: nm, ui };
+  };
+
+  const paintHealth = (v) => {
+    if (!checkMsg) return;
+    if (!v || !v.ok) {
+      checkMsg.textContent = t("skinStudioImportErr", "JSON 格式或色值无效，请检查后重试。");
+      checkMsg.classList.remove("ok");
+      checkMsg.classList.add("warn");
+      return;
+    }
+    const c = v.checks;
+    checkMsg.classList.toggle("ok", !!c.allPass);
+    checkMsg.classList.toggle("warn", !c.allPass);
+    checkMsg.textContent = c.allPass
+      ? tsub("skinStudioCheckPass", [String(c.txtRatio), String(c.accentRatio)],
+          "可读性达标：正文 " + c.txtRatio + ":1 · 强调 " + c.accentRatio + ":1 · 状态色不混淆")
+      : tsub("skinStudioCheckWarn", [String(c.txtRatio), String(c.accentRatio)],
+          "建议微调：正文 " + c.txtRatio + ":1 · 强调 " + c.accentRatio + ":1（需 ≥ 4.5:1 且与红绿状态色区分）");
+  };
+
+  const loadFromActiveCustom = () => {
+    const cur = S.getCustom && S.getCustom();
+    if (cur && cur.ui) {
+      nameIn.value = cur.name || "";
+      if (S.normHex(cur.ui.bg)) bgIn.value = S.normHex(cur.ui.bg);
+      if (S.normHex(cur.ui.surface)) surfIn.value = S.normHex(cur.ui.surface);
+      if (S.normHex(cur.ui.txt)) txtIn.value = S.normHex(cur.ui.txt);
+      if (S.normHex(cur.ui.accent)) accIn.value = S.normHex(cur.ui.accent);
+      const hasHot = !!S.normHex(cur.ui.hot);
+      hotUse.checked = hasHot;
+      hotIn.disabled = !hasHot;
+      if (hasHot) hotIn.value = S.normHex(cur.ui.hot);
+    }
+    paintHealth(S.validateThemePack(buildDraftPack()));
+  };
+
+  const onDraftChange = () => {
+    hotIn.disabled = !hotUse.checked;
+    const v = S.previewCustom(buildDraftPack());
+    paintHealth(v);
+  };
+
+  setSkinStudioOpen = (open) => {
+    body.hidden = !open;
+    toggleBtn.setAttribute("aria-expanded", String(!!open));
+    if (open) loadFromActiveCustom();
+  };
+
+  toggleBtn.addEventListener("click", () => {
+    setSkinStudioOpen(body.hidden);
+  });
+
+  for (const el of [bgIn, surfIn, txtIn, accIn, hotIn]) {
+    el.addEventListener("input", onDraftChange);
+  }
+  hotUse.addEventListener("change", onDraftChange);
+  nameIn.addEventListener("input", () => paintHealth(S.validateThemePack(buildDraftPack())));
+
+  saveBtn.addEventListener("click", async () => {
+    const res = await S.setCustom(buildDraftPack());
+    if (res && res.ok) {
+      if (repaintRadios) repaintRadios(S.CUSTOM_ID);
+      showAdvMsg("skinStudioMsg", t("skinStudioSaved", "已保存并应用自定义皮肤。"), "ok");
+    } else {
+      showAdvMsg("skinStudioMsg", t("skinStudioImportErr", "JSON 格式或色值无效，请检查后重试。"), "err");
+    }
+  });
+
+  copyBtn.addEventListener("click", async () => {
+    const v = S.validateThemePack(buildDraftPack());
+    if (!v.ok) {
+      showAdvMsg("skinStudioMsg", t("skinStudioImportErr", "JSON 格式或色值无效，请检查后重试。"), "err");
+      return;
+    }
+    const text = JSON.stringify(v.pack, null, 2);
+    try {
+      await navigator.clipboard.writeText(text);
+      showAdvMsg("skinStudioMsg", t("skinStudioCopied", "已复制皮肤 JSON，可分享或投稿到社区。"), "ok");
+    } catch (_e) {
+      importText.value = text;
+      importText.select();
+      showAdvMsg("skinStudioMsg", t("skinStudioCopied", "已复制皮肤 JSON，可分享或投稿到社区。"), "ok");
+    }
+  });
+
+  submitBtn.addEventListener("click", () => {
+    const v = S.validateThemePack(buildDraftPack());
+    const title = encodeURIComponent("[Skin] " + (v.ok ? v.pack.name : "Custom"));
+    const bodyParam = v.ok ? "&skin_json=" + encodeURIComponent(JSON.stringify(v.pack, null, 2)) : "";
+    window.open(SKIN_SUBMIT_ISSUE_URL + "&title=" + title + bodyParam, "_blank", "noopener");
+  });
+
+  const applyOptionalOverlay = (pack, shouldApply) => {
+    if (!shouldApply || !pack || !pack.overlay) return;
+    const patch = {};
+    for (const k of S.OVERLAY_COLOR_KEYS) {
+      if (pack.overlay[k]) patch[k] = pack.overlay[k];
+    }
+    if (Object.keys(patch).length) {
+      try { chrome.storage.sync.set(patch); } catch (_e) { /* ignore */ }
+    }
+  };
+
+  importText.addEventListener("input", () => {
+    let hasOverlay = false;
+    try {
+      const parsed = JSON.parse(importText.value.trim());
+      const v = S.validateThemePack(parsed);
+      hasOverlay = !!(v.ok && v.pack.overlay);
+    } catch (_e) { /* incomplete draft */ }
+    overlayWrap.hidden = !hasOverlay;
+    if (!hasOverlay) applyOverlayChk.checked = false;
+  });
+
+  importBtn.addEventListener("click", async () => {
+    let parsed;
+    try {
+      parsed = JSON.parse(importText.value.trim());
+    } catch (_e) {
+      showAdvMsg("skinStudioMsg", t("skinStudioImportErr", "JSON 格式或色值无效，请检查后重试。"), "err");
+      return;
+    }
+    const res = await S.setCustom(parsed);
+    if (!res || !res.ok) {
+      showAdvMsg("skinStudioMsg", t("skinStudioImportErr", "JSON 格式或色值无效，请检查后重试。"), "err");
+      return;
+    }
+    applyOptionalOverlay(res.pack, !!applyOverlayChk.checked);
+    loadFromActiveCustom();
+    if (repaintRadios) repaintRadios(S.CUSTOM_ID);
+    showAdvMsg("skinStudioMsg",
+      tsub("skinStudioImportOk", [res.pack.name], "已导入并应用皮肤「" + res.pack.name + "」。"), "ok");
+  });
+
+  const renderCommunityList = (entries) => {
+    commList.textContent = "";
+    const anyOverlay = entries.some((e) => e.pack && e.pack.overlay);
+    commOverlayWrap.hidden = !anyOverlay;
+    if (!anyOverlay) commApplyOverlayChk.checked = false;
+    if (!entries.length) {
+      showAdvMsg("skinStudioMsg", t("skinCommunityEmpty", "社区皮肤库里暂时还没有条目。"), null);
+      return;
+    }
+    for (const entry of entries) {
+      const card = document.createElement("div");
+      card.className = "oskin-comm-item";
+      const sw = document.createElement("span");
+      sw.className = "oskin-sw";
+      sw.setAttribute("aria-hidden", "true");
+      for (const c of (entry.swatch || [])) {
+        const i = document.createElement("i");
+        i.style.background = c;
+        sw.appendChild(i);
+      }
+      const meta = document.createElement("div");
+      meta.className = "oskin-comm-meta";
+      const nm = document.createElement("span");
+      nm.className = "oskin-comm-name";
+      nm.textContent = entry.pack.name;
+      const au = document.createElement("span");
+      au.className = "oskin-comm-author";
+      au.textContent = entry.pack.author ? "@" + entry.pack.author : entry.pack.id;
+      meta.appendChild(nm);
+      meta.appendChild(au);
+      const useBtn = document.createElement("button");
+      useBtn.type = "button";
+      useBtn.className = "obtn ghost";
+      useBtn.textContent = t("skinCommunityUse", "应用");
+      useBtn.addEventListener("click", async () => {
+        const res = await S.setCustom(entry.pack);
+        if (res && res.ok) {
+          applyOptionalOverlay(res.pack, !!commApplyOverlayChk.checked);
+          loadFromActiveCustom();
+          if (repaintRadios) repaintRadios(S.CUSTOM_ID);
+          showAdvMsg("skinStudioMsg",
+            tsub("skinCommunityApplied", [res.pack.name], "已应用社区皮肤「" + res.pack.name + "」。"), "ok");
+        }
+      });
+      card.appendChild(sw);
+      card.appendChild(meta);
+      card.appendChild(useBtn);
+      commList.appendChild(card);
+    }
+  };
+
+  commRefreshBtn.addEventListener("click", () => {
+    const label = commRefreshBtn.textContent;
+    commRefreshBtn.disabled = true;
+    commRefreshBtn.textContent = t("skinCommunityLoading", "拉取中…");
+    const done = () => {
+      commRefreshBtn.disabled = false;
+      commRefreshBtn.textContent = label;
+    };
+    const fetchIndex = async () => {
+      try {
+        const res = await fetch(COMMUNITY_SKINS_INDEX_URL, { signal: AbortSignal.timeout(12000) });
+        if (!res.ok) throw new Error("http " + res.status);
+        const doc = await res.json();
+        const rows = (doc && Array.isArray(doc.skins)) ? doc.skins : [];
+        const verified = [];
+        for (const item of rows) {
+          if (!item || !item.pack) continue;
+          const v = S.validateThemePack(item.pack);
+          if (!v.ok) continue;
+          if (item.sha256 && typeof crypto !== "undefined" && crypto.subtle) {
+            const actual = await sha256HexText(JSON.stringify(v.pack));
+            if (actual !== String(item.sha256).toLowerCase()) continue;
+          }
+          verified.push({ pack: v.pack, swatch: v.swatch, checks: v.checks });
+        }
+        renderCommunityList(verified);
+        if (verified.length) {
+          showAdvMsg("skinStudioMsg",
+            tsub("skinCommunityCount", [String(verified.length)], "已加载 " + verified.length + " 套社区皮肤"), "ok");
+        }
+      } catch (_e) {
+        showAdvMsg("skinStudioMsg", t("skinCommunityErr", "拉取社区皮肤失败，稍后再试。"), "err");
+      } finally {
+        done();
+      }
+    };
+    try {
+      chrome.permissions.request({ origins: ["https://gythiro.github.io/*"] }, () => {
+        // GitHub Pages also serves CORS headers; attempt fetch either way.
+        void chrome.runtime.lastError;
+        fetchIndex();
+      });
+    } catch (_e) {
+      fetchIndex();
+    }
+  });
 }
 
 // How far ahead own-key translation looks: standard (the next sentences,
@@ -3733,6 +4153,233 @@ function initPrefetch() {
   sel.addEventListener("change", () => {
     chrome.storage.sync.set({ byoPrefetch: sel.value === "lean" ? "lean" : "standard" });
   });
+}
+
+function initThinking() {
+  const sel = $("byoThinking");
+  if (!sel) return;
+  chrome.storage.sync.get({ byoThinking: "off" }, (got) => {
+    sel.value = got && got.byoThinking === "auto" ? "auto" : "off";
+  });
+  sel.addEventListener("change", () => {
+    chrome.storage.sync.set({ byoThinking: sel.value === "auto" ? "auto" : "off" });
+  });
+  try {
+    chrome.storage.onChanged.addListener((ch, area) => {
+      if (area !== "sync" || !ch.byoThinking) return;
+      sel.value = ch.byoThinking.newValue === "auto" ? "auto" : "off";
+    });
+  } catch (_e) { /* ignore */ }
+}
+
+function parsePoolUrlClient(raw) {
+  const s = String(raw || "").trim().replace(/\/+$/, "");
+  if (!s) return null;
+  let u;
+  try { u = new URL(s); } catch (_e) { return null; }
+  if (u.username || u.password) return null;
+  const h = u.hostname.toLowerCase();
+  const isWorkers = u.protocol === "https:" && /^[a-z0-9-]+(?:\.[a-z0-9-]+)*\.workers\.dev$/.test(h);
+  const isLoopback = u.protocol === "http:" && (h === "localhost" || h === "127.0.0.1");
+  if (!isWorkers && !isLoopback) return null;
+  return { baseUrl: u.origin + u.pathname.replace(/\/+$/, ""), origin: u.origin };
+}
+
+function initPool() {
+  const readChk = $("poolReadChk");
+  const shareChk = $("poolShareChk");
+  const epIn = $("poolEndpointIn");
+  const statsEl = $("poolStatsLine");
+  const commEl = $("poolCommunityLine");
+  if (!readChk || !shareChk || !epIn) return;
+  const P = self.YTDS_POOL || null;
+  const defaultEp = (P && P.DEFAULT_POOL_ENDPOINT) || "";
+  const parseEp = (raw) => (P ? P.parsePoolEndpoint(raw) : parsePoolUrlClient(raw));
+  const COMM_STATS_TTL_MS = 6 * 3600 * 1000;
+
+  let lastSyncStatsMap = null;
+  let lastLocalStats = { sharedLines: 0, savedLines: 0 };
+  const paintStats = () => {
+    if (!statsEl) return;
+    const totals = (P && typeof P.sumPoolStats === "function")
+      ? P.sumPoolStats(lastSyncStatsMap, lastLocalStats)
+      : {
+          sharedLines: Number((lastLocalStats && lastLocalStats.sharedLines) || 0),
+          savedLines: Number((lastLocalStats && lastLocalStats.savedLines) || 0)
+        };
+    statsEl.textContent = tsub("poolStatsFmt", [String(totals.sharedLines), String(totals.savedLines)],
+      "累计统计：已共享 " + totals.sharedLines + " 句 · 为你省下 " + totals.savedLines + " 句");
+  };
+
+  const paintCommunityStats = (data) => {
+    if (!commEl) return;
+    const videos = Number((data && data.videos) || 0);
+    const cues = Number((data && data.cues) || 0);
+    if (videos <= 0) { commEl.hidden = true; return; }
+    commEl.textContent = tsub("poolCommunityStatsFmt", [String(videos), String(cues)],
+      "全网共享池：已有 " + videos + " 个视频共享了 AI 译文（共 " + cues + " 句）");
+    commEl.hidden = false;
+  };
+
+  const loadCommunityStats = () => {
+    if (!commEl) return;
+    if (!readChk.checked && !shareChk.checked) { commEl.hidden = true; return; }
+    const { parsed } = resolveEffective();
+    if (!parsed) { commEl.hidden = true; return; }
+    // Gate on the user's explicit poolRead/poolShare opt-in (NOT
+    // chrome.permissions.contains, which Chrome does not sync across devices or
+    // preserve across directory migrations even while CORS /v1/stats works).
+    try {
+      chrome.storage.local.get({ poolCommunityStatsCache: null }, (cg) => {
+        const cached = cg && cg.poolCommunityStatsCache;
+        if (cached && cached.endpoint === parsed.baseUrl &&
+            typeof cached.ts === "number" && Date.now() - cached.ts < COMM_STATS_TTL_MS) {
+          paintCommunityStats(cached);
+          return;
+        }
+        fetch(parsed.baseUrl + "/v1/stats", { signal: AbortSignal.timeout(5000) })
+          .then((r) => (r && r.ok ? r.json() : null))
+          .then((d) => {
+            if (!d || !d.ok) return;
+            const entry = {
+              ts: Date.now(),
+              endpoint: parsed.baseUrl,
+              videos: Number(d.videos || 0),
+              packs: Number(d.packs || 0),
+              cues: Number(d.cues || 0)
+            };
+            try { chrome.storage.local.set({ poolCommunityStatsCache: entry }); } catch (_e) { /* ignore */ }
+            paintCommunityStats(entry);
+          })
+          .catch(() => { /* ignore */ });
+      });
+    } catch (_e) {
+      commEl.hidden = true;
+    }
+  };
+  refreshPoolCommunityStats = loadCommunityStats;
+
+  chrome.storage.sync.get({ poolRead: false, poolShare: false, poolEndpoint: "", poolStatsByDev: null }, (got) => {
+    readChk.checked = !!(got && got.poolRead);
+    shareChk.checked = !!(got && got.poolShare);
+    epIn.value = (got && got.poolEndpoint) || "";
+    lastSyncStatsMap = (got && got.poolStatsByDev) || null;
+    paintStats();
+    loadCommunityStats();
+  });
+  chrome.storage.local.get({ poolStats: { sharedLines: 0, savedLines: 0 } }, (got) => {
+    lastLocalStats = (got && got.poolStats) || { sharedLines: 0, savedLines: 0 };
+    paintStats();
+  });
+
+  const requestPoolOriginPerm = (origin, onOk, onDeny) => {
+    try {
+      chrome.permissions.request({ origins: [origin + "/*"] }, (granted) => {
+        if (chrome.runtime.lastError || !granted) { onDeny(); return; }
+        onOk();
+      });
+    } catch (_e) {
+      onDeny();
+    }
+  };
+
+  const resolveEffective = () => {
+    const raw = epIn.value.trim();
+    const candidate = raw || defaultEp;
+    if (!candidate) return { raw, parsed: null };
+    return { raw, parsed: parseEp(candidate) };
+  };
+
+  const saveEndpoint = () => {
+    const { raw, parsed } = resolveEffective();
+    if (!raw) {
+      chrome.storage.sync.set({ poolEndpoint: "" });
+      if (!parsed && (readChk.checked || shareChk.checked)) {
+        readChk.checked = false;
+        shareChk.checked = false;
+        chrome.storage.sync.set({ poolRead: false, poolShare: false });
+        showAdvMsg("poolMsg",
+          t("poolEndpointRequired", "请先填写有效的 Cloudflare Workers 地址再开启共享 AI 译文。"), "err");
+        return null;
+      }
+      showAdvMsg("poolMsg", "", null);
+      return parsed;
+    }
+    if (!parsed) {
+      showAdvMsg("poolMsg",
+        t("poolEndpointBad", "只接受 https://*.workers.dev 或本机回环地址。"), "err");
+      if (readChk.checked || shareChk.checked) {
+        readChk.checked = false;
+        shareChk.checked = false;
+        chrome.storage.sync.set({ poolRead: false, poolShare: false });
+      }
+      return null;
+    }
+    chrome.storage.sync.set({ poolEndpoint: parsed.baseUrl });
+    showAdvMsg("poolMsg", "", null);
+    if (readChk.checked || shareChk.checked) {
+      requestPoolOriginPerm(parsed.origin, () => { loadCommunityStats(); }, () => {
+        readChk.checked = false;
+        shareChk.checked = false;
+        chrome.storage.sync.set({ poolRead: false, poolShare: false });
+        showAdvMsg("poolMsg", t("poolErrNoPerm", "需要授予该域名访问权限才能启用。"), "err");
+      });
+    } else {
+      loadCommunityStats();
+    }
+    return parsed;
+  };
+  epIn.addEventListener("change", saveEndpoint);
+  epIn.addEventListener("blur", saveEndpoint);
+
+  const wireToggle = (chk, key) => {
+    chk.addEventListener("change", () => {
+      if (!chk.checked) {
+        chrome.storage.sync.set({ [key]: false });
+        return;
+      }
+      const { raw, parsed } = resolveEffective();
+      if (!parsed) {
+        chk.checked = false;
+        showAdvMsg("poolMsg", raw
+          ? t("poolEndpointBad", "只接受 https://*.workers.dev 或本机回环地址。")
+          : t("poolEndpointRequired", "请先填写有效的 Cloudflare Workers 地址再开启共享 AI 译文。"), "err");
+        return;
+      }
+      if (raw) chrome.storage.sync.set({ poolEndpoint: parsed.baseUrl });
+      requestPoolOriginPerm(parsed.origin, () => {
+        showAdvMsg("poolMsg", "", null);
+        chrome.storage.sync.set({ [key]: true });
+        loadCommunityStats();
+      }, () => {
+        chk.checked = false;
+        showAdvMsg("poolMsg", t("poolErrNoPerm", "需要授予该域名访问权限才能启用。"), "err");
+      });
+    });
+  };
+  wireToggle(readChk, "poolRead");
+  wireToggle(shareChk, "poolShare");
+
+  try {
+    chrome.storage.onChanged.addListener((ch, area) => {
+      if (area === "local" && ch.poolStats) {
+        lastLocalStats = ch.poolStats.newValue || { sharedLines: 0, savedLines: 0 };
+        paintStats();
+      }
+      if (area === "sync") {
+        if (ch.poolStatsByDev) {
+          lastSyncStatsMap = ch.poolStatsByDev.newValue || null;
+          paintStats();
+        }
+        if (ch.poolRead) { readChk.checked = !!ch.poolRead.newValue; loadCommunityStats(); }
+        if (ch.poolShare) { shareChk.checked = !!ch.poolShare.newValue; loadCommunityStats(); }
+        if (ch.poolEndpoint && document.activeElement !== epIn) {
+          epIn.value = String(ch.poolEndpoint.newValue || "");
+          loadCommunityStats();
+        }
+      }
+    });
+  } catch (_e) { /* ignore */ }
 }
 
 function normalizeHoldSpeed(v) {
@@ -3816,10 +4463,9 @@ function wire() {
   document.querySelectorAll(".onav-item").forEach((b) =>
     b.addEventListener("click", () => showSection(b.dataset.sec)));
   $("startToSetup").addEventListener("click", () => showSection("setup"));
-  const startToAbout = $("startToAbout");
-  if (startToAbout) startToAbout.addEventListener("click", () => showSection("about"));
+  const startToGeneral = $("startToGeneral");
+  if (startToGeneral) startToGeneral.addEventListener("click", () => showSection("general"));
   wireReplayTour("startReplayTour", "startReplayMsg");
-  wireReplayTour("aboutReplayTour", "aboutReplayMsg");
   wireWorkspaceChrome();
   wireOptionsTour();
   $("fontSearch").addEventListener("input", () => renderFonts());
@@ -3863,6 +4509,10 @@ function wire() {
     if (!p) return;
     const sel = $("modelSel");
     const input = $("modelInput");
+    if (!sel.value) {
+      input.hidden = true;
+      return;
+    }
     if (sel.value === CUSTOM_MODEL) {
       input.hidden = false;
       input.focus();
@@ -3993,14 +4643,20 @@ function buildCmdItems() {
   const secNames = {
     start: t("optNavStart", "新手入门"),
     setup: t("optNavSetup", "翻译服务"),
+    pool: t("optNavPool", "共享 AI 译文"),
     langs: t("optNavLangs", "译文语言列表"),
     fonts: t("optNavFonts", "字幕字体"),
     readaloud: t("optNavReadaloud", "朗读"),
+    general: t("optNavGeneral", "通用与外观"),
     about: t("optNavAbout", "关于")
   };
   const list = [
     { title: t("optPrefetchLabel", "往前预读"), sec: "setup", secLabel: secNames.setup,
       sel: "#prefetchRow", kw: "prefetch lean standard token cost api" },
+    { title: t("optThinkingLabel", "深度思考模式"), sec: "setup", secLabel: secNames.setup,
+      sel: "#thinkingRow", kw: "thinking reasoning chain of thought speed token" },
+    { title: t("optPromptTitle", "自定义翻译提示词"), sec: "setup", secLabel: secNames.setup,
+      sel: "#byoPromptExtra", expandAdv: true, kw: "prompt custom system glossary tone 提示词 自定义" },
     { title: t("ttsEnableLabel", "在视频里朗读译文"), sec: "readaloud", secLabel: secNames.readaloud,
       sel: "#ttsUse", kw: "tts voice read aloud audio speech" },
     { title: t("ttsCompleteLabel", "尽量每句读完（密集处画面会更慢）"), sec: "readaloud", secLabel: secNames.readaloud,
@@ -4011,22 +4667,28 @@ function buildCmdItems() {
       sel: "#fontLang", kw: "font language coverage filter preview" },
     { title: secNames.langs, sec: "langs", secLabel: secNames.langs,
       sel: "#secLangs", kw: "languages target menu popup list 50" },
-    { title: t("uiLocaleLabel", "界面语言"), sec: "about", secLabel: secNames.about,
-      sel: "#uiLocaleSel", kw: "ui locale language interface" },
-    { title: t("uiSkinLabel", "界面外观"), sec: "about", secLabel: secNames.about,
-      sel: "#uiSkinList", kw: "skin theme appearance neon ember mocha ink dusk" },
-    { title: t("optShortcutsLabel", "键盘快捷键"), sec: "about", secLabel: secNames.about,
-      sel: "#optShortcuts", kw: "keyboard shortcuts hotkeys chrome" },
-    { title: t("optHoldSpeedLabel", "按住 → 键倍速"), sec: "about", secLabel: secNames.about,
-      sel: "#holdSpeedSel", kw: "hold arrow right speed 2x 3x playback" },
-    { title: t("optCfgBackupTitle", "配置备份与还原"), sec: "about", secLabel: secNames.about,
-      sel: "#cfgExportBtn", expandAdv: true, kw: "json backup export import config sync" },
-    { title: t("optPromptTitle", "自定义翻译提示词"), sec: "about", secLabel: secNames.about,
-      sel: "#byoPromptExtra", expandAdv: true, kw: "prompt custom system glossary tone" },
+    { title: t("uiLocaleLabel", "界面语言"), sec: "general", secLabel: secNames.general,
+      sel: "#uiLocaleSel", kw: "ui locale language interface 语言 界面" },
+    { title: t("uiSkinLabel", "界面外观"), sec: "general", secLabel: secNames.general,
+      sel: "#uiSkinList", kw: "skin theme appearance dark neon ember mocha ink dusk 暗色 深色 皮肤 外观 主题" },
+    { title: t("skinStudioToggle", "自定义皮肤与社区皮肤"), sec: "general", secLabel: secNames.general,
+      sel: "#skinStudio", expandSkinStudio: true, kw: "custom skin studio community theme json color 自定义 皮肤 社区 配色" },
+    { title: t("optShortcutsLabel", "键盘快捷键"), sec: "general", secLabel: secNames.general,
+      sel: "#optShortcuts", kw: "keyboard shortcuts hotkeys chrome 快捷键" },
+    { title: t("optHoldSpeedLabel", "按住 → 键倍速"), sec: "general", secLabel: secNames.general,
+      sel: "#holdSpeedSel", kw: "hold arrow right speed 2x 3x playback 倍速 加速" },
+    { title: t("optCfgBackupTitle", "配置备份与还原"), sec: "general", secLabel: secNames.general,
+      sel: "#cfgExportBtn", kw: "json backup export import config sync 备份 导出 导入 配置" },
+    { title: t("poolCardTitle", "共享 AI 译文（可选）"), sec: "pool", secLabel: secNames.pool,
+      sel: "#poolCard", kw: "shared ai translation pool share cloudflare workers subtitle cache 共享 译文" },
+    { title: t("aboutVersion", "版本"), sec: "about", secLabel: secNames.about,
+      sel: "#aboutVer", kw: "version about privacy links github changelog roadmap 版本 关于 隐私" },
     { title: t("diagCopy", "复制诊断信息"), sec: "about", secLabel: secNames.about,
       sel: "#aboutDiag", kw: "diagnostic debug report bug trouble" },
     { title: t("optReplaySelfTour", "重看设置页引导"), sec: "start", secLabel: secNames.start,
       action: () => openOptionsTour(true), kw: "tour guide walkthrough help onboarding" },
+    { title: t("replayTourBtn", "在视频页重看引导"), sec: "start", secLabel: secNames.start,
+      sel: "#startReplayTour", kw: "video tour guide walkthrough replay 视频 引导" },
     { title: secNames.start, sec: "start", secLabel: secNames.start,
       sel: "#secStart", kw: "getting started welcome basics" }
   ];
@@ -4080,6 +4742,7 @@ function jumpToCmdItem(item) {
     return;
   }
   if (item.expandAdv) setAdvancedOpen(true);
+  if (item.expandSkinStudio) setSkinStudioOpen(true);
   if (item.sel) {
     const target = document.querySelector(item.sel);
     if (target) {
@@ -4253,15 +4916,25 @@ const OPTIONS_TOUR_STEPS = [
     pinNav: true,
     scroll: "top",
     title: () => t("otourS2Title", "翻译服务：自带 Key 与本机模型"),
-    body: () => t("otourS2Body", "免费模式直接调用 YouTube 或 Google 翻译（质量由其决定）；想要更自然的 AI 翻译或「总结」，在这里配置自己的 Key： • 中栏筛选服务商：支持搜索名称或按「已配置」筛选，点击只切配置面板，不会改动当前使用。 • 拉取或手填模型：贴好 Key 可点「用我的 Key 拉取模型」，或选「自定义…」手填模型名。 • 站点与隐私：部分服务商分中国大陆与国际站，Key 不通用；点「保存并测通」后启用，Key 仅存本机。")
+    body: () => t("otourS2Body", "免费模式直接调用 YouTube 或 Google 翻译（质量由其决定）；想要更自然的 AI 翻译或「总结」，在这里配置自己的 Key： • 中栏筛选服务商：支持搜索名称或按「已配置」筛选，点击只切配置面板，不会改动当前使用。 • 拉取模型与思考开关：贴好 Key 可点「用我的 Key 拉取模型」（含 Vertex AI 按 Key 实测），部分模型可切换「深度思考模式」提速省费。 • 站点与隐私：部分服务商分中国大陆与国际站，Key 不通用；点「保存并测通」后启用，Key 仅存本机。")
   },
   {
     sec: "setup",
-    sel: "#prefetchRow",
+    sel: "#aboutAdvanced",
+    also: ["#prefetchRow", "#thinkingRow"],
     pinNav: true,
+    expandAdv: true,
     scroll: "target",
-    title: () => t("otourS3Title", "隐藏省钱开关：「往前预读」"),
-    body: () => t("otourS3Body", "藏在「翻译服务」最底部，对所有「自带 Key」服务商生效： • 标准模式：倍速越高往前预翻越远，连续观看衔接更稳。 • 省流模式：只预翻下两句，明显减少请求与额度消耗，跳着看时偶尔稍等。 • 免费引擎：仍走默认策略。")
+    title: () => t("otourS3Title", "全局自带 Key 选项：预读、思考与提示词"),
+    body: () => t("otourS3Body", "在「翻译服务」底部，对所有自带 Key 服务商生效： • 往前预读：标准模式连看更稳，省流模式只翻下两句更省额度。 • 深度思考模式：默认尝试关闭长思维链，出字更快更省。 • 自定义翻译提示词：上栏安全追加术语风格，勾选确认后可覆写完整系统提示词并一键恢复默认。")
+  },
+  {
+    sec: "pool",
+    sel: "#secPool",
+    pinNav: true,
+    scroll: "top",
+    title: () => t("otourPoolTitle", "共享 AI 译文（可选，默认关闭）"),
+    body: () => t("otourPoolBody", "独立分区的社区共享池（默认完全关闭）： • 优先使用共享译文：免费且默认关闭，开启后仅发视频 ID 的 4 位哈希前缀拉取匿名桶。 • 自愿共享公开译文：仅上传公开视频译文与句指纹，绝不传原文字幕、API Key、非公开/会员/直播视频或自定义提示词译文。 • 播放页控制：在播放器菜单可换候选、点赞或标记有问题（支持 5 秒撤销）。")
   },
   {
     sec: "langs",
@@ -4297,21 +4970,21 @@ const OPTIONS_TOUR_STEPS = [
     body: () => t("otourS7Body", "• 音量平衡：在这里开启朗读，分别调「朗读音量」与「朗读时的原声音量」。 • 尽量每句读完：倍速时长句常被下一句截断；勾选后画面会按需自动放慢到念完，空隙处再追回原速。 • 自动压低原声：画面放得很慢时，原声会自动压得更低，避免干扰听感。")
   },
   {
-    sec: "about",
-    sel: "#secAbout .osettings",
+    sec: "general",
+    sel: "#generalAppearanceCard",
+    also: ["#skinStudio", "#generalShortcutsCard", "#cfgBackupCard"],
     pinNav: true,
-    scroll: "target",
-    title: () => t("otourS8Title", "皮肤、6 项快捷键与「按住 → 键倍速」"),
-    body: () => t("otourS8Body", "• 界面语言与 6 套皮肤：独立于译文语言，点选即刻换肤。 • 6 项键盘快捷键：由 Chrome 管理、默认未绑，点「设置快捷键」可绑开关字幕/朗读/译文，及重听/上下句。 • 按住 → 键倍速：按住右方向键临时 2× 或 3× 加速，松手恢复（短按仍快进 5 秒）。 • 重看引导：随时可在这里重看设置页或视频页引导。")
+    scroll: "top",
+    title: () => t("otourS8Title", "通用与外观：皮肤、快捷键与配置备份"),
+    body: () => t("otourS8Body", "• 语言与外观：独立切换界面语言、6 套内置皮肤，或展开「自定义皮肤与社区皮肤」。 • 快捷键与倍速：绑定 6 项 Chrome 快捷键与「按住 → 键倍速」。 • 配置备份与还原：直接导出或导入 JSON 配置（默认不含 API Key），换设备更省心。")
   },
   {
     sec: "about",
-    sel: "#aboutAdvanced",
+    sel: "#secAbout",
     pinNav: true,
-    expandAdv: true,
-    scroll: "target",
-    title: () => t("otourS9Title", "排错诊断与折叠的「高级选项」"),
-    body: () => t("otourS9Body", "滑到「关于」底部还有三项进阶入口（已为你展开预览）： • 复制诊断信息：字幕异常时点上方按钮，一键生成排错报告。 • JSON 配置备份：导出或还原同步设置，默认不含 API Key，换机更安心。 • 自定义翻译提示词：上栏安全追加术语风格；勾选确认后解锁完整系统提示词覆盖，支持一键恢复默认。")
+    scroll: "top",
+    title: () => t("otourS9Title", "关于与一键排错诊断"),
+    body: () => t("otourS9Body", "• 版本与隐私：查看当前版本、隐私说明、更新日志与开发计划。 • 排错三步自查：字幕不出现时按步骤快速定位原因。 • 复制诊断信息：一键生成不含密钥的排错报告，方便发给开发者。")
   }
 ];
 
@@ -4478,7 +5151,7 @@ function openOptionsTour(replay) {
 function wireOptionsTour() {
   const root = $("optTour");
   if (!root) return;
-  for (const id of ["optOpenTour", "startReplayOptTour", "aboutReplayOptTour"]) {
+  for (const id of ["optOpenTour", "startReplayOptTour"]) {
     const btn = $(id);
     if (btn) btn.addEventListener("click", () => openOptionsTour(true));
   }

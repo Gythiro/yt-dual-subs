@@ -48,6 +48,8 @@ const DEFAULTS = {
   ttsSplitShare: 0.5,
   holdSpeed: 0,                // → held: 0 = the player's own keys; 2 or 3 = that speed
   byoPrefetch: "standard",     // own-key look-ahead: standard | lean (settings page)
+  poolRead: false,             // optional community AI subtitle pool (read)
+  poolShare: false,            // optional community AI subtitle pool (share)
   order: "orig-top",           // "orig-top" | "trans-top"
   rowGap: 4,
   position: "bottom",          // "top" | "center" | "bottom"
@@ -596,9 +598,6 @@ async function paintEngineStatus() {
   // field at all comes from a content script of another version, mid-update,
   // and staying quiet there is what this line used to do everywhere.
   if (!r || !r.ok || r.video === false) {
-    el.textContent = t("backendStatusNoVideo",
-      "打开一个 YouTube 视频，两行字幕就会出现在上面。已经在视频页上的话，刷新一下这个标签页。");
-    el.hidden = false;
     return;
   }
 
@@ -649,6 +648,12 @@ async function paintEngineStatus() {
     el.hidden = false;
     return;
   }
+  if (r.pool && (r.pool.model || r.pool.provider)) {
+    const label = r.pool.model || r.pool.provider;
+    el.textContent = tsub("backendStatusPool", [label], "本视频：共享 AI 译文（" + label + "）");
+    el.hidden = false;
+    return;
+  }
   // "Smart sentences (Google)" with no explanation reads as a bug when the
   // user had YouTube's own translation yesterday — reported live in exactly
   // those words. When the reason is the rate limit on YouTube's endpoint, say
@@ -669,7 +674,7 @@ async function paintEngineStatus() {
   // choosing it is knowing it is in use.
   if (r.engine === "byo") {
     const p = self.YTDS_PROVIDERS && self.YTDS_PROVIDERS.get(r.provider);
-    const name = (p && p.name) || "";
+    const name = (p && ((p.nameKey && t(p.nameKey, p.name)) || p.name)) || "";
     el.textContent = tsub("backendStatusByo", [name], "本视频：自带 Key（" + name + "）");
     el.hidden = false;
     return;
@@ -1526,22 +1531,41 @@ function guardArrows(sel) {
 }
 function arrowing(sel) { return !!(sel && sel.dataset && sel.dataset.arrowing); }
 
-function setLineFold(open, persist) {
-  $("lineCard").classList.toggle("open", !!open);
-  $("lineFold").setAttribute("aria-expanded", String(!!open));
-  $("lineBody").hidden = !open;
-  if (open && $("lineFont")) paintFontOptions();   // names were cut against a hidden select
+const CARD_FOLDS = {
+  tts:    { card: "ttsCard",    head: "ttsFold",    body: "ttsBody",    key: "uiTtsOpen",    def: true },
+  layout: { card: "layoutCard", head: "layoutFold", body: "layoutBody", key: "uiLayoutOpen", def: true },
+  line:   { card: "lineCard",   head: "lineFold",   body: "lineBody",   key: "uiLineOpen",   def: true },
+  export: { card: "exportCard", head: "exportFold", body: "exportBody", key: "uiExportOpen", def: false }
+};
+
+function setCardFold(id, open, persist) {
+  const f = CARD_FOLDS[id];
+  if (!f) return;
+  const card = $(f.card), head = $(f.head), body = $(f.body);
+  if (card) card.classList.toggle("open", !!open);
+  if (head) head.setAttribute("aria-expanded", String(!!open));
+  if (body) body.hidden = !open;
+  if (id === "line" && open && $("lineFont")) paintFontOptions();   // names were cut against a hidden select
   if (persist) {
-    try { chrome.storage.local.set({ uiLineOpen: !!open }); } catch (_e) { /* ignore */ }
+    try { chrome.storage.local.set({ [f.key]: !!open }); } catch (_e) { /* ignore */ }
   }
 }
-function initLineFold() {
+
+function setLineFold(open, persist) {
+  setCardFold("line", open, persist);
+}
+
+function initCardFolds() {
+  const defaults = {};
+  for (const f of Object.values(CARD_FOLDS)) defaults[f.key] = f.def;
   try {
-    chrome.storage.local.get({ uiLineOpen: true }, (got) => {
-      const open = got && ("uiLineOpen" in got) ? !!got.uiLineOpen : true;
-      setLineFold(open, false);
+    chrome.storage.local.get(defaults, (got) => {
+      for (const [id, f] of Object.entries(CARD_FOLDS)) {
+        const open = got && (f.key in got) ? !!got[f.key] : f.def;
+        setCardFold(id, open, false);
+      }
     });
-  } catch (_e) { /* stays open */ }
+  } catch (_e) { /* keep markup defaults */ }
 }
 
 // ---- diagnostics ------------------------------------------------------------
@@ -1709,29 +1733,25 @@ function paintByoPanel() {
 
     sum.hidden = true;
     pick.hidden = false;
-    pick.textContent = "";
-    for (const x of configured) {
-      const o = document.createElement("option");
-      o.value = x.id;
-      const name = (x.shortKey && t(x.shortKey, x.short)) || x.short || x.name;
-      o.textContent = okMap[x.id]
-        ? name
-        : name + " · " + t("popupByoUntested", "未验证");
-      pick.appendChild(o);
-    }
-    pick.value = p.id;
-    fitPickWidth(pick);
+    pick.dataset.value = p.id;
+    const pickLabel = pick.querySelector(".byo-pick-label");
+    const activeLabel = okMap[p.id] ? label : label + " · " + t("popupByoUntested", "未验证");
+    if (pickLabel) pickLabel.textContent = activeLabel;
+    else pick.textContent = activeLabel;
+    pick.title = activeLabel;
+    byoConfiguredCache = configured.map((x) => ({
+      id: x.id,
+      name: (x.shortKey && t(x.shortKey, x.short)) || x.short || x.name,
+      ok: !!okMap[x.id]
+    }));
   });
 }
 
-// A native select is as wide as its WIDEST option, not the one it is showing.
-// With "SiliconFlow · 未验证" in the list, "DeepL" sat in a box twice the width
-// of the word. So the box
-// asks for what is on screen; the CSS cap on half the row still applies, and a
-// longer name simply hits it.
+let byoConfiguredCache = [];
+
 function fitPickWidth(sel) {
   if (!sel || sel.hidden) return;
-  const label = (sel.options[sel.selectedIndex] || {}).textContent || "";
+  const label = (sel.options && sel.options[sel.selectedIndex] || {}).textContent || "";
   let w = 0;
   try {
     const cs = getComputedStyle(sel);
@@ -1739,23 +1759,75 @@ function fitPickWidth(sel) {
     const ctx = c.getContext("2d");
     ctx.font = cs.fontStyle + " " + cs.fontWeight + " " + cs.fontSize + " " + cs.fontFamily;
     w = ctx.measureText(label).width;
-  } catch (_e) { /* no canvas in some rigs: leave the box as it was */ }
-  // padding (9 + 26) + border (2) + a hair so the text never touches the arrow
+  } catch (_e) { /* leave as-is */ }
   sel.style.width = w ? Math.ceil(w + 39) + "px" : "";
+}
+
+function providerMenuIsOpen() {
+  const menu = $("byoProviderMenu");
+  return !!(menu && !menu.hidden);
+}
+
+function closeProviderMenu() {
+  const menu = $("byoProviderMenu");
+  const btn = $("byoPick");
+  if (menu) { menu.hidden = true; menu.textContent = ""; }
+  if (btn) btn.setAttribute("aria-expanded", "false");
+}
+
+function openProviderMenu() {
+  const menu = $("byoProviderMenu");
+  const btn = $("byoPick");
+  if (!menu || !btn || byoConfiguredCache.length < 2) return;
+  closeModelMenu();
+  menu.textContent = "";
+  for (const item of byoConfiguredCache) {
+    const row = document.createElement("button");
+    row.type = "button";
+    row.className = "pmenu-item" + (item.id === state.byoProvider ? " on" : "");
+    row.setAttribute("role", "menuitem");
+    row.setAttribute("data-id", item.id);
+    if (item.id === state.byoProvider) row.setAttribute("aria-current", "true");
+    const label = document.createElement("span");
+    label.textContent = item.name;
+    row.appendChild(label);
+    if (!item.ok) {
+      const tag = document.createElement("small");
+      tag.className = "pmenu-tag";
+      tag.textContent = t("popupByoUntested", "未验证");
+      row.appendChild(tag);
+    }
+    row.addEventListener("click", () => selectProvider(item.id));
+    menu.appendChild(row);
+  }
+  const sep = document.createElement("div");
+  sep.className = "pmenu-sep";
+  menu.appendChild(sep);
+  const more = document.createElement("button");
+  more.type = "button";
+  more.className = "pmenu-item pmenu-more";
+  more.setAttribute("role", "menuitem");
+  const moreLabel = document.createElement("span");
+  moreLabel.textContent = t("popupByoConfigure", "配置…");
+  more.appendChild(moreLabel);
+  more.addEventListener("click", () => openOptionsAt("#setup"));
+  menu.appendChild(more);
+  menu.hidden = false;
+  btn.setAttribute("aria-expanded", "true");
+  const first = menu.querySelector(".pmenu-item.on") || menu.querySelector(".pmenu-item");
+  if (first) first.focus();
 }
 
 // Switching providers here changes only which of the set-up ones is in use;
 // keys, models and endpoints all stay where the settings page put them. The
 // model follows its own provider (byoModelBy), so going back and forth does not
 // quietly reset it to the default.
-function onPickProvider() {
-  const id = $("byoPick").value;
-  if (!id || id === state.byoProvider) return;
-  // Whatever is on screen belongs to the provider being left. The select can be
-  // changed from the keyboard, which fires no click for the outside-click
-  // handler to catch, so an open menu would otherwise stay — offering the old
-  // family's models under the new family's name.
+function selectProvider(id) {
+  closeProviderMenu();
   closeModelMenu();
+  const opener = $("byoPick");
+  if (opener && !opener.hidden) opener.focus();
+  if (!id || id === state.byoProvider) return;
   chrome.storage.sync.get({ byoModelBy: {} }, (got) => {
     const byProvider = (got && got.byoModelBy) || {};
     state.byoProvider = id;
@@ -1765,14 +1837,16 @@ function onPickProvider() {
   });
 }
 
-// The model gets its own control on that row. Before anything is set up there
-// is no model to name, and the panel says so instead.
+// The model gets its own full-width row beneath the provider row. Before
+// anything is set up there is no model to name, and the panel says so instead.
 function paintModelBtn(model) {
   const btn = $("byoModelBtn");
+  const mRow = $("byoModelRow");
   const cfg = $("byoConfigure");
   const sum = $("byoSummary");
   const row = sum ? sum.parentElement : null;
   const shown = model !== null;
+  if (mRow) mRow.hidden = !shown;
   if (btn) {
     btn.hidden = !shown;
     if (shown) {
@@ -1781,13 +1855,11 @@ function paintModelBtn(model) {
       const b = document.createElement("b");
       b.textContent = name;
       btn.appendChild(b);
-      // Long ids — deepseek-v4-flash, an Ollama tag — ellipsize on a 360px row.
       btn.title = name;
     }
   }
   // Until something is set up, "配置…" is the only way in and stays. After, the
-  // way to the settings page rides the menu's last row: three hit areas on this
-  // line would be two too many.
+  // way to the settings page rides each menu's last row.
   if (cfg) cfg.hidden = shown;
   if (row) row.classList.toggle("has-model", shown);
   if (!shown) closeModelMenu();
@@ -1895,6 +1967,7 @@ async function openModelMenu() {
   const menu = $("byoModelMenu");
   const btn = $("byoModelBtn");
   if (!p || !menu || !btn) return;
+  closeProviderMenu();
   const gen = ++modelMenuGen;
   const { items, current, cached } = await modelMenuItems(p);
   if (gen !== modelMenuGen) return;   // a newer open, or a close, got here first
@@ -2150,6 +2223,7 @@ function announceExport(text) {
 }
 
 function showExportMsg(text, kind) {
+  if (text && $("exportBody") && $("exportBody").hidden) setCardFold("export", true, false);
   const el = $("exportMsg");
   if (!el) return;
   el.textContent = text || "";
@@ -2612,6 +2686,8 @@ function wire() {
   });
   const freeCta = $("backendFreeCta");
   if (freeCta) freeCta.addEventListener("click", () => openOptionsAt("#setup"));
+  const poolCta = $("backendPoolCta");
+  if (poolCta) poolCta.addEventListener("click", () => openOptionsAt("#pool"));
   // Escape closes it too, the way it closes the two inline menus, and gives
   // the button its focus back so the keyboard is not left in a closed box.
   document.addEventListener("keydown", (e) => {
@@ -2674,7 +2750,37 @@ function wire() {
   // the translation card.
   $("byoConfigure").addEventListener("click", () => openOptionsAt("#setup"));
   const pick = $("byoPick");
-  if (pick) pick.addEventListener("change", onPickProvider);
+  if (pick) {
+    pick.addEventListener("click", () => {
+      if (providerMenuIsOpen()) { closeProviderMenu(); pick.focus(); }
+      else openProviderMenu();
+    });
+  }
+  document.addEventListener("keydown", (e) => {
+    if (!providerMenuIsOpen()) return;
+    if (e.key === "Escape") {
+      closeProviderMenu();
+      if (pick) pick.focus();
+      return;
+    }
+    if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+    const rows = Array.prototype.slice.call(
+      $("byoProviderMenu").querySelectorAll(".pmenu-item"));
+    if (!rows.length) return;
+    e.preventDefault();
+    const at = rows.indexOf(document.activeElement);
+    const step = e.key === "ArrowDown" ? 1 : -1;
+    const next = at < 0 ? (step > 0 ? 0 : rows.length - 1)
+      : (at + step + rows.length) % rows.length;
+    rows[next].focus();
+  });
+  document.addEventListener("click", (e) => {
+    if (!providerMenuIsOpen()) return;
+    const menu = $("byoProviderMenu");
+    if (menu && menu.contains(e.target)) return;
+    if (pick && pick.contains(e.target)) return;
+    closeProviderMenu();
+  });
 
   // ---- the model menu ----
   // The row is the entry — status is the door. One hit area,
@@ -2768,10 +2874,14 @@ function wire() {
     openVoiceMenu();
   });
 
-  // line-style card fold
-  $("lineFold").addEventListener("click", () => {
-    setLineFold($("lineBody").hidden, true);
-  });
+  // collapsible popup cards (read-aloud, layout, line style, export)
+  for (const [id, f] of Object.entries(CARD_FOLDS)) {
+    const head = $(f.head);
+    const body = $(f.body);
+    if (head && body) {
+      head.addEventListener("click", () => setCardFold(id, body.hidden, true));
+    }
+  }
 
   // segmented: order
   document.querySelectorAll("#order button").forEach((b) =>
@@ -3050,7 +3160,7 @@ const POPUP_TOUR_STEPS = [
     sel: "#transCard",
     top: false,
     title: () => t("ptourS2Title", "译文语言、引擎与总结"),
-    body: () => t("ptourS2Body", "• 译文语言：随时切换当前视频的翻译目标语言。 • 翻译引擎：免费模式由 YouTube / Google 翻译提供（质量由其决定）；想要更自然的 AI 译文，切到「自带 Key」配置即可。 • 总结此视频：打开 YouTube 视频时，下方会出现一键 AI 总结。")
+    body: () => t("ptourS2Body", "• 译文语言：随时切换当前视频的翻译目标语言。 • 翻译引擎：免费模式由 YouTube / Google 翻译提供；也可开启「共享 AI 译文」或切到「自带 Key」（两行菜单方便切换服务商与模型）。 • 总结此视频：打开 YouTube 视频时，下方会出现一键 AI 总结。")
   },
   {
     sel: "#layoutCard",
@@ -3090,6 +3200,7 @@ function completePopupTour() {
   closePopupTour();
   try { chrome.storage.local.set({ popupTourDoneVer: POPUP_TOUR_VER }); } catch (_e) { /* ignore */ }
   try { chrome.storage.sync.set({ popupTourDoneVer: POPUP_TOUR_VER }); } catch (_e) { /* ignore */ }
+  maybeShowPoolPrompt();
 }
 
 function renderPopupTourBody(box, raw) {
@@ -3142,6 +3253,10 @@ function renderPopupTour() {
   const step = POPUP_TOUR_STEPS[popupTourStep];
   clearPopupTourFocus();
   const target = step && step.sel ? document.querySelector(step.sel) : null;
+  if (step && step.sel === "#ttsCard") setCardFold("tts", true, false);
+  else if (step && step.sel === "#layoutCard") setCardFold("layout", true, false);
+  else if (step && step.sel === "#lineCard") setCardFold("line", true, false);
+  else if (step && step.sel === "#exportCard") setCardFold("export", true, false);
   if (target) {
     target.classList.add("tour-focus");
     popupTourFocusEl = target;
@@ -3269,9 +3384,80 @@ function maybeStartPopupTour() {
       popupTourDone = true;
       if (lv < POPUP_TOUR_VER) { try { chrome.storage.local.set({ popupTourDoneVer: POPUP_TOUR_VER }); } catch (_e) {} }
       if (sv < POPUP_TOUR_VER) { try { chrome.storage.sync.set({ popupTourDoneVer: POPUP_TOUR_VER }); } catch (_e) {} }
+      maybeShowPoolPrompt();
       return;
     }
     openPopupTour(false);
+  });
+}
+
+let poolPromptWired = false;
+function markPoolPromptSeen() {
+  const el = $("poolPrompt");
+  if (el) el.hidden = true;
+  try { chrome.storage.local.set({ poolPromptSeen: true }); } catch (_e) { /* ignore */ }
+  try { chrome.storage.sync.set({ poolPromptSeen: true }); } catch (_e) { /* ignore */ }
+}
+
+function maybeShowPoolPrompt() {
+  const el = $("poolPrompt");
+  if (!el || !popupTourDone) return;
+  const P = self.YTDS_POOL || null;
+  if (!P) return;
+  Promise.all([
+    new Promise((res) => {
+      try { chrome.storage.local.get({ poolPromptSeen: false }, (g) => res(!!(g && g.poolPromptSeen))); }
+      catch (_e) { res(true); }
+    }),
+    new Promise((res) => {
+      try {
+        chrome.storage.sync.get({ poolPromptSeen: false, poolRead: false, poolShare: false, poolEndpoint: "" },
+          (g) => res(g || {}));
+      } catch (_e) { res({ poolPromptSeen: true }); }
+    })
+  ]).then(([seenLocal, sg]) => {
+    if (seenLocal || sg.poolPromptSeen || sg.poolRead || sg.poolShare) {
+      el.hidden = true;
+      return;
+    }
+    const ep = P.parsePoolEndpoint(sg.poolEndpoint || P.DEFAULT_POOL_ENDPOINT);
+    if (!ep) { el.hidden = true; return; }
+    if (!poolPromptWired) {
+      poolPromptWired = true;
+      const msg = $("poolPromptMsg");
+      const showPromptErr = (txt) => {
+        if (!msg) return;
+        msg.textContent = txt || "";
+        msg.hidden = !txt;
+      };
+      const enablePool = (shareAlso) => {
+        const curEp = P.parsePoolEndpoint((state && state.poolEndpoint) || sg.poolEndpoint || P.DEFAULT_POOL_ENDPOINT);
+        if (!curEp) { el.hidden = true; return; }
+        try {
+          chrome.permissions.request({ origins: [curEp.origin + "/*"] }, (granted) => {
+            if (chrome.runtime.lastError || !granted) {
+              showPromptErr(t("poolErrNoPerm", "需要授予该域名访问权限才能启用。"));
+              return;
+            }
+            const patch = { poolRead: true, poolShare: !!shareAlso, poolPromptSeen: true };
+            state.poolRead = true;
+            state.poolShare = !!shareAlso;
+            try { chrome.storage.sync.set(patch); } catch (_e) { /* ignore */ }
+            try { chrome.storage.local.set({ poolPromptSeen: true }); } catch (_e) { /* ignore */ }
+            el.hidden = true;
+          });
+        } catch (_e) {
+          showPromptErr(t("poolErrNoPerm", "需要授予该域名访问权限才能启用。"));
+        }
+      };
+      const btnRead = $("poolPromptRead");
+      const btnBoth = $("poolPromptBoth");
+      const btnNo = $("poolPromptNo");
+      if (btnRead) btnRead.addEventListener("click", () => enablePool(false));
+      if (btnBoth) btnBoth.addEventListener("click", () => enablePool(true));
+      if (btnNo) btnNo.addEventListener("click", () => markPoolPromptSeen());
+    }
+    el.hidden = false;
   });
 }
 
@@ -3302,7 +3488,7 @@ self.YTDS_I18N.init().then(() => {
     showVersion();
     bindUI();
     wire();
-    initLineFold();
+    initCardFolds();
     initLayoutMoreFold();
     initTtsWatch();
     initFontWatch();

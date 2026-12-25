@@ -118,9 +118,42 @@
           <p class="free-note-txt" data-i18n="backendFreeNote">免费模式调用 YouTube / Google 翻译，质量由其决定；需要更自然的译文可配置自己的 AI 接口。</p>
           <div class="free-note-foot">
             <button type="button" class="link free-note-cta" id="backendFreeCta" data-i18n="backendFreeCta">自带 API</button>
+            <button type="button" class="link free-note-cta" id="backendPoolCta" data-i18n="poolFreeCta">共享 AI 译文</button>
             <button type="button" class="free-note-off" id="backendFreeDismiss" data-i18n="ttsCompleteHintNever">不再提示</button>
           </div>
         </div>
+
+        <!-- --- BYO summary (setup itself lives on the options page) --- -->
+        <div class="byo" id="byoPanel" hidden>
+          <div class="byo-sum byo-head">
+            <span id="byoIcon"></span>
+            <span class="byo-sum-text" id="byoSummary"></span>
+            <button type="button" class="byo-pick-btn" id="byoPick" hidden
+                    aria-haspopup="true" aria-expanded="false"
+                    data-i18n-aria="popupByoPick" aria-label="翻译服务商"><span class="byo-pick-label"></span></button>
+            <button type="button" class="link" id="byoConfigure"
+                    data-i18n="popupByoConfigure">配置…</button>
+          </div>
+          <div class="pmenu" id="byoProviderMenu" hidden role="menu"
+               data-i18n-aria="popupByoPick" aria-label="翻译服务商"></div>
+          <!-- Separate second row so provider names (e.g. SiliconFlow) and long
+               model IDs each get full horizontal breathing room inside 360px. -->
+          <div class="byo-model-row" id="byoModelRow" hidden>
+            <button type="button" class="byo-model" id="byoModelBtn" hidden
+                    aria-haspopup="true" aria-expanded="false"
+                    data-i18n-aria="popupModelPick" aria-label="翻译模型"></button>
+          </div>
+          <!-- An inline panel, not a floating layer: a popup is 360px wide and
+               360px is not where an overlay wants to live (the
+               export confirmation took the same shape for the same reason). -->
+          <div class="pmenu" id="byoModelMenu" hidden role="menu"
+               data-i18n-aria="popupModelPick" aria-label="翻译模型"></div>
+          <p class="byo-msg" id="byoModelMsg" role="status" aria-live="polite" hidden></p>
+          <!-- What this video has cost with the key in use, in the provider's own
+               numbers. Only while there is something to say. -->
+          <p class="byo-msg" id="byoUsage" hidden></p>
+        </div>
+
         <p class="engine-msg" id="backendStatus" role="status" aria-live="polite" hidden></p>
         <!-- Only under a warning, and only in the popup: here it reads as "copy
              THIS fault", which is what a support reply needs. It is not the
@@ -132,34 +165,17 @@
              read as a fifth item that did not fit (measured, and worse in de). -->
         <button type="button" id="diagCopy" class="diag-btn" hidden
                 data-i18n="diagCopy">复制诊断信息</button>
-      </div>
 
-      <!-- --- BYO summary (setup itself lives on the options page) --- -->
-      <div class="byo" id="byoPanel" hidden>
-        <div class="byo-sum">
-          <span id="byoIcon"></span>
-          <span class="byo-sum-text" id="byoSummary"></span>
-          <select class="byo-pick" id="byoPick" hidden
-                  data-i18n-aria="popupByoPick" aria-label="翻译服务商"></select>
-          <!-- The model opens a menu in place rather than a second dropdown:
-               two dropdowns on one 360px line read as twins, and the model is
-               the part that changes. The door to the settings page rides the
-               menu's last row, which is why no second button sits here. -->
-          <button type="button" class="byo-model" id="byoModelBtn" hidden
-                  aria-haspopup="true" aria-expanded="false"
-                  data-i18n-aria="popupModelPick" aria-label="翻译模型"></button>
-          <button type="button" class="link" id="byoConfigure"
-                  data-i18n="popupByoConfigure">配置…</button>
+        <div class="pool-prompt" id="poolPrompt" hidden>
+          <p class="pool-prompt-title"><span data-i18n="poolPromptTitle">开启共享 AI 译文？</span><span class="beta-pill" data-i18n="poolBetaBadge">测试版</span></p>
+          <p class="pool-prompt-body" data-i18n="poolPromptBody">可选免费功能：直接复用他人共享的公开视频 AI 译文；自带 Key 时也可顺手共享译文（绝不上传原字幕、标题或 Key）。</p>
+          <div class="pool-prompt-btns">
+            <button type="button" class="pool-prompt-btn primary" id="poolPromptRead" data-i18n="poolPromptRead">仅使用</button>
+            <button type="button" class="pool-prompt-btn" id="poolPromptBoth" data-i18n="poolPromptBoth">使用并共享</button>
+            <button type="button" class="free-note-off" id="poolPromptNo" data-i18n="poolPromptNo">暂不开启</button>
+          </div>
+          <p class="engine-msg" id="poolPromptMsg" role="status" aria-live="polite" hidden></p>
         </div>
-        <!-- An inline panel, not a floating layer: a popup is 360px wide and
-             360px is not where an overlay wants to live (the
-             export confirmation took the same shape for the same reason). -->
-        <div class="pmenu" id="byoModelMenu" hidden role="menu"
-             data-i18n-aria="popupModelPick" aria-label="翻译模型"></div>
-        <p class="byo-msg" id="byoModelMsg" role="status" aria-live="polite" hidden></p>
-        <!-- What this video has cost with the key in use, in the provider's own
-             numbers. Only while there is something to say. -->
-        <p class="byo-msg" id="byoUsage" hidden></p>
       </div>
 
       <!-- Summarising is the other thing the translation service does, so it
@@ -177,8 +193,16 @@
          are per-video decisions, while voice, region
          and ducking stay on the options page. Exactly one of the two rows shows:
          the setup row until a provider with a key exists, the switch after. -->
-    <section class="card" id="ttsCard">
-      <h2 class="card-title" data-i18n="optNavReadaloud">朗读</h2>
+    <section class="card card-fold open" id="ttsCard">
+      <button type="button" class="fold-head" id="ttsFold"
+              aria-expanded="true" aria-controls="ttsBody">
+        <h2 class="card-title" data-i18n="optNavReadaloud">朗读</h2>
+        <span class="fold-hint" data-i18n="secTtsHint">音量 · 音色</span>
+        <svg class="fold-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+             aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+      </button>
+      <div id="ttsBody">
 
       <!-- The empty state IS the entry: without this row the feature is
            invisible until someone wanders into the options page. -->
@@ -246,11 +270,20 @@
         <button type="button" class="link" id="ttsCompleteHintOn" data-i18n="ttsCompleteHintOn">开启</button>
         <button type="button" class="link" id="ttsCompleteHintOff" data-i18n="ttsCompleteHintNever">不再提示</button>
       </p>
+      </div>
     </section>
 
     <!-- ============================ 布局 ============================ -->
-    <section class="card" id="layoutCard">
-      <h2 class="card-title" data-i18n="secLayout">布局</h2>
+    <section class="card card-fold open" id="layoutCard">
+      <button type="button" class="fold-head" id="layoutFold"
+              aria-expanded="true" aria-controls="layoutBody">
+        <h2 class="card-title" data-i18n="secLayout">布局</h2>
+        <span class="fold-hint" data-i18n="secLayoutHint">顺序 · 位置 · 间距</span>
+        <svg class="fold-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+             aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+      </button>
+      <div id="layoutBody">
 
       <div class="row">
         <label data-i18n="orderLabel">上下顺序</label>
@@ -331,6 +364,7 @@
             </span>
           </label>
         </div>
+      </div>
       </div>
     </section>
 
@@ -416,8 +450,16 @@
     </section>
 
     <!-- ============================ 导出 ============================ -->
-    <section class="card" id="exportCard">
-      <h2 class="card-title" data-i18n="secExport">导出字幕</h2>
+    <section class="card card-fold" id="exportCard">
+      <button type="button" class="fold-head" id="exportFold"
+              aria-expanded="false" aria-controls="exportBody">
+        <h2 class="card-title" data-i18n="secExport">导出字幕</h2>
+        <span class="fold-hint" data-i18n="secExportHint">SRT</span>
+        <svg class="fold-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+             aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+      </button>
+      <div id="exportBody" hidden>
 
       <div class="row">
         <label data-i18n="exportContent">导出内容</label>
@@ -471,6 +513,7 @@
            该念的那句反而可能丢。靠 .sr-only 移出画面，不靠 hidden。
            只在转折时写它：开始 / 进了限流 / 成功 / 失败。 -->
       <p class="sr-only" id="exportLive" role="status"></p>
+      </div>
     </section>
   </main>
 
@@ -567,6 +610,7 @@
   <script src="languages.js"></script>
   <script src="fonts.js"></script>
   <script src="providers.js"></script>
+  <script src="pool.js"></script>
   <script src="provider-icons.js"></script>
   <script src="i18n-runtime.js"></script>
   <script src="diag.js"></script>

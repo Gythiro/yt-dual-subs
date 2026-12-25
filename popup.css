@@ -195,11 +195,8 @@ a:focus-visible,
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .035);
   display: flex; flex-direction: column; gap: 12px;
 }
-/* Compact the read-aloud card while it only carries a single switch row. */
-#ttsCard:not(:has(#ttsVolRow:not([hidden]), #ttsBroken:not([hidden]), #ttsStatus:not([hidden]), #ttsCompleteHint:not([hidden]))) {
-  padding: 10px 13px;
-  gap: 8px;
-}
+/* Folding cards share the same header geometry; avoid compacting #ttsCard
+   below the -12px/-13px negative margin used by .fold-head. */
 .card-title {
   margin: 0;
   font-size: 11px; font-weight: 600; color: var(--muted-2);
@@ -232,14 +229,22 @@ a:focus-visible,
 }
 .with-info { gap: 6px; }
 
-/* select */
+/* select — unified 16x16 thin round-cap SVG chevron matching options.css */
 select {
   width: 100%;
-  background: var(--surface-2); color: var(--txt);
+  appearance: none;
+  -webkit-appearance: none;
+  color-scheme: dark;
+  background-color: var(--surface-2); color: var(--txt);
   border: 1px solid var(--line); border-radius: 8px;
-  padding: 9px 10px; font-size: 14px; outline: none;
+  padding: 9px 34px 9px 10px; font-size: 14px; outline: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='16' height='16' fill='none' stroke='%23b6b9be' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 11px center;
+  background-size: 16px 16px;
   cursor: pointer;
 }
+select option { background: var(--surface); color: var(--txt); }
 select:hover { border-color: var(--line-hi); }
 select:focus { border-color: var(--accent); }
 
@@ -308,7 +313,39 @@ select:focus { border-color: var(--accent); }
 }
 .free-note-off:hover { color: var(--txt); text-decoration: underline; text-underline-offset: 3px; }
 .free-note-off:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
-.engine-msg { margin: 0; font-size: 13px; line-height: 1.45; color: var(--muted); }
+.pool-prompt {
+  display: flex; flex-direction: column; gap: 6px;
+  margin: 0; padding: 10px 11px 9px;
+  border-radius: 9px;
+  background: var(--surface-2); border: 1px solid var(--line);
+  font-size: 12px; line-height: 1.45; color: var(--muted);
+}
+.pool-prompt[hidden] { display: none; }
+.beta-pill {
+  display: inline-flex; align-items: center;
+  margin-left: 6px; padding: 1px 7px; border-radius: 999px;
+  font-size: 10.5px; font-weight: 600; letter-spacing: .3px;
+  text-transform: none; vertical-align: middle;
+  background: var(--accent-dim); color: var(--accent);
+  border: 1px solid color-mix(in srgb, var(--accent) 42%, transparent);
+}
+.pool-prompt-title { margin: 0; font-size: 13px; font-weight: 600; color: var(--txt); }
+.pool-prompt-body { margin: 0; }
+.pool-prompt-btns {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 6px 8px;
+  padding-top: 4px;
+}
+.pool-prompt-btn {
+  padding: 5px 10px; border-radius: 7px;
+  border: 1px solid var(--line); background: var(--surface);
+  color: var(--txt); font: inherit; font-size: 12px; font-weight: 550; cursor: pointer;
+}
+.pool-prompt-btn:hover { border-color: var(--accent); }
+.pool-prompt-btn.primary {
+  border-color: var(--accent); background: var(--accent); color: var(--accent-ink, #0b0e14);
+}
+.pool-prompt-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.engine-msg { margin: 0; padding-left: 8px; font-size: 13px; line-height: 1.45; color: var(--muted); }
 /* The support hand-rail: copies the state a bug report needs. A quiet text
    button — it must read as an aside, never compete with the controls. */
 .diag-btn {
@@ -350,24 +387,27 @@ select:focus { border-color: var(--accent); }
 /* The status line is a real button into the options page's read-aloud pane —
    same quiet voice as .engine-msg, plus a chevron so the click is believable. */
 .tts-status {
-  margin: 0; padding: 0; border: 0; background: none;
+  margin: 0; padding: 0 0 0 8px; border: 0; background: none;
   font: inherit; font-size: 13px; line-height: 1.45; color: var(--muted);
   text-align: left; cursor: pointer;
   display: flex; align-items: center; gap: 5px;
   transition: color .12s;
 }
 .tts-status::after {
-  content: "›";
-  color: var(--muted); font-size: 15px; line-height: 1; flex: none;
-  transition: color .12s, transform .12s;
+  content: "";
+  width: 16px; height: 16px; flex: none;
+  background-color: var(--muted);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='16' height='16' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l6 6-6 6'/%3E%3C/svg%3E") center / 16px 16px no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='16' height='16' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l6 6-6 6'/%3E%3C/svg%3E") center / 16px 16px no-repeat;
+  transition: background-color .12s, transform .12s;
 }
 .tts-status:hover { color: var(--txt); }
-.tts-status:hover::after { color: var(--accent); transform: translateX(2px); }
+.tts-status:hover::after { background-color: var(--accent); transform: translateX(2px); }
 .tts-status[hidden] { display: none; }
 /* Nothing is coming out and we know why: the line says the reason, and the
    chevron still leads to the pane where it gets fixed. */
 .tts-status.err { color: #ff8a8a; }
-.tts-status.err::after { color: #ff8a8a; }
+.tts-status.err::after { background-color: #ff8a8a; }
 
 /* ====================== FOLDING CARD (line style) ====================== */
 /* The head is the card title made clickable; the negative margin lets the hit
@@ -398,47 +438,86 @@ select:focus { border-color: var(--accent); }
 .fold-head:hover .fold-chev { color: var(--accent); }
 .card-fold.open .fold-chev { transform: rotate(90deg); }
 .line-guide { margin: 0; line-height: 1.45; }
-#lineBody { display: flex; flex-direction: column; gap: 12px; }
-#lineBody[hidden] { display: none; }
+#ttsBody, #layoutBody, #lineBody, #exportBody { display: flex; flex-direction: column; gap: 12px; }
+#ttsBody[hidden], #layoutBody[hidden], #lineBody[hidden], #exportBody[hidden] { display: none; }
 
-/* BYO-key row — one line of status; the setup itself is on the options page */
+/* BYO-key card — row 1: provider picker (full name, skin-native button);
+   row 2: model selector (full width so long model IDs stay readable). */
 .byo {
-  padding: 9px 11px; border: 1px solid var(--line); border-radius: 9px;
+  display: flex; flex-direction: column; gap: 7px;
+  padding: 10px 11px; border: 1px solid var(--line); border-radius: 9px;
   background: var(--surface-2);
 }
 .byo[hidden] { display: none; }
-.byo-sum { display: flex; align-items: center; gap: 9px; }
+.byo-sum { display: flex; align-items: center; gap: 8px; min-width: 0; }
 .byo-sum-text {
-  flex: 1; min-width: 0; font-size: 13.5px;
+  flex: 1; min-width: 0; font-size: 13.5px; font-weight: 550;
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
 .byo-sum .link { flex: none; }
-/* Switching between providers that are already set up is a popup-sized job;
-   only ADDING one needs the settings page. Native select on purpose: it has to
-   sit in 360px next to an icon and a link, and it carries no icons of its own
-   (the tile to its left already shows which one is chosen). */
+/* Skin-native trigger button for switching configured providers (replaces the
+   OS-rendered native <select> popup that clashed with dark/neon themes and
+   clipped names like SiliconFlow). */
+.byo-pick-btn {
+  flex: 1 1 auto; min-width: 0;
+  display: inline-flex; align-items: center; justify-content: space-between; gap: 6px;
+  font: inherit; font-size: 13px; font-weight: 550;
+  color: var(--txt);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 5px 9px;
+  cursor: pointer;
+  transition: border-color .14s, background .14s, color .14s;
+}
+.byo-pick-btn[hidden] { display: none; }
+.byo-pick-btn:hover { border-color: var(--line-hi); }
+.byo-pick-btn[aria-expanded="true"] {
+  border-color: var(--accent);
+  background: var(--accent-dim);
+}
+.byo-pick-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.byo-pick-label {
+  min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.byo-pick-btn::after {
+  content: "";
+  width: 16px; height: 16px; flex: none;
+  background-color: var(--muted);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='16' height='16' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") center / 16px 16px no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='16' height='16' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") center / 16px 16px no-repeat;
+  transition: transform .14s, background-color .14s;
+}
+.byo-pick-btn:hover::after,
+.byo-pick-btn[aria-expanded="true"]::after { background-color: var(--accent); }
+.byo-pick-btn[aria-expanded="true"]::after { transform: rotate(180deg); }
+/* Kept for the read-aloud card's native select (#ttsProviderPick). */
 .byo-pick {
   flex: 1; min-width: 0;
   appearance: none;
+  -webkit-appearance: none;
+  color-scheme: dark;
   font: inherit; font-size: 13px;
-  color: var(--ink, #fff);
-  background: rgba(255, 255, 255, .06);
-  border: 1px solid rgba(255, 255, 255, .16);
+  color: var(--txt);
+  background-color: var(--surface);
+  border: 1px solid var(--line);
   border-radius: 8px;
-  padding: 4px 26px 4px 9px;
+  padding: 4px 30px 4px 9px;
   cursor: pointer;
-  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%),
-                    linear-gradient(135deg, currentColor 50%, transparent 50%);
-  background-position: right 12px center, right 7px center;
-  background-size: 5px 5px, 5px 5px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='16' height='16' fill='none' stroke='%23b6b9be' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-position: right 9px center;
+  background-size: 16px 16px;
   background-repeat: no-repeat;
 }
-.byo-pick:hover { border-color: rgba(255, 255, 255, .3); }
-.byo-pick option { background: #1b1b22; color: #fff; }
-/* The model opens a menu from the row it is already on. Deliberately NOT the
-   twin of .byo-pick beside it — quiet text and a chevron rather than a filled
-   field — because "which provider" and "which model" are two questions, and a
-   pair of matching dropdowns invites the wrong one to be answered. */
+.byo-pick:hover { border-color: var(--line-hi); }
+.byo-pick option { background: var(--surface); color: var(--txt); }
+.byo-model-row {
+  display: flex; align-items: center; min-width: 0;
+  padding-top: 6px; border-top: 1px solid var(--line);
+}
+.byo-model-row[hidden] { display: none; }
+/* The model opens an inline menu. Scoped width keeps the read-aloud voice row
+   (#ttsVoiceBtn) sharing its line cleanly. */
 .byo-model {
   flex: 1 1 auto; min-width: 0; margin: 0; padding: 3px 2px;
   border: 0; background: none; color: var(--muted);
@@ -446,35 +525,33 @@ select:focus { border-color: var(--accent); }
   cursor: pointer; display: flex; align-items: center; gap: 5px;
   transition: color .12s;
 }
+.byo-model-row .byo-model {
+  width: 100%; justify-content: space-between; padding: 2px 2px;
+}
 .byo-model[hidden] { display: none; }
 .byo-model b {
   font-weight: 600; color: var(--txt); min-width: 0;
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
 .byo-model::after {
-  content: "›";
-  color: var(--muted); font-size: 15px; line-height: 1; flex: none;
-  transition: color .12s, transform .12s;
+  content: "";
+  width: 16px; height: 16px; flex: none;
+  background-color: var(--muted);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='16' height='16' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l6 6-6 6'/%3E%3C/svg%3E") center / 16px 16px no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='16' height='16' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l6 6-6 6'/%3E%3C/svg%3E") center / 16px 16px no-repeat;
+  transition: background-color .12s, transform .12s;
 }
 .byo-model:hover { color: var(--txt); }
-.byo-model:hover::after { color: var(--accent); }
-.byo-model[aria-expanded="true"]::after { transform: rotate(90deg); color: var(--accent); }
-/* With the model on the row, the provider's own name stops being the part that
-   grows: the model id is what the reader compares against a bill or a doc. */
-/* …and it may not take more than half the line. Left to shrink freely it took
-   all of it in German ("Benutzerdefiniert (OpenAI-kompatibel)"), leaving the
-   model — the thing this row exists to show — zero width: a name and a chevron
-   with nothing in between. The cap is on the NAME rather than a floor under the
-   model, because a floor would squeeze the provider PICKER when both are on the
-   line, and clip a name the picker has no ellipsis for. */
-.byo-sum.has-model .byo-sum-text { flex: 0 1 auto; min-width: 0; max-width: 52%; }
-/* The picker sizes to what it is showing, but never past half the line: a
-   native select has no ellipsis (it just clips), so it should ask for what it
-   needs — and the model, which is the part that changes and the reason this row
-   has a control at all, keeps the rest. In the long-name locales the picker
-   ends up clipped by a letter or two; the icon beside it still says which
-   provider it is, and the model stays readable. */
-.byo-sum.has-model .byo-pick { flex: 0 1 auto; max-width: 50%; }
+.byo-model:hover::after { background-color: var(--accent); }
+.byo-model[aria-expanded="true"]::after { transform: rotate(90deg); background-color: var(--accent); }
+/* With two rows, keep the full width for both provider name and model id. */
+.byo-sum.has-model .byo-sum-text { flex: 1 1 auto; min-width: 0; }
+.byo-sum.has-model .byo-pick-btn { flex: 1 1 auto; }
+.pmenu-tag {
+  flex: none; font-size: 11px; color: var(--muted);
+  padding: 1px 6px; border-radius: 99px;
+  background: var(--surface-2); border: 1px solid var(--line);
+}
 
 /* The menu: what is in use, what was used recently, what this key already
    fetched — and, last, the way to the full list on the settings page. An

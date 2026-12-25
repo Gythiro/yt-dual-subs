@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "id": "forest-slate",
+  "name": "Forest Slate",
+  "author": "Gythiro",
+  "ui": {
+    "bg": "#0e1512",
+    "surface": "#16211c",
+    "txt": "#edf5f0",
+    "accent": "#6ec8e6",
+    "hot": "#e29578"
+  },
+  "overlay": {
+    "origColor": "#edf5f0",
+    "transColor": "#ffe9a8",
+    "origBg": "#0e1512",
+    "transBg": "#0e1512"
+  }
+}

@@ -1,0 +1,118 @@
+name: Validate & Publish Community Skins
+
+on:
+  issues:
+    types: [opened, edited]
+  push:
+    branches: [main]
+    paths:
+      - "community-skins/*.json"
+      - "scripts/validate-skin.mjs"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+
+jobs:
+  validate-issue:
+    if: github.event_name == 'issues' && contains(github.event.issue.labels.*.name, 'community-skin')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Extract and validate submitted skin JSON
+        id: check
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
+        run: |
+          node - <<'EOF'
+          import fs from "node:fs";
+          import path from "node:path";
+          import { execFileSync } from "node:child_process";
+
+          const tmpDir = process.env.RUNNER_TEMP || ".";
+          const errFile = path.join(tmpDir, "skin-err.txt");
+          const okFile = path.join(tmpDir, "skin-ok.txt");
+          const skinFile = path.join(tmpDir, "submitted-skin.json");
+
+          const body = process.env.ISSUE_BODY || "";
+          const m = body.match(/\{[\s\S]*\}/);
+          if (!m) {
+            fs.writeFileSync(errFile, "No JSON object found in issue body.");
+            process.exit(1);
+          }
+          const raw = JSON.parse(m[0]);
+          if (!raw.author) raw.author = process.env.ISSUE_AUTHOR || "community";
+          fs.writeFileSync(skinFile, JSON.stringify(raw, null, 2) + "\n");
+          try {
+            const out = execFileSync("node", ["scripts/validate-skin.mjs", "--file", skinFile], { encoding: "utf8" });
+            fs.writeFileSync(okFile, out.trim());
+          } catch (e) {
+            fs.writeFileSync(errFile, String(e.stderr || e.message).trim());
+            process.exit(1);
+          }
+          EOF
+      - name: Comment failure and close invalid submission
+        if: failure()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require("fs");
+            const path = require("path");
+            const errFile = path.join(process.env.RUNNER_TEMP || ".", "skin-err.txt");
+            const err = fs.existsSync(errFile)
+              ? fs.readFileSync(errFile, "utf8")
+              : "Invalid skin JSON submission.";
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body: "Automated skin check failed:\n\n```\n" + err + "\n```\n\nPlease adjust the colours in the extension's Custom Skin editor until all contrast checks pass, then update this issue."
+            });
+      - name: Comment pass summary
+        if: success()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require("fs");
+            const path = require("path");
+            const okFile = path.join(process.env.RUNNER_TEMP || ".", "skin-ok.txt");
+            const ok = fs.readFileSync(okFile, "utf8");
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body: "Automated skin checks passed:\n\n```\n" + ok + "\n```\n\nReady to add under `community-skins/`."
+            });
+
+  publish-index:
+    if: github.event_name != 'issues'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Build skins index.json
+        run: node scripts/validate-skin.mjs --build-index community-skins --out "${{ runner.temp }}/skins-index.json"
+      - name: Publish to gh-pages incrementally
+        run: |
+          git fetch origin gh-pages
+          git worktree add "${{ runner.temp }}/gh-pages" origin/gh-pages
+          mkdir -p "${{ runner.temp }}/gh-pages/skins"
+          cp "${{ runner.temp }}/skins-index.json" "${{ runner.temp }}/gh-pages/skins/index.json"
+          cd "${{ runner.temp }}/gh-pages"
+          if git diff --quiet -- skins/index.json && [ -z "$(git ls-files --others --exclude-standard skins/index.json)" ]; then
+            echo "Skins index unchanged."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add skins/index.json
+          git commit -m "chore(skins): rebuild community skin index"
+          git push origin HEAD:gh-pages

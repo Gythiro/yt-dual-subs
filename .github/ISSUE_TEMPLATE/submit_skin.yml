@@ -1,0 +1,30 @@
+name: Submit a community UI skin
+description: Share a pure-color JSON theme pack for Dual Subtitles for YouTube™
+title: "[Skin] "
+labels: ["community-skin"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Paste the JSON exported from the extension's **Settings -> Appearance -> Custom skin** editor.
+        Automated checks verify the JSON schema, WCAG 4.5:1 contrast against the skin's own background, and red-green colour-blind separation from status colours.
+  - type: textarea
+    id: skin_json
+    attributes:
+      label: Theme pack JSON
+      description: Paste the JSON block without adding CSS rules.
+      placeholder: |
+        {
+          "schema": 1,
+          "id": "midnight-jade",
+          "name": "Midnight Jade",
+          "author": "your-github-handle",
+          "ui": {
+            "bg": "#0b1210",
+            "surface": "#121d19",
+            "txt": "#e8f3ee",
+            "accent": "#4fd1a5"
+          }
+        }
+    validations:
+      required: true

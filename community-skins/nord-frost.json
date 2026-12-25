@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "id": "nord-frost",
+  "name": "Nord Frost",
+  "author": "Gythiro",
+  "ui": {
+    "bg": "#151922",
+    "surface": "#1e2431",
+    "txt": "#eceff4",
+    "accent": "#88c0d0",
+    "hot": "#d08770"
+  },
+  "overlay": {
+    "origColor": "#eceff4",
+    "transColor": "#88c0d0",
+    "origBg": "#151922",
+    "transBg": "#151922"
+  }
+}

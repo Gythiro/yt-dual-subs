@@ -253,7 +253,8 @@ html[data-skin="neon"] .sum-btn:hover {
 /* The master switch on = these subtitles are on the video this second. */
 html[data-skin="neon"] .switch input:checked + .switch-track,
 html[data-skin="ember"] .switch input:checked + .switch-track,
-html[data-skin="dusk"] .switch input:checked + .switch-track {
+html[data-skin="dusk"] .switch input:checked + .switch-track,
+html[data-skin-hot="1"] .switch input:checked + .switch-track {
   background: var(--hot);
   box-shadow: 0 0 16px -2px var(--hot);
 }
@@ -261,12 +262,14 @@ html[data-skin="dusk"] .switch input:checked + .switch-track {
    pill with no thumb in it, which is what the first draft shipped. */
 html[data-skin="neon"] .switch input:checked + .switch-track .switch-thumb,
 html[data-skin="ember"] .switch input:checked + .switch-track .switch-thumb,
-html[data-skin="dusk"] .switch input:checked + .switch-track .switch-thumb {
+html[data-skin="dusk"] .switch input:checked + .switch-track .switch-thumb,
+html[data-skin-hot="1"] .switch input:checked + .switch-track .switch-thumb {
   background: var(--bg);            /* 各自的页底色，不是写死的那一支近黑 */
 }
 html[data-skin="neon"] .pitem-inuse,
 html[data-skin="ember"] .pitem-inuse,
-html[data-skin="dusk"] .pitem-inuse {
+html[data-skin="dusk"] .pitem-inuse,
+html[data-skin-hot="1"] .pitem-inuse {
   background: var(--hot-dim); color: var(--hot);
 }
 /* On the SELECTED row the base sheet washes this badge white with a more
@@ -274,7 +277,8 @@ html[data-skin="dusk"] .pitem-inuse {
    reader is looking. Measured on the rendered pixels: 7.7:1. */
 html[data-skin="neon"] .pitem.on .pitem-inuse,
 html[data-skin="ember"] .pitem.on .pitem-inuse,
-html[data-skin="dusk"] .pitem.on .pitem-inuse {
+html[data-skin="dusk"] .pitem.on .pitem-inuse,
+html[data-skin-hot="1"] .pitem.on .pitem-inuse {
   /* 选中那一行，基表用更具体的规则把徽章洗成白的；这里对上同样的具体度，
      否则徽章正好在读者看着的地方丢掉颜色。用 --hot-dim 和 --hot 自己的两支，
      不再写死品红 —— 写死就等于「只有霓虹对」。 */
@@ -283,11 +287,12 @@ html[data-skin="dusk"] .pitem.on .pitem-inuse {
 html[data-skin="neon"] .engine-msg:not([hidden]),
 html[data-skin="ember"] .engine-msg:not([hidden]),
 html[data-skin="dusk"] .engine-msg:not([hidden]),
+html[data-skin-hot="1"] .engine-msg:not([hidden]),
 html[data-skin="neon"] .tts-status,
 html[data-skin="ember"] .tts-status,
-html[data-skin="dusk"] .tts-status {
-  box-shadow: inset 1px 0 0 var(--hot);   /* inset 才不占位置（皮肤只准上漆） */
-  padding-left: 8px;
+html[data-skin="dusk"] .tts-status,
+html[data-skin-hot="1"] .tts-status {
+  box-shadow: inset 1px 0 0 var(--hot);
 }
 /* "In use" and "broken" must never share a colour. Warning and error keep the
    palette's own amber and red. */
