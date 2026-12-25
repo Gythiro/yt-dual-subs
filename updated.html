@@ -324,11 +324,50 @@
     </section>
     ═════════════════════════════════════════════════════════════════════ -->
 
+    <section class="entry" data-ver="4.1.0" id="v4-1-0">
+      <div class="head">
+        <span class="v mono">v4.1.0</span>
+        <span class="date">2026-12-25</span>
+        <span class="youare"><span data-en>You are here</span><span data-zh>当前版本</span></span>
+      </div>
+      <p class="lead"><span data-en>New in v4.1.0: optional Shared AI translations (Beta), faster seek response with a dedicated urgent translation slot, manual reasoning-mode control with SiliconFlow and Vertex AI fixes, live Vertex AI model discovery with 404 auto-recovery, a redesigned two-row popup provider/model card, and a custom skin studio with community JSON themes.</span><span data-zh>这次 v4.1.0 新增：可选的「共享 AI 译文」（测试版）、自带 Key 紧急句独立通道加快快进响应、深度思考模式开关与硅基流动/Vertex 兼容性修复、Vertex 零维护自动拉取模型与 404 自救、弹窗双行自绘服务商/模型卡，以及自定义皮肤编辑器与 Git 社区皮肤库。</span></p>
+      <ul>
+        <li><span class="tag new"><span data-en>NEW</span><span data-zh>新增</span></span>
+          <p data-en><b>Shared AI translations (Beta, off by default).</b> Opt in to read k-anonymous 4-hex prefix translation buckets from a Cloudflare Workers endpoint, or voluntarily share public own-key AI translations (never raw source captions, API keys, private/unlisted/members/live videos, or custom-prompt outputs). Switch variants, upvote helpful ones, or flag issues with a 5-second Undo button straight from the player menu.</p>
+          <p data-zh><b>可选的共享 AI 译文（测试版，默认关闭）。</b>开启使用后仅发送视频 ID 的 4 位哈希前缀拉取匿名桶；自愿共享仅上传公开视频的译文与句指纹（绝不上传原文、API Key、非公开/会员/直播视频或自定义提示词译文）。播放器菜单支持一键切换候选、点赞或标记有问题（带 5 秒撤销按钮）。</p>
+        </li>
+        <li><span class="tag imp"><span data-en>IMPROVED</span><span data-zh>改进</span></span>
+          <p data-en><b>Faster seek response &amp; manual reasoning mode control.</b> Own-key translation now reserves a dedicated urgent slot so background look-ahead requests never stall the line currently on screen, and raises the placeholder ellipsis delay to 650 ms. A new <b>Reasoning mode</b> option in Settings disables thinking tokens by default across supported providers (including SiliconFlow) and falls back cleanly on HTTP 400 when a model rejects the parameter.</p>
+          <p data-zh><b>快进译文更快响应与深度思考模式手动开关。</b>自带 Key 翻译通道新增当前句专属紧急槽位，预读请求不再阻塞正在观看的句子，省略号占位延迟由 400 ms 调至 650 ms。设置页新增「深度思考模式」开关，默认尝试关闭思维链（含硅基流动），遇 HTTP 400 不兼容时自动降级并记住。</p>
+        </li>
+        <li><span class="tag new"><span data-en>NEW</span><span data-zh>新增</span></span>
+          <p data-en><b>No stale default models &amp; auto-fetch on Save and test.</b> All 15 LLM providers now start without hardcoded default or “recommended” model names. When you paste a key and click Save and test without choosing a model yet, Settings saves the key without switching your active provider, fetches the live model list automatically, and asks you to pick one explicitly — never billing a test request to an arbitrary model.</p>
+          <p data-zh><b>移除硬编码默认/推荐模型，空模型点测通自动拉列表。</b>全部 15 家自带 Key 聊天服务商均不再预设硬编码默认模型或标注「推荐」。贴好 Key、还没选模型时直接点「保存并测通」，设置页会先保存 Key（不会切走当前正在用的服务商），自动拉取实时模型列表并提示你显式选一个，绝不自作主张拿未知模型发付费请求。</p>
+        </li>
+        <li><span class="tag new"><span data-en>NEW</span><span data-zh>新增</span></span>
+          <p data-en><b>Live Vertex AI model discovery, global routing &amp; automatic 404 recovery.</b> Vertex AI Express Mode now prefers the <code>locations/global</code> endpoint automatically (with seamless fallback when unsupported) to avoid regional surcharges and expose global-only models, and probes text-only Google model candidates via the free <code>:countTokens</code> endpoint at bounded concurrency without hard-coding model name prefixes. When any listable provider hits HTTP 404 during connection testing, Settings refreshes its model list automatically and explains Vertex regional unavailability clearly.</p>
+          <p data-zh><b>Vertex AI 自动拉取模型列表、全局路由与 404 自救。</b>Vertex Express Mode 默认优先使用 <code>locations/global</code> 全局端点（不支持时自动回退默认地址），避开单区溢价并可使用仅在全局端点开放的模型；同时通过公开文本模型目录结合免费的 <code>:countTokens</code> 接口限速并发验活（不写死模型前缀）。任意支持拉列表的服务商在测通遇 404 时会自动拉取最新清单引导重选，并对 Vertex 区域未开放提示明确指引。</p>
+        </li>
+        <li><span class="tag imp"><span data-en>IMPROVED</span><span data-zh>改进</span></span>
+          <p data-en><b>Redesigned two-row popup provider &amp; model card.</b> Switching configured providers now uses a skin-native inline menu instead of an OS-styled select box, eliminating clipped names and harsh bright popups while giving model IDs full horizontal space on the second row. English UI now shows localized provider names cleanly.</p>
+          <p data-zh><b>弹窗双行自绘服务商与模型卡片。</b>已配置服务商切换改为随皮肤变色的内联菜单，不再使用系统原生亮白弹窗或半行截断短名；模型 ID 独占第二行完整宽度，英文界面下不再混出中文服务商名。</p>
+        </li>
+        <li><span class="tag new"><span data-en>NEW</span><span data-zh>新增</span></span>
+          <p data-en><b>Custom skin studio &amp; pure-JSON community themes.</b> Build your own UI theme from four core colors with live WCAG 4.5:1 contrast and color-blind separation checks, export/import JSON theme packs (optional subtitle colors stay unchecked by default), and refresh verified community themes on click.</p>
+          <p data-zh><b>自定义皮肤编辑器与纯 JSON 社区皮肤库。</b>选择四个核心颜色即可实时衍生完整色板，自动校验 WCAG 4.5:1 对比度与红绿色盲状态色区分度，支持 JSON 导入导出（可选字幕配色默认不勾选）及按需刷新社区皮肤。</p>
+        </li>
+        <li><span class="tag imp"><span data-en>IMPROVED</span><span data-zh>改进</span></span>
+          <p data-en><b>Cleaner 8-tab Settings layout.</b> <b>Shared AI translations</b> and <b>General &amp; appearance</b> now have dedicated tabs, JSON settings backup sits directly visible under General &amp; appearance, custom translation prompts live at the bottom of Translation service, and About stays focused on version info, privacy, and diagnostics. The interactive Settings tour (now 10 steps) and Ctrl+K quick search cover every tab, including the Custom skin studio.</p>
+          <p data-zh><b>更清晰的 8 栏设置页布局。</b>「共享 AI 译文」与「通用与外观」各自独立成栏，JSON 配置备份在「通用与外观」里直接可见，自定义翻译提示词移至「翻译服务」底部，「关于」聚焦版本、隐私与诊断排错。交互式设置页引导更新为 10 步，Ctrl+K 快捷搜索同步覆盖全部栏位与自定义皮肤编辑器。</p>
+        </li>
+      </ul>
+      <p class="more"><a href="https://github.com/Gythiro/yt-dual-subs/releases/tag/v4.1.0" target="_blank" rel="noopener"><span data-en>Full release notes on GitHub →</span><span data-zh>GitHub 查看完整发布说明 →</span></a></p>
+    </section>
+
     <section class="entry" data-ver="4.0.0" id="v4-0-0">
       <div class="head">
         <span class="v mono">v4.0.0</span>
         <span class="date">2026-12-23</span>
-        <span class="youare"><span data-en>You are here</span><span data-zh>当前版本</span></span>
       </div>
       <p class="lead"><span data-en>New in v4.0.0: a redesigned 3-column Settings workbench with Ctrl+K quick search, sticky live preview in the popup, interactive welcome tours across all three surfaces, new subtitle layout controls (center lock, hide handle, window-size scaling), hold → key speedup, JSON settings backup &amp; custom prompts, Tencent TokenHub + Google Vertex AI, sentence stepping, own-key usage readouts, instant off/on subtitle replay, and faster high-speed recovery. The 22 items below run new → improved → fixed.</span><span data-zh>这次 v4.0.0 新增：全新三栏设置工作台与 Ctrl+K 快捷搜索、弹窗实时预览吸顶常驻、三端交互式新手引导、字幕水平锁定居中 / 隐藏手柄 / 随播放器等比缩放、按住 → 键倍速、JSON 配置备份与两层自定义提示词、腾讯 TokenHub 与 Google Vertex AI、按句重听与上下句切换、自带 Key 用量面板、快关快开 30 秒缓存秒回放，以及高倍速跟译与断句修复。下面 22 条，按新增 → 改进 → 修复排列。</span></p>
 
@@ -741,7 +780,7 @@
       </div>
     </div>
     <div class="foot-bottom">
-      <span class="ver">v4.0.0 · Chromium 111+ · Manifest V3</span>
+      <span class="ver">v4.1.0 · Chromium 111+ · Manifest V3</span>
       <p class="disclaimer" data-en>Not affiliated with, endorsed by, or sponsored by YouTube or Google LLC. "YouTube" is a trademark of Google LLC, used here only to describe compatibility.</p>
       <p class="disclaimer" data-zh>本站与本扩展非 YouTube 或 Google LLC 官方出品，与其无任何关联，亦未获其背书或赞助。「YouTube」是 Google LLC 的商标，此处仅用于说明兼容性。</p>
     </div>
