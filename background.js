@@ -15,9 +15,10 @@
 // ahead of prefetch. No internal retries for transport errors: a failed request
 // is simply re-issued by content.js when its cue is next active.
 
-importScripts("providers.js", "languages.js", "fonts.js");
+importScripts("providers.js", "languages.js", "fonts.js", "pool.js");
 const PROVIDERS = self.YTDS_PROVIDERS;
 const LANGS = self.YTDS_LANGS;
+const POOL = self.YTDS_POOL;
 
 const CACHE = new Map();          // key: `${ns}|${tl}|${text}` -> translated string
 const CACHE_MAX = 2000;           // simple LRU-ish cap
@@ -45,6 +46,10 @@ const cfg = {
   byoPromptExtra: "",    // optional appended translation instruction
   byoPromptOverride: false, // explicit risk opt-in for full system prompt override
   byoPromptSystem: "",   // custom full system prompt when override is enabled
+  byoThinking: "off",    // "off" (faster/cheaper, default) | "auto" (allow model thinking)
+  poolRead: false,       // optional community AI subtitle pool (reads, k-anonymous)
+  poolShare: false,      // optional voluntary contribution of public BYO AI captions
+  poolEndpoint: "",      // optional *.workers.dev pool endpoint
   // Read-aloud starts on the browser's own voices: they need no key, so the
   // feature can be tried by pressing one switch instead of opening an account
   // somewhere first. A stored choice always wins over this.
@@ -68,7 +73,8 @@ const cfg = {
 const cfgReady = new Promise((resolve) => {
   chrome.storage.sync.get(
     { engine: "auto", backend: "tlang", byoProvider: "", byoModel: "", byoBaseUrl: "",
-      byoPromptExtra: "", byoPromptOverride: false, byoPromptSystem: "",
+      byoPromptExtra: "", byoPromptOverride: false, byoPromptSystem: "", byoThinking: "off",
+      poolRead: false, poolShare: false, poolEndpoint: "",
       ttsProvider: "local-speech", ttsVoice: "", ttsRegion: "", ttsBaseUrl: "",
       ttsModelBy: {}, byoSiteBy: {} },
     (got) => {
@@ -86,6 +92,10 @@ const cfgReady = new Promise((resolve) => {
       cfg.byoPromptExtra = String(got.byoPromptExtra || "").slice(0, MAX_PROMPT_EXTRA);
       cfg.byoPromptOverride = !!got.byoPromptOverride;
       cfg.byoPromptSystem = String(got.byoPromptSystem || "").slice(0, MAX_PROMPT_SYSTEM);
+      cfg.byoThinking = got.byoThinking === "auto" ? "auto" : "off";
+      cfg.poolRead = !!got.poolRead;
+      cfg.poolShare = !!got.poolShare;
+      cfg.poolEndpoint = String(got.poolEndpoint || "");
       cfg.ttsProvider = String(got.ttsProvider || "");
       cfg.ttsVoice = String(got.ttsVoice || "");
       cfg.ttsRegion = String(got.ttsRegion || "");
@@ -121,6 +131,8 @@ function cfgRefresh() {
       { byoProvider: cfg.byoProvider, byoModel: cfg.byoModel,
         byoBaseUrl: cfg.byoBaseUrl, byoPromptExtra: cfg.byoPromptExtra,
         byoPromptOverride: cfg.byoPromptOverride, byoPromptSystem: cfg.byoPromptSystem,
+        byoThinking: cfg.byoThinking,
+        poolRead: cfg.poolRead, poolShare: cfg.poolShare, poolEndpoint: cfg.poolEndpoint,
         ttsProvider: cfg.ttsProvider,
         ttsVoice: cfg.ttsVoice, ttsRegion: cfg.ttsRegion,
         ttsBaseUrl: cfg.ttsBaseUrl, ttsModelBy: cfg.ttsModelBy,
@@ -134,6 +146,10 @@ function cfgRefresh() {
         cfg.byoPromptExtra = String(got.byoPromptExtra || "").slice(0, MAX_PROMPT_EXTRA);
         cfg.byoPromptOverride = !!got.byoPromptOverride;
         cfg.byoPromptSystem = String(got.byoPromptSystem || "").slice(0, MAX_PROMPT_SYSTEM);
+        cfg.byoThinking = got.byoThinking === "auto" ? "auto" : "off";
+        cfg.poolRead = !!got.poolRead;
+        cfg.poolShare = !!got.poolShare;
+        cfg.poolEndpoint = String(got.poolEndpoint || "");
         if (got.ttsModelBy && typeof got.ttsModelBy === "object") {
           cfg.ttsModelBy = got.ttsModelBy;
         }
@@ -152,8 +168,12 @@ chrome.storage.onChanged.addListener((changes, area) => {
   for (const k of ["engine", "byoProvider", "byoModel", "byoBaseUrl"]) {
     if (!(k in changes)) continue;
     const v = changes[k].newValue;
-    cfg[k] = typeof v === "string" ? v : cfg[k];
-    if (k !== "engine") byoChanged = true;
+    if (k === "engine") {
+      cfg[k] = typeof v === "string" ? v : cfg[k];
+    } else {
+      cfg[k] = (v === undefined || v === null) ? "" : (typeof v === "string" ? v : cfg[k]);
+      byoChanged = true;
+    }
   }
   if ("byoPromptExtra" in changes) {
     const v = changes.byoPromptExtra.newValue;
@@ -168,6 +188,17 @@ chrome.storage.onChanged.addListener((changes, area) => {
     const v = changes.byoPromptSystem.newValue;
     cfg.byoPromptSystem = (v === undefined || v === null) ? "" : String(v).slice(0, MAX_PROMPT_SYSTEM);
     byoChanged = true;
+  }
+  if ("byoThinking" in changes) {
+    cfg.byoThinking = changes.byoThinking.newValue === "auto" ? "auto" : "off";
+    byoChanged = true;
+  }
+  if ("poolRead" in changes) cfg.poolRead = !!changes.poolRead.newValue;
+  if ("poolShare" in changes) cfg.poolShare = !!changes.poolShare.newValue;
+  if ("poolEndpoint" in changes) {
+    cfg.poolEndpoint = typeof changes.poolEndpoint.newValue === "string"
+      ? changes.poolEndpoint.newValue : "";
+    poolBucketCache.clear();
   }
   // Read-aloud settings ride the same listener but must NOT flush the
   // translation lane — a voice change has nothing to do with queued subtitles.
@@ -340,6 +371,7 @@ function cacheNs() {
   return "byo:" + (cfg.byoProvider || "-") + ":" + (cfg.byoModel || "-") +
     ":" + (cfg.byoBaseUrl || "-") +
     ":" + (((cfg.byoSiteBy || {})[cfg.byoProvider]) || "-") +
+    (cfg.byoThinking === "auto" ? ":th=auto" : "") +
     promptCacheTag();
 }
 
@@ -446,6 +478,9 @@ const byoLane = makeLane({
   // wait out a backoff do not cost an extra request here — they ride along in
   // the watched one, and every one of them is paid for and then discarded.
   singleUrgent: true,
+  // Keep one slot open for the watched cue so a slow background prefetch never
+  // stalls a seek or leaves the viewer staring at a placeholder ellipsis.
+  urgentSlot: true,
   send: byoSend
 });
 
@@ -663,8 +698,11 @@ function takeBatch(lane, only) {
   // A solo job carries its own sender (aligned mode) — one sentence per
   // request, so nothing may ride along with it.
   if (lane.maxBatch <= 1 || head.solo) return batch;
+  // On a batching lane, an urgent head still lets already-queued prefetch
+  // lines hitch a free ride in the same paid request without waiting on them.
+  const riderQueues = only === "urgent" ? [lane.qUrgent, lane.qNormal] : queues;
   let chars = head.text.length;
-  for (const q of queues) {
+  for (const q of riderQueues) {
     for (let i = 0; i < q.length && batch.length < lane.maxBatch; ) {
       const job = q[i];
       // A solo job may not ride along either. The HEAD decides how the batch
@@ -709,8 +747,9 @@ async function pump(lane, only) {
         await sleep(wait);
       }
       // Batching lane, nothing urgent pending: wait briefly for neighbours so
-      // prefetch travels in one paid request instead of eight.
-      if (lane.coalesceMs && !lane.qUrgent.length && lane.qNormal.length < lane.maxBatch) {
+      // prefetch travels in one paid request instead of eight. The urgent pump
+      // never waits here.
+      if (lane.coalesceMs && only !== "urgent" && !lane.qUrgent.length && lane.qNormal.length < lane.maxBatch) {
         await sleep(lane.coalesceMs);
       }
       const batch = takeBatch(lane, only);
@@ -830,7 +869,12 @@ function looksPartial(out, text, targetLang) {
   if (!/^(zh|ja|ko)/.test(targetLang)) return false;
   const letters = (s) => (s.match(/[A-Za-z]/g) || []).length;
   const inL = letters(text);
-  return inL >= 20 && letters(out) >= inL * 0.35;
+  if (inL < 20 || letters(out) < inL * 0.35) return false;
+  // Technical videos translated into CJK legitimately keep acronyms and product
+  // names verbatim; only treat the output as partial if target script is
+  // nearly absent or a run of 4+ English prose words survived untranslated.
+  const cjk = (out.match(/[\u3040-\u30FF\u4E00-\u9FFF\uAC00-\uD7AF]/g) || []).length;
+  return cjk < 4 || /[A-Za-z]{2,}(?:\s+[A-Za-z]{2,}){3,}/.test(out);
 }
 
 // Unofficial, key-free Google Translate endpoint (same one most free tools use).
@@ -860,8 +904,19 @@ async function gtxFetch(text, targetLang, attempt) {
   if (res.status === 429 || res.status === 403 || res.status === 503) {
     throw tag(new Error("translate http " + res.status), { rateLimited: true, code: "limited" });
   }
+  if (res.status === 502 || res.status === 504) {
+    throw tag(new Error("translate http " + res.status), { netfail: true, code: "netfail" });
+  }
+  if (res.status >= 500) {
+    throw tag(new Error("translate http " + res.status), { rateLimited: true, code: "limited" });
+  }
   if (!res.ok) throw new Error("translate http " + res.status);
-  const data = await res.json();
+  let data;
+  try {
+    data = await res.json();
+  } catch (_e) {
+    throw tag(new Error("translate bad json"), { netfail: true, code: "netfail" });
+  }
 
   let out = "";
   if (Array.isArray(data) && Array.isArray(data[0])) {
@@ -967,9 +1022,14 @@ async function byoAlignedSend(texts, targetLang, meter) {
   return withNetRetry(async () => {
     if (t.provider.kind === "deepl") {
       // One request: the fragments as the payload, the whole sentence as
-      // context, so each line is translated knowing the rest.
+      // context, so each line is translated knowing the rest. If any line
+      // came back empty, fall back to the whole sentence instead of caching "".
       const values = await deeplTranslate(texts, targetLang, t, texts.join(" "));
-      return { aligned: true, values };
+      if (Array.isArray(values) && values.length === texts.length && values.every(Boolean)) {
+        return { aligned: true, values };
+      }
+      const whole = await deeplTranslate([texts.join(" ")], targetLang, t);
+      return { aligned: false, translated: whole[0] || "" };
     }
     const values = await llmAligned(texts, targetLang, t);
     if (values) return { aligned: true, values };
@@ -1010,10 +1070,33 @@ function packNumbered(texts) {
   return texts.map((s, i) => (i + 1) + "|" + String(s).replace(/\s*\n\s*/g, " ")).join("\n");
 }
 
+function normalizeMsgContent(raw) {
+  if (typeof raw === "string") return raw;
+  if (Array.isArray(raw)) {
+    return raw.map((part) => {
+      if (typeof part === "string") return part;
+      if (part && typeof part.text === "string") return part.text;
+      return "";
+    }).join("");
+  }
+  return "";
+}
+
+function stripThinking(raw) {
+  const s = String(raw || "");
+  let hadThink = false;
+  const out = s
+    .replace(/<think\b[^>]*>[\s\S]*?<\/think>/gi, () => { hadThink = true; return ""; })
+    .replace(/<think\b[^>]*>[\s\S]*$/gi, () => { hadThink = true; return ""; })
+    .replace(/<\/think>/gi, () => { hadThink = true; return ""; })
+    .trim();
+  return { text: out, hadThink };
+}
+
 // Returns an array of n translations, or null when the shape is off (missing,
 // duplicated, extra or empty lines) — the caller then splits and retries.
 function unpackNumbered(raw, n) {
-  let body = String(raw || "").trim();
+  let body = stripThinking(raw).text;
   // Models like to wrap answers in a fenced block; unwrap before parsing.
   const fenced = /^```[^\n]*\n([\s\S]*?)\n?```$/.exec(body);
   if (fenced) body = fenced[1];
@@ -1053,7 +1136,7 @@ function packGrouped(groups) {
 // Returns the same shape as `groups` (one translation per fragment), or null
 // when any label is missing, duplicated, empty or out of range.
 function unpackGrouped(raw, groups) {
-  let body = String(raw || "").trim();
+  let body = stripThinking(raw).text;
   const fenced = /^```[^\n]*\n([\s\S]*?)\n?```$/.exec(body);
   if (fenced) body = fenced[1];
   const found = new Map();                        // "g.k" -> translation
@@ -1168,7 +1251,184 @@ function spent(usageTo) {
   return usageTo && usageTo.in !== undefined ? usageTo : undefined;
 }
 
-function vertexRequestBody(messages, target) {
+const VERTEX_CATALOG_URL = "https://gythiro.github.io/yt-dual-subs/catalog/vertex-models.json";
+const OPENROUTER_MODELS_URL = "https://openrouter.ai/api/v1/models";
+const VERTEX_DEFAULT_BASE = "https://aiplatform.googleapis.com/v1";
+const VERTEX_ROUTE_PROBE_MODEL = "__ytds_loc_probe__";
+const VERTEX_ROUTE_PROBE_TIMEOUT_MS = 5000;
+const VERTEX_ROUTE_FALLBACK_TTL_MS = 24 * 3600 * 1000;
+const VERTEX_PROBE_CONCURRENCY = 3;
+const VERTEX_PROBE_TIMEOUT_MS = 8000;
+const VERTEX_PROBE_CACHE_TTL_MS = 12 * 3600 * 1000;
+const VERTEX_PROBE_CACHE_VER = 2;
+const VERTEX_CATALOG_STALE_MS = 7 * 24 * 3600 * 1000;
+const VERTEX_THINKING_ERR_RE = /thinking|thinkingConfig|thinkingBudget|thinkingLevel|unknown (?:name|field|param|parameter)|unrecognized request argument/i;
+const VERTEX_ROUTE_400_RE = /(?:invalid|unsupported|unknown)\s+(?:resource\s+name|location|region|project|endpoint)|projects\/[^/\s]+\/locations\/global|locations?\/global\b/i;
+
+let vertexCaps = Object.create(null);         // persisted per-model thinking capability
+const vertexCatalogCaps = Object.create(null); // hint table from remote catalog
+let vertexCapsLoaded = false;
+
+let vertexRouteMap = Object.create(null);     // per-key endpoint routing cache
+let vertexRouteLoaded = false;
+let vertexRouteLoadPromise = null;
+const vertexRouteInFlight = new Map();
+
+function ensureVertexRouteCache() {
+  if (vertexRouteLoaded) return Promise.resolve();
+  if (vertexRouteLoadPromise) return vertexRouteLoadPromise;
+  vertexRouteLoadPromise = new Promise((resolve) => {
+    try {
+      chrome.storage.local.get({ vertexRouteCache: {} }, (got) => {
+        const map = (got && got.vertexRouteCache && typeof got.vertexRouteCache === "object")
+          ? got.vertexRouteCache : {};
+        vertexRouteMap = Object.assign(Object.create(null), map);
+        vertexRouteLoaded = true;
+        resolve();
+      });
+    } catch (_e) {
+      vertexRouteLoaded = true;
+      resolve();
+    }
+  });
+  return vertexRouteLoadPromise;
+}
+
+function saveVertexRouteEntry(forKey, entry) {
+  if (!forKey) return;
+  vertexRouteMap[forKey] = entry;
+  const keys = Object.keys(vertexRouteMap);
+  if (keys.length > 16) {
+    keys.sort((a, b) => Number((vertexRouteMap[b] && vertexRouteMap[b].at) || 0) -
+      Number((vertexRouteMap[a] && vertexRouteMap[a].at) || 0));
+    const trimmed = Object.create(null);
+    for (const k of keys.slice(0, 16)) trimmed[k] = vertexRouteMap[k];
+    vertexRouteMap = trimmed;
+  }
+  try {
+    chrome.storage.local.set({ vertexRouteCache: Object.assign({}, vertexRouteMap) });
+  } catch (_e) { /* best-effort */ }
+}
+
+function markVertexRouteFallback(forKey) {
+  if (!forKey) return;
+  saveVertexRouteEntry(forKey, { fallbackOnly: true, reason: "rejected", at: Date.now() });
+}
+
+// Resolve whether a standard Vertex AI Express Mode key can use the explicit
+// locations/global base URL (avoiding regional surcharges and exposing
+// global-only models). Falls back cleanly to the configured base on any error.
+async function resolveVertexBase(target) {
+  const rawBase = String((target && target.endpoint) || "").replace(/\/+$/, "");
+  if (rawBase !== VERTEX_DEFAULT_BASE || !target || !target.key) {
+    return { base: rawBase, isGlobal: false, forKey: "" };
+  }
+  const forKey = await keyFingerprint(target.key);
+  if (!forKey) return { base: rawBase, isGlobal: false, forKey: "" };
+  await ensureVertexRouteCache();
+
+  const cached = vertexRouteMap[forKey];
+  if (cached && !cached.fallbackOnly && typeof cached.globalBase === "string" &&
+      cached.globalBase.startsWith(VERTEX_DEFAULT_BASE + "/projects/") &&
+      /\/locations\/global$/.test(cached.globalBase)) {
+    return { base: cached.globalBase, isGlobal: true, forKey };
+  }
+  if (cached && cached.fallbackOnly) {
+    const expired = (cached.reason === "unmatched" || cached.reason === "rejected") &&
+      (Date.now() - Number(cached.at || 0)) >= VERTEX_ROUTE_FALLBACK_TTL_MS;
+    if (!expired) return { base: rawBase, isGlobal: false, forKey };
+  }
+
+  let p = vertexRouteInFlight.get(forKey);
+  if (!p) {
+    p = (async () => {
+      const headers = Object.assign(
+        { "Content-Type": "application/json", "x-goog-api-key": target.key },
+        (target.provider && target.provider.extraHeaders) || {}
+      );
+      let res;
+      try {
+        res = await fetch(
+          rawBase + "/publishers/google/models/" + VERTEX_ROUTE_PROBE_MODEL + ":countTokens",
+          {
+            method: "POST",
+            headers,
+            body: JSON.stringify({ contents: [{ role: "user", parts: [{ text: "ping" }] }] }),
+            signal: AbortSignal.timeout(VERTEX_ROUTE_PROBE_TIMEOUT_MS)
+          }
+        );
+      } catch (_e) {
+        return { base: rawBase, isGlobal: false, forKey };
+      }
+      if (!res || res.status === 401 || res.status === 403 || res.status === 429 || res.status >= 500) {
+        return { base: rawBase, isGlobal: false, forKey };
+      }
+      const txt = await res.text().catch(() => "");
+      const m = /projects\/([a-z0-9-]+)\/locations\/([a-z0-9-]+)\//i.exec(txt);
+      if (m && m[1] !== "-" && /^[a-z0-9][a-z0-9-]*$/i.test(m[1])) {
+        const project = m[1];
+        const origLocation = m[2].toLowerCase();
+        if (origLocation === "global") {
+          saveVertexRouteEntry(forKey, { origLocation: "global", fallbackOnly: true, at: Date.now() });
+          return { base: rawBase, isGlobal: false, forKey };
+        }
+        const globalBase = rawBase + "/projects/" + encodeURIComponent(project) + "/locations/global";
+        saveVertexRouteEntry(forKey, {
+          project,
+          origLocation,
+          globalBase,
+          fallbackOnly: false,
+          at: Date.now()
+        });
+        return { base: globalBase, isGlobal: true, forKey };
+      }
+      saveVertexRouteEntry(forKey, { fallbackOnly: true, reason: "unmatched", at: Date.now() });
+      return { base: rawBase, isGlobal: false, forKey };
+    })().finally(() => {
+      vertexRouteInFlight.delete(forKey);
+    });
+    vertexRouteInFlight.set(forKey, p);
+  }
+  return p;
+}
+
+function ensureVertexCaps() {
+  if (vertexCapsLoaded) return Promise.resolve();
+  return new Promise((resolve) => {
+    try {
+      chrome.storage.local.get({ vertexModelCaps: {} }, (got) => {
+        const map = (got && got.vertexModelCaps && typeof got.vertexModelCaps === "object")
+          ? got.vertexModelCaps : {};
+        vertexCaps = Object.assign(Object.create(null), map);
+        vertexCapsLoaded = true;
+        resolve();
+      });
+    } catch (_e) {
+      vertexCapsLoaded = true;
+      resolve();
+    }
+  });
+}
+
+function saveVertexCap(modelId, mode) {
+  if (!modelId) return;
+  vertexCaps[modelId] = mode;
+  try {
+    chrome.storage.local.set({ vertexModelCaps: Object.assign({}, vertexCaps) });
+  } catch (_e) { /* best-effort */ }
+}
+
+function vertexThinkingMode(modelId) {
+  if (!modelId) return "none";
+  const persisted = vertexCaps[modelId];
+  if (persisted === "level" || persisted === "budget" || persisted === "none") return persisted;
+  const fromCatalog = vertexCatalogCaps[modelId];
+  if (fromCatalog === "level" || fromCatalog === "budget" || fromCatalog === "none") return fromCatalog;
+  if (/^gemini-3/i.test(modelId)) return "level";
+  return "none";
+}
+
+function vertexRequestBody(messages, target, thinkingOverride) {
   const sysParts = [];
   const contents = [];
   for (const m of messages || []) {
@@ -1182,14 +1442,16 @@ function vertexRequestBody(messages, target) {
       parts: [{ text: String(m.content || "") }]
     });
   }
-  const modelId = String((target && target.model) || "").replace(/^(?:publishers\/google\/)?models\//, "");
+  const modelId = PROVIDERS.normalizeVertexModelId(target && target.model) ||
+    String((target && target.model) || "").replace(/^(?:publishers\/google\/)?models\//, "");
   const generationConfig = { temperature: 0.2 };
-  // Gemini 3 publisher models default to extended thinking and burn hundreds
-  // of reasoning tokens on single subtitle lines; minimal thinking keeps
-  // latency and token cost low without breaking Gemini 2.5 models that reject
-  // thinkingLevel.
-  if (/^gemini-3/i.test(modelId)) {
+  // Minimal thinking keeps subtitle latency and reasoning-token cost low while
+  // letting models that reject thinkingConfig fall back cleanly on HTTP 400.
+  const thinkingMode = thinkingOverride !== undefined ? thinkingOverride : vertexThinkingMode(modelId);
+  if (thinkingMode === "level") {
     generationConfig.thinkingConfig = { thinkingLevel: "MINIMAL" };
+  } else if (thinkingMode === "budget") {
+    generationConfig.thinkingConfig = { thinkingBudget: 0 };
   }
   const body = Object.assign({
     contents,
@@ -1202,31 +1464,69 @@ function vertexRequestBody(messages, target) {
 }
 
 async function vertexOnce(texts, targetLang, target, opts) {
+  await ensureVertexCaps();
   const bareOk = !!(opts && opts.bareOk);
   const messages = (opts && opts.messages) ? opts.messages
     : (opts && opts.aligned) ? alignedMessages(texts, targetLang)
     : llmMessages(texts, targetLang, opts);
-  const body = vertexRequestBody(messages, target);
   const headers = Object.assign(
     { "Content-Type": "application/json" },
     target.key ? { "x-goog-api-key": target.key } : {},
     target.provider.extraHeaders || {}
   );
-  const modelId = String(target.model || "").replace(/^(?:publishers\/google\/)?models\//, "");
+  const modelId = PROVIDERS.normalizeVertexModelId(target.model) ||
+    String(target.model || "").replace(/^(?:publishers\/google\/)?models\//, "");
+  const rawBase = String(target.endpoint || "").replace(/\/+$/, "");
+  const route = await resolveVertexBase(target);
+  let activeBase = route.base;
+  let usingGlobal = route.isGlobal;
+  let mode = cfg.byoThinking === "auto" ? "none" : vertexThinkingMode(modelId);
 
-  let res;
-  try {
-    res = await fetch(
-      target.endpoint + "/publishers/google/models/" + encodeURIComponent(modelId) + ":generateContent",
-      {
+  const sendReq = async (base, thinkingMode) => {
+    const url = base + "/publishers/google/models/" + encodeURIComponent(modelId) + ":generateContent";
+    const body = vertexRequestBody(messages, target, thinkingMode);
+    try {
+      return await fetch(url, {
         method: "POST",
         headers,
         body: JSON.stringify(body),
         signal: AbortSignal.timeout(BYO_TIMEOUT_MS)
+      });
+    } catch (_e) {
+      throw tag(new Error("vertex fetch failed"), { netfail: true, code: "netfail" });
+    }
+  };
+
+  let triedThinkingStrip = false;
+  let triedRouteFallback = false;
+  let res;
+  while (true) {
+    res = await sendReq(activeBase, mode);
+    if (usingGlobal && !triedRouteFallback && res.status === 403) {
+      triedRouteFallback = true;
+      markVertexRouteFallback(route.forKey);
+      activeBase = rawBase;
+      usingGlobal = false;
+      continue;
+    }
+    if (res.status === 400 && ((!triedThinkingStrip && mode !== "none") || (usingGlobal && !triedRouteFallback))) {
+      const clone = typeof res.clone === "function" ? res.clone() : null;
+      const rawDetail = clone ? await bodyDetail(clone) : "";
+      if (!triedThinkingStrip && mode !== "none" && rawDetail && VERTEX_THINKING_ERR_RE.test(rawDetail)) {
+        triedThinkingStrip = true;
+        saveVertexCap(modelId, "none");
+        mode = "none";
+        continue;
       }
-    );
-  } catch (_e) {
-    throw tag(new Error("vertex fetch failed"), { netfail: true, code: "netfail" });
+      if (usingGlobal && !triedRouteFallback && rawDetail && VERTEX_ROUTE_400_RE.test(rawDetail)) {
+        triedRouteFallback = true;
+        markVertexRouteFallback(route.forKey);
+        activeBase = rawBase;
+        usingGlobal = false;
+        continue;
+      }
+    }
+    break;
   }
   await throwForStatus(res, "vertex");
 
@@ -1244,11 +1544,13 @@ async function vertexOnce(texts, targetLang, target, opts) {
   meterAdd(target.meter, data && data.usageMetadata);
   const cand = data && data.candidates && data.candidates[0];
   const parts = (cand && cand.content && Array.isArray(cand.content.parts)) ? cand.content.parts : [];
-  const content = parts.filter((p) => p && !p.thought && typeof p.text === "string")
+  const rawContent = parts.filter((p) => p && !p.thought && typeof p.text === "string")
     .map((p) => p.text).join("");
-  const hasThought = parts.some((p) => p && p.thought && p.text) ||
+  const cleaned = stripThinking(rawContent);
+  const content = cleaned.text;
+  const hasThought = cleaned.hadThink || parts.some((p) => p && p.thought && p.text) ||
     !!(data && data.usageMetadata && data.usageMetadata.thoughtsTokenCount > 0);
-  if (!content.trim() && hasThought) {
+  if (!content && hasThought) {
     throw tag(new Error("vertex answered with reasoning only"), {
       badShape: true, code: "reasoning"
     });
@@ -1259,26 +1561,52 @@ async function vertexOnce(texts, targetLang, target, opts) {
   if (parsed) return parsed;
   if (bareOk && texts.length === 1) {
     const bare = String(content).replace(/^```[^\n]*\n?|\n?```$/g, "").trim();
-    if (bare) return [bare.split(/\r?\n/)[0].replace(/^\s*\d+\s*\|/, "").trim()];
+    const line = bare ? bare.split(/\r?\n/)[0].replace(/^\s*\d+\s*\|/, "").trim() : "";
+    if (line && !/<\/?think\b/i.test(line)) return [line];
   }
   return null;
+}
+
+let llmThinkingSkipSet = new Set();
+let llmThinkingSkipLoaded = false;
+
+function ensureLlmThinkingSkip() {
+  if (llmThinkingSkipLoaded) return Promise.resolve();
+  return new Promise((resolve) => {
+    try {
+      chrome.storage.local.get({ llmThinkingSkip: [] }, (got) => {
+        const list = (got && Array.isArray(got.llmThinkingSkip)) ? got.llmThinkingSkip : [];
+        llmThinkingSkipSet = new Set(list.map(String));
+        llmThinkingSkipLoaded = true;
+        resolve();
+      });
+    } catch (_e) {
+      llmThinkingSkipLoaded = true;
+      resolve();
+    }
+  });
+}
+
+function saveLlmThinkingSkip(capKey) {
+  if (!capKey) return;
+  llmThinkingSkipSet.add(capKey);
+  try {
+    chrome.storage.local.set({ llmThinkingSkip: [...llmThinkingSkipSet].slice(-200) });
+  } catch (_e) { /* best-effort */ }
 }
 
 async function llmOnce(texts, targetLang, target, opts) {
   if (target.provider && target.provider.api === "vertex") {
     return vertexOnce(texts, targetLang, target, opts);
   }
+  await ensureLlmThinkingSkip();
   const bareOk = !!(opts && opts.bareOk);
-  // extraBody carries provider-specific switches (see providers.js) — notably
-  // DashScope's enable_thinking:false, worth ~4x on latency.
-  const body = Object.assign({
-    model: target.model,
-    messages: (opts && opts.messages) ? opts.messages
-      : (opts && opts.aligned) ? alignedMessages(texts, targetLang)
-      : llmMessages(texts, targetLang, opts),
-    temperature: 0.2,
-    stream: false
-  }, target.provider.extraBody || {});
+  const provId = (target.provider && target.provider.id) || "";
+  const capKey = provId + "|" + String(target.model || "");
+  const thinkingOffBody = (cfg.byoThinking !== "auto" &&
+    target.provider && target.provider.thinkingOffBody &&
+    !llmThinkingSkipSet.has(capKey))
+    ? target.provider.thinkingOffBody : null;
   const headers = Object.assign(
     { "Content-Type": "application/json" },
     // No key (keyless custom endpoint) means no Authorization header at all —
@@ -1286,20 +1614,41 @@ async function llmOnce(texts, targetLang, target, opts) {
     target.key ? { Authorization: "Bearer " + target.key } : {},
     target.provider.extraHeaders || {}
   );
+  const messages = (opts && opts.messages) ? opts.messages
+    : (opts && opts.aligned) ? alignedMessages(texts, targetLang)
+    : llmMessages(texts, targetLang, opts);
 
-  let res;
-  try {
-    res = await fetch(target.endpoint + "/chat/completions", {
-      method: "POST",
-      headers,
-      body: JSON.stringify(body),
-      // Without this a hung socket owns the "Testing…" button, and later the
-      // lane, until the worker is killed. The read-aloud side has had it since
-      // it shipped; this side had none at all.
-      signal: AbortSignal.timeout(BYO_TIMEOUT_MS)
-    });
-  } catch (_e) {
-    throw tag(new Error("llm fetch failed"), { netfail: true, code: "netfail" });
+  const sendReq = async (extraThinking) => {
+    // Merge extraBody and optional thinking-disable parameters when enabled.
+    const body = Object.assign({
+      model: target.model,
+      messages,
+      temperature: 0.2,
+      stream: false
+    }, target.provider.extraBody || {}, extraThinking || {});
+    try {
+      return await fetch(target.endpoint + "/chat/completions", {
+        method: "POST",
+        headers,
+        body: JSON.stringify(body),
+        // Without this a hung socket owns the "Testing…" button, and later the
+        // lane, until the worker is killed. The read-aloud side has had it since
+        // it shipped; this side had none at all.
+        signal: AbortSignal.timeout(BYO_TIMEOUT_MS)
+      });
+    } catch (_e) {
+      throw tag(new Error("llm fetch failed"), { netfail: true, code: "netfail" });
+    }
+  };
+
+  let res = await sendReq(thinkingOffBody);
+  if (res.status === 400 && thinkingOffBody) {
+    const clone = typeof res.clone === "function" ? res.clone() : null;
+    const rawDetail = clone ? await bodyDetail(clone) : "";
+    if (rawDetail && /thinking|enable_thinking|reasoning|unknown (?:name|field|param|parameter)|unrecognized (?:request )?(?:argument|field|param|parameter)/i.test(rawDetail)) {
+      saveLlmThinkingSkip(capKey);
+      res = await sendReq(null);
+    }
   }
   await throwForStatus(res, "llm");
 
@@ -1322,11 +1671,12 @@ async function llmOnce(texts, targetLang, target, opts) {
   meterAdd(target.meter, data && data.usage);
   const choice = data && data.choices && data.choices[0];
   const msg = (choice && choice.message) || null;
-  const content = (msg && msg.content) || "";
+  const cleaned = stripThinking(normalizeMsgContent(msg && msg.content));
+  const content = cleaned.text;
   // A reasoning model can spend the whole answer on its chain of thought and
-  // hand back an empty content field. Splitting the batch cannot fix that —
-  // it is a model choice — so say which problem it is and stop.
-  if (!content.trim() && msg && msg.reasoning_content) {
+  // hand back an empty content field (or only <think>…</think>). Splitting the
+  // batch cannot fix that — it is a model choice — so say which problem it is.
+  if (!content && (cleaned.hadThink || (msg && (msg.reasoning_content || msg.reasoning)))) {
     throw tag(new Error("llm answered with reasoning only"), {
       badShape: true, code: "reasoning"
     });
@@ -1338,7 +1688,8 @@ async function llmOnce(texts, targetLang, target, opts) {
   // Single line, unnumbered answer: the most common harmless deviation.
   if (bareOk && texts.length === 1) {
     const bare = String(content).replace(/^```[^\n]*\n?|\n?```$/g, "").trim();
-    if (bare) return [bare.split(/\r?\n/)[0].replace(/^\s*\d+\s*\|/, "").trim()];
+    const line = bare ? bare.split(/\r?\n/)[0].replace(/^\s*\d+\s*\|/, "").trim() : "";
+    if (line && !/<\/?think\b/i.test(line)) return [line];
   }
   return null;
 }
@@ -1431,7 +1782,10 @@ function reshapeLike(values, groups) {
 
 async function llmExport(groups, targetLang, target) {
   if (!groups.length) return [];
-  if (groupedMisses < GROUPED_GIVE_UP) {
+  // A non-empty full-system override only documents flat N|translation, so
+  // skip the two-level G.K grouped format and go straight to flat numbering.
+  const hasCustomOverride = !!(cfg.byoPromptOverride && String(cfg.byoPromptSystem || "").trim());
+  if (!hasCustomOverride && groupedMisses < GROUPED_GIVE_UP) {
     const out = await llmOnceGrouped(groups, targetLang, target);
     if (out) { groupedMisses = 0; return out; }
     groupedMisses++;
@@ -1741,20 +2095,20 @@ async function throwForStatus(res, who) {
   // redactSecrets; what is left is the provider's own words.
   const detail = await bodyDetail(res);
   if (s === 401) {
-    throw tag(new Error(who + " auth " + s), { authFailed: true, code: "auth", detail: detail });
+    throw tag(new Error(who + " auth " + s), { authFailed: true, code: "auth", detail: detail, httpStatus: s });
   }
   if (s === 403) {
     // …unless the body says the money ran out, which some providers dress as a
     // refusal rather than a 402.
     throw tag(new Error(who + " forbidden " + s),
-      { authFailed: true, code: creditGone(detail) ? "quota" : "forbidden", detail: detail });
+      { authFailed: true, code: creditGone(detail) ? "quota" : "forbidden", detail: detail, httpStatus: s });
   }
   // 402 Payment Required is exactly that: DeepSeek and OpenRouter both answer
   // it when the balance is gone. It used to fall through to "try again in a
   // moment", which is advice that can never come true.
   if (s === 402) {
     throw tag(new Error(who + " payment " + s),
-      { authFailed: true, code: "quota", detail: detail });
+      { authFailed: true, code: "quota", detail: detail, httpStatus: s });
   }
   if (s === 429 || s === 456 || s >= 500) {
     // DeepL 456 = quota exhausted for the billing period; treat as limited so
@@ -1768,10 +2122,10 @@ async function throwForStatus(res, who) {
     const code = spent ? "quota"
       : (s === 429 || s === 503) ? "limited" : (s >= 500 ? "server" : "limited");
     throw tag(new Error(who + " limited " + s),
-      { rateLimited: true, code: code, detail: detail });
+      { rateLimited: true, code: code, detail: detail, httpStatus: s });
   }
   throw tag(new Error(who + " http " + s + " " + detail), {
-    badRequest: true, code: s === 400 || s === 404 ? "badRequest" : "http", detail: detail
+    badRequest: true, code: s === 400 || s === 404 ? "badRequest" : "http", detail: detail, httpStatus: s
   });
 }
 
@@ -2506,12 +2860,202 @@ async function byoTest(targetLang) {
   return { sample: out[0] };
 }
 
+// Vertex AI Express Mode exposes no control-plane GET /models endpoint for API
+// keys. Instead we assemble text-only Google candidates from public catalogs
+// (without hard-coding a model name prefix) and probe each candidate with the
+// user's own key via the free :countTokens endpoint at bounded concurrency.
+async function fetchJsonSoft(url, timeoutMs) {
+  try {
+    const res = await fetch(url, { signal: AbortSignal.timeout(timeoutMs || VERTEX_PROBE_TIMEOUT_MS) });
+    if (!res || !res.ok) return null;
+    return await res.json();
+  } catch (_e) {
+    return null;
+  }
+}
+
+async function vertexModels(t, opts) {
+  const forKey = await keyFingerprint(t.key);
+  const forBase = t.endpoint || "";
+  const force = !!(opts && opts.force);
+  const route = await resolveVertexBase(t);
+
+  if (!force) {
+    const cached = await new Promise((resolve) => {
+      try {
+        chrome.storage.local.get({ vertexProbeCache: null }, (got) => {
+          resolve((got && got.vertexProbeCache) || null);
+        });
+      } catch (_e) { resolve(null); }
+    });
+    if (cached && cached.forKey === forKey && cached.forBase === forBase &&
+        cached.routeVer === VERTEX_PROBE_CACHE_VER && cached.route === route.base &&
+        Array.isArray(cached.models) && cached.models.length &&
+        (Date.now() - Number(cached.at || 0)) < VERTEX_PROBE_CACHE_TTL_MS) {
+      return cached;
+    }
+  }
+
+  const candidateIds = [];
+  const seen = new Set();
+  const addCandidate = (rawId, thinkingHint) => {
+    const id = PROVIDERS.normalizeVertexModelId(rawId);
+    if (!id || !PROVIDERS.isVertexCandidateId(id)) return;
+    if (thinkingHint && !vertexCatalogCaps[id]) vertexCatalogCaps[id] = thinkingHint;
+    if (seen.has(id)) return;
+    seen.add(id);
+    candidateIds.push(id);
+  };
+
+  // Saved model and shipped seeds go first so external registries can never
+  // push them past the 24-candidate probe cap.
+  addCandidate((cfg.byoModelBy && cfg.byoModelBy.vertex) || "", "");
+  if (cfg.byoProvider === "vertex") addCandidate(cfg.byoModel, "");
+  for (const m of (t.provider.probeSeeds || t.provider.models || [])) addCandidate(m, "");
+
+  let catalogGeneratedAt = "";
+  let catalogStale = false;
+  const catDoc = await fetchJsonSoft(VERTEX_CATALOG_URL, VERTEX_PROBE_TIMEOUT_MS);
+  if (catDoc) {
+    const parsed = PROVIDERS.extractVertexCandidatesFromCatalog(catDoc);
+    catalogGeneratedAt = parsed.generatedAt || "";
+    if (catalogGeneratedAt) {
+      const ts = Date.parse(catalogGeneratedAt);
+      if (Number.isFinite(ts) && (Date.now() - ts) > VERTEX_CATALOG_STALE_MS) {
+        catalogStale = true;
+      }
+    }
+    for (const entry of parsed.models) addCandidate(entry.id, entry.thinking);
+  }
+
+  const orDoc = await fetchJsonSoft(OPENROUTER_MODELS_URL, VERTEX_PROBE_TIMEOUT_MS);
+  if (orDoc) {
+    const orEntries = PROVIDERS.extractVertexCandidatesFromOpenRouter(orDoc).slice();
+    orEntries.sort((a, b) => {
+      const va = (a.id.match(/(\d+(?:\.\d+)?)/) || [])[1];
+      const vb = (b.id.match(/(\d+(?:\.\d+)?)/) || [])[1];
+      return (Number(vb) || 0) - (Number(va) || 0);
+    });
+    for (const entry of orEntries) {
+      addCandidate(entry.id, entry.thinking);
+    }
+  }
+
+  const queue = candidateIds.slice(0, 24);
+  if (!queue.length) return { models: [], forKey, forBase };
+
+  const headers = Object.assign(
+    { "Content-Type": "application/json" },
+    t.key ? { "x-goog-api-key": t.key } : {},
+    t.provider.extraHeaders || {}
+  );
+  const probeBody = JSON.stringify({ contents: [{ role: "user", parts: [{ text: "ping" }] }] });
+
+  async function runProbe(probeBase, allowRouteFallback) {
+    const verified = [];
+    const uncertain = [];
+    let fatalErr = null;
+    let routeRejected = false;
+    let rateLimited = false;
+    let netErrors = 0;
+    let cursor = 0;
+
+    async function worker() {
+      while (cursor < queue.length && !fatalErr && !rateLimited && !routeRejected) {
+        const id = queue[cursor++];
+        let res;
+        try {
+          res = await fetch(
+            probeBase + "/publishers/google/models/" + encodeURIComponent(id) + ":countTokens",
+            {
+              method: "POST",
+              headers,
+              body: probeBody,
+              signal: AbortSignal.timeout(VERTEX_PROBE_TIMEOUT_MS)
+            }
+          );
+        } catch (_e) {
+          netErrors++;
+          continue;
+        }
+        if (res.ok) {
+          verified.push(id);
+        } else if (res.status === 401) {
+          try { await throwForStatus(res, "vertex"); } catch (e) { fatalErr = e; }
+          return;
+        } else if (res.status === 403) {
+          if (allowRouteFallback) {
+            routeRejected = true;
+            return;
+          }
+          try { await throwForStatus(res, "vertex"); } catch (e) { fatalErr = e; }
+          return;
+        } else if (res.status === 429) {
+          rateLimited = true;
+          return;
+        } else if (res.status === 400) {
+          if (allowRouteFallback) {
+            const clone = typeof res.clone === "function" ? res.clone() : null;
+            const rawDetail = clone ? await bodyDetail(clone) : "";
+            if (rawDetail && VERTEX_ROUTE_400_RE.test(rawDetail)) {
+              routeRejected = true;
+              return;
+            }
+          }
+          uncertain.push(id);
+        }
+        // 404 (and other non-auth status) means this model id is unavailable for
+        // this Express Mode key / region and is simply excluded.
+      }
+    }
+
+    const workers = [];
+    const nWorkers = Math.min(VERTEX_PROBE_CONCURRENCY, queue.length);
+    for (let i = 0; i < nWorkers; i++) workers.push(worker());
+    await Promise.all(workers);
+
+    if (fatalErr) throw fatalErr;
+    if (routeRejected && allowRouteFallback) {
+      markVertexRouteFallback(route.forKey);
+      return runProbe(forBase, false);
+    }
+    return { verified, uncertain, rateLimited, netErrors, usedBase: probeBase };
+  }
+
+  const outcome = await runProbe(route.base, route.isGlobal);
+  const { verified, uncertain, rateLimited, netErrors, usedBase } = outcome;
+  const models = verified.concat(uncertain);
+  if (!models.length) {
+    if (rateLimited) throw tag(new Error("vertex probe rate limited"), { rateLimited: true, code: "limited" });
+    if (netErrors === queue.length) throw tag(new Error("vertex probe netfail"), { netfail: true, code: "netfail" });
+  }
+
+  const result = {
+    models,
+    verified,
+    uncertain,
+    rateLimited,
+    catalogStale,
+    catalogGeneratedAt,
+    forKey,
+    forBase,
+    route: usedBase,
+    routeVer: VERTEX_PROBE_CACHE_VER,
+    at: Date.now()
+  };
+  if (models.length && !rateLimited) {
+    try { chrome.storage.local.set({ vertexProbeCache: result }); } catch (_e) { /* ignore */ }
+  }
+  return result;
+}
+
 // Model list from the user's own key, for the options page dropdown. Asking the
 // endpoint beats shipping a curated list that quietly rots (gemini-2.0-flash was
 // already out of quota on free keys before we ever tested it).
-async function byoModels(providerId) {
+async function byoModels(providerId, opts) {
   const t = await resolveByo({ needModel: false, provider: providerId });
   if (t.provider.kind === "deepl" || t.provider.noModelList) return { models: [] };
+  if (t.provider.vertexModelProbe) return vertexModels(t, opts);
   const headers = Object.assign(
     t.key ? { Authorization: "Bearer " + t.key } : {},   // keyless custom: no header
     t.provider.extraHeaders || {}
@@ -3036,6 +3580,343 @@ async function replayTourOnAnyTab() {
   return { ok: true, tabId: target.id };
 }
 
+// ---------------------------------------------------------------------------
+// optional community AI subtitle pool (Cloudflare Workers + R2 k-anonymity)
+// ---------------------------------------------------------------------------
+const POOL_BUCKET_TTL_MS = 60 * 1000;
+const POOL_BUCKET_MAX = 40;
+const POOL_HEALTH_TTL_MS = 10 * 60 * 1000;
+const poolBucketCache = new Map();
+let poolPowCache = { baseUrl: "", bits: 0, at: 0 };
+let poolLastWriteAt = 0;
+let poolDeviceIdPromise = null;
+let poolStatsChain = Promise.resolve();
+let poolContribChain = Promise.resolve();
+let poolLastContribAt = 0;
+
+function clearPoolBucketCacheFor(baseUrl) {
+  const prefix = String(baseUrl || "") + "|";
+  for (const k of [...poolBucketCache.keys()]) {
+    if (k.startsWith(prefix)) poolBucketCache.delete(k);
+  }
+  poolLastWriteAt = Date.now();
+}
+
+function isExtensionSender(sender) {
+  return !!(sender && sender.id === chrome.runtime.id);
+}
+
+function isYouTubeExtensionSender(sender) {
+  if (!isExtensionSender(sender)) return false;
+  const u = (sender.tab && sender.tab.url) || sender.url || "";
+  return /^https:\/\/www\.youtube\.com\//.test(String(u));
+}
+
+async function getPoolPowBits(ep) {
+  const fallback = (POOL && POOL.DEFAULT_POW_BITS) || 15;
+  if (poolPowCache.baseUrl === ep.baseUrl && poolPowCache.bits >= 10 &&
+      (Date.now() - poolPowCache.at) < POOL_HEALTH_TTL_MS) {
+    return poolPowCache.bits;
+  }
+  try {
+    const res = await fetch(ep.baseUrl + "/v1/health", { signal: AbortSignal.timeout(4000) });
+    if (res && res.ok) {
+      const data = await res.json().catch(() => null);
+      const b = Number(data && data.powBits);
+      if (Number.isInteger(b) && b >= 10 && b <= 22) {
+        poolPowCache = { baseUrl: ep.baseUrl, bits: b, at: Date.now() };
+        return b;
+      }
+    }
+  } catch (_e) { /* fall back to default */ }
+  return fallback;
+}
+
+function resolvePoolBase() {
+  if (!POOL) return null;
+  return POOL.parsePoolEndpoint(cfg.poolEndpoint || POOL.DEFAULT_POOL_ENDPOINT);
+}
+
+function getPoolDeviceId() {
+  if (poolDeviceIdPromise) return poolDeviceIdPromise;
+  poolDeviceIdPromise = new Promise((resolve) => {
+    try {
+      chrome.storage.local.get({ poolDeviceId: "" }, (got) => {
+        const existing = got && typeof got.poolDeviceId === "string" ? got.poolDeviceId : "";
+        if (existing.length >= 16) { resolve(existing); return; }
+        const bytes = new Uint8Array(16);
+        crypto.getRandomValues(bytes);
+        const created = [...bytes].map((b) => b.toString(16).padStart(2, "0")).join("");
+        chrome.storage.local.set({ poolDeviceId: created }, () => resolve(created));
+      });
+    } catch (_e) {
+      poolDeviceIdPromise = null;
+      resolve("");
+    }
+  });
+  return poolDeviceIdPromise;
+}
+
+function bumpPoolStats(sharedAdd, savedAdd) {
+  if (!sharedAdd && !savedAdd) return Promise.resolve();
+  poolStatsChain = poolStatsChain.then(async () => {
+    try {
+      const devId = await getPoolDeviceId();
+      const devKey = (devId && devId.length >= 8) ? devId.slice(0, 8).toLowerCase() : "00000000";
+      const [syncGot, localGot] = await Promise.all([
+        new Promise((res) => {
+          try { chrome.storage.sync.get({ poolStatsByDev: {} }, (g) => res(g || {})); }
+          catch (_e) { res({}); }
+        }),
+        new Promise((res) => {
+          try { chrome.storage.local.get({ poolStats: { sharedLines: 0, savedLines: 0 } }, (g) => res(g || {})); }
+          catch (_e) { res({}); }
+        })
+      ]);
+      let curMap = (syncGot && syncGot.poolStatsByDev && typeof syncGot.poolStatsByDev === "object")
+        ? Object.assign({}, syncGot.poolStatsByDev) : {};
+      const leg = (localGot && localGot.poolStats && typeof localGot.poolStats === "object")
+        ? localGot.poolStats : { sharedLines: 0, savedLines: 0 };
+      if (POOL) {
+        if (!Object.keys(POOL.sanitizePoolStatsMap(curMap)).length &&
+            ((Number(leg.sharedLines) || 0) > 0 || (Number(leg.savedLines) || 0) > 0)) {
+          curMap[devKey] = {
+            s: Math.max(0, Math.floor(Number(leg.sharedLines) || 0)),
+            v: Math.max(0, Math.floor(Number(leg.savedLines) || 0)),
+            t: Math.floor(Date.now() / 1000)
+          };
+        }
+        const merged = POOL.mergePoolStats(curMap, devKey, sharedAdd, savedAdd, Math.floor(Date.now() / 1000));
+        await Promise.all([
+          new Promise((r) => { try { chrome.storage.sync.set({ poolStatsByDev: merged.map }, r); } catch (_e) { r(); } }),
+          new Promise((r) => { try { chrome.storage.local.set({ poolStats: merged.totals }, r); } catch (_e) { r(); } })
+        ]);
+        return;
+      }
+      const next = {
+        sharedLines: (Number(leg.sharedLines) || 0) + (Number(sharedAdd) || 0),
+        savedLines: (Number(leg.savedLines) || 0) + (Number(savedAdd) || 0)
+      };
+      await new Promise((r) => { try { chrome.storage.local.set({ poolStats: next }, r); } catch (_e) { r(); } });
+    } catch (_e) { /* best-effort */ }
+  });
+  return poolStatsChain;
+}
+
+function poolBucketCacheGet(key) {
+  const hit = poolBucketCache.get(key);
+  if (!hit) return null;
+  if (Date.now() - hit.at > POOL_BUCKET_TTL_MS) {
+    poolBucketCache.delete(key);
+    return null;
+  }
+  poolBucketCache.delete(key);
+  poolBucketCache.set(key, hit);
+  return hit.data;
+}
+
+function poolBucketCacheSet(key, data) {
+  poolBucketCache.set(key, { at: Date.now(), data });
+  if (poolBucketCache.size > POOL_BUCKET_MAX) {
+    const oldest = poolBucketCache.keys().next().value;
+    poolBucketCache.delete(oldest);
+  }
+}
+
+async function poolLookup(msg) {
+  if (!cfg.poolRead || !POOL) return { ok: false };
+  const ep = resolvePoolBase();
+  if (!ep) return { ok: false };
+  const trackKind = msg.trackKind === "asr" ? "asr" : (msg.trackKind === "manual" ? "manual" : "");
+  const targetLang = String(msg.targetLang || "");
+  const srcLang = String(msg.srcLang || "");
+  const trackFp = String(msg.trackFp || "");
+  if (!msg.videoId || !trackKind || !targetLang || !trackFp) return { ok: false };
+
+  const vp = await POOL.videoHashAndPrefix(msg.videoId);
+  if (!vp) return { ok: false };
+  const packKey = await POOL.computePackKey(vp.videoHash, srcLang, trackKind, trackFp, targetLang);
+  const cKey = ep.baseUrl + "|" + targetLang + "|" + trackKind + "|" + vp.prefix;
+  let bucket = poolBucketCacheGet(cKey);
+  if (!bucket) {
+    try {
+      const url = ep.baseUrl + "/v1/bucket/" + encodeURIComponent(targetLang) + "/" + trackKind + "/" + vp.prefix + ".json";
+      const res = await fetch(url, {
+        cache: (Date.now() - poolLastWriteAt < 65000) ? "no-store" : "default",
+        signal: AbortSignal.timeout(6000)
+      });
+      if (!res || !res.ok) return { ok: false };
+      bucket = await res.json();
+      poolBucketCacheSet(cKey, bucket);
+    } catch (_e) {
+      return { ok: false };
+    }
+  }
+  const entry = bucket && bucket.entries && bucket.entries[packKey];
+  const variants = entry && Array.isArray(entry.variants) ? entry.variants : [];
+  if (!variants.length) return { ok: false, packKey };
+  return { ok: true, packKey, variants };
+}
+
+async function poolContrib(msg) {
+  if (!cfg.poolShare || !POOL) return { ok: false };
+  const ep = resolvePoolBase();
+  if (!ep) return { ok: false };
+  const hasCustomPrompt = !!(cfg.byoPromptOverride || String(cfg.byoPromptExtra || "").trim());
+  const vmMeta = msg.videoMeta || {};
+  const srcLang = String(msg.srcLang || vmMeta.srcLang || "").trim().toLowerCase();
+  const trackFp = String(msg.trackFp || "").toLowerCase();
+  const eligible = POOL.isPublicEligibleVideo({
+    metaComplete: vmMeta.metaComplete === true,
+    playableOk: vmMeta.playableOk === true,
+    isPrivate: vmMeta.isPrivate,
+    isUnlisted: vmMeta.isUnlisted,
+    isLive: vmMeta.isLive,
+    isUpcoming: vmMeta.isUpcoming,
+    isMembersOnly: vmMeta.isMembersOnly,
+    isPaid: vmMeta.isPaid,
+    isAgeRestricted: vmMeta.isAgeRestricted,
+    isScrapeFallback: !!vmMeta.isScrapeFallback,
+    srcLang,
+    trackKind: msg.trackKind,
+    engine: cfg.engine,
+    provider: cfg.byoProvider,
+    hasCustomPrompt
+  });
+  if (!eligible || !/^[0-9a-f]{24}$/.test(trackFp)) return { ok: false, reason: "ineligible" };
+
+  const cues = POOL.sanitizeContribCues(msg.items, String(msg.targetLang || ""));
+  if (!cues.length) return { ok: false, reason: "empty" };
+  const vp = await POOL.videoHashAndPrefix(msg.videoId);
+  if (!vp) return { ok: false };
+  const packKey = await POOL.computePackKey(vp.videoHash, srcLang, msg.trackKind, trackFp, String(msg.targetLang || ""));
+  const deviceId = await getPoolDeviceId();
+  if (!deviceId) return { ok: false };
+  const deviceHash = await POOL.sha256Hex(deviceId);
+  const cuesDig = await POOL.cuesDigest(cues);
+  const powBits = await getPoolPowBits(ep);
+  const prov = PROVIDERS.get(cfg.byoProvider);
+  const model = (cfg.byoModel || (prov && prov.defaultModel) || "").trim();
+  if (!model) return { ok: false };
+  const runOnce = async (attempt) => {
+    const gap = 10500 - (Date.now() - poolLastContribAt);
+    if (poolLastContribAt > 0 && gap > 0) {
+      await new Promise((r) => setTimeout(r, gap));
+    }
+    const powNonce = await POOL.solvePow(deviceHash, POOL.contribPowKey(packKey, cuesDig), powBits);
+    if (!powNonce) return { ok: false };
+    try {
+      const res = await fetch(ep.baseUrl + "/v1/contrib", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          videoHash: vp.videoHash,
+          srcLang,
+          trackFp,
+          packKey,
+          targetLang: String(msg.targetLang || ""),
+          trackKind: msg.trackKind,
+          provider: cfg.byoProvider,
+          model,
+          deviceId,
+          powNonce,
+          totalCues: Math.max(1, Number(msg.totalCues) || cues.length),
+          cues
+        }),
+        signal: AbortSignal.timeout(10000)
+      });
+      const data = await res.json().catch(() => null);
+      if (!res || !res.ok) {
+        const errCode = (data && data.error) || "";
+        if (attempt === 0 && (res.status === 429 && (errCode === "daily_limit_or_cooldown" || errCode === "ip_rate_limited") ||
+            res.status === 409 && errCode === "conflict_retry")) {
+          await new Promise((r) => setTimeout(r, res.status === 429 ? 10500 : 2500));
+          return runOnce(1);
+        }
+        return { ok: false, error: errCode || ("http_" + (res ? res.status : 0)) };
+      }
+      poolLastContribAt = Date.now();
+      if (data && data.ok && !data.skipped) {
+        clearPoolBucketCacheFor(ep.baseUrl);
+        const added = typeof data.added === "number" ? data.added : (data.merged === 0 ? 0 : cues.length);
+        if (added > 0) bumpPoolStats(added, 0);
+        return { ok: true, status: data.status || "community", count: added };
+      }
+      return { ok: false };
+    } catch (_e) {
+      return { ok: false };
+    }
+  };
+  const task = poolContribChain.then(() => runOnce(0));
+  poolContribChain = task.then(() => undefined, () => undefined);
+  return task;
+}
+
+async function poolReport(msg) {
+  const ep = resolvePoolBase();
+  if (!ep || !POOL || !msg.packKey || !msg.variantId) return { ok: false };
+  const deviceId = await getPoolDeviceId();
+  if (!deviceId) return { ok: false };
+  const deviceHash = await POOL.sha256Hex(deviceId);
+  const powBits = await getPoolPowBits(ep);
+  const powNonce = await POOL.solvePow(deviceHash, POOL.reportPowKey(msg.packKey, msg.variantId), powBits);
+  if (!powNonce) return { ok: false };
+  try {
+    const res = await fetch(ep.baseUrl + "/v1/report", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        packKey: String(msg.packKey),
+        variantId: String(msg.variantId),
+        deviceId,
+        powNonce,
+        reason: String(msg.reason || "quality").slice(0, 64)
+      }),
+      signal: AbortSignal.timeout(6000)
+    });
+    const data = await res.json().catch(() => null);
+    if (!res || !res.ok) {
+      return { ok: false, error: (data && data.error) || ("http_" + (res ? res.status : 0)) };
+    }
+    clearPoolBucketCacheFor(ep.baseUrl);
+    return { ok: true, deduped: !!(data && data.deduped) };
+  } catch (_e) {
+    return { ok: false, error: "network" };
+  }
+}
+
+async function poolUpvote(msg) {
+  const ep = resolvePoolBase();
+  if (!ep || !POOL || !msg.packKey || !msg.variantId) return { ok: false };
+  const deviceId = await getPoolDeviceId();
+  if (!deviceId) return { ok: false };
+  const deviceHash = await POOL.sha256Hex(deviceId);
+  const powBits = await getPoolPowBits(ep);
+  const powNonce = await POOL.solvePow(deviceHash, POOL.upvotePowKey(msg.packKey, msg.variantId), powBits);
+  if (!powNonce) return { ok: false };
+  try {
+    const res = await fetch(ep.baseUrl + "/v1/upvote", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        packKey: String(msg.packKey),
+        variantId: String(msg.variantId),
+        deviceId,
+        powNonce
+      }),
+      signal: AbortSignal.timeout(6000)
+    });
+    const data = await res.json().catch(() => null);
+    if (!res || !res.ok) {
+      return { ok: false, error: (data && data.error) || ("http_" + (res ? res.status : 0)) };
+    }
+    clearPoolBucketCacheFor(ep.baseUrl);
+    return { ok: true, deduped: !!(data && data.deduped), votesUp: Number((data && data.votesUp) || 0) };
+  } catch (_e) {
+    return { ok: false, error: "network" };
+  }
+}
+
 chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   if (msg && msg.type === "uiTable") {
     uiTableFor().then((t) => sendResponse(t || null)).catch(() => sendResponse(null));
@@ -3260,8 +4141,12 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   }
   if (msg && msg.type === "byoModels") {
     cfgReady
-      .then(() => byoModels(msg.provider))
+      .then(() => byoModels(msg.provider, { force: !!msg.force }))
       .then((r) => sendResponse({ ok: true, models: r.models,
+        uncertain: r.uncertain || [],
+        rateLimited: !!r.rateLimited,
+        catalogStale: !!r.catalogStale,
+        catalogGeneratedAt: r.catalogGeneratedAt || "",
         forKey: r.forKey || "", forBase: r.forBase || "" }))
       .catch((err) => sendResponse({
         ok: false,
@@ -3301,6 +4186,7 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
       .catch((err) => sendResponse({
         ok: false,
         code: (err && err.code) || "failed",
+        status: (err && err.httpStatus) || 0,
         error: String(err),
         detail: (err && err.detail) || ""
       }));
@@ -3322,6 +4208,44 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
         // whose own words ("voice not found", "API not enabled") were the fix.
         detail: (err && err.detail) || ""
       }));
+    return true;
+  }
+  if (msg && msg.type === "poolLookup") {
+    if (!isYouTubeExtensionSender(sender)) { sendResponse({ ok: false }); return false; }
+    cfgReady
+      .then(() => poolLookup(msg))
+      .then((r) => sendResponse(r))
+      .catch(() => sendResponse({ ok: false }));
+    return true;
+  }
+  if (msg && msg.type === "poolContrib") {
+    if (!isYouTubeExtensionSender(sender)) { sendResponse({ ok: false }); return false; }
+    cfgReady
+      .then(() => poolContrib(msg))
+      .then((r) => sendResponse(r))
+      .catch(() => sendResponse({ ok: false }));
+    return true;
+  }
+  if (msg && msg.type === "poolReport") {
+    if (!isYouTubeExtensionSender(sender)) { sendResponse({ ok: false }); return false; }
+    cfgReady
+      .then(() => poolReport(msg))
+      .then((r) => sendResponse(r))
+      .catch(() => sendResponse({ ok: false }));
+    return true;
+  }
+  if (msg && msg.type === "poolUpvote") {
+    if (!isYouTubeExtensionSender(sender)) { sendResponse({ ok: false }); return false; }
+    cfgReady
+      .then(() => poolUpvote(msg))
+      .then((r) => sendResponse(r))
+      .catch(() => sendResponse({ ok: false }));
+    return true;
+  }
+  if (msg && msg.type === "poolNoteSaved") {
+    if (!isYouTubeExtensionSender(sender)) { sendResponse({ ok: false }); return false; }
+    bumpPoolStats(0, Math.max(0, Math.min(200, Number(msg.count) || 0)));
+    sendResponse({ ok: true });
     return true;
   }
   if (msg && msg.type === "ttsSpeak") {

@@ -97,6 +97,14 @@
     // How far ahead own-key translation looks: "standard" (the window
     // below, growing with the speed) or "lean" (the next two sentences).
     byoPrefetch: "standard",
+    poolRead: false,
+    poolShare: false,
+    poolEndpoint: "",
+    byoPromptOverride: false,
+    byoPromptExtra: "",
+    byoPromptSystem: "",
+    byoThinking: "off",
+    byoSiteBy: {},
     // Read every line to its end, letting the picture sink as deep as the
     // line needs (floored at 25% of the user's own rate) instead of holding
     // the 0.76 floor and cutting the tail. Off by default: it trades speed
@@ -327,6 +335,11 @@
   const PAUSE_BREAK_MS = 600;   // word-level silence that ends a sentence
   const MAX_GROUP_WORDS = 32;   // sentence cap (space-separated word count)
   const MAX_GROUP_CHARS = 280;  // second cap: CJK sources (no spaces) + URL safety
+  // Non-spaced scrolling ASR tracks (Thai, Chinese, Japanese, etc.) have no
+  // word spaces and seldom carry sentence-final punctuation, so the 280-char
+  // cap merged 6-7 lines (15-19s) into one static translation block.
+  const MAX_NOSPACE_ASR_CHARS = 115;
+  const MAX_NOSPACE_ASR_CUES = 3;
   // A manual track's line is a person's line break, far shorter than an asr
   // window, so the word cap alone let eight short lyric lines into one group.
   // Four is about what the word cap leaves an asr track.
@@ -345,7 +358,7 @@
   // past that every extra sentence is one more request a seek would throw away.
   const PREFETCH_SCALE_MAX = 2;
   const GTX_FALLBACK_FAILS = 3; // network failures before auto falls back to tlang
-  const PENDING_ELLIPSIS_MS = 400; // show "…" if the active group is still in flight
+  const PENDING_ELLIPSIS_MS = 650; // show "…" if the active group is still in flight
   // A failed line was asked for again only when the viewer moved on or sought:
   // paused on it, or on a long line, the "…" stayed up after the service had
   // long recovered. It is asked again in place, a few times, further apart each
@@ -356,8 +369,10 @@
   const RETRY_DELAYS_MS = [2000, 5000, 15000];
   let retryTimer = null;
   let retryGroup = -1;          // the group the attempts below belong to
+let terminalGroup = -1;       // group that hit a non-retryable error this epoch
+let terminalEpoch = -1;
   let retryCount = 0;           // attempts made for it during this visit
-  const SENT_END_RE = /[.!?…。！？]["'""''」』》】)）\]]?\s*$/;
+  const SENT_END_RE = /[.!?…。！？।॥؟။។]["'""''」』》】)）\]]?\s*$/;
 
   // fallback (rendered-scrape) mode
   let pollTimer = null;
@@ -550,7 +565,8 @@
   // The BYO keys belong here too: a different provider/model/endpoint is a
   // different translator, so cached lines from the previous one must go.
   const RECUE_KEYS = new Set([
-    "engine", "backend", "targetLang", "byoProvider", "byoModel", "byoBaseUrl"
+    "engine", "backend", "targetLang", "byoProvider", "byoModel", "byoBaseUrl",
+    "byoSiteBy", "byoThinking", "byoPromptExtra", "byoPromptOverride", "byoPromptSystem"
   ]);
 
   // Held so teardown can take it back. An orphaned script kept answering
@@ -592,8 +608,11 @@
         // newValue at all; mirroring that as undefined is not "back to default".
         settings[k] = ("newValue" in changes[k]) ? changes[k].newValue : DEFAULTS[k];
         if (k === "engine") settings.engine = normalizeEngine(settings);
-        if (RECUE_KEYS.has(k) && oldV !== settings[k]) {
-          needRecue = true;
+        if (RECUE_KEYS.has(k)) {
+          const same = (typeof oldV === "object" && typeof settings[k] === "object" && oldV && settings[k])
+            ? JSON.stringify(oldV) === JSON.stringify(settings[k])
+            : oldV === settings[k];
+          if (!same) needRecue = true;
         }
       }
     }
@@ -682,8 +701,27 @@
       if (cueTimer) activeCueIdx = -1;
       if (pollTimer) { lastSource = ""; lastTransSource = ""; }
     }
+    if ("poolRead" in changes) {
+      if (!settings.poolRead) {
+        poolLookupSeq++;
+        poolCueMap.clear();
+        poolActiveVariant = null;
+        if (cueTimer) activeCueIdx = -1;
+      } else if (cueList && cueList.length && !cueSameLang &&
+                 (cueTrackKind === "asr" || cueTrackKind === "manual")) {
+        startPoolLookup();
+      }
+    }
+    if ("poolEndpoint" in changes) {
+      resetPoolState(true);
+      if (settings.poolRead && cueList && cueList.length && !cueSameLang &&
+          (cueTrackKind === "asr" || cueTrackKind === "manual")) {
+        startPoolLookup();
+      }
+    }
     // engine / targetLang changed: clear stale translation state even if off
     if (needRecue) {
+      resetPoolState(true);
       transCache.clear();
       transInflight.clear();
       gtxNetFails = 0;
@@ -1973,6 +2011,9 @@
     selectText: '<svg class="ytds-mi-icon" ' + MENU_SVG_ATTRS + '><rect x="3.2" y="6.6" width="13.6" height="4.8" rx="1.4"/><path d="M6 9h8M6 16.4h12"/></svg>',
     replaySentence: '<svg class="ytds-mi-icon" ' + MENU_SVG_ATTRS + '><path d="M5.2 12a6.8 6.8 0 1 0 2-4.8"/><path d="M4.8 4.6v3.8h3.8"/><path d="M10.6 9.6v4.8l3.9-2.4z"/></svg>',
     summary: '<svg class="ytds-mi-icon" ' + MENU_SVG_ATTRS + '><rect x="5" y="4" width="14" height="16" rx="2"/><path d="M8.5 9h7M8.5 12.5h7M8.5 16h4.5"/></svg>',
+    poolSwitch: '<svg class="ytds-mi-icon" ' + MENU_SVG_ATTRS + '><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.5"/><path d="M20 4v4.5h-4.5"/><path d="M20 12a8 8 0 0 1-13.7 5.6L4 15.5"/><path d="M4 20v-4.5h4.5"/></svg>',
+    poolUpvote: '<svg class="ytds-mi-icon" ' + MENU_SVG_ATTRS + '><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3z"/><path d="M7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>',
+    poolReport: '<svg class="ytds-mi-icon" ' + MENU_SVG_ATTRS + '><path d="M5 20V5"/><path d="M5 5h11l-2.2 4L16 13H5"/></svg>',
     openOptions: '<svg class="ytds-mi-icon" ' + MENU_SVG_ATTRS + '><circle cx="12" cy="12" r="3.1"/><path d="M12 4.6v2.2M12 17.2v2.2M4.6 12h2.2M17.2 12h2.2M6.9 6.9l1.5 1.5M15.6 15.6l1.5 1.5M17.1 6.9l-1.5 1.5M8.4 15.6l-1.5 1.5"/></svg>'
   };
   // The right-hand slot: an empty box that fills with a check — the shape
@@ -1994,6 +2035,23 @@
       bare: true, shown: () => !!navSentences(), run: () => sentenceNav("again") },
     { key: "summary", label: () => ct("menuSummary", "总结"), action: true,
       run: () => openSummary() },
+    { key: "poolSwitch",
+      label: () => poolActiveVariant
+        ? tsub("poolMenuBadge", [poolActiveVariant.model || poolActiveVariant.provider || ""],
+            "换一份译文（" + (poolActiveVariant.model || poolActiveVariant.provider || "") + "）")
+        : ct("poolMenuResume", "切回共享译文"),
+      action: true, bare: true, shown: () => !!poolActiveVariant || hasResumablePoolVariant(),
+      run: () => dismissCurrentPoolVariant() },
+    { key: "poolUpvote",
+      label: () => (poolActiveVariant && poolUpvoted.has(poolActiveVariant.variantId))
+        ? ct("poolMenuUpvoted", "已点赞译文")
+        : ct("poolMenuUpvote", "译文不错"),
+      action: true, bare: true, shown: () => !!poolActiveVariant,
+      run: () => upvoteCurrentPoolVariant() },
+    { key: "poolReport",
+      label: () => ct("poolMenuReport", "译文有问题"),
+      action: true, bare: true, shown: () => !!poolActiveVariant,
+      run: () => reportCurrentPoolVariant() },
     { key: "openOptions", label: () => ct("openOptions", "设置"), action: true,
       run: () => extCall(() => chrome.runtime.sendMessage({ type: "openOptions" })) }
   ];
@@ -2194,7 +2252,7 @@
     },
     {
       title: () => ct("tourS2Title", "播放器右下角快捷入口"),
-      body: () => ct("tourS2Body", "• 扩展图标：单击直接开关双语字幕。 • ▾ 小箭头：展开快捷菜单，一键用「选中复制」、「重听这一句」和「总结」。")
+      body: () => ct("tourS2Body", "• 扩展图标：单击直接开关双语字幕。 • ▾ 小箭头：展开快捷菜单，一键用「选中复制」、「重听这一句」、「总结」，使用共享 AI 译文时也可在此换一份或标记问题。")
     },
     {
       title: () => ct("tourS3Title", "弹窗里调「行样式」与「布局」"),
@@ -2202,7 +2260,7 @@
     },
     {
       title: () => ct("tourS4Title", "免费翻译与「自带 Key」"),
-      body: () => ct("tourS4Body", "• 免费模式：「翻译引擎」默认调用 YouTube / Google 翻译，开箱即用，译文质量由其决定。 • 自带 Key：想要更自然的 AI 翻译、视频总结或云端「朗读」，点弹窗齿轮进「翻译服务」配好自己的 API Key 即可。")
+      body: () => ct("tourS4Body", "• 免费模式：「翻译引擎」默认调用 YouTube / Google 翻译，开箱即用，译文质量由其决定。 • 共享 AI 译文：可选免费功能（默认关闭），可在弹窗提示或设置页开启，直接复用他人共享的公开视频 AI 译文。 • 自带 Key：想要更自然的 AI 翻译、视频总结或云端「朗读」，点弹窗齿轮进「翻译服务」配好自己的 API Key 即可。")
     },
     {
       title: () => ct("tourS5Title", "导出字幕、快捷键与重看引导"),
@@ -4943,6 +5001,20 @@
       return;
     }
 
+    // (0b) Optional community AI subtitle hit (only when poolRead is opted in).
+    if (settings.poolRead && poolCueMap.has(idx)) {
+      const pTxt = poolCueMap.get(idx);
+      if (pTxt) {
+        if (!poolSavedCounted.has(idx)) {
+          poolSavedCounted.add(idx);
+          poolSavedUnsent++;
+          if (poolSavedUnsent >= 10) flushPoolSavedCount();
+        }
+        setTranslation(dedupeTrans(pTxt, origText), origText);
+        return;
+      }
+    }
+
     // (1) aligned tlang translation — paired by event order in inject.js and
     // carried on the cue itself, so re-sorting cueList cannot desync it.
     if (cueAligned && typeof cue.trans === "string" && cue.trans) {
@@ -4974,7 +5046,7 @@
     // Pick the tcue whose start is closest to this cue's start within a
     // tolerance; if none qualifies, fall through to the gtx/cache path.
     if (tcueList && cueAligned === false) {
-      const m = nearestTcue(cue.start);
+      const m = nearestTcue(cue.start, idx);
       if (m) {
         // Same cut, matched by timestamp instead of by index.
         if (isStrandedMark(m.text, origText)) return;
@@ -5043,6 +5115,7 @@
         if (reqVid !== cueVideoId) return;          // navigated away
         if (resp && resp.ok && resp.translated) {
           transCache.set(key, resp.translated);
+          queuePoolContribCue(idx, cue.text, resp.translated);
           if (activeCueIdx === idx) {
             setTranslation(dedupeTrans(resp.translated, cue.text), cue.text);
           }
@@ -5075,7 +5148,10 @@
       if (g0 == null || g0 < 0) return;
       const gEnd = Math.min(sentGroups.length - 1,
         g0 + (lean ? PREFETCH_GROUPS_LEAN : Math.ceil(PREFETCH_GROUPS * scale)));
-      for (let g = g0 + 1; g <= gEnd; g++) gtxRequestGroup(g, false);
+      for (let g = g0 + 1; g <= gEnd; g++) {
+        if (settings.poolRead && groupCoveredByPool(g)) continue;
+        gtxRequestGroup(g, false);
+      }
       return;
     }
     const from = Math.max(0, startIdx);
@@ -5095,8 +5171,9 @@
 
   // Timestamp-match a translation cue for a given original start (ms), used
   // only when orig/tlang counts differ (cueAligned === false). Returns the
-  // closest tcue within tolerance, or null.
-  function nearestTcue(startMs) {
+  // closest tcue within tolerance iff no neighboring orig cue owns it closer
+  // (ties go to the earlier cue), preventing one translation from painting twice.
+  function nearestTcue(startMs, idx) {
     if (!tcueList || !tcueList.length) return null;
     let best = null, bestDelta = Infinity;
     for (const tc of tcueList) {
@@ -5105,8 +5182,18 @@
     }
     // Only trust a match within ~1.2s; re-segmentation shifts starts a little
     // but a far-off match is almost certainly the wrong sentence.
-    if (best && bestDelta <= 1200 && best.text) return best;
-    return null;
+    if (!best || bestDelta > 1200 || !best.text) return null;
+    if (typeof idx === "number" && cueList) {
+      if (idx > 0 && cueList[idx - 1] &&
+          Math.abs(best.start - cueList[idx - 1].start) <= bestDelta) {
+        return null;
+      }
+      if (idx + 1 < cueList.length && cueList[idx + 1] &&
+          Math.abs(best.start - cueList[idx + 1].start) < bestDelta) {
+        return null;
+      }
+    }
+    return best;
   }
 
   // Compute an effective end for each (already start-sorted) cue. Handles
@@ -5164,15 +5251,56 @@
     return words.length > 0 && words[Math.floor(words.length / 2)] >= 3;
   }
 
-  function computeSentenceGroups(list, trackKind) {
+  // Scripts written without word spaces (Thai, Lao, Khmer, Myanmar, Japanese,
+  // Chinese). Thai captions still insert clause spaces and English terms, so
+  // whitespace token counts alone can misclassify them as spaced scripts.
+  // Korean Hangul is intentionally excluded because it uses word spaces.
+  const NO_SPACE_SCRIPT_RE = /[\u0E00-\u0E7F\u0E80-\u0EFF\u1780-\u17FF\u1000-\u109F\u3040-\u30FF\u4E00-\u9FFF\u3400-\u4DBF]/;
+
+  function noSpaceScript(list) {
+    if (!list || !list.length) return false;
+    const step = Math.max(1, Math.floor(list.length / 40));
+    let hits = 0, total = 0;
+    for (let i = 0; i < list.length && total < 1200; i += step) {
+      const s = String((list[i] && list[i].text) || "");
+      for (const ch of s) {
+        if (/[\s\d\p{P}\p{S}]/u.test(ch)) continue;
+        total++;
+        if (NO_SPACE_SCRIPT_RE.test(ch)) hits++;
+        if (total >= 1200) break;
+      }
+    }
+    return total > 0 && hits * 2 >= total;
+  }
+
+  function joinCueParts(parts, spaced) {
+    if (spaced) return parts.join(" ");
+    let out = "";
+    for (const raw of parts) {
+      const part = String(raw || "");
+      if (!part) continue;
+      if (!out) { out = part; continue; }
+      out += (/[A-Za-z0-9)\]]$/.test(out) && /^[A-Za-z0-9(\[]/.test(part))
+        ? " " : "";
+      out += part;
+    }
+    return out;
+  }
+
+  function computeSentenceGroups(list, trackKind, opts) {
     const groups = [];
     const toGroup = new Array(list.length);
     const wc = (t2) => t2.split(/\s+/).filter(Boolean).length;
+    const isSpaced = spacedScript(list);
+    const isNoSpace = !isSpaced || noSpaceScript(list);
+    const noSpaceAsr = trackKind === "asr" && isNoSpace;
+    const useTransPunct = !!(opts && opts.useTransPunct);
+    const charCap = noSpaceAsr ? MAX_NOSPACE_ASR_CHARS : MAX_GROUP_CHARS;
     let s = 0, words = 0, chars = 0, maxPause = -1, maxPauseAt = -1;
     // Decided for the whole track, not per cue (see the rules above).
     const fromCueEnd = trackKind === "manual" &&
       !list.some((c) => typeof c.lastOff === "number" && c.lastOff > c.start) &&
-      spacedScript(list);
+      !isNoSpace;
 
     const flush = (endIdx) => {                 // cues [s..endIdx] become a group
       const g = groups.length;
@@ -5180,7 +5308,7 @@
       for (let k = s; k <= endIdx; k++) { toGroup[k] = g; parts.push(list[k].text); }
       groups.push({
         startIdx: s, endIdx,
-        text: parts.join(" "),
+        text: joinCueParts(parts, !isNoSpace),
         start: list[s].start, end: list[endIdx].end
       });
       s = endIdx + 1; words = 0; chars = 0; maxPause = -1; maxPauseAt = -1;
@@ -5189,26 +5317,30 @@
     for (let i = 0; i < list.length; i++) {
       const c = list[i];
       words += wc(c.text);
-      chars += c.text.length + 1;
+      chars += c.text.length + (isNoSpace ? 0 : 1);
       const isLast = i === list.length - 1;
       // clamp: defends against a corrupt lastOff earlier than the cue start
       const anchor = fromCueEnd && typeof c.end === "number"
         ? c.end
         : Math.max(c.start, typeof c.lastOff === "number" ? c.lastOff : c.start);
       const pause = isLast ? Infinity : list[i + 1].start - anchor;
+      const sentEnd = SENT_END_RE.test(c.text) ||
+        (useTransPunct && typeof c.trans === "string" && SENT_END_RE.test(c.trans));
 
-      if (isLast || pause > PAUSE_BREAK_MS || SENT_END_RE.test(c.text)) {
+      if (isLast || pause > PAUSE_BREAK_MS || sentEnd) {
         flush(i);
         continue;
       }
-      // Manual lines often meet with no gap at all, so their pauses tie; the
-      // cut then goes at the LAST tie, or every capped group would be one line.
-      if (pause > maxPause || (fromCueEnd && pause === maxPause)) { maxPause = pause; maxPauseAt = i; }
+      // Manual lines and continuous non-spaced ASR often share equal pauses;
+      // cut at the LAST tie so a capped group stays full instead of peeling
+      // off single lines from the front.
+      if (pause > maxPause || ((fromCueEnd || noSpaceAsr) && pause === maxPause)) { maxPause = pause; maxPauseAt = i; }
 
       const next = list[i + 1];
       if (words + wc(next.text) > MAX_GROUP_WORDS ||
-          chars + next.text.length > MAX_GROUP_CHARS ||
-          (fromCueEnd && i + 2 - s > MAX_MANUAL_GROUP_CUES)) {
+          chars + next.text.length > charCap ||
+          (fromCueEnd && i + 2 - s > MAX_MANUAL_GROUP_CUES) ||
+          (noSpaceAsr && i + 2 - s > MAX_NOSPACE_ASR_CUES)) {
         // over cap: cut at the best pause recorded inside this group, then
         // REPLAY from the cut (s advances every flush ⟹ the loop terminates)
         const cut = maxPauseAt >= s ? maxPauseAt : i;
@@ -5260,6 +5392,10 @@
     if (transCache.has(key)) return;
     // Aligned mode already answered for this group if its first cue has a line.
     if (transCache.has(cueVideoId + " " + g.startIdx)) return;
+    // Do not bypass active backoff or re-fire a terminal failure on cue rollover
+    // within the same multi-cue sentence group.
+    if (retryTimer && retryGroup === gIdx) return;
+    if (terminalGroup === gIdx && terminalEpoch === cueEpoch) return;
     // The active sentence may sit in the rate-limit queue for a while. Show an
     // honest "…" instead of leaving the PREVIOUS sentence next to new original
     // text (a mismatched pair reads as a wrong translation).
@@ -5298,7 +5434,12 @@
       request,
       (resp) => {
         transInflight.delete(ik);
-        if (chrome.runtime.lastError) return;       // worker asleep; retried on demand
+        if (chrome.runtime.lastError) {
+          if (reqEpoch === cueEpoch && reqVid === cueVideoId && gIdx === activeGroupIdx) {
+            retryInPlace(gIdx, { netfail: true });
+          }
+          return;
+        }
         noteSpend(resp, spendFor);                     // paid for, whatever happens next
         if (reqEpoch !== cueEpoch) return;          // loop restarted / re-config
         if (reqVid !== cueVideoId) return;          // navigated away
@@ -5308,7 +5449,9 @@
             resp.values.length === nCues) {
           gtxNetFails = 0;
           for (let k = 0; k < nCues; k++) {
-            transCache.set(cueVideoId + " " + (g.startIdx + k), resp.values[k]);
+            const idxK = g.startIdx + k;
+            transCache.set(cueVideoId + " " + idxK, resp.values[k]);
+            queuePoolContribCue(idxK, cueList[idxK] && cueList[idxK].text, resp.values[k]);
           }
           if (activeGroupIdx === gIdx && activeCueIdx >= g.startIdx &&
               activeCueIdx <= g.endIdx && cueList) {
@@ -5318,16 +5461,18 @@
           }
           return;
         }
-        if (resp && resp.ok && resp.translated) {
+        if (resp && resp.ok && typeof resp.translated === "string") {
           gtxNetFails = 0;
           // gtx echoing the whole sentence back (source language == target)
           // must not be painted next to the original: the group text differs
           // from the single cue on the original line, so the per-cue dedupe
-          // can't catch it. Cache "" as an echo marker (a real gtx result is
-          // never empty here) so the group is not re-requested; paints go
-          // through the same-language rendering instead.
-          const out = resp.translated.trim() === g.text.trim() ? "" : resp.translated;
+          // can't catch it. Cache "" as an echo marker so the group is not
+          // re-requested; an empty 200 is likewise a valid non-retryable result.
+          const out = (!resp.translated || resp.translated.trim() === g.text.trim()) ? "" : resp.translated;
           transCache.set(key, out);
+          if (out && g.startIdx === g.endIdx) {
+            queuePoolContribCue(g.startIdx, g.text, out);
+          }
           if (activeGroupIdx === gIdx && activeCueIdx >= 0 && cueList) {
             const orig = cueList[activeCueIdx].text;
             setTranslation(out === "" ? sameLangLine(orig) : out, orig);
@@ -5344,7 +5489,13 @@
         }
         // shed and stale were never sent: they say nothing about whether the
         // endpoint answers, so they neither count as a failure nor clear one.
-        if (!retryInPlace(gIdx, resp)) sayWhy(gIdx, resp);
+        if (!retryInPlace(gIdx, resp)) {
+          if (resp && !resp.shed && !resp.stale && gIdx === activeGroupIdx) {
+            terminalGroup = gIdx;
+            terminalEpoch = cueEpoch;
+          }
+          sayWhy(gIdx, resp);
+        }
       }
     ));
     if (!sent) transInflight.delete(ik);   // nothing left; do not wait on a reply
@@ -5354,8 +5505,8 @@
   // RETRY_DELAYS_MS). Anything else, and any line the viewer has already left,
   // waits for the next visit as before. True when another attempt is coming.
   function retryInPlace(gIdx, resp) {
-    if (!resp || resp.shed || resp.stale) return false; // never sent: asked again on arrival
-    if (!(resp.netfail || resp.code === "limited" || !resp.code)) return false;
+    if (!resp || resp.ok || resp.shed || resp.stale) return false; // never sent or already ok
+    if (!(resp.netfail || resp.code === "limited" || resp.code === "server" || !resp.code)) return false;
     if (gIdx !== activeGroupIdx) return false;
     if (retryGroup !== gIdx) { retryGroup = gIdx; retryCount = 0; }
     if (retryCount >= RETRY_DELAYS_MS.length) return false;   // a move or a seek asks again
@@ -5404,6 +5555,8 @@
     if (retryTimer) { clearTimeout(retryTimer); retryTimer = null; }
     retryGroup = -1;
     retryCount = 0;
+    terminalGroup = -1;
+    terminalEpoch = -1;
   }
 
   function onCues(data) {
@@ -5444,6 +5597,18 @@
       }));
     }
 
+    // Flush any pending pool contribution against its own snapshot BEFORE
+    // overwriting cueVideoId/cueList/cueTrackKind for the incoming video.
+    // Keep dismissed/reported/upvoted choices across same-video, same-track,
+    // same-target re-posts (pot refresh / blank recovery / tlang retry).
+    const incomingVid = data.videoId || currentVideoId;
+    const incomingTrack = data.trackId || cueTrackId;
+    const incomingLang = data.forLang || settings.targetLang;
+    const samePoolCtx = !!(cueVideoId && incomingVid === cueVideoId &&
+      incomingTrack === cueTrackId && incomingLang === poolTargetLangMemo);
+    resetPoolState(true, samePoolCtx);
+    poolTargetLangMemo = incomingLang;
+
     // cues arrive in json3 EVENT ORDER, with the aligned translation already
     // paired onto each cue as cue.trans (done in inject.js BEFORE any sort).
     // We sort the SINGLE cue array here; because the translation rides on the
@@ -5461,6 +5626,7 @@
     cueVideoId = data.videoId || currentVideoId;
     cueTrackKind = data.trackKind === "asr" ? "asr"
                  : data.trackKind ? "manual" : "";
+    poolVideoMeta = data.videoMeta || null;
     // Answers computed for a target the reader has since changed away from are
     // not answers. A capture in flight when the language changed carries a
     // sameLang verdict about the OLD target and aligned translations in the OLD
@@ -5519,18 +5685,407 @@
     // auto on an ASR track, or a failed tlang fetch). aligned true/false means
     // the tlang paths render — groups stay dormant (null). A same-language
     // track never translates at all, so it never needs groups either.
-    if (cueAligned == null && !cueSameLang) buildSentenceGroups(cueList);
+    if (forOurTarget && cueAligned == null && !cueSameLang) buildSentenceGroups(cueList);
     else { sentGroups = null; cueToGroup = null; }
     // The voice's own grouping, for the case above: YouTube's translation on a
     // scrolling ASR track. Same sentence detection, different consumer — only
     // the read-aloud path ever looks at it.
     if (cueAligned != null && !cueSameLang && cueTrackKind === "asr") {
-      const built = computeSentenceGroups(cueList, cueTrackKind);
+      const built = computeSentenceGroups(cueList, cueTrackKind, { useTransPunct: true });
       speechSpans = built.groups;
       cueToSpan = built.cueToGroup;
     } else { speechSpans = null; cueToSpan = null; }
     startCueLoop();
+    if (settings.poolRead && !cueSameLang && (cueTrackKind === "asr" || cueTrackKind === "manual")) {
+      startPoolLookup();
+    }
   }
+
+  // ---- optional community AI subtitle pool client hooks --------------------
+  const POOL = (typeof self !== "undefined" && self.YTDS_POOL) || null;
+  let poolVideoMeta = null;
+  let poolPackKey = "";
+  let poolTrackFp = "";
+  let poolVariants = [];
+  const poolDismissed = new Set();
+  const poolReported = new Set();
+  const poolUpvoted = new Set();
+  let poolActiveVariant = null;
+  let poolLoadedToastForVid = "";
+  let poolTargetLangMemo = "";
+  let pendingPoolReport = null;
+  let poolLookupSeq = 0;
+  const poolCueMap = new Map();
+  let poolCueFps = [];
+  const poolPending = new Map();
+  let poolPendingCtx = null;
+  const poolSavedCounted = new Set();
+  let poolSavedUnsent = 0;
+
+  function poolNormText(s) {
+    return POOL ? POOL.normalizeCaptionText(s)
+      : String(s || "").replace(/[\u200B-\u200D\uFEFF]/g, "").replace(/\s+/g, " ").trim().toLowerCase();
+  }
+
+  async function poolCueFp(startMs, origText) {
+    if (!POOL) return "";
+    return POOL.cueFingerprint(startMs, origText);
+  }
+
+  async function ensurePoolFingerprints() {
+    if (!POOL || !cueList || !cueList.length) return "";
+    if (poolTrackFp && poolCueFps.length === cueList.length) return poolTrackFp;
+    const fps = new Array(cueList.length);
+    for (let i = 0; i < cueList.length; i++) {
+      const c = cueList[i];
+      fps[i] = c ? await POOL.cueFingerprint(c.start, c.text) : "";
+    }
+    poolCueFps = fps;
+    poolTrackFp = await POOL.trackFingerprint(cueList);
+    return poolTrackFp;
+  }
+
+  function resetPoolState(flushFirst, keepChoices) {
+    poolLookupSeq++;
+    if (pendingPoolReport) {
+      flushPendingPoolReport();
+    }
+    if (flushFirst) {
+      if (poolPending.size) flushPoolContrib();
+      if (poolSavedUnsent) flushPoolSavedCount();
+    } else {
+      poolPending.clear();
+      poolPendingCtx = null;
+    }
+    poolVideoMeta = null;
+    poolPackKey = "";
+    poolTrackFp = "";
+    poolVariants = [];
+    if (!keepChoices) {
+      poolDismissed.clear();
+      poolReported.clear();
+      poolUpvoted.clear();
+    }
+    poolActiveVariant = null;
+    poolCueMap.clear();
+    poolCueFps = [];
+    poolSavedCounted.clear();
+  }
+
+  function groupCoveredByPool(gIdx) {
+    const g = sentGroups && sentGroups[gIdx];
+    if (!g) return false;
+    for (let i = g.startIdx; i <= g.endIdx; i++) {
+      if (!poolCueMap.has(i)) return false;
+    }
+    return true;
+  }
+
+  function applyPoolVariant(variant) {
+    poolCueMap.clear();
+    poolActiveVariant = null;
+    if (!variant || !variant.cues || !poolCueFps.length) return;
+    let hits = 0;
+    for (let i = 0; i < poolCueFps.length; i++) {
+      const fp = poolCueFps[i];
+      if (fp && typeof variant.cues[fp] === "string" && variant.cues[fp]) {
+        poolCueMap.set(i, variant.cues[fp]);
+        hits++;
+      }
+    }
+    if (hits > 0) {
+      poolActiveVariant = variant;
+      if (cueTimer && activeCueIdx >= 0 && cueList && cueList[activeCueIdx]) {
+        renderTranslationForCue(activeCueIdx, cueList[activeCueIdx]);
+      }
+    }
+  }
+
+  function hasResumablePoolVariant() {
+    if (!settings.poolRead || !Array.isArray(poolVariants) || !poolVariants.length) return false;
+    return poolVariants.some((v) => v && v.variantId && !poolReported.has(v.variantId));
+  }
+
+  function pickPoolVariant(variants) {
+    if (!POOL) return null;
+    const skip = new Set();
+    for (const id of poolDismissed) skip.add(id);
+    for (const id of poolReported) skip.add(id);
+    return POOL.pickBestVariant(variants, skip);
+  }
+
+  async function startPoolLookup() {
+    if (!POOL || !settings.poolRead || cueSameLang ||
+        (cueTrackKind !== "asr" && cueTrackKind !== "manual") ||
+        !cueList || !cueList.length || !cueVideoId) return;
+    const srcLang = (poolVideoMeta && poolVideoMeta.srcLang) || "";
+    if (!srcLang) return;
+    const myEpoch = cueEpoch;
+    const myVid = cueVideoId;
+    const myLang = settings.targetLang;
+    const mySeq = ++poolLookupSeq;
+    const trackFp = await ensurePoolFingerprints();
+    if (!trackFp || mySeq !== poolLookupSeq || myEpoch !== cueEpoch ||
+        myVid !== cueVideoId || !settings.poolRead || cueSameLang ||
+        settings.targetLang !== myLang) return;
+    extCall(() => chrome.runtime.sendMessage({
+      type: "poolLookup",
+      videoId: myVid,
+      srcLang,
+      trackKind: cueTrackKind,
+      trackFp,
+      targetLang: myLang
+    }, (resp) => {
+      if (chrome.runtime.lastError || mySeq !== poolLookupSeq ||
+          myEpoch !== cueEpoch || myVid !== cueVideoId ||
+          !settings.poolRead || cueSameLang || settings.targetLang !== myLang) return;
+      if (!resp || !resp.ok || !Array.isArray(resp.variants) || !resp.variants.length) return;
+      poolPackKey = resp.packKey || "";
+      poolVariants = resp.variants;
+      applyPoolVariant(pickPoolVariant(poolVariants));
+      if (poolActiveVariant && poolLoadedToastForVid !== myVid && !activeToastEl) {
+        poolLoadedToastForVid = myVid;
+        const label = poolActiveVariant.model || poolActiveVariant.provider || "AI";
+        showPlayerToast(tsub("poolToastLoaded", [label],
+          "已加载共享 AI 译文（" + label + "）· 可在右下角菜单切换或反馈"), 3500);
+      }
+    }));
+  }
+
+  // Switching away from a shared variant is strictly local and never flags
+  // the variant on the server. When all candidates are skipped, clicking again
+  // ("切回共享译文") clears local skips while keeping explicitly flagged ones out.
+  function dismissCurrentPoolVariant() {
+    if (!poolActiveVariant) {
+      poolDismissed.clear();
+      const resumed = pickPoolVariant(poolVariants);
+      applyPoolVariant(resumed);
+      if (resumed) {
+        const label = resumed.model || resumed.provider || "AI";
+        showPlayerToast(tsub("poolToastSwitched", [label], "已切换至共享 AI 译文（" + label + "）"));
+      }
+      return;
+    }
+    const cur = poolActiveVariant;
+    poolDismissed.add(cur.variantId);
+    const next = pickPoolVariant(poolVariants);
+    applyPoolVariant(next);
+    if (next) {
+      const label = next.model || next.provider || "AI";
+      showPlayerToast(tsub("poolToastSwitched", [label], "已切换至共享 AI 译文（" + label + "）"));
+    } else {
+      if (cueTimer && activeCueIdx >= 0 && cueList && cueList[activeCueIdx]) {
+        renderTranslationForCue(activeCueIdx, cueList[activeCueIdx]);
+      }
+      showPlayerToast(ct("poolToastFallback", "暂无其他共享译文，已切回本机翻译"));
+    }
+  }
+
+  function upvoteCurrentPoolVariant() {
+    if (!poolActiveVariant || !poolPackKey) return;
+    const cur = poolActiveVariant;
+    if (poolUpvoted.has(cur.variantId)) {
+      showPlayerToast(ct("poolToastUpOk", "感谢反馈，已标记该共享译文不错"));
+      return;
+    }
+    extCall(() => chrome.runtime.sendMessage({
+      type: "poolUpvote",
+      packKey: poolPackKey,
+      variantId: cur.variantId
+    }, (resp) => {
+      if (!chrome.runtime.lastError && resp && resp.ok) {
+        poolUpvoted.add(cur.variantId);
+        showPlayerToast(ct("poolToastUpOk", "感谢反馈，已标记该共享译文不错"));
+      } else {
+        showPlayerToast(ct("poolToastUpErr", "反馈提交失败，请稍后再试"));
+      }
+    }));
+  }
+
+  function cancelPendingPoolReport() {
+    if (pendingPoolReport && pendingPoolReport.timer) {
+      clearTimeout(pendingPoolReport.timer);
+    }
+    pendingPoolReport = null;
+  }
+
+  function flushPendingPoolReport() {
+    if (!pendingPoolReport) return;
+    const entry = pendingPoolReport;
+    cancelPendingPoolReport();
+    sendPoolReportNow(entry);
+  }
+
+  function sendPoolReportNow(entry) {
+    if (!entry || !entry.packKey || !entry.variantId) return;
+    extCall(() => chrome.runtime.sendMessage({
+      type: "poolReport",
+      packKey: entry.packKey,
+      variantId: entry.variantId,
+      reason: "user_report"
+    }, (resp) => {
+      const ok = !chrome.runtime.lastError && resp && resp.ok;
+      if (ok) {
+        if (entry.epoch === cueEpoch) {
+          showPlayerToast(ct("poolToastFlagOk", "已标记该译文有问题，并为你切换"));
+        }
+      } else {
+        // Do not lock the variant out of reporting when the server rejected it,
+        // but keep it dismissed so we do not re-apply a flagged variant on screen.
+        if (entry.epoch === cueEpoch) {
+          poolReported.delete(entry.variantId);
+          if (resp && resp.error === "ip_rate_limited") {
+            showPlayerToast(ct("poolToastFlagCooldown", "操作稍快，请几秒后再试（已暂切走该译文）"));
+          } else {
+            showPlayerToast(ct("poolToastFlagErr", "已为你切换（反馈提交失败或已达今日上限）"));
+          }
+        }
+      }
+    }));
+  }
+
+  // Explicit quality flag action (separate menu row) with 5s undo window.
+  function reportCurrentPoolVariant() {
+    if (!poolActiveVariant || pendingPoolReport) return;
+    const bad = poolActiveVariant;
+    const myEpoch = cueEpoch;
+    poolReported.add(bad.variantId);
+    poolDismissed.add(bad.variantId);
+    const next = pickPoolVariant(poolVariants);
+    applyPoolVariant(next);
+    if (!next && cueTimer && activeCueIdx >= 0 && cueList && cueList[activeCueIdx]) {
+      renderTranslationForCue(activeCueIdx, cueList[activeCueIdx]);
+    }
+    if (!poolPackKey) {
+      showPlayerToast(ct("poolToastFallback", "暂无其他共享译文，已切回本机翻译"));
+      return;
+    }
+    const entry = {
+      packKey: poolPackKey,
+      variantId: bad.variantId,
+      variant: bad,
+      epoch: myEpoch,
+      timer: null
+    };
+    entry.timer = setTimeout(() => {
+      if (pendingPoolReport !== entry) return;
+      pendingPoolReport = null;
+      sendPoolReportNow(entry);
+    }, 5000);
+    pendingPoolReport = entry;
+    showPlayerToast(ct("poolToastFlagPending", "已切走该译文，5 秒后提交反馈"), 5000, {
+      isUndo: true,
+      actionLabel: ct("poolToastUndo", "撤销"),
+      onAction: () => {
+        if (pendingPoolReport !== entry) return;
+        cancelPendingPoolReport();
+        poolReported.delete(bad.variantId);
+        poolDismissed.delete(bad.variantId);
+        if (myEpoch === cueEpoch) {
+          applyPoolVariant(bad);
+          showPlayerToast(ct("poolToastFlagUndone", "已撤销，恢复共享 AI 译文"), 2600);
+        }
+      }
+    });
+  }
+
+  function poolEligibleNow() {
+    if (!POOL || !settings.poolShare || nocuesFallback || !poolVideoMeta) return false;
+    return POOL.isPublicEligibleVideo(Object.assign({}, poolVideoMeta, {
+      isScrapeFallback: !!nocuesFallback,
+      trackKind: cueTrackKind,
+      engine: settings.engine,
+      provider: settings.byoProvider,
+      hasCustomPrompt: !!(settings.byoPromptOverride || String(settings.byoPromptExtra || "").trim())
+    }));
+  }
+
+  function queuePoolContribCue(idx, origText, translated) {
+    if (!poolEligibleNow() || !cueVideoId || !cueList || !cueList[idx]) return;
+    const text = String(translated || "").trim();
+    const orig = String(origText || "").trim();
+    if (!text || !orig || poolNormText(text) === poolNormText(orig)) return;
+    const snap = {
+      videoId: cueVideoId,
+      srcLang: poolVideoMeta.srcLang || "",
+      trackKind: cueTrackKind,
+      targetLang: settings.targetLang,
+      totalCues: cueList.length,
+      videoMeta: Object.assign({}, poolVideoMeta, { isScrapeFallback: false }),
+      trackFp: poolTrackFp || "",
+      cuesSnap: poolTrackFp ? null : cueList
+    };
+    const attach = (fp) => {
+      if (!fp) return;
+      if (poolPendingCtx && (poolPendingCtx.videoId !== snap.videoId ||
+          poolPendingCtx.targetLang !== snap.targetLang ||
+          poolPendingCtx.srcLang !== snap.srcLang ||
+          poolPendingCtx.trackKind !== snap.trackKind)) {
+        flushPoolContrib();
+      }
+      if (!poolPendingCtx) poolPendingCtx = snap;
+      else if (snap.trackFp && !poolPendingCtx.trackFp) {
+        poolPendingCtx.trackFp = snap.trackFp;
+        poolPendingCtx.cuesSnap = null;
+      }
+      poolPending.set(fp, { fp, text, origText: orig });
+      if (poolPending.size >= 30) flushPoolContrib();
+    };
+    const fp = poolCueFps[idx];
+    if (fp) { attach(fp); return; }
+    const myEpoch = cueEpoch;
+    const startMs = cueList[idx].start;
+    poolCueFp(startMs, orig).then((computed) => {
+      if (!computed || myEpoch !== cueEpoch) return;
+      if (cueList && cueList[idx] && cueList[idx].start === startMs) poolCueFps[idx] = computed;
+      attach(computed);
+    });
+  }
+
+  function flushPoolContrib() {
+    if (!settings.poolShare || !poolPending.size || !poolPendingCtx) {
+      poolPending.clear();
+      poolPendingCtx = null;
+      return;
+    }
+    const items = [...poolPending.values()];
+    const ctx = poolPendingCtx;
+    poolPending.clear();
+    poolPendingCtx = null;
+    const sendWithFp = (trackFp) => {
+      if (!trackFp || !ctx.videoId || !ctx.srcLang) return;
+      extCall(() => chrome.runtime.sendMessage({
+        type: "poolContrib",
+        videoId: ctx.videoId,
+        srcLang: ctx.srcLang,
+        trackKind: ctx.trackKind,
+        trackFp,
+        targetLang: ctx.targetLang,
+        totalCues: ctx.totalCues,
+        videoMeta: ctx.videoMeta,
+        items
+      }));
+    };
+    if (ctx.trackFp) {
+      sendWithFp(ctx.trackFp);
+    } else if (POOL && ctx.cuesSnap && ctx.cuesSnap.length) {
+      POOL.trackFingerprint(ctx.cuesSnap).then(sendWithFp);
+    }
+  }
+
+  function flushPoolSavedCount() {
+    if (!poolSavedUnsent) return;
+    const n = poolSavedUnsent;
+    poolSavedUnsent = 0;
+    extCall(() => chrome.runtime.sendMessage({ type: "poolNoteSaved", count: n }));
+  }
+
+  try {
+    window.addEventListener("pagehide", () => {
+      if (poolPending.size) flushPoolContrib();
+      if (poolSavedUnsent) flushPoolSavedCount();
+    });
+  } catch (_e) { /* ignore */ }
 
   // =========================================================================
   // FALLBACK MODE (v1 rendered-scrape)
@@ -5706,6 +6261,9 @@
         ok: true,
         engine,
         provider: settings.engine === "byo" ? settings.byoProvider : "",
+        pool: poolActiveVariant
+          ? { provider: poolActiveVariant.provider || "", model: poolActiveVariant.model || "" }
+          : null,
         same: !!(cueList && cueList.length && cueSameLang),
         track: cueTrackKind || "none",
         // Whether this page has a player at all. The popup shows its summary
@@ -6340,22 +6898,62 @@
   // most once per video, auto-fades, never intercepts clicks.
   let warnedForVid = "";
 
-  function showTrackWarn() {
-    if (!settings.enabled || warnedForVid === currentVideoId) return;
-    warnedForVid = currentVideoId;
+  let activeToastEl = null;
+  let activeToastTimer = null;
+
+  function showPlayerToast(text, durationMs, opts) {
+    if (!text) return;
     const player = getPlayer();
     if (!player) return;
+    if (activeToastEl && activeToastEl.dataset.ytdsUndo === "1" && pendingPoolReport) {
+      if (!(opts && opts.isUndo)) return;
+      flushPendingPoolReport();
+    }
+    if (activeToastTimer) { clearTimeout(activeToastTimer); activeToastTimer = null; }
+    if (activeToastEl) { try { activeToastEl.remove(); } catch (_e) { /* ignore */ } activeToastEl = null; }
     const el = document.createElement("div");
     el.className = "ytds-toast";
     el.setAttribute("role", "status");
-    el.textContent = t("trackWarnDubOnly",
-      "提示：此视频只有 AI 配音的自动字幕，没有原声语言的字幕轨，双语字幕可能和声音对不上。");
+    if (opts && opts.isUndo) el.dataset.ytdsUndo = "1";
+    if (opts && opts.actionLabel && typeof opts.onAction === "function") {
+      el.classList.add("ytds-toast-has-action");
+      const msg = document.createElement("span");
+      msg.textContent = String(text);
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "ytds-toast-btn";
+      btn.textContent = String(opts.actionLabel);
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        e.preventDefault();
+        if (activeToastTimer) { clearTimeout(activeToastTimer); activeToastTimer = null; }
+        try { el.remove(); } catch (_e) { /* ignore */ }
+        if (activeToastEl === el) activeToastEl = null;
+        opts.onAction();
+      });
+      el.appendChild(msg);
+      el.appendChild(btn);
+    } else {
+      el.textContent = String(text);
+    }
     player.appendChild(el);
+    activeToastEl = el;
     requestAnimationFrame(() => el.classList.add("ytds-toast-show"));
-    setTimeout(() => {
+    activeToastTimer = setTimeout(() => {
+      activeToastTimer = null;
       el.classList.remove("ytds-toast-show");
-      setTimeout(() => { try { el.remove(); } catch (_e) { /* ignore */ } }, 400);
-    }, 9000);
+      setTimeout(() => {
+        try { el.remove(); } catch (_e) { /* ignore */ }
+        if (activeToastEl === el) activeToastEl = null;
+      }, 400);
+    }, durationMs || 3200);
+  }
+
+  function showTrackWarn() {
+    if (!settings.enabled || warnedForVid === currentVideoId) return;
+    warnedForVid = currentVideoId;
+    showPlayerToast(t("trackWarnDubOnly",
+      "提示：此视频只有 AI 配音的自动字幕，没有原声语言的字幕轨，双语字幕可能和声音对不上。"), 9000);
   }
 
   // =========================================================================
@@ -6372,6 +6970,15 @@
     // direct response to a user-initiated download, not the live cue stream).
     if (d.type === "exportdata") { resolveExportData(d); return; }
     if (!settings.enabled) return;
+
+    if (d.type === "video-meta-update") {
+      if (d.videoId === cueVideoId && d.videoMeta && d.videoMeta.isMembersOnly) {
+        poolVideoMeta = d.videoMeta;
+        poolPending.clear();
+        poolPendingCtx = null;
+      }
+      return;
+    }
 
     if (d.type === "ttsrate") {
       // Who owns the rate, from the only side that can tell. A report arrives
@@ -6453,6 +7060,7 @@
   // STATE / TEARDOWN / SPA NAV
   // =========================================================================
   function teardownAll() {
+    resetPoolState(true);
     sumClose();                      // the panel is a surface like the overlay
     stopCueLoop();
     stopFallback();
@@ -6499,6 +7107,7 @@
   function onNav() {
     if (orphaned) return;
     sumClose();                      // the summary belongs to the video being left
+    holdEnd();                       // release any held → speed-up across SPA nav
 
     // Whatever is still queued belongs to the video being left: we would throw
     // the answers away (cueEpoch), and on a run of shorts those requests are

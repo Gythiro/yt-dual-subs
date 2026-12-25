@@ -36,12 +36,11 @@
       id: "deepseek", name: "DeepSeek", short: "DeepSeek", kind: "llm",
       baseUrl: "https://api.deepseek.com/v1",
       origin: "https://api.deepseek.com",
-      // V4 endpoints list deepseek-flash instead of deepseek-chat and enable
-      // thinking mode by default; turn thinking off so subtitle batches keep
-      // low latency and return content rather than reasoning only.
-      defaultModel: "deepseek-flash",
+      // No hardcoded default model: models evolve quickly, so users pick from
+      // the live list fetched with their key (or type a model ID directly).
+      defaultModel: "",
       models: [],
-      extraBody: { thinking: { type: "disabled" } },
+      thinkingOffBody: { thinking: { type: "disabled" } },
       keyUrl: "https://platform.deepseek.com/api_keys",
       pricingUrl: "https://api-docs.deepseek.com/quick_start/pricing",
       tint: "#4D6BFE", initials: "DS"
@@ -63,11 +62,10 @@
       // Gemini speaks OpenAI's shape on this sub-path only.
       baseUrl: "https://generativelanguage.googleapis.com/v1beta/openai",
       origin: "https://generativelanguage.googleapis.com",
-      // "…-latest" tracks the current flash model. Pinning a version is how the
-      // default goes stale: gemini-2.0-flash answers 429 "quota exceeded" on a
-      // free key (verified), which reads to the user as a broken add-on.
-      defaultModel: "gemini-flash-latest",
-      models: ["gemini-flash-latest", "gemini-flash-lite-latest"],
+      // Deliberately blank: users pick from the live model list fetched with
+      // their key so retired or quota-exhausted versions are never preselected.
+      defaultModel: "",
+      models: [],
       keyUrl: "https://aistudio.google.com/apikey",
       pricingUrl: "https://ai.google.dev/gemini-api/docs/pricing",
       tint: "#4285F4", initials: "G"
@@ -133,6 +131,7 @@
       origin: "https://open.bigmodel.cn",
       defaultModel: "",
       models: [],
+      thinkingOffBody: { thinking: { type: "disabled" } },
       keyUrl: "https://bigmodel.cn/usercenter/apikeys",
       pricingUrl: "https://bigmodel.cn/pricing",
       tint: "#3859FF", initials: "智"
@@ -157,13 +156,11 @@
       // verified — so users never need the custom-endpoint path for it.
       baseUrl: "https://dashscope.aliyuncs.com/compatible-mode/v1",
       origin: "https://dashscope.aliyuncs.com",
-      defaultModel: "qwen-flash",
-      // Verified working on this endpoint. deepseek-v4-flash only keeps
-      // its 1.8s figure because of extraBody below.
-      models: ["qwen-flash", "deepseek-v4-flash", "qwen3.7-flash"],
+      defaultModel: "",
+      models: [],
       keyUrl: "https://bailian.console.aliyun.com/?tab=model#/api-key",
       pricingUrl: "https://help.aliyun.com/zh/model-studio/model-pricing",
-      extraBody: { enable_thinking: false },
+      thinkingOffBody: { enable_thinking: false },
       tint: "#FF6A00", initials: "百"
     },
     {
@@ -212,6 +209,7 @@
       models: [],
       keyUrl: "https://cloud.siliconflow.cn/account/ak",
       pricingUrl: "https://siliconflow.cn/pricing",
+      thinkingOffBody: { enable_thinking: false },
       tint: "#6E56CF", initials: "SF"
     },
     {
@@ -222,6 +220,7 @@
       models: [],
       keyUrl: "https://openrouter.ai/keys",
       pricingUrl: "https://openrouter.ai/pricing",
+      thinkingOffBody: { reasoning: { enabled: false } },
       tint: "#6467F2", initials: "OR"
     },
     {
@@ -237,14 +236,18 @@
     },
     {
       id: "vertex", name: "Google Vertex AI", short: "Vertex AI",
-      kind: "llm", api: "vertex", noModelList: true,
+      kind: "llm", api: "vertex", vertexModelProbe: true,
       baseUrl: "https://aiplatform.googleapis.com/v1",
       origin: "https://aiplatform.googleapis.com",
-      defaultModel: "gemini-3-flash-preview",
-      models: ["gemini-3-flash-preview", "gemini-2.5-flash", "gemini-2.5-flash-lite"],
+      defaultModel: "",
+      models: [],
+      // Used only as offline fallback probe candidates when remote catalogs are
+      // unreachable; never preselected or rendered as hardcoded UI defaults.
+      probeSeeds: ["gemini-3-flash-preview", "gemini-2.5-flash", "gemini-2.5-flash-lite"],
       keyHint: "AQ.…",
       keyUrl: "https://console.cloud.google.com/apis/credentials",
       pricingUrl: "https://cloud.google.com/vertex-ai/generative-ai/pricing",
+      modelsDocUrl: "https://cloud.google.com/vertex-ai/generative-ai/docs/models",
       tint: "#1A73E8", initials: "VA"
     },
     {
@@ -395,7 +398,94 @@
   // translate a line of text (embeddings, TTS, image, rerank) or that would be
   // far too slow (reasoning/thinking variants — see the reasoning error code).
   const MODEL_REJECT =
-    /embed|rerank|tts|audio|speech|image|vision|ocr|video|guard|moderation|whisper|search|live|realtime|codex|thinking|reasoner|-r1\b|(?:^|[-/])(?:hi|hy-?)3d\b/i;
+    /embed|rerank|tts|audio|speech|image|vision|ocr|video|guard|moderation|whisper|search|live|realtime|codex|thinking|reasoner|-r1\b|[-/]asr\b|[-/]vl\b|[-/]omni\b|captioner|(?:^|[-/])(?:hi|hy-?)3d\b/i;
+
+  // Narrower name guard used alongside modality metadata for Vertex AI catalogs:
+  // keeps multimodal-input text models (which may carry "vision" in metadata or
+  // ids) while rejecting dedicated media/embedding/speech publishers.
+  const VERTEX_AUX_REJECT =
+    /embed|rerank|tts|audio|speech|image|imagen|veo|lyria|ocr|video|guard|moderation|whisper|live|realtime|chirp|medlm|translation|codex|gemma|(?:^|[-/])(?:hi|hy-?)3d\b/i;
+
+  function normalizeVertexModelId(raw) {
+    let s = String(raw || "").trim();
+    if (!s) return "";
+    s = s.replace(/^publishers\/google\/models\//i, "");
+    s = s.replace(/^models\//i, "");
+    s = s.replace(/^google\//i, "");
+    s = s.replace(/:(?:free|nitro|thinking|exacto|floor|extended|beta)$/i, "");
+    if (!/^[a-z0-9][a-z0-9._-]{1,127}$/i.test(s)) return "";
+    return s;
+  }
+
+  // True when input accepts text and output is strictly text-only (no image,
+  // audio, or video output). Null when metadata is absent so callers can keep
+  // unknown entries as probe candidates rather than silently dropping them.
+  function isTextOnlyModalities(inputMods, outputMods) {
+    const ins = Array.isArray(inputMods)
+      ? inputMods.map((x) => String(x || "").toLowerCase()).filter(Boolean) : [];
+    const outs = Array.isArray(outputMods)
+      ? outputMods.map((x) => String(x || "").toLowerCase()).filter(Boolean) : [];
+    if (!ins.length && !outs.length) return null;
+    if (ins.length && !ins.includes("text")) return false;
+    if (!outs.length) return null;
+    if (!outs.includes("text")) return false;
+    return outs.every((m) => m === "text");
+  }
+
+  function isVertexCandidateId(raw) {
+    const id = normalizeVertexModelId(raw);
+    if (!id) return false;
+    return !VERTEX_AUX_REJECT.test(id);
+  }
+
+  function extractVertexCandidatesFromCatalog(doc) {
+    const out = [];
+    const seen = new Set();
+    const rows = (doc && Array.isArray(doc.models)) ? doc.models : [];
+    for (const item of rows) {
+      const rawId = typeof item === "string" ? item : (item && item.id);
+      const id = normalizeVertexModelId(rawId);
+      if (!id || VERTEX_AUX_REJECT.test(id) || seen.has(id)) continue;
+      seen.add(id);
+      const th = (item && typeof item === "object" &&
+        (item.thinking === "level" || item.thinking === "budget" || item.thinking === "none"))
+        ? item.thinking : "";
+      out.push({ id, thinking: th });
+    }
+    const generatedAt = (doc && typeof doc.generatedAt === "string") ? doc.generatedAt : "";
+    return { models: out, generatedAt };
+  }
+
+  function extractVertexCandidatesFromOpenRouter(doc) {
+    const out = [];
+    const seen = new Set();
+    const rows = (doc && Array.isArray(doc.data)) ? doc.data : [];
+    for (const m of rows) {
+      if (!m || typeof m.id !== "string" || !m.id.startsWith("google/")) continue;
+      const id = normalizeVertexModelId(m.id);
+      if (!id || VERTEX_AUX_REJECT.test(id) || seen.has(id)) continue;
+      const arch = m.architecture || {};
+      let ins = arch.input_modalities;
+      let outs = arch.output_modalities;
+      if ((!Array.isArray(ins) || !Array.isArray(outs)) && typeof arch.modality === "string") {
+        const arrow = arch.modality.toLowerCase().indexOf("->");
+        if (arrow >= 0) {
+          ins = arch.modality.slice(0, arrow).split("+").map((x) => x.trim()).filter(Boolean);
+          outs = arch.modality.slice(arrow + 2).split("+").map((x) => x.trim()).filter(Boolean);
+        }
+      }
+      if (isTextOnlyModalities(ins, outs) === false) continue;
+      seen.add(id);
+      const params = Array.isArray(m.supported_parameters) ? m.supported_parameters : [];
+      const hasReason = params.includes("reasoning") || params.includes("include_reasoning");
+      const thinking = /^gemini-3/i.test(id) ? "level"
+        : /^gemini-2\.5-flash-lite/i.test(id) ? "none"
+        : /^gemini-2\.5-(flash|pro)/i.test(id) ? "budget"
+        : (hasReason ? "level" : "");
+      out.push({ id, thinking });
+    }
+    return out;
+  }
 
   function usableModels(ids) {
     const seen = new Set();
@@ -1128,6 +1218,11 @@
     parseCustomBase,
     endpointFor,
     usableModels,
+    normalizeVertexModelId,
+    isTextOnlyModalities,
+    isVertexCandidateId,
+    extractVertexCandidatesFromCatalog,
+    extractVertexCandidatesFromOpenRouter,
     errorKey,
     isLoopback,
     urlCarriesSecret,

@@ -1,0 +1,41 @@
+name: Sync Vertex AI Model Catalog
+
+on:
+  schedule:
+    - cron: "0 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout default branch
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Build vertex-models.json
+        run: node scripts/sync-vertex-catalog.mjs --out "${{ runner.temp }}/vertex-models.json"
+
+      - name: Update gh-pages catalog incrementally
+        run: |
+          git fetch origin gh-pages
+          git worktree add "${{ runner.temp }}/gh-pages" origin/gh-pages
+          mkdir -p "${{ runner.temp }}/gh-pages/catalog"
+          cp "${{ runner.temp }}/vertex-models.json" "${{ runner.temp }}/gh-pages/catalog/vertex-models.json"
+          cd "${{ runner.temp }}/gh-pages"
+          if git diff --quiet -- catalog/vertex-models.json && [ -z "$(git ls-files --others --exclude-standard catalog/vertex-models.json)" ]; then
+            echo "Catalog unchanged."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add catalog/vertex-models.json
+          git commit -m "chore(catalog): refresh Vertex AI model candidates"
+          git push origin HEAD:gh-pages

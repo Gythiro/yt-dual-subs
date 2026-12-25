@@ -152,10 +152,12 @@
   function isSameLang(track, target) {
     const norm = (c) => {
       c = String(c || "").toLowerCase();
-      if (c === "zh-cn" || c === "zh-sg" || c === "zh-my" || c === "zh-hans") return "zh-hans";
-      if (c === "zh-tw" || c === "zh-hk" || c === "zh-mo" || c === "zh-hant") return "zh-hant";
+      if (c === "zh-cn" || c === "zh-sg" || c === "zh-my" || c === "zh-hans" || c.startsWith("zh-hans-")) return "zh-hans";
+      if (c === "zh-tw" || c === "zh-hk" || c === "zh-mo" || c === "zh-hant" || c.startsWith("zh-hant-")) return "zh-hant";
       if (c === "in") return "id";   // YouTube still serves legacy ISO codes
       if (c === "iw") return "he";   // on some tracks
+      if (c === "nb" || c === "nn") return "no";
+      if (c === "tl") return "fil";
       return c;
     };
     const a = norm(track), b = norm(target);
@@ -540,6 +542,8 @@
         trackId: normKey(src),
         nonce: myNonce
       };
+      const vMeta = extractVideoMeta(vid, src);
+      if (vMeta) batch.videoMeta = vMeta;
       if ((aligned || sameLang) && cfg && reqNonce === myNonce && batch.trackId === sourceKey) {
         rememberTrack(batch);
       }
@@ -622,6 +626,140 @@
   // the player API (the new timedtext fetch is then sniffed as usual); if none
   // exists, tell content.js to show a one-shot notice.
   let mismatchFor = "";
+
+  let membersRecheckTimer = null;
+  let membersRecheckVid = "";
+
+  function hasMembersBadgeInWatchData(vid) {
+    if (!vid) return { ready: false, isMembersOnly: false };
+    const candidates = [];
+    try {
+      const flexy = typeof document !== "undefined" && document.querySelector
+        ? document.querySelector("ytd-watch-flexy")
+        : null;
+      if (flexy && flexy.data) candidates.push(flexy.data);
+    } catch (_e) { /* ignore */ }
+    try {
+      if (typeof window !== "undefined" && window.ytInitialData) {
+        candidates.push(window.ytInitialData);
+      }
+    } catch (_e) { /* ignore */ }
+    let matched = false;
+    for (const d of candidates) {
+      try {
+        const curVid = d && d.currentVideoEndpoint &&
+          d.currentVideoEndpoint.watchEndpoint &&
+          d.currentVideoEndpoint.watchEndpoint.videoId;
+        if (curVid !== vid) continue;
+        matched = true;
+        const contents = d && d.contents && d.contents.twoColumnWatchNextResults &&
+          d.contents.twoColumnWatchNextResults.results &&
+          d.contents.twoColumnWatchNextResults.results.results &&
+          d.contents.twoColumnWatchNextResults.results.results.contents;
+        if (!Array.isArray(contents)) continue;
+        for (const item of contents) {
+          const badges = item && item.videoPrimaryInfoRenderer && item.videoPrimaryInfoRenderer.badges;
+          if (!Array.isArray(badges)) continue;
+          for (const b of badges) {
+            if (b && b.metadataBadgeRenderer &&
+                b.metadataBadgeRenderer.style === "BADGE_STYLE_TYPE_MEMBERS_ONLY") {
+              return { ready: true, isMembersOnly: true };
+            }
+          }
+        }
+      } catch (_e) { /* ignore */ }
+    }
+    return { ready: matched, isMembersOnly: false };
+  }
+
+  function scheduleMembersRecheck(vid, srcUrl, attempt) {
+    const tryIdx = Number(attempt) || 0;
+    const delays = [800, 2000, 4000];
+    if (!vid || (tryIdx === 0 && membersRecheckVid === vid) || tryIdx >= delays.length) return;
+    membersRecheckVid = vid;
+    if (membersRecheckTimer) { clearTimeout(membersRecheckTimer); membersRecheckTimer = null; }
+    membersRecheckTimer = setTimeout(() => {
+      membersRecheckTimer = null;
+      try {
+        if (videoIdFromLocation() !== vid) return;
+        const watchCheck = hasMembersBadgeInWatchData(vid);
+        const meta = extractVideoMeta(vid, srcUrl, true);
+        if (meta && meta.isMembersOnly) {
+          window.postMessage({
+            source: "ytds-inject",
+            type: "video-meta-update",
+            videoId: vid,
+            videoMeta: meta
+          }, "*");
+          return;
+        }
+        if (!watchCheck.ready && tryIdx + 1 < delays.length) {
+          scheduleMembersRecheck(vid, srcUrl, tryIdx + 1);
+        }
+      } catch (_e) { /* ignore */ }
+    }, delays[tryIdx]);
+  }
+
+  function extractVideoMeta(vid, srcUrl, fromRecheck) {
+    try {
+      const pr = playerResponseFor(vid);
+      if (!pr || typeof pr !== "object") return null;
+      const ps = pr.playabilityStatus || {};
+      const vd = pr.videoDetails || {};
+      const hasMicroformat = !!(pr.microformat && pr.microformat.playerMicroformatRenderer);
+      const mf = hasMicroformat ? pr.microformat.playerMicroformatRenderer : {};
+      const lbd = mf.liveBroadcastDetails || {};
+      const reason = String(ps.reason || "");
+      let srcLang = "";
+      try { srcLang = new URL(srcUrl, location.href).searchParams.get("lang") || ""; } catch (_e) { /* ignore */ }
+      const memberBadge = !!(typeof document !== "undefined" && document.querySelector &&
+        document.querySelector(".badge-style-type-members-only, ytd-badge-supported-renderer [aria-label*='Members'], ytd-badge-supported-renderer [aria-label*='\u4f1a\u5458'], ytd-badge-supported-renderer [aria-label*='\u6703\u54e1']"));
+      // Fail closed on missing safety/visibility fields: only videos that
+      // explicitly declare public, non-private, family-safe metadata are eligible.
+      const hasExplicitVisibility =
+        hasMicroformat &&
+        typeof mf.isUnlisted === "boolean" &&
+        typeof vd.isPrivate === "boolean" &&
+        mf.isFamilySafe === true;
+      const isAgeRestricted =
+        mf.isFamilySafe !== true ||
+        !!ps.desktopLegacyAgeGateReason ||
+        ps.status === "LOGIN_REQUIRED" ||
+        /age|adult|inappropriate/i.test(reason) ||
+        !!(ps.errorScreen && ps.errorScreen.playerAgegateRenderer);
+      const watchCheck = hasMembersBadgeInWatchData(vid);
+      if (!fromRecheck && !watchCheck.ready && ps.status === "OK" &&
+          String((typeof location !== "undefined" && location.pathname) || "").startsWith("/watch")) {
+        scheduleMembersRecheck(vid, srcUrl);
+      }
+      const isMembersOnly =
+        /member|sponsor/i.test(reason) ||
+        !!vd.isMembersOnly ||
+        !!mf.isMembersOnly ||
+        !!(pr.playabilityStatus && pr.playabilityStatus.playableInEmbed === false && /member|sponsor/i.test(JSON.stringify(ps.errorScreen || ""))) ||
+        watchCheck.isMembersOnly ||
+        memberBadge;
+      const isPaid =
+        !!ps.paywall ||
+        !!mf.isPaid ||
+        !!(ps.errorScreen && typeof ps.errorScreen === "object" &&
+          Object.keys(ps.errorScreen).some((k) => /ypc.*offerrenderer/i.test(k) && ps.errorScreen[k]));
+      return {
+        metaComplete: hasExplicitVisibility && !!srcLang,
+        playableOk: ps.status === "OK",
+        isPrivate: typeof vd.isPrivate === "boolean" ? vd.isPrivate : true,
+        isUnlisted: typeof mf.isUnlisted === "boolean" ? mf.isUnlisted : true,
+        isLive: !!(vd.isLive || (vd.isLiveContent && lbd.isLiveNow)),
+        isUpcoming: !!vd.isUpcoming,
+        isMembersOnly,
+        isPaid,
+        isAgeRestricted,
+        srcLang
+      };
+    } catch (_e) {
+      return null;
+    }
+  }
 
   function playerResponseFor(vid) {
     try {
