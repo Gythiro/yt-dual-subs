@@ -1,0 +1,33 @@
+name = "ytds-subtitle-pool"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+# Free workers.dev endpoint enabled by default.
+workers_dev = true
+
+# Optional R2 binding. When omitted, the Worker stores pack JSON and bucket
+# snapshots inside D1's blob_store table (no billing card required).
+# [[r2_buckets]]
+# binding = "BUCKET"
+# bucket_name = "ytds-subtitle-pool"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "ytds-subtitle-pool-db"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+
+[vars]
+POW_BITS = "15"
+MAX_VARIANTS_PER_PACK = "3"
+DAILY_CONTRIB_LIMIT = "40"
+DAILY_REPORT_LIMIT = "10"
+DAILY_IP_CONTRIB_LIMIT = "80"
+DAILY_IP_REPORT_LIMIT = "20"
+REPORT_HIDE_THRESHOLD = "5"
+MAX_PACKS_PER_BUCKET = "60"
+MAX_BUCKET_BYTES = "1500000"
+MAX_CUES_PER_PACK = "4000"
+
+# Set these secrets via `wrangler secret put`:
+#   wrangler secret put DEVICE_SALT
+#   wrangler secret put ADMIN_TOKEN

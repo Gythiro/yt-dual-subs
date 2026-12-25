@@ -1,10 +1,10 @@
 # Privacy Policy — Dual Subtitles for YouTube™
 
-**Effective date:** 17 December 2026
+**Effective date:** 25 December 2026
 **Extension:** Dual Subtitles for YouTube™ (Chrome / Chromium browser extension)
 **Developer:** Gythiro · Source code: https://github.com/Gythiro/yt-dual-subs
 
-This extension is built to be private by design. It has **no account system, no analytics, no tracking, no advertising, and no server operated by the developer.** Everything runs locally in your browser.
+This extension is built to be private by design. It has **no account system, no analytics, no tracking, and no advertising.** By default, everything runs locally in your browser and contacts no developer-operated backend. Optional features described below contact only the host you explicitly enable or click to refresh.
 
 ---
 
@@ -23,14 +23,14 @@ The developer does **not** collect, store, receive, sell, or share any personal 
 - your location;
 - your general web browsing history or activity across sites.
 
-There is **no developer-operated backend**. No data is ever sent to the developer.
+By default, there is **no developer-operated backend** and no data is sent to the developer. The only optional exception is **Shared AI translations** (off by default), described in section 6 below.
 
 ---
 
 ## Data the extension processes locally
 
 ### 1. Your settings (stored locally in your browser)
-Your display preferences — translation language, translation engine, subtitle position, fonts, colors, sizes, optional custom translation prompts, and on/off state — are saved using the browser's `chrome.storage.sync` API. Settings backup and restore (JSON export/import) handles these synced preferences only and excludes your API keys by default. This data stays in your own browser profile and is synced by **your browser account** across your own devices. It is **not transmitted to the developer** and contains no personal information.
+Your display preferences — translation language, translation engine, subtitle position, fonts, colors, sizes, optional custom translation prompts, optional anonymous shared AI translation line counts (`poolStatsByDev`, keyed only by an 8-hex random device prefix), and on/off state — are saved using the browser's `chrome.storage.sync` API. Settings backup and restore (JSON export/import) handles these synced preferences only and excludes your API keys by default. This data stays in your own browser profile and is synced by **your browser account** across your own devices. It is **not transmitted to the developer** and contains no personal information.
 
 ### 2. Caption text (sent only to the service you chose — to translate, or, on your explicit click, to summarize)
 To show a translated line, the extension reads the caption/subtitle text of the video you are **currently watching** and sends that text to a translation service **solely to obtain the translation**, which is then displayed back to you as an overlay. Depending on the engine selected in the settings — chosen by you, or picked per video by the default **Auto** mode:
@@ -55,6 +55,18 @@ The extension can read translated subtitle lines aloud (text-to-speech). This fe
 
 If you choose to use your own translation or speech provider, the key you enter is stored with `chrome.storage.local` **on that machine only**. It is deliberately **not** put in `chrome.storage.sync`, so it is never uploaded to your browser account or copied to your other devices. It is used for one thing: the authorization header of requests to the endpoint you selected — the translation or speech requests themselves, and the request that lists that provider's models or voices for the settings page (which carries no subtitle text). It is never sent to the developer — there is no server to send it to — and it is never shared with any other provider. Deleting it in the settings page removes it from the machine.
 
+### 5. Optional static catalogs (`gythiro.github.io`, on click only)
+
+Two read-only actions fetch public static JSON from `https://gythiro.github.io/*` only after you explicitly click them: refreshing the **Vertex AI model candidate catalog** (paired with public OpenRouter metadata and probed directly against Vertex with your own key) and refreshing the **community skin index** (pure-color JSON themes checked by SHA-256). No subtitle text, video IDs, or API keys are sent to `gythiro.github.io`.
+
+### 6. Optional shared AI translations (`*.workers.dev`, off by default)
+
+Both using and sharing **Shared AI translations** are **off by default** and make no requests until you enable a switch and grant permission for your configured `https://*.workers.dev/*` endpoint (you can self-host the open-source Worker).
+
+- **When using shared translations is enabled:** the extension computes `SHA-256(videoId)` locally and sends only the first **4 hex digits** (`GET /v1/bucket/{targetLang}/{trackKind}/{prefix}.json`) to fetch an anonymous bucket, then matches full track fingerprints locally in your browser.
+- **When sharing is enabled:** only public, playable VOD videos with complete video metadata translated by your own configured cloud LLM provider (with no custom prompt override or appended instruction) are eligible. Private, unlisted, members-only, paid, age-restricted, live, upcoming, and scraped videos are excluded client-side (missing metadata fails closed). Voluntary uploads and issue flags send `SHA-256(videoId)`, a random local device ID (stored salted-and-hashed on the server), provider/model names, translated lines, quantized caption cue fingerprints (40 ms bucket + truncated hash of normalized source text), and a bound proof-of-work nonce — **never raw YouTube source captions, video titles, user accounts, or API keys.** To throttle abuse, the Cloudflare Worker also computes a daily salted hash of the connecting IP (never storing the raw IP address).
+- **Takedown & moderation:** switching away from a shared translation variant in the player menu is strictly local; only clicking the separate "Flag bad translation" action sends a quality flag. Repeated independent flags hide a variant automatically. Note that a modified client could still upload to a public endpoint directly, so readers should treat shared translations as untrusted text. Rights holders may request removal of any video hash via GitHub Issues.
+
 ---
 
 ## Permissions and why they are needed
@@ -64,7 +76,7 @@ If you choose to use your own translation or speech provider, the key you enter 
 - **`fontSettings`** — to read the **names of the fonts installed on your computer** (`chrome.fontSettings.getFontList`), so the font picker offers only fonts that really exist there instead of a fixed list of names that may not. The list is read on your machine and used there, to build the picker and to check which of those fonts can draw your subtitle language; it is not sent anywhere. What is stored, in `chrome.storage.local` on that machine only, is your own list of chosen fonts, a small cache of which fonts can draw which subtitle language (so the check is not repeated), and the original languages of the last five videos you watched (so the settings page can start on them); none of it is synced or sent (font lists differ too much between computers to be worth syncing either). The same permission would also allow an extension to *change* the browser's default fonts for every website; this extension does not call any of those methods, and its test suite fails the build if such a call ever appears in the packaged code. Chrome shows no permission warning for this permission, which is why it is spelled out here.
 - **Host access to `www.youtube.com`** (content scripts) — to display the bilingual subtitle overlay inside the YouTube player and read the active caption track of the video you are watching.
 - **Host access to `translate.googleapis.com`** — to fetch machine translations of caption text for the Smart-sentences engine (used automatically when YouTube's own track translation is unavailable, or when selected manually).
-- **Optional host access to translation and speech providers** — the extension ships with access to none of them. Each provider's domain (including the endpoints used only for speech — `texttospeech.googleapis.com`, `*.tts.speech.microsoft.com`, `*.tts.speech.azure.cn` and `api.elevenlabs.io` — and the two loopback hosts `http://localhost` / `http://127.0.0.1`, which exist solely so a model server on your own machine can be used and whose traffic does not leave that machine) is listed as an *optional* host permission, and Chrome asks you to grant it at the moment you press "Save and test" for that provider. A provider you never choose is never contacted and never granted anything. A custom endpoint on any other domain is not in this list at all: requests to it are only possible if that server itself opts in via CORS.
+- **Optional host access to translation and speech providers** — the extension ships with access to none of them. Each provider's domain (including the endpoints used only for speech — `texttospeech.googleapis.com`, `*.tts.speech.microsoft.com`, `*.tts.speech.azure.cn` and `api.elevenlabs.io` — the two loopback hosts `http://localhost` / `http://127.0.0.1` for local model servers, `https://gythiro.github.io/*` for optional read-only model/skin JSON catalogs, and `https://*.workers.dev/*` for optional shared AI translations) is listed as an *optional* host permission, and Chrome asks you to grant it only when you use or enable that feature. A provider or optional feature you never enable is never contacted and never granted anything. A custom endpoint on any other domain is not in this list at all: requests to it are only possible if that server itself opts in via CORS.
 
 The extension requests the narrowest permissions needed for these features and nothing more. It does not request access to your tabs, browsing history, or any other websites.
 
@@ -72,7 +84,7 @@ The extension requests the narrowest permissions needed for these features and n
 
 ## Data sharing
 
-No user data is sold or shared with third parties. The only outbound data is the caption text of the video you are watching and, for a feature you turned on, what is made from it — sent to the translation service **you** have chosen (YouTube's own translation or Google Translate by default, or your own provider if you configured one) **exclusively to produce the translation you asked for**; only if you turned read-aloud on, the translated line sent to the speech provider you picked, exclusively to synthesize its audio; and only when you press the summary button, the caption track sent to the provider you configured for it, exclusively to produce the summary shown back to you. Your API key travels with those requests as their authorization header and nowhere else.
+No user data is sold or shared with third parties. By default, the only outbound data is the caption text of the video you are watching and, for a feature you turned on, what is made from it — sent to the translation service **you** have chosen (YouTube's own translation or Google Translate by default, or your own provider if you configured one) **exclusively to produce the translation you asked for**; only if you turned read-aloud on, the translated line sent to the speech provider you picked, exclusively to synthesize its audio; and only when you press the summary button, the caption track sent to the provider you configured for it, exclusively to produce the summary shown back to you. Your API key travels with those requests as their authorization header and nowhere else. If you separately enable optional **Shared AI translations**, the limited hashed/translated data described in section 6 is exchanged with the configured Worker endpoint.
 
 ---
 
