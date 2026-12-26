@@ -92,6 +92,11 @@ CREATE TABLE IF NOT EXISTS takedowns (
   created_at INTEGER NOT NULL
 );
 
+CREATE TABLE IF NOT EXISTS daily_global (
+  day_key TEXT PRIMARY KEY,
+  writes INTEGER NOT NULL DEFAULT 0
+);
+
 -- Optional object-store fallback used when no R2 bucket binding is configured
 -- (enables full deployment on the card-free Cloudflare D1 free tier).
 CREATE TABLE IF NOT EXISTS blob_store (

@@ -60,22 +60,62 @@ const READ_CORS_HEADERS = {
   "Access-Control-Allow-Headers": "Content-Type"
 };
 
-function isAllowedWriteOrigin(origin) {
-  if (!origin) return true;
-  return /^(?:chrome-extension|moz-extension):\/\/[a-z0-9-]+$/i.test(origin);
+const DEFAULT_ALLOWED_WRITE_ORIGINS = [
+  "chrome-extension://ndifcigakimmibkgeabchfaolhjpcmge"
+];
+
+function isReadOnly(env) {
+  const v = env && env.READ_ONLY;
+  return v === "1" || v === "true" || v === true;
 }
 
-function writeCorsHeaders(req) {
+function allowedWriteOriginsSet(env) {
+  const set = new Set(DEFAULT_ALLOWED_WRITE_ORIGINS);
+  const extra = env && typeof env.ALLOWED_WRITE_ORIGINS === "string"
+    ? env.ALLOWED_WRITE_ORIGINS : "";
+  if (extra) {
+    for (const part of extra.split(",")) {
+      const o = part.trim().replace(/\/+$/, "").toLowerCase();
+      if (/^(?:chrome-extension|moz-extension):\/\/[a-z0-9-]+$/i.test(o)) {
+        set.add(o);
+      }
+    }
+  }
+  return set;
+}
+
+function isAllowedWriteOrigin(origin, env) {
+  const norm = String(origin || "").trim().replace(/\/+$/, "").toLowerCase();
+  if (!norm) return false;
+  return allowedWriteOriginsSet(env).has(norm);
+}
+
+function writeCorsHeaders(req, env) {
   const origin = req.headers.get("origin") || "";
   const out = {
     "Access-Control-Allow-Methods": "POST, OPTIONS",
     "Access-Control-Allow-Headers": "Content-Type, Authorization",
     "Vary": "Origin"
   };
-  if (origin && isAllowedWriteOrigin(origin)) {
+  if (origin && isAllowedWriteOrigin(origin, env)) {
     out["Access-Control-Allow-Origin"] = origin;
   }
   return out;
+}
+
+async function checkAndBumpGlobalDailyLimit(env, dayKey) {
+  const limit = Number((env && env.GLOBAL_DAILY_WRITE_LIMIT) || 5000);
+  if (!Number.isFinite(limit) || limit <= 0) return { ok: true };
+  await env.DB.prepare(
+    "INSERT OR IGNORE INTO daily_global (day_key, writes) VALUES (?, 0)"
+  ).bind(dayKey).run();
+  const res = await env.DB.prepare(
+    "UPDATE daily_global SET writes = writes + 1 WHERE day_key = ? AND writes < ?"
+  ).bind(dayKey, limit).run();
+  if (!res.meta || res.meta.changes === 0) {
+    return { ok: false, error: "global_daily_limit" };
+  }
+  return { ok: true };
 }
 
 function jsonResponse(data, status = 200, extraHeaders = {}) {
@@ -496,8 +536,11 @@ async function handleBucketGet(req, env, targetLang, trackKind, prefix) {
 }
 
 async function handleContrib(req, env) {
-  const cors = writeCorsHeaders(req);
-  if (!isAllowedWriteOrigin(req.headers.get("origin") || "")) {
+  const cors = writeCorsHeaders(req, env);
+  if (isReadOnly(env)) {
+    return jsonResponse({ error: "read_only" }, 503, cors);
+  }
+  if (!isAllowedWriteOrigin(req.headers.get("origin") || "", env)) {
     return jsonResponse({ error: "origin_not_allowed" }, 403, cors);
   }
   const salt = getSaltOrNull(env);
@@ -576,6 +619,9 @@ async function handleContrib(req, env) {
 
   const ipCheck = await checkAndBumpIpLimit(env, ipHash, "contrib", dayKey, now);
   if (!ipCheck.ok) return jsonResponse({ error: ipCheck.error }, 429, cors);
+
+  const globalCheck = await checkAndBumpGlobalDailyLimit(env, dayKey);
+  if (!globalCheck.ok) return jsonResponse({ error: globalCheck.error }, 503, cors);
 
   const freshNonce = await consumePowNonce(env, powDigest, now);
   if (!freshNonce) return jsonResponse({ error: "pow_replayed" }, 403, cors);
@@ -761,8 +807,11 @@ async function handleContrib(req, env) {
 }
 
 async function handleReport(req, env) {
-  const cors = writeCorsHeaders(req);
-  if (!isAllowedWriteOrigin(req.headers.get("origin") || "")) {
+  const cors = writeCorsHeaders(req, env);
+  if (isReadOnly(env)) {
+    return jsonResponse({ error: "read_only" }, 503, cors);
+  }
+  if (!isAllowedWriteOrigin(req.headers.get("origin") || "", env)) {
     return jsonResponse({ error: "origin_not_allowed" }, 403, cors);
   }
   const salt = getSaltOrNull(env);
@@ -817,6 +866,9 @@ async function handleReport(req, env) {
   if (existingRep) {
     return jsonResponse({ ok: true, deduped: true }, 200, cors);
   }
+
+  const globalRepCheck = await checkAndBumpGlobalDailyLimit(env, dayKey);
+  if (!globalRepCheck.ok) return jsonResponse({ error: globalRepCheck.error }, 503, cors);
 
   const freshNonce = await consumePowNonce(env, powDigest, now);
   if (!freshNonce) return jsonResponse({ error: "pow_replayed" }, 403, cors);
@@ -899,8 +951,11 @@ async function handleReport(req, env) {
 }
 
 async function handleUpvote(req, env) {
-  const cors = writeCorsHeaders(req);
-  if (!isAllowedWriteOrigin(req.headers.get("origin") || "")) {
+  const cors = writeCorsHeaders(req, env);
+  if (isReadOnly(env)) {
+    return jsonResponse({ error: "read_only" }, 503, cors);
+  }
+  if (!isAllowedWriteOrigin(req.headers.get("origin") || "", env)) {
     return jsonResponse({ error: "origin_not_allowed" }, 403, cors);
   }
   const salt = getSaltOrNull(env);
@@ -955,6 +1010,9 @@ async function handleUpvote(req, env) {
     return jsonResponse({ ok: true, deduped: true, votesUp: Number(row.votes_up || 0) }, 200, cors);
   }
 
+  const globalUpCheck = await checkAndBumpGlobalDailyLimit(env, dayKey);
+  if (!globalUpCheck.ok) return jsonResponse({ error: globalUpCheck.error }, 503, cors);
+
   const freshNonce = await consumePowNonce(env, powDigest, now);
   if (!freshNonce) return jsonResponse({ error: "pow_replayed" }, 403, cors);
 
@@ -1001,7 +1059,7 @@ async function handleUpvote(req, env) {
 }
 
 async function handleTakedown(req, env) {
-  const cors = writeCorsHeaders(req);
+  const cors = writeCorsHeaders(req, env);
   if (!env.ADMIN_TOKEN || String(env.ADMIN_TOKEN).length < 16) {
     return jsonResponse({ error: "server_misconfigured" }, 503, cors);
   }
@@ -1089,7 +1147,7 @@ export default {
       if (u.pathname.startsWith("/v1/bucket/") || u.pathname === "/v1/health" || u.pathname === "/v1/stats") {
         return new Response(null, { status: 204, headers: READ_CORS_HEADERS });
       }
-      return new Response(null, { status: 204, headers: writeCorsHeaders(req) });
+      return new Response(null, { status: 204, headers: writeCorsHeaders(req, env) });
     }
     if (req.method === "GET" && u.pathname === "/v1/health") {
       return jsonResponse({

@@ -26,3 +26,10 @@ npx wrangler deploy
 ```
 
 Set the resulting `https://ytds-subtitle-pool.<your-subdomain>.workers.dev` URL in the extension's **Settings -> Shared AI translations** field (or update `DEFAULT_POOL_ENDPOINT` in `pool.js` before shipping).
+
+## Security & Operational Controls
+
+- **Write Origin allowlist**: `POST /v1/contrib`, `/v1/report`, and `/v1/upvote` reject empty `Origin` headers and allow only the official store extension origin by default. Configure extra testing/browser origins via the comma-separated `ALLOWED_WRITE_ORIGINS` env var.
+- **Emergency read-only switch**: set `READ_ONLY = "1"` in Worker variables to pause all writes (`503 read_only`) without affecting reads.
+- **Global daily write cap**: `GLOBAL_DAILY_WRITE_LIMIT` (default `5000`) caps total writes per UTC day using the `daily_global` table. For existing D1 deployments, run:
+  `CREATE TABLE IF NOT EXISTS daily_global (day_key TEXT PRIMARY KEY, writes INTEGER NOT NULL DEFAULT 0);`

@@ -27,6 +27,10 @@ REPORT_HIDE_THRESHOLD = "5"
 MAX_PACKS_PER_BUCKET = "60"
 MAX_BUCKET_BYTES = "1500000"
 MAX_CUES_PER_PACK = "4000"
+GLOBAL_DAILY_WRITE_LIMIT = "5000"
+READ_ONLY = "0"
+# Optional comma-separated extra extension origins allowed to write:
+# ALLOWED_WRITE_ORIGINS = "chrome-extension://<dev-id>,moz-extension://<addon-id>"
 
 # Set these secrets via `wrangler secret put`:
 #   wrangler secret put DEVICE_SALT
