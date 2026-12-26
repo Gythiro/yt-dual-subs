@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "generatedAt": "2026-12-26T09:36:24.194Z",
+  "sources": [
+    "models.dev",
+    "openrouter"
+  ],
+  "models": [
+    {
+      "id": "gemini-helium",
+      "thinking": "level"
+    },
+    {
+      "id": "gemini-4-neon",
+      "thinking": "level"
+    },
+    {
+      "id": "gemini-4-hydrogen",
+      "thinking": "level"
+    },
+    {
+      "id": "gemini-4-carbon",
+      "thinking": "level"
+    },
+    {
+      "id": "gemini-4-argon",
+      "thinking": "level"
+    },
+    {
+      "id": "gemini-3.8-flash",
+      "thinking": "level"
+    },
+    {
+      "id": "gemini-3.7-flash",
+      "thinking": "level"
+    },
+    {
+      "id": "gemini-3.5-flash-lite",
+      "thinking": "level"
+    },
+    {
+      "id": "gemini-3.6-flash",
+      "thinking": "level"
+    },
+    {
+      "id": "gemini-3.5-flash",
+      "thinking": "level"
+    },
+    {
+      "id": "gemini-3.1-flash-lite",
+      "thinking": "level"
+    },
+    {
+      "id": "gemini-3.1-flash-lite-preview",
+      "thinking": "level"
+    },
+    {
+      "id": "gemini-3.1-pro-preview",
+      "thinking": "level"
+    },
+    {
+      "id": "gemini-3.1-pro-preview-customtools",
+      "thinking": "level"
+    },
+    {
+      "id": "gemini-3-flash-preview",
+      "thinking": "level"
+    },
+    {
+      "id": "codestral-2",
+      "thinking": "none"
+    },
+    {
+      "id": "gemini-2.5-flash-lite",
+      "thinking": "none"
+    },
+    {
+      "id": "gemini-2.5-pro-preview",
+      "thinking": "budget"
+    }
+  ]
+}
