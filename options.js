@@ -4299,7 +4299,7 @@ function initPool() {
   const P = self.YTDS_POOL || null;
   const defaultEp = (P && P.DEFAULT_POOL_ENDPOINT) || "";
   const parseEp = (raw) => (P ? P.parsePoolEndpoint(raw) : parsePoolUrlClient(raw));
-  const COMM_STATS_TTL_MS = 6 * 3600 * 1000;
+  const COMM_STATS_TTL_MS = 30 * 60 * 1000;
   const COMM_CONTRIB_MIN = 10;
 
   let lastSyncStatsMap = null;
