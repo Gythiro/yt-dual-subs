@@ -2100,5 +2100,30 @@
   },
   "poolVideoInviteYes": {
     "message": "Deli"
+  },
+  "poolToastUpSelf": {
+    "message": "Lastnega deljenega prevoda ne morete oceniti"
+  },
+  "poolToastLoadedPartial": {
+    "message": "Naložen delni deljeni prevod ($MODEL$ · $PCT$ %) — preostalo prevede trenutni mehanizem",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      },
+      "PCT": {
+        "content": "$2"
+      }
+    }
+  },
+  "backendStatusPoolPartial": {
+    "message": "Ta videoposnetek: delni deljeni AI ($MODEL$ · $PCT$ %), preostalo s trenutnim mehanizmom",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      },
+      "PCT": {
+        "content": "$2"
+      }
+    }
   }
 }

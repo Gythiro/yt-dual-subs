@@ -2100,5 +2100,30 @@
   },
   "poolVideoInviteYes": {
     "message": "Ibahagi"
+  },
+  "poolToastUpSelf": {
+    "message": "Hindi mo puwedeng i-upvote ang sarili mong ibinahaging salin"
+  },
+  "poolToastLoadedPartial": {
+    "message": "Bahagyang ibinahaging salin ang na-load ($MODEL$ · $PCT$%) — ang iba ay gagamit ng kasalukuyang engine",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      },
+      "PCT": {
+        "content": "$2"
+      }
+    }
+  },
+  "backendStatusPoolPartial": {
+    "message": "Videong ito: bahagyang ibinahaging AI ($MODEL$ · $PCT$%), iba sa kasalukuyang engine",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      },
+      "PCT": {
+        "content": "$2"
+      }
+    }
   }
 }

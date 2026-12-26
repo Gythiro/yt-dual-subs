@@ -2110,7 +2110,9 @@ let terminalEpoch = -1;
       name.className = "ytds-src-name";
       if (poolActiveVariant) {
         const lbl = poolActiveVariant.model || poolActiveVariant.provider || "AI";
-        name.textContent = tsub("menuSourceShared", [lbl], "共享译文 · " + lbl);
+        const cov = poolCoverageInfo();
+        const tag = (cov && cov.partial) ? (lbl + " · " + cov.pct + "%") : lbl;
+        name.textContent = tsub("menuSourceShared", [tag], "共享译文 · " + tag);
       } else {
         name.textContent = ct("menuSourceLocal", "已切回本机 · 共享可用");
       }
@@ -5934,7 +5936,8 @@ let terminalEpoch = -1;
             queuePoolContribCue(idxK, cueList[idxK] && cueList[idxK].text, resp.values[k], reqSnap);
           }
           if (activeGroupIdx === gIdx && activeCueIdx >= g.startIdx &&
-              activeCueIdx <= g.endIdx && cueList) {
+              activeCueIdx <= g.endIdx && cueList &&
+              !(settings.poolRead && poolCueMap.has(activeCueIdx))) {
             const orig = cueList[activeCueIdx].text;
             setTranslation(dedupeTrans(resp.values[activeCueIdx - g.startIdx], orig), orig);
             ttsCatchUp(gIdx);
@@ -5949,7 +5952,8 @@ let terminalEpoch = -1;
           if (out && g.startIdx === g.endIdx) {
             queuePoolContribCue(g.startIdx, g.text, out, reqSnap);
           }
-          if (activeGroupIdx === gIdx && activeCueIdx >= 0 && cueList) {
+          if (activeGroupIdx === gIdx && activeCueIdx >= 0 && cueList &&
+              !(settings.poolRead && poolCueMap.has(activeCueIdx))) {
             const orig = cueList[activeCueIdx].text;
             setTranslation(out === "" ? sameLangLine(orig) : out, orig);
             ttsCatchUp(gIdx);
@@ -6277,6 +6281,19 @@ let terminalEpoch = -1;
     return true;
   }
 
+  const POOL_PARTIAL_THRESHOLD = 0.90;
+  const POOL_TOAST_MIN_HITS = 5;
+
+  function poolCoverageInfo() {
+    if (!poolActiveVariant || !cueList || !cueList.length) return null;
+    const hits = poolCueMap.size;
+    const total = cueList.length;
+    const ratio = hits / total;
+    const partial = ratio < POOL_PARTIAL_THRESHOLD;
+    const pct = partial ? Math.max(1, Math.min(99, Math.round(ratio * 100))) : 100;
+    return { hits, total, ratio, partial, pct };
+  }
+
   function applyPoolVariant(variant) {
     poolCueMap.clear();
     poolActiveVariant = null;
@@ -6340,10 +6357,18 @@ let terminalEpoch = -1;
       poolVariants = resp.variants;
       applyPoolVariant(pickPoolVariant(poolVariants));
       if (poolActiveVariant && poolLoadedToastForVid !== myVid && !activeToastEl) {
-        poolLoadedToastForVid = myVid;
-        const label = poolActiveVariant.model || poolActiveVariant.provider || "AI";
-        showPlayerToast(tsub("poolToastLoaded", [label],
-          "已加载共享 AI 译文（" + label + "）· 可在右下角菜单切换或反馈"), 3500);
+        const cov = poolCoverageInfo();
+        if (cov && cov.hits >= POOL_TOAST_MIN_HITS) {
+          poolLoadedToastForVid = myVid;
+          const label = poolActiveVariant.model || poolActiveVariant.provider || "AI";
+          if (cov.partial) {
+            showPlayerToast(tsub("poolToastLoadedPartial", [label, String(cov.pct)],
+              "已加载部分共享译文（" + label + " · 已覆盖 " + cov.pct + "%），未覆盖句自动用当前引擎补译"), 4200);
+          } else {
+            showPlayerToast(tsub("poolToastLoaded", [label],
+              "已加载共享 AI 译文（" + label + "）· 可在右下角菜单切换或反馈"), 3500);
+          }
+        }
       }
     }));
   }
@@ -6392,6 +6417,8 @@ let terminalEpoch = -1;
       if (!chrome.runtime.lastError && resp && resp.ok) {
         poolUpvoted.add(cur.variantId);
         showPlayerToast(ct("poolToastUpOk", "感谢反馈，已标记该共享译文不错"));
+      } else if (!chrome.runtime.lastError && resp && resp.error === "self_upvote_not_allowed") {
+        showPlayerToast(ct("poolToastUpSelf", "这是你共享的译文，不能给自己点赞"));
       } else {
         showPlayerToast(ct("poolToastUpErr", "反馈提交失败，请稍后再试"));
       }
@@ -6849,12 +6876,18 @@ let terminalEpoch = -1;
         if (cueAligned != null) engine = "tlang";
         else engine = settings.engine === "byo" ? "byo" : "gtx";
       }
+      const poolCov = poolCoverageInfo();
       sendResponse({
         ok: true,
         engine,
         provider: settings.engine === "byo" ? settings.byoProvider : "",
         pool: poolActiveVariant
-          ? { provider: poolActiveVariant.provider || "", model: poolActiveVariant.model || "" }
+          ? {
+              provider: poolActiveVariant.provider || "",
+              model: poolActiveVariant.model || "",
+              partial: !!(poolCov && poolCov.partial),
+              coveragePct: poolCov ? poolCov.pct : 100
+            }
           : null,
         same: !!(cueList && cueList.length && cueSameLang),
         track: cueTrackKind || "none",

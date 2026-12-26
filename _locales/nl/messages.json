@@ -2100,5 +2100,30 @@
   },
   "poolVideoInviteYes": {
     "message": "Delen"
+  },
+  "poolToastUpSelf": {
+    "message": "Je kunt je eigen gedeelde vertaling niet liken"
+  },
+  "poolToastLoadedPartial": {
+    "message": "Gedeeltelijke gedeelde vertaling geladen ($MODEL$ · $PCT$%) — de rest gebruikt je huidige engine",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      },
+      "PCT": {
+        "content": "$2"
+      }
+    }
+  },
+  "backendStatusPoolPartial": {
+    "message": "Deze video: deels gedeelde AI ($MODEL$ · $PCT$%), rest via huidige engine",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      },
+      "PCT": {
+        "content": "$2"
+      }
+    }
   }
 }

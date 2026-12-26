@@ -2096,5 +2096,30 @@
   },
   "poolVideoInviteYes": {
     "message": "Partajează"
+  },
+  "poolToastUpSelf": {
+    "message": "Nu poți aprecia propria traducere partajată"
+  },
+  "poolToastLoadedPartial": {
+    "message": "Traducere partajată parțială încărcată ($MODEL$ · $PCT$%) — restul folosește motorul curent",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      },
+      "PCT": {
+        "content": "$2"
+      }
+    }
+  },
+  "backendStatusPoolPartial": {
+    "message": "Acest videoclip: AI partajat parțial ($MODEL$ · $PCT$%), restul cu motorul curent",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      },
+      "PCT": {
+        "content": "$2"
+      }
+    }
   }
 }

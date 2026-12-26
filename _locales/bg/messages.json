@@ -2100,5 +2100,30 @@
   },
   "poolVideoInviteYes": {
     "message": "Сподели"
+  },
+  "poolToastUpSelf": {
+    "message": "Не можете да харесвате собствен споделен превод"
+  },
+  "poolToastLoadedPartial": {
+    "message": "Зареден е частичен споделен превод ($MODEL$ · $PCT$%) — останалите редове ползват текущия двигател",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      },
+      "PCT": {
+        "content": "$2"
+      }
+    }
+  },
+  "backendStatusPoolPartial": {
+    "message": "Това видео: частичен споделен AI ($MODEL$ · $PCT$%), останалото — текущият двигател",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      },
+      "PCT": {
+        "content": "$2"
+      }
+    }
   }
 }

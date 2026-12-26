@@ -2100,5 +2100,30 @@
   },
   "poolVideoInviteYes": {
     "message": "Dela"
+  },
+  "poolToastUpSelf": {
+    "message": "Du kan inte gilla din egen delade översättning"
+  },
+  "poolToastLoadedPartial": {
+    "message": "Delvis delad översättning laddad ($MODEL$ · $PCT$%) — resten använder aktuell motor",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      },
+      "PCT": {
+        "content": "$2"
+      }
+    }
+  },
+  "backendStatusPoolPartial": {
+    "message": "Denna video: delvis delad AI ($MODEL$ · $PCT$%), resten med aktuell motor",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      },
+      "PCT": {
+        "content": "$2"
+      }
+    }
   }
 }

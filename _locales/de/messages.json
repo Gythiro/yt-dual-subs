@@ -2096,5 +2096,30 @@
   },
   "poolVideoInviteYes": {
     "message": "Teilen"
+  },
+  "poolToastUpSelf": {
+    "message": "Du kannst deine eigene geteilte Übersetzung nicht bewerten"
+  },
+  "poolToastLoadedPartial": {
+    "message": "Teilweise geteilte Übersetzung geladen ($MODEL$ · $PCT$%) — der Rest nutzt deine aktuelle Engine",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      },
+      "PCT": {
+        "content": "$2"
+      }
+    }
+  },
+  "backendStatusPoolPartial": {
+    "message": "Dieses Video: teilweise geteilte KI ($MODEL$ · $PCT$%), Rest über aktuelle Engine",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      },
+      "PCT": {
+        "content": "$2"
+      }
+    }
   }
 }

@@ -2100,5 +2100,30 @@
   },
   "poolVideoInviteYes": {
     "message": "Κοινοποίηση"
+  },
+  "poolToastUpSelf": {
+    "message": "Δεν μπορείτε να ψηφίσετε τη δική σας κοινόχρηστη μετάφραση"
+  },
+  "poolToastLoadedPartial": {
+    "message": "Φορτώθηκε μερική κοινόχρηστη μετάφραση ($MODEL$ · $PCT$%) — τα υπόλοιπα χρησιμοποιούν την τρέχουσα μηχανή",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      },
+      "PCT": {
+        "content": "$2"
+      }
+    }
+  },
+  "backendStatusPoolPartial": {
+    "message": "Αυτό το βίντεο: μερική κοινόχρηστη AI ($MODEL$ · $PCT$%), τα υπόλοιπα με την τρέχουσα μηχανή",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      },
+      "PCT": {
+        "content": "$2"
+      }
+    }
   }
 }

@@ -2096,5 +2096,30 @@
   },
   "poolVideoInviteYes": {
     "message": "แชร์"
+  },
+  "poolToastUpSelf": {
+    "message": "ไม่สามารถกดถูกใจคำแปลที่คุณแชร์เองได้"
+  },
+  "poolToastLoadedPartial": {
+    "message": "โหลดคำแปลที่แชร์บางส่วนแล้ว ($MODEL$ · $PCT$%) — บรรทัดที่เหลือจะใช้เอนจินปัจจุบัน",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      },
+      "PCT": {
+        "content": "$2"
+      }
+    }
+  },
+  "backendStatusPoolPartial": {
+    "message": "วิดีโอนี้: AI ที่แชร์บางส่วน ($MODEL$ · $PCT$%) ที่เหลือใช้เอนจินปัจจุบัน",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      },
+      "PCT": {
+        "content": "$2"
+      }
+    }
   }
 }

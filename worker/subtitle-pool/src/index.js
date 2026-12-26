@@ -103,6 +103,15 @@ function writeCorsHeaders(req, env) {
   return out;
 }
 
+async function recordPackContributor(env, packKey, variantId, devHash, ipHash, now) {
+  try {
+    await env.DB.prepare(
+      `INSERT OR IGNORE INTO pack_contributors (pack_key, variant_id, device_hash, ip_hash, created_at)
+       VALUES (?, ?, ?, ?, ?)`
+    ).bind(packKey, variantId, devHash, ipHash || "", now).run();
+  } catch (_e) { /* allow pre-migration D1 */ }
+}
+
 async function isGlobalDailyLimitReached(env, dayKey) {
   const limit = Number((env && env.GLOBAL_DAILY_WRITE_LIMIT) || 5000);
   if (!Number.isFinite(limit) || limit <= 0) return false;
@@ -754,6 +763,7 @@ async function handleContrib(req, env) {
       try { const st = getStore(env); if (typeof st.delete === "function") await st.delete(r2Key); } catch (_e) { /* ignore */ }
       return jsonResponse({ error: "conflict_retry" }, 409, cors);
     }
+    await recordPackContributor(env, packKey, variantId, devHash, ipHash, now);
 
     await pruneOldRevs(env, packKey, variantId, r2Key);
     await rebuildBucket(env, req.url, targetLang, trackKind, prefix);
@@ -814,6 +824,7 @@ async function handleContrib(req, env) {
     if (tdNow) return jsonResponse({ error: "takedown" }, 451, cors);
     return jsonResponse({ error: "conflict_retry" }, 409, cors);
   }
+  await recordPackContributor(env, packKey, variantId, devHash, ipHash, now);
 
   await rebuildBucket(env, req.url, targetLang, trackKind, prefix);
   return jsonResponse({ ok: true, added: cueCount, variantId, status: "community", cueCount, coverage, rev: 1 }, 200, cors);
@@ -1025,6 +1036,23 @@ async function handleUpvote(req, env) {
   ).bind(packKey, variantId, devHash).first();
   if (existingUp) {
     return jsonResponse({ ok: true, deduped: true, votesUp: Number(row.votes_up || 0) }, 200, cors);
+  }
+
+  let isSelf = row.last_device_hash === devHash ||
+    !!(ipHash && row.last_ip_hash && row.last_ip_hash === ipHash);
+  if (!isSelf) {
+    try {
+      const hit = await env.DB.prepare(
+        `SELECT 1 AS hit FROM pack_contributors
+         WHERE pack_key = ? AND variant_id = ?
+           AND (device_hash = ? OR (? != '' AND ip_hash = ?))
+         LIMIT 1`
+      ).bind(packKey, variantId, devHash, ipHash || "", ipHash || "").first();
+      if (hit) isSelf = true;
+    } catch (_e) { /* pre-migration D1 */ }
+  }
+  if (isSelf) {
+    return jsonResponse({ error: "self_upvote_not_allowed" }, 403, cors);
   }
 
   if (await isGlobalDailyLimitReached(env, dayKey)) {

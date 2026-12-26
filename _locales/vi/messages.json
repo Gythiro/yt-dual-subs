@@ -2096,5 +2096,30 @@
   },
   "poolVideoInviteYes": {
     "message": "Chia sẻ"
+  },
+  "poolToastUpSelf": {
+    "message": "Bạn không thể thích bản dịch do chính mình chia sẻ"
+  },
+  "poolToastLoadedPartial": {
+    "message": "Đã tải một phần bản dịch chia sẻ ($MODEL$ · $PCT$%) — các dòng còn lại dùng công cụ hiện tại",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      },
+      "PCT": {
+        "content": "$2"
+      }
+    }
+  },
+  "backendStatusPoolPartial": {
+    "message": "Video này: AI chia sẻ một phần ($MODEL$ · $PCT$%), phần còn lại dùng công cụ hiện tại",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      },
+      "PCT": {
+        "content": "$2"
+      }
+    }
   }
 }

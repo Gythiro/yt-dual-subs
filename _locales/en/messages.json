@@ -2100,5 +2100,30 @@
   },
   "poolVideoInviteYes": {
     "message": "Share"
+  },
+  "poolToastUpSelf": {
+    "message": "You can't upvote your own shared translation"
+  },
+  "poolToastLoadedPartial": {
+    "message": "Loaded partial shared translation ($MODEL$ · $PCT$% covered) — uncovered lines use your current engine",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      },
+      "PCT": {
+        "content": "$2"
+      }
+    }
+  },
+  "backendStatusPoolPartial": {
+    "message": "This video: partial shared AI ($MODEL$ · $PCT$%), rest uses current engine",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      },
+      "PCT": {
+        "content": "$2"
+      }
+    }
   }
 }

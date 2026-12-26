@@ -2100,5 +2100,30 @@
   },
   "poolVideoInviteYes": {
     "message": "Kopīgot"
+  },
+  "poolToastUpSelf": {
+    "message": "Jūs nevarat novērtēt paša kopīgoto tulkojumu"
+  },
+  "poolToastLoadedPartial": {
+    "message": "Ielādēts daļējs kopīgotais tulkojums ($MODEL$ · $PCT$%) — pārējās rindas izmantos pašreizējo dzinēju",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      },
+      "PCT": {
+        "content": "$2"
+      }
+    }
+  },
+  "backendStatusPoolPartial": {
+    "message": "Šis video: daļējs kopīgots AI ($MODEL$ · $PCT$%), pārējais ar pašreizējo dzinēju",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      },
+      "PCT": {
+        "content": "$2"
+      }
+    }
   }
 }

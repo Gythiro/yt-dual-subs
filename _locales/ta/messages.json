@@ -2100,5 +2100,30 @@
   },
   "poolVideoInviteYes": {
     "message": "பகிர்"
+  },
+  "poolToastUpSelf": {
+    "message": "நீங்கள் பகிர்ந்த மொழிபெயர்ப்புக்கு நீங்களே விரும்பம் அளிக்க முடியாது"
+  },
+  "poolToastLoadedPartial": {
+    "message": "பகுதி பகிரப்பட்ட மொழிபெயர்ப்பு ஏற்றப்பட்டது ($MODEL$ · $PCT$%) — மீதியை தற்போதைய இன்ஜின் மொழிபெயர்க்கும்",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      },
+      "PCT": {
+        "content": "$2"
+      }
+    }
+  },
+  "backendStatusPoolPartial": {
+    "message": "இந்தக் காணொளி: பகுதி பகிரப்பட்ட AI ($MODEL$ · $PCT$%), மீதி தற்போதைய இன்ஜினில்",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      },
+      "PCT": {
+        "content": "$2"
+      }
+    }
   }
 }

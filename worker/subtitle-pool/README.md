@@ -33,3 +33,5 @@ Set the resulting `https://ytds-subtitle-pool.<your-subdomain>.workers.dev` URL 
 - **Emergency read-only switch**: set `READ_ONLY = "1"` in Worker variables to pause all writes (`503 read_only`) without affecting reads.
 - **Global daily write cap**: `GLOBAL_DAILY_WRITE_LIMIT` (default `5000`) caps total writes per UTC day using the `daily_global` table. For existing D1 deployments, run:
   `CREATE TABLE IF NOT EXISTS daily_global (day_key TEXT PRIMARY KEY, writes INTEGER NOT NULL DEFAULT 0);`
+- **Self-upvote prevention**: `pack_contributors` tracks every device/IP that created or merged cues into a pack variant so contributors cannot upvote their own shared translations (`403 self_upvote_not_allowed`). For existing D1 deployments, run:
+  `CREATE TABLE IF NOT EXISTS pack_contributors (pack_key TEXT NOT NULL, variant_id TEXT NOT NULL, device_hash TEXT NOT NULL, ip_hash TEXT NOT NULL DEFAULT '', created_at INTEGER NOT NULL, PRIMARY KEY (pack_key, variant_id, device_hash));`

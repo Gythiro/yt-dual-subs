@@ -2096,5 +2096,30 @@
   },
   "poolVideoInviteYes": {
     "message": "Partager"
+  },
+  "poolToastUpSelf": {
+    "message": "Vous ne pouvez pas voter pour votre propre traduction partagée"
+  },
+  "poolToastLoadedPartial": {
+    "message": "Traduction partagée partielle chargée ($MODEL$ · $PCT$%) — le reste utilise votre moteur actuel",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      },
+      "PCT": {
+        "content": "$2"
+      }
+    }
+  },
+  "backendStatusPoolPartial": {
+    "message": "Cette vidéo : IA partagée partielle ($MODEL$ · $PCT$%), reste via le moteur actuel",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      },
+      "PCT": {
+        "content": "$2"
+      }
+    }
   }
 }

@@ -2100,5 +2100,30 @@
   },
   "poolVideoInviteYes": {
     "message": "పంచుకోండి"
+  },
+  "poolToastUpSelf": {
+    "message": "మీరు పంచుకున్న అనువాదానికి మీరే లైక్ చేయలేరు"
+  },
+  "poolToastLoadedPartial": {
+    "message": "పాక్షిక భాగస్వామ్య అనువాదం లోడ్ అయింది ($MODEL$ · $PCT$%) — మిగిలినవి ప్రస్తుత ఇంజిన్‌తో వస్తాయి",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      },
+      "PCT": {
+        "content": "$2"
+      }
+    }
+  },
+  "backendStatusPoolPartial": {
+    "message": "ఈ వీడియో: పాక్షిక భాగస్వామ్య AI ($MODEL$ · $PCT$%), మిగిలినవి ప్రస్తుత ఇంజిన్‌తో",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      },
+      "PCT": {
+        "content": "$2"
+      }
+    }
   }
 }

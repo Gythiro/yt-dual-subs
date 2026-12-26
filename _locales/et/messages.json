@@ -2096,5 +2096,30 @@
   },
   "poolVideoInviteYes": {
     "message": "Jaga"
+  },
+  "poolToastUpSelf": {
+    "message": "Sa ei saa enda jagatud tõlget hinnata"
+  },
+  "poolToastLoadedPartial": {
+    "message": "Laaditud osaline jagatud tõlge ($MODEL$ · $PCT$%) — ülejäänud read kasutavad praegust mootorit",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      },
+      "PCT": {
+        "content": "$2"
+      }
+    }
+  },
+  "backendStatusPoolPartial": {
+    "message": "See video: osaline jagatud AI ($MODEL$ · $PCT$%), ülejäänu praeguse mootoriga",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      },
+      "PCT": {
+        "content": "$2"
+      }
+    }
   }
 }

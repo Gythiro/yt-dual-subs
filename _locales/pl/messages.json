@@ -2096,5 +2096,30 @@
   },
   "poolVideoInviteYes": {
     "message": "Udostępnij"
+  },
+  "poolToastUpSelf": {
+    "message": "Nie możesz oceniać własnego udostępnionego tłumaczenia"
+  },
+  "poolToastLoadedPartial": {
+    "message": "Załadowano częściowe wspólne tłumaczenie ($MODEL$ · $PCT$%) — resztę obsłuży bieżący silnik",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      },
+      "PCT": {
+        "content": "$2"
+      }
+    }
+  },
+  "backendStatusPoolPartial": {
+    "message": "Ten film: częściowy wspólny AI ($MODEL$ · $PCT$%), reszta bieżącym silnikiem",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      },
+      "PCT": {
+        "content": "$2"
+      }
+    }
   }
 }

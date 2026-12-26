@@ -2100,5 +2100,30 @@
   },
   "poolVideoInviteYes": {
     "message": "Поділитися"
+  },
+  "poolToastUpSelf": {
+    "message": "Не можна оцінювати власний спільний переклад"
+  },
+  "poolToastLoadedPartial": {
+    "message": "Завантажено частину спільного перекладу ($MODEL$ · $PCT$%) — решту перекладе поточний рушій",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      },
+      "PCT": {
+        "content": "$2"
+      }
+    }
+  },
+  "backendStatusPoolPartial": {
+    "message": "Це відео: частковий спільний ШІ ($MODEL$ · $PCT$%), решта поточним рушієм",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      },
+      "PCT": {
+        "content": "$2"
+      }
+    }
   }
 }

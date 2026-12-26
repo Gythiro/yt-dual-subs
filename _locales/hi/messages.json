@@ -2100,5 +2100,30 @@
   },
   "poolVideoInviteYes": {
     "message": "साझा करें"
+  },
+  "poolToastUpSelf": {
+    "message": "आप अपने साझा किए गए अनुवाद को लाइक नहीं कर सकते"
+  },
+  "poolToastLoadedPartial": {
+    "message": "आंशिक साझा अनुवाद लोड हुआ ($MODEL$ · $PCT$%) — बाकी पंक्तियाँ वर्तमान इंजन से अनूदित होंगी",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      },
+      "PCT": {
+        "content": "$2"
+      }
+    }
+  },
+  "backendStatusPoolPartial": {
+    "message": "यह वीडियो: आंशिक साझा AI ($MODEL$ · $PCT$%), बाकी वर्तमान इंजन से",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      },
+      "PCT": {
+        "content": "$2"
+      }
+    }
   }
 }

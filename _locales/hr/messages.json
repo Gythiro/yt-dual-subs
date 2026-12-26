@@ -2100,5 +2100,30 @@
   },
   "poolVideoInviteYes": {
     "message": "Podijeli"
+  },
+  "poolToastUpSelf": {
+    "message": "Ne možete lajkati vlastiti dijeljeni prijevod"
+  },
+  "poolToastLoadedPartial": {
+    "message": "Učitan je djelomični dijeljeni prijevod ($MODEL$ · $PCT$%) — ostalo prevodi trenutni motor",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      },
+      "PCT": {
+        "content": "$2"
+      }
+    }
+  },
+  "backendStatusPoolPartial": {
+    "message": "Ovaj video: djelomični dijeljeni AI ($MODEL$ · $PCT$%), ostalo trenutnim motorom",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      },
+      "PCT": {
+        "content": "$2"
+      }
+    }
   }
 }

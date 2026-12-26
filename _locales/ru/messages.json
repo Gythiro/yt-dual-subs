@@ -2096,5 +2096,30 @@
   },
   "poolVideoInviteYes": {
     "message": "Поделиться"
+  },
+  "poolToastUpSelf": {
+    "message": "Нельзя оценивать собственный общий перевод"
+  },
+  "poolToastLoadedPartial": {
+    "message": "Загружена часть общего перевода ($MODEL$ · $PCT$%) — остальное переведёт текущий движок",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      },
+      "PCT": {
+        "content": "$2"
+      }
+    }
+  },
+  "backendStatusPoolPartial": {
+    "message": "Это видео: частичный общий ИИ ($MODEL$ · $PCT$%), остальное текущим движком",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      },
+      "PCT": {
+        "content": "$2"
+      }
+    }
   }
 }

@@ -650,7 +650,13 @@ async function paintEngineStatus() {
   }
   if (r.pool && (r.pool.model || r.pool.provider)) {
     const label = r.pool.model || r.pool.provider;
-    el.textContent = tsub("backendStatusPool", [label], "本视频：共享 AI 译文（" + label + "）");
+    const pct = Number(r.pool.coveragePct);
+    if (r.pool.partial && pct > 0 && pct < 100) {
+      el.textContent = tsub("backendStatusPoolPartial", [label, String(pct)],
+        "本视频：部分共享 AI 译文（" + label + " · " + pct + "%），其余走当前引擎");
+    } else {
+      el.textContent = tsub("backendStatusPool", [label], "本视频：共享 AI 译文（" + label + "）");
+    }
     el.hidden = false;
     return;
   }

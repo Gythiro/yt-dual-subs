@@ -2096,5 +2096,30 @@
   },
   "poolVideoInviteYes": {
     "message": "Paylaş"
+  },
+  "poolToastUpSelf": {
+    "message": "Kendi paylaştığınız çeviriyi beğenemezsiniz"
+  },
+  "poolToastLoadedPartial": {
+    "message": "Kısmi paylaşılan çeviri yüklendi ($MODEL$ · $PCT$%) — kalan satırlar geçerli motoru kullanır",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      },
+      "PCT": {
+        "content": "$2"
+      }
+    }
+  },
+  "backendStatusPoolPartial": {
+    "message": "Bu video: kısmi paylaşılan AI ($MODEL$ · $PCT$%), kalanı geçerli motorla",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      },
+      "PCT": {
+        "content": "$2"
+      }
+    }
   }
 }

@@ -97,6 +97,15 @@ CREATE TABLE IF NOT EXISTS daily_global (
   writes INTEGER NOT NULL DEFAULT 0
 );
 
+CREATE TABLE IF NOT EXISTS pack_contributors (
+  pack_key TEXT NOT NULL,
+  variant_id TEXT NOT NULL,
+  device_hash TEXT NOT NULL,
+  ip_hash TEXT NOT NULL DEFAULT '',
+  created_at INTEGER NOT NULL,
+  PRIMARY KEY (pack_key, variant_id, device_hash)
+);
+
 -- Optional object-store fallback used when no R2 bucket binding is configured
 -- (enables full deployment on the card-free Cloudflare D1 free tier).
 CREATE TABLE IF NOT EXISTS blob_store (

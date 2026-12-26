@@ -2100,5 +2100,30 @@
   },
   "poolVideoInviteYes": {
     "message": "Del"
+  },
+  "poolToastUpSelf": {
+    "message": "Du kan ikke stemme på din egen delte oversættelse"
+  },
+  "poolToastLoadedPartial": {
+    "message": "Delvis delt oversættelse indlæst ($MODEL$ · $PCT$%) — resten bruger din nuværende motor",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      },
+      "PCT": {
+        "content": "$2"
+      }
+    }
+  },
+  "backendStatusPoolPartial": {
+    "message": "Denne video: delvis delt AI ($MODEL$ · $PCT$%), resten via nuværende motor",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      },
+      "PCT": {
+        "content": "$2"
+      }
+    }
   }
 }

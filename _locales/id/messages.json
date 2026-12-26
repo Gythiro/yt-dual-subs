@@ -2100,5 +2100,30 @@
   },
   "poolVideoInviteYes": {
     "message": "Bagikan"
+  },
+  "poolToastUpSelf": {
+    "message": "Anda tidak dapat menyukai terjemahan yang Anda bagikan sendiri"
+  },
+  "poolToastLoadedPartial": {
+    "message": "Terjemahan bersama sebagian dimuat ($MODEL$ · $PCT$%) — sisanya memakai mesin saat ini",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      },
+      "PCT": {
+        "content": "$2"
+      }
+    }
+  },
+  "backendStatusPoolPartial": {
+    "message": "Video ini: AI bersama sebagian ($MODEL$ · $PCT$%), sisanya mesin saat ini",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      },
+      "PCT": {
+        "content": "$2"
+      }
+    }
   }
 }

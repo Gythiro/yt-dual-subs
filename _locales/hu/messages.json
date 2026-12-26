@@ -2100,5 +2100,30 @@
   },
   "poolVideoInviteYes": {
     "message": "Megosztás"
+  },
+  "poolToastUpSelf": {
+    "message": "Nem szavazhatsz a saját megosztott fordításodra"
+  },
+  "poolToastLoadedPartial": {
+    "message": "Részleges megosztott fordítás betöltve ($MODEL$ · $PCT$%) — a többit a jelenlegi motor fordítja",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      },
+      "PCT": {
+        "content": "$2"
+      }
+    }
+  },
+  "backendStatusPoolPartial": {
+    "message": "Ez a videó: részleges megosztott AI ($MODEL$ · $PCT$%), többi a jelenlegi motorral",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      },
+      "PCT": {
+        "content": "$2"
+      }
+    }
   }
 }

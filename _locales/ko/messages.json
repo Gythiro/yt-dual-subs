@@ -2096,5 +2096,30 @@
   },
   "poolVideoInviteYes": {
     "message": "공유하기"
+  },
+  "poolToastUpSelf": {
+    "message": "본인이 공유한 번역에는 추천할 수 없습니다"
+  },
+  "poolToastLoadedPartial": {
+    "message": "공유 번역 일부를 불러왔습니다($MODEL$ · $PCT$%) — 나머지는 현재 엔진으로 번역합니다",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      },
+      "PCT": {
+        "content": "$2"
+      }
+    }
+  },
+  "backendStatusPoolPartial": {
+    "message": "이 영상: 공유 AI 일부($MODEL$ · $PCT$%), 나머지는 현재 엔진",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      },
+      "PCT": {
+        "content": "$2"
+      }
+    }
   }
 }

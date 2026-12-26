@@ -2096,5 +2096,30 @@
   },
   "poolVideoInviteYes": {
     "message": "Jaa"
+  },
+  "poolToastUpSelf": {
+    "message": "Et voi äänestää omaa jaettua käännöstäsi"
+  },
+  "poolToastLoadedPartial": {
+    "message": "Osittainen jaettu käännös ladattu ($MODEL$ · $PCT$%) — loput kääntää nykyinen moottori",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      },
+      "PCT": {
+        "content": "$2"
+      }
+    }
+  },
+  "backendStatusPoolPartial": {
+    "message": "Tämä video: osittain jaettu AI ($MODEL$ · $PCT$%), loput nykyisellä moottorilla",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      },
+      "PCT": {
+        "content": "$2"
+      }
+    }
   }
 }

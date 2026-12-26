@@ -2100,5 +2100,30 @@
   },
   "poolVideoInviteYes": {
     "message": "শেয়ার করুন"
+  },
+  "poolToastUpSelf": {
+    "message": "আপনি নিজের শেয়ার করা অনুবাদে লাইক দিতে পারবেন না"
+  },
+  "poolToastLoadedPartial": {
+    "message": "আংশিক শেয়ার্ড অনুবাদ লোড হয়েছে ($MODEL$ · $PCT$%) — বাকি লাইন বর্তমান ইঞ্জিনে অনূদিত হবে",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      },
+      "PCT": {
+        "content": "$2"
+      }
+    }
+  },
+  "backendStatusPoolPartial": {
+    "message": "এই ভিডিও: আংশিক শেয়ার্ড AI ($MODEL$ · $PCT$%), বাকি অংশ বর্তমান ইঞ্জিনে",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      },
+      "PCT": {
+        "content": "$2"
+      }
+    }
   }
 }

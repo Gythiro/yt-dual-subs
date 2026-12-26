@@ -2100,5 +2100,30 @@
   },
   "poolVideoInviteYes": {
     "message": "शेअर करा"
+  },
+  "poolToastUpSelf": {
+    "message": "तुम्ही स्वतः शेअर केलेल्या भाषांतराला लाईक करू शकत नाही"
+  },
+  "poolToastLoadedPartial": {
+    "message": "आंशिक सामायिक भाषांतर लोड झाले ($MODEL$ · $PCT$%) — उर्वरित ओळी सध्याचे इंजिन भाषांतरित करेल",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      },
+      "PCT": {
+        "content": "$2"
+      }
+    }
+  },
+  "backendStatusPoolPartial": {
+    "message": "हा व्हिडिओ: आंशिक सामायिक AI ($MODEL$ · $PCT$%), उर्वरित सध्याच्या इंजिनवर",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      },
+      "PCT": {
+        "content": "$2"
+      }
+    }
   }
 }

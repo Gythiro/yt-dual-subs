@@ -2100,5 +2100,30 @@
   },
   "poolVideoInviteYes": {
     "message": "Kongsi"
+  },
+  "poolToastUpSelf": {
+    "message": "Anda tidak boleh menyukai terjemahan yang anda kongsi sendiri"
+  },
+  "poolToastLoadedPartial": {
+    "message": "Terjemahan kongsi separa dimuatkan ($MODEL$ · $PCT$%) — selebihnya guna enjin semasa",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      },
+      "PCT": {
+        "content": "$2"
+      }
+    }
+  },
+  "backendStatusPoolPartial": {
+    "message": "Video ini: AI kongsi separa ($MODEL$ · $PCT$%), selebihnya enjin semasa",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      },
+      "PCT": {
+        "content": "$2"
+      }
+    }
   }
 }

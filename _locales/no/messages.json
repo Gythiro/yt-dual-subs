@@ -2100,5 +2100,30 @@
   },
   "poolVideoInviteYes": {
     "message": "Del"
+  },
+  "poolToastUpSelf": {
+    "message": "Du kan ikke like din egen delte oversettelse"
+  },
+  "poolToastLoadedPartial": {
+    "message": "Delvis delt oversettelse lastet ($MODEL$ · $PCT$%) — resten bruker gjeldende motor",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      },
+      "PCT": {
+        "content": "$2"
+      }
+    }
+  },
+  "backendStatusPoolPartial": {
+    "message": "Denne videoen: delvis delt AI ($MODEL$ · $PCT$%), resten via gjeldende motor",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      },
+      "PCT": {
+        "content": "$2"
+      }
+    }
   }
 }

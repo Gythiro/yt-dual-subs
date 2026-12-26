@@ -2100,5 +2100,30 @@
   },
   "poolVideoInviteYes": {
     "message": "Zdieľať"
+  },
+  "poolToastUpSelf": {
+    "message": "Nemôžete hodnotiť vlastný zdieľaný preklad"
+  },
+  "poolToastLoadedPartial": {
+    "message": "Načítaný čiastočný zdieľaný preklad ($MODEL$ · $PCT$ %) — zvyšok preloží aktuálny engine",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      },
+      "PCT": {
+        "content": "$2"
+      }
+    }
+  },
+  "backendStatusPoolPartial": {
+    "message": "Toto video: čiastočný zdieľaný AI ($MODEL$ · $PCT$ %), zvyšok aktuálnym enginom",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      },
+      "PCT": {
+        "content": "$2"
+      }
+    }
   }
 }

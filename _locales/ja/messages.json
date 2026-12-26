@@ -2096,5 +2096,30 @@
   },
   "poolVideoInviteYes": {
     "message": "共有する"
+  },
+  "poolToastUpSelf": {
+    "message": "自分が共有した訳文には高評価できません"
+  },
+  "poolToastLoadedPartial": {
+    "message": "一部の共有訳文を読み込みました（$MODEL$・$PCT$%）— 未対応の行は現在のエンジンで補完します",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      },
+      "PCT": {
+        "content": "$2"
+      }
+    }
+  },
+  "backendStatusPoolPartial": {
+    "message": "この動画：共有 AI 訳文の一部（$MODEL$・$PCT$%）、残りは現在のエンジン",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      },
+      "PCT": {
+        "content": "$2"
+      }
+    }
   }
 }

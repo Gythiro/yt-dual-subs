@@ -2090,5 +2090,30 @@
   },
   "poolVideoInviteYes": {
     "message": "開啟共享"
+  },
+  "poolToastUpSelf": {
+    "message": "這是你共享的譯文，不能給自己按讚"
+  },
+  "poolToastLoadedPartial": {
+    "message": "已載入部分共享譯文（$MODEL$ · 已覆蓋 $PCT$%），未覆蓋句自動用目前引擎補譯",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      },
+      "PCT": {
+        "content": "$2"
+      }
+    }
+  },
+  "backendStatusPoolPartial": {
+    "message": "本影片：部分共享 AI 譯文（$MODEL$ · $PCT$%），其餘走目前引擎",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      },
+      "PCT": {
+        "content": "$2"
+      }
+    }
   }
 }
