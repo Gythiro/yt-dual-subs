@@ -5061,6 +5061,7 @@ let terminalEpoch = -1;
         activeCueIdx = -1;
         activeGroupIdx = -1;              // no cue ⟹ no group (explicit invariant)
         cancelRetry();
+        cancelCueRetry();
         setOriginal("");
         setTranslation("", "");
       }
@@ -5096,6 +5097,7 @@ let terminalEpoch = -1;
       return;
     }
     activeCueIdx = idx;
+    cancelCueRetry();
     // set BEFORE rendering: group gtx callbacks paint iff activeGroupIdx matches
     const prevGroupIdx = activeGroupIdx;
     activeGroupIdx = (cueToGroup && cueToGroup[idx] != null) ? cueToGroup[idx] : -1;
@@ -5269,6 +5271,7 @@ let terminalEpoch = -1;
 
   function captureReqSnap() {
     return {
+      targetLang: settings.targetLang,
       engine: settings.engine,
       provider: settings.byoProvider,
       model: settings.byoModel,
@@ -5276,10 +5279,23 @@ let terminalEpoch = -1;
     };
   }
 
+  function sameReqSnap(a, b) {
+    return !!(a && b &&
+      a.targetLang === b.targetLang &&
+      a.engine === b.engine &&
+      a.provider === b.provider &&
+      a.model === b.model &&
+      a.hasCustomPrompt === b.hasCustomPrompt);
+  }
+
   function scheduleBoundedRecover(ik, id, isGroup) {
     const rk = cueEpoch + "|" + ik;
     const n = recoverCount.get(rk) || 0;
-    if (n >= 2) return;
+    if (n >= 2) {
+      if (isGroup) { terminalGroup = id; terminalEpoch = cueEpoch; }
+      else { terminalCue = id; terminalCueEpoch = cueEpoch; }
+      return;
+    }
     recoverCount.set(rk, n + 1);
     const rVid = cueVideoId, rEpoch = cueEpoch;
     setTimeout(() => {
@@ -5498,17 +5514,25 @@ let terminalEpoch = -1;
         });
         const reqSnap = captureReqSnap();
         const spendFor = spendTag();
-        const resp = await new Promise((resolve) => {
-          const sent = extCall(() => chrome.runtime.sendMessage(
-            { type: "exportTranslate", groups: groupsPayload, targetLang: settings.targetLang },
-            (r) => {
-              if (chrome.runtime.lastError) { resolve({ ok: false, code: "worker" }); return; }
-              noteSpend(r, spendFor);
-              resolve(r || { ok: false, code: "worker" });
-            }
-          ));
-          if (!sent) resolve({ ok: false, code: "worker" });
-        });
+        for (const gi of batchGs) {
+          transInflight.set("g" + gi, { epoch: myEpoch, jobId: "", urgent: false });
+        }
+        let resp;
+        try {
+          resp = await new Promise((resolve) => {
+            const sent = extCall(() => chrome.runtime.sendMessage(
+              { type: "exportTranslate", groups: groupsPayload, targetLang: settings.targetLang },
+              (r) => {
+                if (chrome.runtime.lastError) { resolve({ ok: false, code: "worker" }); return; }
+                noteSpend(r, spendFor);
+                resolve(r || { ok: false, code: "worker" });
+              }
+            ));
+            if (!sent) resolve({ ok: false, code: "worker" });
+          });
+        } finally {
+          for (const gi of batchGs) clearInflight("g" + gi, myEpoch);
+        }
         if (!alive()) break;
         if (resp && resp.ok && Array.isArray(resp.values) && resp.values.length === batchGs.length) {
           errStreak = 0;
@@ -5888,11 +5912,16 @@ let terminalEpoch = -1;
         }
         noteSpend(resp, spendFor);                     // paid for, whatever happens next
         if (reqEpoch !== cueEpoch) {
-          if (reqVid === cueVideoId && gIdx === activeGroupIdx &&
-              !transCache.has(key) && !transCache.has(cueVideoId + " " + g.startIdx)) {
-            scheduleBoundedRecover(ik, gIdx, true);
+          if (reqVid === cueVideoId && resp && resp.ok && sameReqSnap(reqSnap, captureReqSnap())) {
+            // Harmless epoch bump with identical video/model/lang/prompt: keep
+            // the paid translation instead of discarding and re-billing.
+          } else {
+            if (reqVid === cueVideoId && gIdx === activeGroupIdx &&
+                !transCache.has(key) && !transCache.has(cueVideoId + " " + g.startIdx)) {
+              scheduleBoundedRecover(ik, gIdx, true);
+            }
+            return;
           }
-          return;
         }
         if (reqVid !== cueVideoId) return;          // navigated away
         if (resp && resp.ok && resp.aligned && Array.isArray(resp.values) &&

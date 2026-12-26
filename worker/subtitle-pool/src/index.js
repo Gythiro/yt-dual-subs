@@ -103,6 +103,15 @@ function writeCorsHeaders(req, env) {
   return out;
 }
 
+async function isGlobalDailyLimitReached(env, dayKey) {
+  const limit = Number((env && env.GLOBAL_DAILY_WRITE_LIMIT) || 5000);
+  if (!Number.isFinite(limit) || limit <= 0) return false;
+  const row = await env.DB.prepare(
+    "SELECT writes FROM daily_global WHERE day_key = ?"
+  ).bind(dayKey).first();
+  return !!(row && Number(row.writes || 0) >= limit);
+}
+
 async function checkAndBumpGlobalDailyLimit(env, dayKey) {
   const limit = Number((env && env.GLOBAL_DAILY_WRITE_LIMIT) || 5000);
   if (!Number.isFinite(limit) || limit <= 0) return { ok: true };
@@ -620,11 +629,15 @@ async function handleContrib(req, env) {
   const ipCheck = await checkAndBumpIpLimit(env, ipHash, "contrib", dayKey, now);
   if (!ipCheck.ok) return jsonResponse({ error: ipCheck.error }, 429, cors);
 
-  const globalCheck = await checkAndBumpGlobalDailyLimit(env, dayKey);
-  if (!globalCheck.ok) return jsonResponse({ error: globalCheck.error }, 503, cors);
+  if (await isGlobalDailyLimitReached(env, dayKey)) {
+    return jsonResponse({ error: "global_daily_limit" }, 503, cors);
+  }
 
   const freshNonce = await consumePowNonce(env, powDigest, now);
   if (!freshNonce) return jsonResponse({ error: "pow_replayed" }, 403, cors);
+
+  const globalCheck = await checkAndBumpGlobalDailyLimit(env, dayKey);
+  if (!globalCheck.ok) return jsonResponse({ error: globalCheck.error }, 503, cors);
 
   await env.DB.prepare(
     `INSERT OR IGNORE INTO devices (device_hash, first_seen, good_count, report_strikes, day_key, day_contribs, report_day_key, day_reports, last_contrib)
@@ -867,11 +880,15 @@ async function handleReport(req, env) {
     return jsonResponse({ ok: true, deduped: true }, 200, cors);
   }
 
-  const globalRepCheck = await checkAndBumpGlobalDailyLimit(env, dayKey);
-  if (!globalRepCheck.ok) return jsonResponse({ error: globalRepCheck.error }, 503, cors);
+  if (await isGlobalDailyLimitReached(env, dayKey)) {
+    return jsonResponse({ error: "global_daily_limit" }, 503, cors);
+  }
 
   const freshNonce = await consumePowNonce(env, powDigest, now);
   if (!freshNonce) return jsonResponse({ error: "pow_replayed" }, 403, cors);
+
+  const globalRepCheck = await checkAndBumpGlobalDailyLimit(env, dayKey);
+  if (!globalRepCheck.ok) return jsonResponse({ error: globalRepCheck.error }, 503, cors);
 
   const ipCheck = await checkAndBumpIpLimit(env, ipHash, "report", dayKey, now);
   if (!ipCheck.ok) return jsonResponse({ error: ipCheck.error }, 429, cors);
@@ -1010,11 +1027,15 @@ async function handleUpvote(req, env) {
     return jsonResponse({ ok: true, deduped: true, votesUp: Number(row.votes_up || 0) }, 200, cors);
   }
 
-  const globalUpCheck = await checkAndBumpGlobalDailyLimit(env, dayKey);
-  if (!globalUpCheck.ok) return jsonResponse({ error: globalUpCheck.error }, 503, cors);
+  if (await isGlobalDailyLimitReached(env, dayKey)) {
+    return jsonResponse({ error: "global_daily_limit" }, 503, cors);
+  }
 
   const freshNonce = await consumePowNonce(env, powDigest, now);
   if (!freshNonce) return jsonResponse({ error: "pow_replayed" }, 403, cors);
+
+  const globalUpCheck = await checkAndBumpGlobalDailyLimit(env, dayKey);
+  if (!globalUpCheck.ok) return jsonResponse({ error: globalUpCheck.error }, 503, cors);
 
   const ipCheck = await checkAndBumpIpLimit(env, ipHash, "upvote", dayKey, now);
   if (!ipCheck.ok) return jsonResponse({ error: ipCheck.error }, 429, cors);

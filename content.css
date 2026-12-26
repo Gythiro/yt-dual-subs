@@ -248,7 +248,7 @@ button.ytds-toggle:focus-visible {
 .ytds-mi-go { color: #b6b9be; }
 .ytds-msep { height: 1px; margin: 5px 0; background: #33363a; }
 
-/* Compact source/action footer for the in-player menu (Option A). */
+/* Compact source/action footer for the in-player menu. */
 .ytds-src-card {
   margin: 4px 8px 2px;
   padding: 8px 9px 7px;
