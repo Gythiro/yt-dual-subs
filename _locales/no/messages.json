@@ -83,7 +83,7 @@
     "message": "Om motoren"
   },
   "backendAuto": {
-    "message": "Auto (anbefalt)"
+    "message": "Auto (YouTube / Google MT)"
   },
   "backendTlang": {
     "message": "Hele sporet (YouTube)"
@@ -651,7 +651,7 @@
     "message": "Gjettet ut fra nettleserens språkinnstillinger da utvidelsen ble installert. Endre det her hvis gjetningen er feil — popupen kan endre det når som helst."
   },
   "aboutBlurb": {
-    "message": "En andre undertekstlinje for YouTube: originalen på én linje, oversettelsen på den andre, med skrift, farge og plassering som du vil. Åpen kildekode, gratis, uten reklame."
+    "message": "En ekstra undertekstlinje for YouTube med valgfri skrift, farge og plassering. Synlig kildekode, gratis, uten annonser (ikke-kommersiell deling)."
   },
   "aboutPrivacy": {
     "message": "Som standard kontakter denne utvidelsen ingen utviklerserver og samler ingen statistikk. Underteksttekst går bare til tjenesten du valgte (og, hvis du slår dem på, din valgte tale- eller sammendragsleverandør). API-nøklene dine blir på denne maskinen. Valgfrie oppdateringsknapper for Vertex-modellkatalogen og fellesskapsutseender leser statisk JSON fra gythiro.github.io bare når de klikkes. Valgfrie delte AI-oversettelser (av som standard) leser k-anonyme bøtter med 4-heks prefiks fra det konfigurerte *.workers.dev-endepunktet ditt og, bare hvis du velger å dele, laster opp oversatte linjer og cue-fingeravtrykk for offentlige videoer — aldri rå kildeundertekster eller API-nøkler."
@@ -1606,7 +1606,7 @@
     "message": "Globale valg for egen nøkkel: se fremover, resonnering og prompter"
   },
   "otourS3Body": {
-    "message": "Nederst under Oversettelsestjeneste, og gjelder alle leverandører med egen nøkkel: • Se fremover: Velg Standard for jevne hastighetsøkninger eller Lean (de neste to linjene) for å kutte API-kostnader. • Resonneringsmodus: Slår av lange tankekjeder som standard for raskere og billigere undertekster. • Egendefinerte oversettelsesprompter: Legg til trygge stilregler, eller lås opp full overstyring av systemprompten med tilbakestilling med ett klikk."
+    "message": "Nederst under «Oversettelsestjeneste», gjelder alle leverandører med egen nøkkel: • Forhåndslesing: Standard følger farten, Spare oversetter bare de neste to setningene, Hele sporet forhåndsoversetter i bakgrunnen. • Tenkemodus: Prøver å slå av eller minimere. • Egendefinert prompt: Legg til ord øverst eller overskriv systemprompten etter bekreftelse."
   },
   "otourS4Title": {
     "message": "Tilpass språkmenyen i popupen"
@@ -1690,7 +1690,7 @@
     "message": "Tillat resonnering (tregere, bruker flere tokens)"
   },
   "optThinkingHint": {
-    "message": "Noen modeller tenker før de svarer som standard, slik at undertekstene blir stående på «…» og utdatatokenene mangedobles. Av ber leverandørene slå av tenking og hopper automatisk over parameteren hvis en modell avviser den."
+    "message": "Noen AI-modeller slår på lang tenking som standard slik at undertekster henger på „…“. Utvidelsen prøver å slå det av eller senke det til minimum."
   },
   "byoErrVertexRegion404": {
     "message": "Denne modellen er ikke tilgjengelig i regionen til Vertex-nøkkelen din. Klikk «List modeller med nøkkelen min» ovenfor for å sjekke tilgjengelige modeller, eller bruk Google Gemini-leverandøren."
@@ -1818,7 +1818,7 @@
     "message": "Oppdater fellesskapstemaer"
   },
   "skinCommunityHint": {
-    "message": "Åpne GitHub-innsendinger med automatisk kontrastkontroll; hentes fra den offentlige indeksen bare når du klikker Oppdater."
+    "message": "Temaer fra den offentlige GitHub-katalogen med automatisk kontrastkontroll; hentes bare når du klikker på Oppdater."
   },
   "skinCommunityEmpty": {
     "message": "Ingen fellesskapstemaer er oppført ennå."
@@ -2044,5 +2044,61 @@
         "content": "$1"
       }
     }
+  },
+  "optPrefetchFull": {
+    "message": "Hele sporet: forhåndsoversett i bakgrunnen (mer kvote)"
+  },
+  "optPrefetchHintFull": {
+    "message": "Oversetter i bolker fra gjeldende sted til hurtigbufferen mens aktiv linje prioriteres. Svært lange videoer (>45 min eller >800 linjer) faller tilbake til Standard."
+  },
+  "byoErrBadKey": {
+    "message": "Denne API-nøkkelen inneholder mellomrom, linjeskift eller ikke-ASCII-tegn. Lim inn bare selve nøkkelen."
+  },
+  "menuSourceFree": {
+    "message": "Gratis MT · Bytt til AI"
+  },
+  "menuSourceShared": {
+    "message": "Delt · $MODEL$",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      }
+    }
+  },
+  "menuSourceLocal": {
+    "message": "Lokal · Delt klar"
+  },
+  "menuSourceSwitch": {
+    "message": "Bytt"
+  },
+  "menuSourceLike": {
+    "message": "Bra"
+  },
+  "menuSourceLiked": {
+    "message": "Likt"
+  },
+  "menuSourceFlag": {
+    "message": "Rapporter"
+  },
+  "poolPromptEnable": {
+    "message": "Slå på"
+  },
+  "poolPromptBodyReadOnly": {
+    "message": "Valgfri gratisfunksjon: gjenbruk delte AI-oversettelser av offentlige videoer (originaltekster, titler og persondata lastes aldri opp)."
+  },
+  "poolSoftInviteText": {
+    "message": "Dele offentlige oversettelser for å spare kvote?"
+  },
+  "poolSoftInviteYes": {
+    "message": "Slå på deling"
+  },
+  "poolSoftInviteNo": {
+    "message": "Ikke nå"
+  },
+  "poolVideoInviteMsg": {
+    "message": "25 AI-linjer oversatt — dele denne offentlige videoen?"
+  },
+  "poolVideoInviteYes": {
+    "message": "Del"
   }
 }

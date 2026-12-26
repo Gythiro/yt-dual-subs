@@ -80,7 +80,7 @@
     "message": "Informacje o silniku"
   },
   "backendAuto": {
-    "message": "Auto (zalecane)"
+    "message": "Auto (YouTube / Google MT)"
   },
   "backendTlang": {
     "message": "Cała ścieżka (YouTube)"
@@ -549,7 +549,7 @@
     "message": "Wersja"
   },
   "aboutBlurb": {
-    "message": "Druga linia napisów na YouTube: oryginał w jednej, tłumaczenie w drugiej — czcionka, kolor i pozycja zależą od Ciebie. Otwarty kod, darmowe, bez reklam."
+    "message": "Druga linia napisów na YouTube z własną czcionką, kolorem i pozycją. Widoczny kod źródłowy, za darmo, bez reklam (udostępnianie niekomercyjne)."
   },
   "aboutPrivacy": {
     "message": "Domyślnie to rozszerzenie nie łączy się z serwerem dewelopera i nie zbiera statystyk. Tekst napisów trafia tylko do wybranej usługi (oraz, jeśli je włączysz, do wybranego dostawcy mowy lub podsumowań). Klucze API zostają na tym urządzeniu. Opcjonalne przyciski odświeżania katalogu modeli Vertex i skórek społeczności odczytują statyczny JSON z gythiro.github.io tylko po kliknięciu. Opcjonalne udostępnione tłumaczenia AI (domyślnie wyłączone) odczytują k-anonimowe kubełki z 4-znakowym prefiksem hex z skonfigurowanego punktu *.workers.dev i, tylko jeśli włączysz udostępnianie, wysyłają przetłumaczone linie oraz odciski cue dla filmów publicznych — nigdy surowe napisy źródłowe ani klucze API."
@@ -1602,7 +1602,7 @@
     "message": "Globalne opcje własnego klucza: wyprzedzenie, rozumowanie i prompty"
   },
   "otourS3Body": {
-    "message": "Na dole sekcji Usługa tłumaczenia, dla wszystkich dostawców z własnym kluczem: • Wyprzedzenie: Wybierz Standard dla płynnych przyspieszeń lub Lean (następne dwie linie), aby ograniczyć koszty API. • Tryb rozumowania: Domyślnie wyłącza długie łańcuchy myślenia, aby napisy były szybsze i tańsze. • Własne prompty tłumaczenia: Dopisz bezpieczne reguły stylu albo odblokuj pełne nadpisanie promptu systemowego z resetem jednym kliknięciem."
+    "message": "Na dole sekcji «Usługa tłumaczenia», dla wszystkich dostawców z własnym kluczem: • Wyprzedzanie: Standard dostosowuje się do tempa, Oszczędny tłumaczy tylko dwa kolejne zdania, Cała ścieżka tłumaczy wideo w tle. • Tryb myślenia: Próbuje go wyłączyć lub zminimalizować. • Własny prompt: Bezpiecznie dopisz terminy u góry lub po potwierdzeniu nadpisz prompt systemowy."
   },
   "otourS4Title": {
     "message": "Dostosuj listę języków w oknie"
@@ -1686,7 +1686,7 @@
     "message": "Zezwól na rozumowanie (wolniej, więcej tokenów)"
   },
   "optThinkingHint": {
-    "message": "Niektóre modele domyślnie myślą przed odpowiedzią, przez co napisy zostają na „…” i mnożą się tokeny wyjściowe. Wyłączenie prosi dostawców o wyłączenie myślenia i automatycznie pomija parametr, jeśli model go odrzuci."
+    "message": "Niektóre modele AI domyślnie włączają długie myślenie, przez co napisy wiszą na „…”. Rozszerzenie próbuje je wyłączyć lub obniżyć do minimum."
   },
   "byoErrVertexRegion404": {
     "message": "Ten model nie jest dostępny w regionie Twojego klucza Vertex. Kliknij powyżej „Lista modeli z moim kluczem”, aby sprawdzić dostępne modele, albo użyj dostawcy Google Gemini."
@@ -1814,7 +1814,7 @@
     "message": "Odśwież skórki społeczności"
   },
   "skinCommunityHint": {
-    "message": "Otwarte zgłoszenia z GitHub z automatyczną kontrolą kontrastu; pobierane z publicznego indeksu tylko po kliknięciu Odśwież."
+    "message": "Motywy z publicznego katalogu GitHub z automatycznym sprawdzaniem kontrastu; pobierane dopiero po kliknięciu Odśwież."
   },
   "skinCommunityEmpty": {
     "message": "Brak jeszcze skórek społeczności."
@@ -2040,5 +2040,61 @@
         "content": "$1"
       }
     }
+  },
+  "optPrefetchFull": {
+    "message": "Cała ścieżka: tłumacz w tle (większy limit)"
+  },
+  "optPrefetchHintFull": {
+    "message": "Tłumaczy partiami od bieżącej pozycji do pamięci podręcznej, zachowując priorytet bieżącej linii. Bardzo długie filmy (>45 min lub >800 linii) wracają automatycznie do Standard."
+  },
+  "byoErrBadKey": {
+    "message": "Ten klucz API zawiera spacje, podziały wiersza lub znaki spoza ASCII. Wklej wyłącznie sam klucz."
+  },
+  "menuSourceFree": {
+    "message": "Darmowe MT · Na AI"
+  },
+  "menuSourceShared": {
+    "message": "Wspólne · $MODEL$",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      }
+    }
+  },
+  "menuSourceLocal": {
+    "message": "Lokalne · Wspólne gotowe"
+  },
+  "menuSourceSwitch": {
+    "message": "Zmień"
+  },
+  "menuSourceLike": {
+    "message": "Dobre"
+  },
+  "menuSourceLiked": {
+    "message": "Polubione"
+  },
+  "menuSourceFlag": {
+    "message": "Zgłoś"
+  },
+  "poolPromptEnable": {
+    "message": "Włącz"
+  },
+  "poolPromptBodyReadOnly": {
+    "message": "Opcjonalna darmowa funkcja: korzystaj ze wspólnych tłumaczeń AI dla publicznych filmów (oryginalne napisy, tytuły i dane osobowe nigdy nie są wysyłane)."
+  },
+  "poolSoftInviteText": {
+    "message": "Udostępniać tłumaczenia publicznych filmów, aby oszczędzać limit?"
+  },
+  "poolSoftInviteYes": {
+    "message": "Włącz udostępnianie"
+  },
+  "poolSoftInviteNo": {
+    "message": "Nie teraz"
+  },
+  "poolVideoInviteMsg": {
+    "message": "Przetłumaczono 25 linii AI — udostępnić ten publiczny film?"
+  },
+  "poolVideoInviteYes": {
+    "message": "Udostępnij"
   }
 }

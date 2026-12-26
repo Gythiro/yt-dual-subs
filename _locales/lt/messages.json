@@ -83,7 +83,7 @@
     "message": "Apie Engine"
   },
   "backendAuto": {
-    "message": "Automatinis (rekomenduojama)"
+    "message": "Automatinis (YouTube / Google MT)"
   },
   "backendTlang": {
     "message": "Visas takelis (YouTube)"
@@ -651,7 +651,7 @@
     "message": "Atspėta iš naršyklės kalbos nuostatų, kai plėtinys buvo įdiegtas. Pakeisk čia, jei spėjimas netiko — langelyje gali keisti bet kada."
   },
   "aboutBlurb": {
-    "message": "Antra subtitrų eilutė YouTube: originalas vienoje, vertimas kitoje, o šriftas, spalva ir vieta — tavo. Atviras kodas, nemokama, be reklamų."
+    "message": "Antra subtitrų eilutė „YouTube“ su pritaikomu šriftu, spalva ir padėtimi. Matomas šaltinio kodas, nemokama, be reklamų (nekomercinis dalijimasis)."
   },
   "aboutPrivacy": {
     "message": "Pagal nutylėjimą šis plėtinys nesikreipia į kūrėjo serverį ir nerenka statistikos. Subtitrų tekstas siunčiamas tik į jūsų pasirinktą paslaugą (ir, jei įjungsite, į pasirinktą kalbos ar santraukos teikėją). Jūsų API raktai lieka šiame įrenginyje. Pasirinktiniai atnaujinimo mygtukai Vertex modelių katalogui ir bendruomenės apipavidalinimams nuskaito statinį JSON iš gythiro.github.io tik paspaudus. Pasirinktiniai bendri AI vertimai (pagal nutylėjimą išjungti) nuskaito k-anoniminius 4 šešioliktainių simbolių priešdėlio krepšelius iš jūsų sukonfigūruoto *.workers.dev adreso ir, tik jei sutinkate bendrinti, įkelia viešų vaizdo įrašų išverstas eilutes ir eilučių pirštų atspaudus — niekada neapdorotus šaltinio subtitrus ar API raktus."
@@ -1606,7 +1606,7 @@
     "message": "Bendrosios savo rakto parinktys: išankstinis skaitymas, samprotavimas ir raginimai"
   },
   "otourS3Body": {
-    "message": "Vertimo paslaugos apačioje, taikoma visiems tiekėjams su savo raktu: • Išankstinis skaitymas: Pasirinkite Standartinį sklandžiam pagreitinimui arba Taupų (kitos dvi eilutės), kad sumažintumėte API išlaidas. • Samprotavimo režimas: Pagal numatytuosius nustatymus išjungia ilgas mąstymo grandines, kad subtitrai būtų greitesni ir pigesni. • Pasirinktiniai vertimo raginimai: Pridėkite saugias stiliaus taisykles arba atrakinkite viso sistemos raginimo nepaisymą su atkūrimu vienu spustelėjimu."
+    "message": "Skyriaus «Vertimo paslauga» apačioje, galioja visiems tiekėjams su savo raktu: • Išankstinis vertimas: Standartinis prisitaiko prie greičio, Taupus verčia tik kitas dvi frazes, Visas takelis verčia vaizdo įrašą fone. • Mąstymo režimas: Bandoma išjungti arba sumažinti iki minimumo. • Savas raginimas: Viršuje pridėkite terminų arba patvirtinę perrašykite sistemos raginimą."
   },
   "otourS4Title": {
     "message": "Tvarkykite lango kalbų sąrašą"
@@ -1690,7 +1690,7 @@
     "message": "Leisti samprotauti (lėčiau, daugiau tokenų)"
   },
   "optThinkingHint": {
-    "message": "Kai kurie modeliai pagal numatymą mąsto prieš atsakydami, todėl subtitrai lieka ties „…“ ir išvesties tokenų padaugėja. Išjungus teikėjų prašoma išjungti mąstymą, o jei modelis parametrą atmeta, jis praleidžiamas automatiškai."
+    "message": "Kai kurie AI modeliai pagal numatytuosius nustatymus įjungia ilgą mąstymą, todėl subtitrai lieka „…“. Plėtinys bando jį išjungti arba sumažinti iki minimumo."
   },
   "byoErrVertexRegion404": {
     "message": "Šis modelis nepasiekiamas jūsų Vertex rakto regione. Spustelėkite „Išvardyti modelius su mano raktu“ aukščiau, kad patikrintumėte galimus modelius, arba naudokite Google Gemini teikėją."
@@ -1818,7 +1818,7 @@
     "message": "Atnaujinti bendruomenės temas"
   },
   "skinCommunityHint": {
-    "message": "Atvirojo kodo GitHub pateikimai su automatine kontrasto patikra; iš viešo indekso gaunami tik paspaudus Atnaujinti."
+    "message": "Temos iš viešo GitHub katalogo su automatine kontrasto patikra; įkeliamos tik paspaudus Atnaujinti."
   },
   "skinCommunityEmpty": {
     "message": "Bendruomenės temų dar nėra."
@@ -2044,5 +2044,61 @@
         "content": "$1"
       }
     }
+  },
+  "optPrefetchFull": {
+    "message": "Visas takelis: versti fone (daugiau kvotos)"
+  },
+  "optPrefetchHintFull": {
+    "message": "Verčia paketais nuo dabartinės vietos į talpyklą teikdamas pirmenybę aktyviai eilutei. Labai ilgi vaizdo įrašai (>45 min. arba >800 eilučių) automatiškai grįžta į Standartinį."
+  },
+  "byoErrBadKey": {
+    "message": "Šiame API rakte yra tarpų, eilučių lūžių arba ne ASCII simbolių. Įklijuokite tik patį raktą."
+  },
+  "menuSourceFree": {
+    "message": "Nemokamas MT · Į AI"
+  },
+  "menuSourceShared": {
+    "message": "Bendrinama · $MODEL$",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      }
+    }
+  },
+  "menuSourceLocal": {
+    "message": "Vietinis · Yra bendrinamų"
+  },
+  "menuSourceSwitch": {
+    "message": "Keisti"
+  },
+  "menuSourceLike": {
+    "message": "Gerai"
+  },
+  "menuSourceLiked": {
+    "message": "Patiko"
+  },
+  "menuSourceFlag": {
+    "message": "Pranešti"
+  },
+  "poolPromptEnable": {
+    "message": "Įjungti"
+  },
+  "poolPromptBodyReadOnly": {
+    "message": "Pasirenkama nemokama funkcija: naudokite bendrinamus viešų vaizdo įrašų AI vertimus (originalūs subtitrai, pavadinimai ir asmens duomenys niekada neįkeliami)."
+  },
+  "poolSoftInviteText": {
+    "message": "Bendrinti viešus vertimus, kad kiti taupytų kvotą?"
+  },
+  "poolSoftInviteYes": {
+    "message": "Įjungti bendrinimą"
+  },
+  "poolSoftInviteNo": {
+    "message": "Ne dabar"
+  },
+  "poolVideoInviteMsg": {
+    "message": "Išverstos 25 AI eilutės — bendrinti šį viešą vaizdo įrašą?"
+  },
+  "poolVideoInviteYes": {
+    "message": "Bendrinti"
   }
 }

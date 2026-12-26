@@ -83,7 +83,7 @@
     "message": "引擎說明"
   },
   "backendAuto": {
-    "message": "自動（推薦）"
+    "message": "自動（YouTube / Google 機翻）"
   },
   "backendTlang": {
     "message": "整軌翻譯（YouTube）"
@@ -651,7 +651,7 @@
     "message": "安裝時按你瀏覽器的語言偏好猜了一個。不對就在這裡換，之後也隨時能在彈窗裡改。"
   },
   "aboutBlurb": {
-    "message": "為 YouTube 加上一層雙語字幕：原文一行、譯文一行，字型、顏色、位置都能自己調。開源、免費、無廣告。"
+    "message": "為 YouTube 加上一層雙語字幕：原文一行、譯文一行，字型、顏色、位置都能自己調。原始碼公開、免費、無廣告（非商用共享）。"
   },
   "aboutPrivacy": {
     "message": "預設情況下，擴充功能不會連線至任何開發者伺服器，也不做統計。字幕文字只會傳送給你選擇的服務（以及開啟後你選的朗讀或摘要服務商）。API 金鑰只儲存在這台電腦上。只有當你點擊重新整理時，Vertex 模型目錄與社群主題才會從 gythiro.github.io 讀取公開的靜態 JSON。可選的共享 AI 譯文（預設關閉）開啟使用後僅向你設定的 *.workers.dev 網址傳送影片 ID 的 4 位雜湊前綴來取得匿名分桶；開啟共享僅上傳公開影片的譯文與字幕指紋，絕不上傳原文字幕或 API 金鑰。"
@@ -1596,7 +1596,7 @@
     "message": "全域自帶 Key 選項：預讀、思考與提示詞"
   },
   "otourS3Body": {
-    "message": "在「翻譯服務」底部，對所有自帶 Key 服務商生效： • 往前預讀：標準模式連看更穩，省流模式只翻下兩句更省額度。 • 深度思考模式：預設嘗試關閉長思維鏈，出字更快更省。 • 自訂翻譯提示詞：上欄安全追加術語風格，勾選確認後可覆寫完整系統提示詞並一鍵恢復預設。"
+    "message": "在「翻譯服務」底部，對所有自帶金鑰服務商生效： • 往前預讀：標準模式連看更穩，省流模式只翻下兩句，整軌模式背景批次翻完本片（超長影片自動退回標準）。 • 深度思考模式：預設嘗試關閉或降到最低檔，出字更快更省。 • 自訂翻譯提示詞：上欄安全追加術語風格，勾選確認後可覆寫完整系統提示詞並一鍵恢復預設。"
   },
   "otourS4Title": {
     "message": "精簡彈窗裡的「譯文語言列表」"
@@ -1680,7 +1680,7 @@
     "message": "允許模型思考（較慢、耗更多 Token）"
   },
   "optThinkingHint": {
-    "message": "部分 AI 模型預設開啟長思維鏈，會導致字幕長時間顯示「…」且輸出倍增。預設自動嘗試關閉；若服務商或模型不支援該參數會自動相容略過。"
+    "message": "部分 AI 模型預設開啟長思維鏈，會導致字幕長時間顯示「…」且輸出翻倍。預設自動嘗試關閉或降到最低檔；不支援該參數的服務商或模型會自動相容跳過。"
   },
   "byoErrVertexRegion404": {
     "message": "此模型在你這組 Vertex 金鑰所屬區域暫未開放。可點上方「用我的金鑰拉取模型」查看目前區域可用清單，或改用 Google Gemini 介面。"
@@ -1808,7 +1808,7 @@
     "message": "重新整理社群外觀"
   },
   "skinCommunityHint": {
-    "message": "由 GitHub 開源社群投稿並自動校驗對比度，點擊重新整理時才從公開索引讀取。"
+    "message": "由 GitHub 公開佈景主題庫投稿並自動校驗對比度，點擊重新整理時才從公開索引讀取。"
   },
   "skinCommunityEmpty": {
     "message": "社群外觀庫中暫時還沒有項目。"
@@ -2034,5 +2034,61 @@
         "content": "$1"
       }
     }
+  },
+  "optPrefetchFull": {
+    "message": "整軌：背景邊看邊翻完本片（耗更多額度）"
+  },
+  "optPrefetchHintFull": {
+    "message": "從目前播放位置往後背景批次翻完全片並即時寫入快取（拖曳進度條 0 等待），目前畫面句仍走急件不排隊；超長影片（>45 分鐘或 >800 句）自動退回標準模式以防誤耗額度；切換影片立即停止。"
+  },
+  "byoErrBadKey": {
+    "message": "API 金鑰含有空格、換行或非英文字元——請只貼上純金鑰，去掉前面的說明文字或空格。"
+  },
+  "menuSourceFree": {
+    "message": "免費機翻 · 換 AI 譯文"
+  },
+  "menuSourceShared": {
+    "message": "共享譯文 · $MODEL$",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      }
+    }
+  },
+  "menuSourceLocal": {
+    "message": "已切回本機 · 共享可用"
+  },
+  "menuSourceSwitch": {
+    "message": "換一份"
+  },
+  "menuSourceLike": {
+    "message": "不錯"
+  },
+  "menuSourceLiked": {
+    "message": "已讚"
+  },
+  "menuSourceFlag": {
+    "message": "回報"
+  },
+  "poolPromptEnable": {
+    "message": "開啟使用"
+  },
+  "poolPromptBodyReadOnly": {
+    "message": "可選免費功能：直接複用他人共享的公開影片 AI 譯文（絕不上傳原字幕、標題或任何個人資料）。"
+  },
+  "poolSoftInviteText": {
+    "message": "順手共享公開影片譯文，幫大家省額度？"
+  },
+  "poolSoftInviteYes": {
+    "message": "開啟共享"
+  },
+  "poolSoftInviteNo": {
+    "message": "先不用"
+  },
+  "poolVideoInviteMsg": {
+    "message": "已用 AI 翻滿 25 句，順手共享本片譯文？"
+  },
+  "poolVideoInviteYes": {
+    "message": "開啟共享"
   }
 }

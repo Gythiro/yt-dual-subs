@@ -83,7 +83,7 @@
     "message": "Engine-info"
   },
   "backendAuto": {
-    "message": "Auto (aanbevolen)"
+    "message": "Auto (YouTube / Google MT)"
   },
   "backendTlang": {
     "message": "Heel spoor (YouTube)"
@@ -651,7 +651,7 @@
     "message": "Geraden uit de taalvoorkeuren van je browser toen de extensie werd geïnstalleerd. Verander het hier als de gok fout is — de popup kan het altijd wijzigen."
   },
   "aboutBlurb": {
-    "message": "Een tweede ondertitelregel voor YouTube: het origineel op de ene regel, de vertaling op de andere, met lettertype, kleur en positie naar jouw keuze. Open source, gratis, zonder reclame."
+    "message": "Een tweede ondertitelregel voor YouTube met aanpasbaar lettertype, kleur en positie. Broncode zichtbaar, gratis, zonder advertenties (niet-commercieel delen)."
   },
   "aboutPrivacy": {
     "message": "Standaard neemt deze extensie geen contact op met een ontwikkelaarsserver en verzamelt ze geen statistieken. Ondertiteltekst gaat alleen naar de dienst die je koos (en, als je die inschakelt, je gekozen spraak- of samenvattingsprovider). Je API-sleutels blijven op deze computer. Optionele vernieuwknoppen voor de Vertex-modelcatalogus en communityskins lezen statische JSON van gythiro.github.io alleen als je erop klikt. Optionele gedeelde AI-vertalingen (standaard uit) lezen k-anonieme 4-hex-prefixbuckets van je ingestelde *.workers.dev-endpoint en uploaden, alleen als je delen inschakelt, vertaalde regels en cue-vingerafdrukken voor openbare video's — nooit ruwe bronondertitels of API-sleutels."
@@ -1606,7 +1606,7 @@
     "message": "Globale opties voor eigen sleutel: vooruitkijken, redeneren en prompts"
   },
   "otourS3Body": {
-    "message": "Onderaan Vertaalservice, van toepassing op alle aanbieders met eigen sleutel: • Vooruitkijken: Kies Standaard voor soepele versnellingen of Zuinig (volgende twee regels) om API-kosten te verlagen. • Redeneermodus: Schakelt lange denkketens standaard uit voor snellere, goedkopere ondertitels. • Aangepaste vertaalprompts: Voeg veilige stijlregels toe, of ontgrendel volledige overschrijving van de systeemprompt met reset in één klik."
+    "message": "Onderaan «Vertaaldienst», voor alle aanbieders met eigen sleutel: • Vooruitkijken: Standaard past zich aan het tempo aan, Zuinig vertaalt alleen de volgende twee zinnen, Hele spoor vertaalt de video op de achtergrond. • Redeneermodus: Probeert lang denken uit te schakelen of te minimaliseren. • Aangepaste prompt: Voeg bovenaan termen toe of overschrijf de systeemprompt na bevestiging."
   },
   "otourS4Title": {
     "message": "Taalmenu van de pop-up aanpassen"
@@ -1690,7 +1690,7 @@
     "message": "Redeneren toestaan (trager, meer tokens)"
   },
   "optThinkingHint": {
-    "message": "Sommige modellen denken standaard na voordat ze antwoorden, waardoor ondertitels op “…” blijven en outputtokens vermenigvuldigen. Uit vraagt providers het nadenken uit te schakelen en slaat de parameter automatisch over als een model die weigert."
+    "message": "Sommige AI-modellen schakelen standaard lang denken in, waardoor ondertitels op „…“ blijven staan. De extensie probeert dit uit te zetten of te minimaliseren."
   },
   "byoErrVertexRegion404": {
     "message": "Dit model is niet beschikbaar in de regio van je Vertex-sleutel. Klik hierboven op “Modellen tonen met mijn sleutel” om beschikbare modellen te controleren, of gebruik de Google Gemini-provider."
@@ -1818,7 +1818,7 @@
     "message": "Communityskins vernieuwen"
   },
   "skinCommunityHint": {
-    "message": "Open-source GitHub-inzendingen met automatische contrastcontroles; alleen opgehaald uit de openbare index als je op Vernieuwen klikt."
+    "message": "Thema's uit de openbare GitHub-catalogus met automatische contrastcontrole; alleen opgehaald wanneer je op Vernieuwen klikt."
   },
   "skinCommunityEmpty": {
     "message": "Er staan nog geen communityskins in de lijst."
@@ -2044,5 +2044,61 @@
         "content": "$1"
       }
     }
+  },
+  "optPrefetchFull": {
+    "message": "Hele spoor: op de achtergrond voorvertalen (meer quotum)"
+  },
+  "optPrefetchHintFull": {
+    "message": "Vertaalt in batches vanaf de huidige positie naar de cache, met voorrang voor de actieve regel. Zeer lange video's (>45 min of >800 regels) vallen terug op Standaard."
+  },
+  "byoErrBadKey": {
+    "message": "Deze API-sleutel bevat spaties, regeleinden of niet-ASCII-tekens. Plak alleen de sleutel zelf."
+  },
+  "menuSourceFree": {
+    "message": "Gratis MT · Naar AI"
+  },
+  "menuSourceShared": {
+    "message": "Gedeeld · $MODEL$",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      }
+    }
+  },
+  "menuSourceLocal": {
+    "message": "Lokaal · Gedeeld klaar"
+  },
+  "menuSourceSwitch": {
+    "message": "Wissel"
+  },
+  "menuSourceLike": {
+    "message": "Goed"
+  },
+  "menuSourceLiked": {
+    "message": "Geliked"
+  },
+  "menuSourceFlag": {
+    "message": "Meld"
+  },
+  "poolPromptEnable": {
+    "message": "Inschakelen"
+  },
+  "poolPromptBodyReadOnly": {
+    "message": "Optionele gratis functie: hergebruik gedeelde AI-vertalingen van openbare video's (originele ondertitels, titels en persoonlijke gegevens worden nooit geüpload)."
+  },
+  "poolSoftInviteText": {
+    "message": "Openbare vertalingen delen om quotum te besparen?"
+  },
+  "poolSoftInviteYes": {
+    "message": "Delen aanzetten"
+  },
+  "poolSoftInviteNo": {
+    "message": "Niet nu"
+  },
+  "poolVideoInviteMsg": {
+    "message": "25 AI-regels vertaald — deze openbare video delen?"
+  },
+  "poolVideoInviteYes": {
+    "message": "Delen"
   }
 }

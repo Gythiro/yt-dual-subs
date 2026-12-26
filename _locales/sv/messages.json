@@ -83,7 +83,7 @@
     "message": "Om motorn"
   },
   "backendAuto": {
-    "message": "Auto (rekommenderas)"
+    "message": "Auto (YouTube / Google MT)"
   },
   "backendTlang": {
     "message": "Helspår (YouTube)"
@@ -651,7 +651,7 @@
     "message": "Gissat från webbläsarens språkinställningar när tillägget installerades. Ändra det här om gissningen är fel — popupen kan ändra det när som helst."
   },
   "aboutBlurb": {
-    "message": "En andra undertextrad för YouTube: originalet på en rad, översättningen på den andra, med typsnitt, färg och läge som du vill. Öppen källkod, gratis, inga annonser."
+    "message": "En extra undertextrad för YouTube med valfritt typsnitt, färg och placering. Synlig källkod, gratis, utan annonser (icke-kommersiell delning)."
   },
   "aboutPrivacy": {
     "message": "Som standard kontaktar det här tillägget ingen utvecklarserver och samlar ingen statistik. Undertext skickas bara till tjänsten du valt (och, om du slår på dem, din valda tal- eller sammanfattningsleverantör). Dina API-nycklar stannar på den här datorn. Valfria uppdateringsknappar för Vertex-modellkatalogen och community-teman läser statisk JSON från gythiro.github.io bara när du klickar. Valfria delade AI-översättningar (av som standard) läser k-anonyma 4-hex-prefixbucketar från din konfigurerade *.workers.dev-slutpunkt och laddar, bara om du väljer att dela, upp översatta rader och cue-fingeravtryck för offentliga videor — aldrig råa källtexter eller API-nycklar."
@@ -1606,7 +1606,7 @@
     "message": "Globala alternativ för egen nyckel: framförhållning, resonemang och promptar"
   },
   "otourS3Body": {
-    "message": "Längst ned i Översättningstjänst, gäller alla leverantörer med egen nyckel: • Framförhållning: Välj Standard för smidiga uppsnabbningar eller Snål (nästa två rader) för att minska API-kostnaden. • Resonemangsläge: Inaktiverar långa tankekedjor som standard för snabbare och billigare undertexter. • Anpassade översättningspromptar: Lägg till säkra stilregler, eller lås upp full åsidosättning av systemprompten med återställning med ett klick."
+    "message": "Längst ned under «Översättningstjänst», gäller alla leverantörer med egen nyckel: • Förhandsläsning: Standard följer tempot, Sparsam översätter bara nästa två meningar, Hela spåret förhandsöversätter i bakgrunden. • Resonemangsläge: Försöker stänga av eller minimera. • Anpassad prompt: Lägg till termer ovan eller skriv över systemprompten efter bekräftelse."
   },
   "otourS4Title": {
     "message": "Anpassa språklistan i popupen"
@@ -1690,7 +1690,7 @@
     "message": "Tillåt resonemang (långsammare, fler tokens)"
   },
   "optThinkingHint": {
-    "message": "Vissa modeller tänker som standard innan de svarar, vilket lämnar undertexter på ”…” och mångdubblar utdata-tokens. Av ber leverantörer att stänga av tänkandet och hoppar automatiskt över parametern om en modell avvisar den."
+    "message": "Vissa AI-modeller har långt tänkande aktiverat som standard så att undertexter fastnar på „…“. Tillägget försöker stänga av eller minimera det."
   },
   "byoErrVertexRegion404": {
     "message": "Den här modellen är inte tillgänglig i regionen för din Vertex-nyckel. Klicka på ”Lista modeller med min nyckel” ovan för att se tillgängliga modeller, eller använd Google Gemini-leverantören."
@@ -1818,7 +1818,7 @@
     "message": "Uppdatera communityteman"
   },
   "skinCommunityHint": {
-    "message": "Öppna GitHub-bidrag med automatiska kontrastkontroller; hämtas från det publika indexet bara när du klickar på Uppdatera."
+    "message": "Teman från den publika GitHub-katalogen med automatisk kontrastkontroll; hämtas först när du klickar på Uppdatera."
   },
   "skinCommunityEmpty": {
     "message": "Inga communityteman är listade ännu."
@@ -2044,5 +2044,61 @@
         "content": "$1"
       }
     }
+  },
+  "optPrefetchFull": {
+    "message": "Hela spåret: förhandsöversätt i bakgrunden (mer kvot)"
+  },
+  "optPrefetchHintFull": {
+    "message": "Översätter i batchar från nuvarande läge till cachen med prioritet för aktiv rad. Mycket långa videor (>45 min eller >800 rader) återgår automatiskt till Standard."
+  },
+  "byoErrBadKey": {
+    "message": "Den här API-nyckeln innehåller mellanslag, radbrytningar eller icke-ASCII-tecken. Klistra bara in själva nyckeln."
+  },
+  "menuSourceFree": {
+    "message": "Gratis MT · Byt till AI"
+  },
+  "menuSourceShared": {
+    "message": "Delad · $MODEL$",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      }
+    }
+  },
+  "menuSourceLocal": {
+    "message": "Lokal · Delad redo"
+  },
+  "menuSourceSwitch": {
+    "message": "Byt"
+  },
+  "menuSourceLike": {
+    "message": "Bra"
+  },
+  "menuSourceLiked": {
+    "message": "Gillad"
+  },
+  "menuSourceFlag": {
+    "message": "Rapportera"
+  },
+  "poolPromptEnable": {
+    "message": "Aktivera"
+  },
+  "poolPromptBodyReadOnly": {
+    "message": "Valfri gratisfunktion: återanvänd delade AI-översättningar av publika videor (originaltexter, titlar och personuppgifter laddas aldrig upp)."
+  },
+  "poolSoftInviteText": {
+    "message": "Dela publika översättningar för att spara kvot?"
+  },
+  "poolSoftInviteYes": {
+    "message": "Slå på delning"
+  },
+  "poolSoftInviteNo": {
+    "message": "Inte nu"
+  },
+  "poolVideoInviteMsg": {
+    "message": "25 AI-rader översatta — dela den här publika videon?"
+  },
+  "poolVideoInviteYes": {
+    "message": "Dela"
   }
 }

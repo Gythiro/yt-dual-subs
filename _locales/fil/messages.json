@@ -83,7 +83,7 @@
     "message": "Impormasyon ng engine"
   },
   "backendAuto": {
-    "message": "Auto (rekomendado)"
+    "message": "Auto (YouTube / Google MT)"
   },
   "backendTlang": {
     "message": "Buong track (YouTube)"
@@ -651,7 +651,7 @@
     "message": "Hinulaan mula sa language preferences ng browser mo nang i-install ang extension. Palitan dito kung mali ang hula — puwedeng palitan anumang oras sa popup."
   },
   "aboutBlurb": {
-    "message": "Pangalawang linya ng subtitle para sa YouTube: orihinal sa isang linya, pagsasalin sa kabila, font, kulay at posisyon ay sa'yo. Open source, libre, walang ads."
+    "message": "Ikalawang linya ng subtitle para sa YouTube na may nako-customize na font, kulay, at puwesto. Nakikitang source code, libre, walang ads (di-komersyal na pagbabahagi)."
   },
   "aboutPrivacy": {
     "message": "Bilang default, hindi kumokonekta ang extension na ito sa anumang server ng developer at hindi nangongolekta ng istatistika. Ang teksto ng subtitle ay napupunta lang sa serbisyong pinili mo (at, kung i-on mo, sa napili mong speech o summary provider). Nananatili sa makinang ito ang iyong mga API key. Ang opsyonal na refresh button para sa Vertex model catalog at community skin ay nagbabasa ng static JSON mula sa gythiro.github.io kapag na-click lang. Ang opsyonal na ibinahaging salin ng AI (naka-off bilang default) ay nagbabasa ng k-anonymous 4-hex prefix bucket mula sa naka-configure mong *.workers.dev endpoint at, kung mag-opt in ka sa pagbabahagi, nag-a-upload ng isinaling linya at cue fingerprint para sa pampublikong video — hindi kailanman ang raw source caption o API key."
@@ -1606,7 +1606,7 @@
     "message": "Pandaigdigang opsyon ng sariling key: look-ahead, reasoning at prompts"
   },
   "otourS3Body": {
-    "message": "Sa ibaba ng Translation service, naaangkop sa lahat ng own-key provider: • Look ahead: Piliin ang Standard para sa maayos na pagpapabilis o Lean (susunod na dalawang linya) para bawasan ang API spend. • Reasoning mode: Hindi pinapagana ang mahahabang thinking chain bilang default para sa mas mabilis at mas murang subtitle. • Custom translation prompts: Magdagdag ng ligtas na style rules, o i-unlock ang buong system-prompt override na may one-click reset."
+    "message": "Sa ibaba ng «Serbisyo ng pagsasalin», para sa lahat ng provider na may sariling key: • Paunang pagbasa: Umaangkop ang Standard sa bilis, ang Matipid ay nagsasalin lang ng susunod na dalawang pangungusap, at ang Buong track ay nagsasalin sa background. • Reasoning mode: Sinusubukang i-off o ibaba sa minimum. • Custom prompt: Magdagdag ng termino sa itaas o palitan ang system prompt pagkatapos kumpirmahin."
   },
   "otourS4Title": {
     "message": "Ayusin ang listahan ng wika sa popup"
@@ -1690,7 +1690,7 @@
     "message": "Payagan ang reasoning (mas mabagal, mas maraming token)"
   },
   "optThinkingHint": {
-    "message": "May modelong nag-iisip muna bago sumagot bilang default, kaya naiiwan ang caption sa “…” at dumarami ang output token. Ang Naka-off ay humihiling sa provider na i-disable ang thinking, at awtomatikong nilalaktawan ang parameter kung tinanggihan ito ng modelo."
+    "message": "May ilang AI model na naka-on ang mahabang pag-iisip bilang default kaya tumatagal sa „…“ ang subtitle. Sinusubukan itong i-off o ibaba sa pinakamababa ng extension."
   },
   "byoErrVertexRegion404": {
     "message": "Hindi available ang modelong ito sa rehiyon ng iyong Vertex key. I-click ang “Ilista ang modelo gamit ang key ko” sa itaas para tingnan ang available na modelo, o gamitin ang Google Gemini provider."
@@ -1818,7 +1818,7 @@
     "message": "I-refresh ang community skin"
   },
   "skinCommunityHint": {
-    "message": "Open-source na GitHub submission na may awtomatikong contrast check; kinukuha mula sa pampublikong index kapag na-click mo lang ang I-refresh."
+    "message": "Mga tema mula sa pampublikong GitHub catalog na may awtomatikong pagsuri ng contrast; kinukuha lang kapag pinindot ang I-refresh."
   },
   "skinCommunityEmpty": {
     "message": "Wala pang nakalistang community skin."
@@ -2044,5 +2044,61 @@
         "content": "$1"
       }
     }
+  },
+  "optPrefetchFull": {
+    "message": "Buong track: isalin sa background (mas malaking quota)"
+  },
+  "optPrefetchHintFull": {
+    "message": "Nagsasalin nang batch mula sa kasalukuyang posisyon papunta sa live cache habang prayoridad ang kasalukuyang linya. Ang napakahabang video (>45 min o >800 linya) ay bumabalik sa Standard."
+  },
+  "byoErrBadKey": {
+    "message": "Ang API key na ito ay may espasyo, line break, o di-ASCII na character. Idikit lang ang mismong key."
+  },
+  "menuSourceFree": {
+    "message": "Libreng MT · Lumipat sa AI"
+  },
+  "menuSourceShared": {
+    "message": "Ibinahagi · $MODEL$",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      }
+    }
+  },
+  "menuSourceLocal": {
+    "message": "Lokal · May nakabahagi"
+  },
+  "menuSourceSwitch": {
+    "message": "Palitan"
+  },
+  "menuSourceLike": {
+    "message": "Maayos"
+  },
+  "menuSourceLiked": {
+    "message": "Nagustuhan"
+  },
+  "menuSourceFlag": {
+    "message": "I-ulat"
+  },
+  "poolPromptEnable": {
+    "message": "I-on"
+  },
+  "poolPromptBodyReadOnly": {
+    "message": "Opsyonal na libreng feature: gamitin muli ang ibinahaging AI translation para sa mga pampublikong video (hindi kailanman ina-upload ang orihinal na subtitle, pamagat, o personal na data)."
+  },
+  "poolSoftInviteText": {
+    "message": "Ibahagi ang mga pampublikong salin para makatipid ng quota?"
+  },
+  "poolSoftInviteYes": {
+    "message": "I-on ang pagbabahagi"
+  },
+  "poolSoftInviteNo": {
+    "message": "Hindi muna"
+  },
+  "poolVideoInviteMsg": {
+    "message": "25 linya ng AI ang naisalin — ibahagi itong pampublikong video?"
+  },
+  "poolVideoInviteYes": {
+    "message": "Ibahagi"
   }
 }

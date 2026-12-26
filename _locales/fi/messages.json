@@ -80,7 +80,7 @@
     "message": "Moottorin tiedot"
   },
   "backendAuto": {
-    "message": "Automaattinen (suositus)"
+    "message": "Automaattinen (YouTube / Google MT)"
   },
   "backendTlang": {
     "message": "Koko raita (YouTube)"
@@ -549,7 +549,7 @@
     "message": "Versio"
   },
   "aboutBlurb": {
-    "message": "Toinen tekstitysrivi YouTubelle: alkuperäinen yhdellä rivillä, käännös toisella, fontti, väri ja sijainti ovat sinun valittavissasi. Avoin lähdekoodi, ilmainen, ei mainoksia."
+    "message": "Toinen tekstitysrivi YouTubeen mukautettavalla fontilla, värillä ja sijainnilla. Näkyvä lähdekoodi, ilmainen, ei mainoksia (ei-kaupallinen jakaminen)."
   },
   "aboutPrivacy": {
     "message": "Oletuksena tämä laajennus ei ota yhteyttä kehittäjän palvelimeen eikä kerää tilastoja. Tekstitysteksti menee vain valitsemaasi palveluun (ja, jos otat ne käyttöön, valitsemaasi puhe- tai yhteenvetopalveluun). API-avaimesi pysyvät tällä laitteella. Valinnaiset päivityspainikkeet Vertex-malliluettelolle ja yhteisön ulkoasuilla lukevat staattista JSON-dataa osoitteesta gythiro.github.io vain napsautettaessa. Valinnaiset jaetut AI-käännökset (oletuksena pois) lukevat k-anonyymejä 4-heksamerkin etuliiteryhmiä määrittämästäsi *.workers.dev-osoitteesta ja, vain jos otat jakamisen käyttöön, lataavat käännetyt rivit ja julkisten videoiden rivien sormenjäljet — ei koskaan raakoja lähdetekstejä tai API-avaimia."
@@ -1602,7 +1602,7 @@
     "message": "Yleiset oman avaimen asetukset: ennakointi, päättely ja kehotteet"
   },
   "otourS3Body": {
-    "message": "Käännöspalvelun alaosassa, koskee kaikkia oman avaimen palveluntarjoajia: • Ennakointi: Valitse Standard sujuviin nopeutuksiin tai Lean (seuraavat kaksi riviä) API-kulujen vähentämiseksi. • Päättelytila: Poistaa pitkät ajatusketjut oletuksena käytöstä nopeampien ja edullisempien tekstitysten vuoksi. • Mukautetut käännöskehotteet: Lisää turvallisia tyylisääntöjä tai avaa koko järjestelmäkehotteen ohitus yhdellä napsautuksella palautettavaksi."
+    "message": "«Käännöspalvelu»-osion alareunassa kaikille oman avaimen palveluille: • Esiluku: Vakio mukautuu nopeuteen, Säästävä kääntää vain kaksi seuraavaa lausetta, Koko raita kääntää videon taustalla (erittäin pitkät videot palaavat Vakioon). • Päättelytila: Yrittää kytkeä pois tai minimoida. • Oma kehote: Lisää termejä ylös tai korvaa järjestelmäkehote vahvistuksen jälkeen."
   },
   "otourS4Title": {
     "message": "Muokkaa ponnahdusikkunan kielilistaa"
@@ -1686,7 +1686,7 @@
     "message": "Salli päättely (hitaampi, enemmän tokeneita)"
   },
   "optThinkingHint": {
-    "message": "Jotkin mallit miettivät oletuksena ennen vastausta, jolloin tekstitykset jäävät merkkiin “…” ja tulostetokenit moninkertaistuvat. Pois pyytää palveluntarjoajia kytkemään miettimisen pois ja ohittaa parametrin automaattisesti, jos malli hylkää sen."
+    "message": "Jotkin tekoälymallit pitävät pitkän päättelyn oletuksena päällä, jolloin tekstitys jää kohtaan „…“. Laajennus yrittää poistaa sen tai laskea minimiin."
   },
   "byoErrVertexRegion404": {
     "message": "Tämä malli ei ole saatavilla Vertex-avaimesi alueella. Napsauta yllä “Listaa mallit avaimellani” tarkistaaksesi saatavilla olevat mallit, tai käytä Google Gemini -palveluntarjoajaa."
@@ -1814,7 +1814,7 @@
     "message": "Päivitä yhteisön ulkoasut"
   },
   "skinCommunityHint": {
-    "message": "Avoimen lähdekoodin GitHub-lähetykset automaattisilla kontrastitarkistuksilla; haetaan julkisesta hakemistosta vain, kun napsautat Päivitä."
+    "message": "Teemoja julkisesta GitHub-luettelosta automaattisella kontrastitarkistuksella; ladataan vain napsauttamalla Päivitä."
   },
   "skinCommunityEmpty": {
     "message": "Yhteisön ulkoasuja ei ole vielä listattu."
@@ -2040,5 +2040,61 @@
         "content": "$1"
       }
     }
+  },
+  "optPrefetchFull": {
+    "message": "Koko raita: esikäännä taustalla (enemmän kiintiötä)"
+  },
+  "optPrefetchHintFull": {
+    "message": "Kääntää erissä nykyisestä kohdasta välimuistiin pitäen nykyisen rivin ensisijaisena. Erittäin pitkät videot (>45 min tai >800 riviä) palaavat automaattisesti Vakioon."
+  },
+  "byoErrBadKey": {
+    "message": "Tämä API-avain sisältää välilyöntejä, rivinvaihtoja tai muita kuin ASCII-merkkejä. Liitä vain pelkkä avain."
+  },
+  "menuSourceFree": {
+    "message": "Ilmainen MT · Vaihda AI:hin"
+  },
+  "menuSourceShared": {
+    "message": "Jaettu · $MODEL$",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      }
+    }
+  },
+  "menuSourceLocal": {
+    "message": "Paikallinen · Jaettu saatavilla"
+  },
+  "menuSourceSwitch": {
+    "message": "Vaihda"
+  },
+  "menuSourceLike": {
+    "message": "Hyvä"
+  },
+  "menuSourceLiked": {
+    "message": "Tykätty"
+  },
+  "menuSourceFlag": {
+    "message": "Ilmoita"
+  },
+  "poolPromptEnable": {
+    "message": "Ota käyttöön"
+  },
+  "poolPromptBodyReadOnly": {
+    "message": "Valinnainen ilmainen ominaisuus: käytä julkisten videoiden jaettuja AI-käännöksiä (alkuperäistekstejä, otsikoita tai henkilötietoja ei lähetetä koskaan)."
+  },
+  "poolSoftInviteText": {
+    "message": "Jaetaanko julkisten videoiden käännöksiä kiintiön säästämiseksi?"
+  },
+  "poolSoftInviteYes": {
+    "message": "Ota jakaminen käyttöön"
+  },
+  "poolSoftInviteNo": {
+    "message": "Ei nyt"
+  },
+  "poolVideoInviteMsg": {
+    "message": "25 AI-riviä käännetty — jaetaanko tämä julkinen video?"
+  },
+  "poolVideoInviteYes": {
+    "message": "Jaa"
   }
 }

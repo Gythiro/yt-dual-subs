@@ -83,7 +83,7 @@
     "message": "Info del motor"
   },
   "backendAuto": {
-    "message": "Auto (recomanat)"
+    "message": "Auto (YouTube / Google MT)"
   },
   "backendTlang": {
     "message": "Pista completa (YouTube)"
@@ -651,7 +651,7 @@
     "message": "Es va endevinar a partir de les preferències de llengua del teu navegador quan es va instal·lar l'extensió. Canvia-la aquí si l'endevinalla no és correcta — el popup la pot canviar en qualsevol moment."
   },
   "aboutBlurb": {
-    "message": "Una segona línia de subtítols per a YouTube: l'original en una línia, la traducció en l'altra, amb la lletra, el color i la posició al teu gust. Codi obert, de franc, sense anuncis."
+    "message": "Una segona línia de subtítols per a YouTube amb lletra, color i posició personalitzables. Codi visible, gratuït i sense anuncis (ús no comercial)."
   },
   "aboutPrivacy": {
     "message": "Per defecte, aquesta extensió no contacta cap servidor del desenvolupador ni recull estadístiques. El text dels subtítols només va al servei que has triat (i, si els actives, al proveïdor de veu o de resum que hagis triat). Les teves claus API es queden en aquest ordinador. Els botons opcionals d'actualització del catàleg de models Vertex i dels temes de la comunitat llegeixen JSON estàtic de gythiro.github.io només en fer-hi clic. Les traduccions AI compartides opcionals (desactivades per defecte) llegeixen grups k-anònims de prefix de 4 hex del teu punt d'accés *.workers.dev configurat i, només si acceptes compartir, pugen línies traduïdes i empremtes de subtítols de vídeos públics — mai subtítols d'origen en brut ni claus API."
@@ -1606,7 +1606,7 @@
     "message": "Opcions globals de clau pròpia: anticipació, raonament i prompts"
   },
   "otourS3Body": {
-    "message": "A la part inferior de Servei de traducció, s'aplica a tots els proveïdors amb clau pròpia: • Anticipació: Trieu Estàndard per a acceleracions fluides o Lleuger (les dues línies següents) per reduir la despesa d'API. • Mode de raonament: Desactiva per defecte les cadenes de pensament llargues per a subtítols més ràpids i barats. • Prompts de traducció personalitzats: Afegiu regles d'estil segures o desbloquegeu la substitució completa del prompt de sistema amb un restabliment d'un clic."
+    "message": "A la part inferior de «Servei de traducció», per a tots els proveïdors amb clau pròpia: • Lectura anticipada: Estàndard s'adapta a la velocitat, Estalvi tradueix les dues frases següents i Pista completa pretradueix el vídeo en segon pla (els molt llargs tornen a Estàndard). • Mode de raonament: Prova de desactivar-lo o baixar-lo al mínim. • Prompt personalitzat: Afegeix termes a dalt o sobreescriu el prompt del sistema després de confirmar."
   },
   "otourS4Title": {
     "message": "Personalitza el menú d'idiomes del popup"
@@ -1690,7 +1690,7 @@
     "message": "Permet el raonament (més lent, gasta més tokens)"
   },
   "optThinkingHint": {
-    "message": "Alguns models pensen abans de respondre per defecte, deixen els subtítols a “…” i multipliquen els tokens de sortida. Desactivat demana als proveïdors que desactivin el pensament i omet el paràmetre automàticament si un model el rebutja."
+    "message": "Alguns models d'IA activen per defecte un raonament llarg que alenteix els subtítols. L'extensió prova de desactivar-lo o reduir-lo al mínim; els models incompatibles s'ometen."
   },
   "byoErrVertexRegion404": {
     "message": "Aquest model no està disponible a la regió de la teva clau de Vertex. Prem “Llista els models amb la meva clau” a dalt per veure els models disponibles, o usa el proveïdor Google Gemini."
@@ -1818,7 +1818,7 @@
     "message": "Actualitza les aparences comunitàries"
   },
   "skinCommunityHint": {
-    "message": "Trameses de GitHub de codi obert amb comprovacions automàtiques de contrast; es llegeixen de l'índex públic només quan prems Actualitza."
+    "message": "Temes del catàleg públic de GitHub amb comprovació automàtica de contrast; només es carreguen en prémer Actualitzar."
   },
   "skinCommunityEmpty": {
     "message": "Encara no hi ha aparences de la comunitat a la llista."
@@ -2044,5 +2044,61 @@
         "content": "$1"
       }
     }
+  },
+  "optPrefetchFull": {
+    "message": "Pista completa: pretraduir en segon pla (més quota)"
+  },
+  "optPrefetchHintFull": {
+    "message": "Tradueix per lots des de la posició actual a la memòria cau en viu prioritzant la línia actual. Els vídeos molt llargs (>45 min o >800 línies) tornen a Estàndard."
+  },
+  "byoErrBadKey": {
+    "message": "Aquesta clau API conté espais, salts de línia o caràcters no ASCII. Enganxa només la clau."
+  },
+  "menuSourceFree": {
+    "message": "MT gratuïta · Canvia a IA"
+  },
+  "menuSourceShared": {
+    "message": "Compartit · $MODEL$",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      }
+    }
+  },
+  "menuSourceLocal": {
+    "message": "Local · Compartit llest"
+  },
+  "menuSourceSwitch": {
+    "message": "Canvia"
+  },
+  "menuSourceLike": {
+    "message": "Bé"
+  },
+  "menuSourceLiked": {
+    "message": "M'agrada"
+  },
+  "menuSourceFlag": {
+    "message": "Informa"
+  },
+  "poolPromptEnable": {
+    "message": "Activa"
+  },
+  "poolPromptBodyReadOnly": {
+    "message": "Funció gratuïta opcional: reutilitza traduccions d'IA compartides de vídeos públics (mai no s'hi pugen subtítols originals, títols ni dades personals)."
+  },
+  "poolSoftInviteText": {
+    "message": "Vols compartir traduccions públiques per estalviar quota?"
+  },
+  "poolSoftInviteYes": {
+    "message": "Activa l'enviament"
+  },
+  "poolSoftInviteNo": {
+    "message": "Ara no"
+  },
+  "poolVideoInviteMsg": {
+    "message": "25 línies d'IA traduïdes — comparteixes aquest vídeo públic?"
+  },
+  "poolVideoInviteYes": {
+    "message": "Comparteix"
   }
 }

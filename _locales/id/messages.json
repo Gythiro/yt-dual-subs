@@ -83,7 +83,7 @@
     "message": "Info engine"
   },
   "backendAuto": {
-    "message": "Otomatis (disarankan)"
+    "message": "Otomatis (YouTube / Google MT)"
   },
   "backendTlang": {
     "message": "Trek utuh (YouTube)"
@@ -651,7 +651,7 @@
     "message": "Ditebak dari preferensi bahasa browser kamu saat ekstensi dipasang. Ubah di sini kalau tebakannya salah — popup bisa mengubahnya kapan saja."
   },
   "aboutBlurb": {
-    "message": "Baris subtitle kedua untuk YouTube: yang asli di satu baris, terjemahan di baris lain, font, warna, dan posisi terserah kamu. Sumber terbuka, gratis, tanpa iklan."
+    "message": "Baris subtitel kedua untuk YouTube dengan font, warna, dan posisi yang bisa diatur. Kode sumber dapat dilihat, gratis, tanpa iklan (berbagi non-komersial)."
   },
   "aboutPrivacy": {
     "message": "Secara default, ekstensi ini tidak menghubungi server pengembang dan tidak mengumpulkan statistik. Teks subtitle hanya dikirim ke layanan yang Anda pilih (dan, jika diaktifkan, penyedia suara atau ringkasan yang Anda pilih). Kunci API Anda tetap di mesin ini. Tombol muat ulang opsional untuk katalog model Vertex dan skin komunitas hanya membaca JSON statis dari gythiro.github.io saat diklik. Terjemahan AI bersama opsional (nonaktif secara default) membaca bucket prefiks 4 heks k-anonim dari endpoint *.workers.dev yang Anda atur dan, hanya jika Anda memilih berbagi, mengunggah baris terjemahan dan sidik jari cue untuk video publik — tidak pernah teks sumber mentah atau kunci API."
@@ -1606,7 +1606,7 @@
     "message": "Opsi kunci sendiri global: lihat ke depan, penalaran & prompt"
   },
   "otourS3Body": {
-    "message": "Di bagian bawah Layanan terjemahan, berlaku untuk semua penyedia kunci sendiri: • Lihat ke depan: Pilih Standard untuk percepatan yang mulus atau Lean (dua baris berikutnya) untuk memangkas biaya API. • Mode penalaran: Menonaktifkan rantai berpikir panjang secara default untuk subtitle yang lebih cepat dan lebih murah. • Prompt terjemahan kustom: Tambahkan aturan gaya yang aman, atau buka penggantian prompt sistem penuh dengan reset sekali klik."
+    "message": "Di bagian bawah «Layanan terjemahan», berlaku untuk semua penyedia dengan kunci sendiri: • Pra-baca: Standar menyesuaikan kecepatan, Hemat hanya menerjemahkan dua kalimat berikutnya, Trek penuh menerjemahkan seluruh video di latar belakang. • Mode penalaran: Mencoba mematikan atau meminimalkan. • Prompt kustom: Tambahkan istilah di atas atau timpa prompt sistem setelah konfirmasi."
   },
   "otourS4Title": {
     "message": "Atur menu bahasa di popup"
@@ -1690,7 +1690,7 @@
     "message": "Izinkan penalaran (lebih lambat, memakai lebih banyak token)"
   },
   "optThinkingHint": {
-    "message": "Beberapa model berpikir dulu sebelum menjawab secara default, sehingga caption tertahan di “…” dan token keluaran berlipat. Mati meminta penyedia menonaktifkan thinking dan melewati parameter itu secara otomatis jika model menolaknya."
+    "message": "Beberapa model AI mengaktifkan penalaran panjang secara bawaan sehingga terjemahan tertahan di „…“. Ekstensi mencoba mematikannya atau menurunkannya ke tingkat terendah."
   },
   "byoErrVertexRegion404": {
     "message": "Model ini tidak tersedia di wilayah kunci Vertex Anda. Klik “Daftar model dengan kunci saya” di atas untuk memeriksa model yang tersedia, atau gunakan penyedia Google Gemini."
@@ -1818,7 +1818,7 @@
     "message": "Muat ulang skin komunitas"
   },
   "skinCommunityHint": {
-    "message": "Kiriman GitHub sumber terbuka dengan pemeriksaan kontras otomatis; diambil dari indeks publik hanya saat Anda mengetuk Muat ulang."
+    "message": "Tema dari katalog GitHub publik dengan pemeriksaan kontras otomatis; hanya dimuat saat Anda mengeklik Muat ulang."
   },
   "skinCommunityEmpty": {
     "message": "Belum ada skin komunitas yang tercantum."
@@ -2044,5 +2044,61 @@
         "content": "$1"
       }
     }
+  },
+  "optPrefetchFull": {
+    "message": "Trek penuh: terjemahkan di latar belakang (lebih banyak kuota)"
+  },
+  "optPrefetchHintFull": {
+    "message": "Menerjemahkan secara batch dari posisi saat ini ke cache langsung sambil memprioritaskan baris aktif. Video sangat panjang (>45 menit atau >800 baris) otomatis kembali ke Standar."
+  },
+  "byoErrBadKey": {
+    "message": "Kunci API ini mengandung spasi, baris baru, atau karakter non-ASCII. Tempelkan hanya kuncinya saja."
+  },
+  "menuSourceFree": {
+    "message": "MT gratis · Ganti ke AI"
+  },
+  "menuSourceShared": {
+    "message": "Berbagi · $MODEL$",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      }
+    }
+  },
+  "menuSourceLocal": {
+    "message": "Lokal · Berbagi tersedia"
+  },
+  "menuSourceSwitch": {
+    "message": "Ganti"
+  },
+  "menuSourceLike": {
+    "message": "Bagus"
+  },
+  "menuSourceLiked": {
+    "message": "Disukai"
+  },
+  "menuSourceFlag": {
+    "message": "Laporkan"
+  },
+  "poolPromptEnable": {
+    "message": "Aktifkan"
+  },
+  "poolPromptBodyReadOnly": {
+    "message": "Fitur gratis opsional: gunakan kembali terjemahan AI bersama untuk video publik (subtitel asli, judul, dan data pribadi tidak pernah diunggah)."
+  },
+  "poolSoftInviteText": {
+    "message": "Bagikan terjemahan video publik untuk membantu menghemat kuota?"
+  },
+  "poolSoftInviteYes": {
+    "message": "Aktifkan berbagi"
+  },
+  "poolSoftInviteNo": {
+    "message": "Nanti saja"
+  },
+  "poolVideoInviteMsg": {
+    "message": "25 baris AI diterjemahkan — bagikan video publik ini?"
+  },
+  "poolVideoInviteYes": {
+    "message": "Bagikan"
   }
 }

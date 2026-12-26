@@ -80,7 +80,7 @@
     "message": "Thông tin công cụ"
   },
   "backendAuto": {
-    "message": "Tự động (khuyên dùng)"
+    "message": "Tự động (YouTube / Google MT)"
   },
   "backendTlang": {
     "message": "Toàn phụ đề (YouTube)"
@@ -549,7 +549,7 @@
     "message": "Phiên bản"
   },
   "aboutBlurb": {
-    "message": "Một dòng phụ đề thứ hai cho YouTube: bản gốc một dòng, bản dịch dòng kia, phông chữ, màu và vị trí do bạn chọn. Mã nguồn mở, miễn phí, không quảng cáo."
+    "message": "Thêm dòng phụ đề thứ hai cho YouTube với phông, màu và vị trí tùy chỉnh. Mã nguồn công khai để kiểm tra, miễn phí, không quảng cáo (phi thương mại)."
   },
   "aboutPrivacy": {
     "message": "Mặc định, tiện ích này không liên hệ máy chủ nhà phát triển và không thu thập thống kê. Văn bản phụ đề chỉ gửi tới dịch vụ bạn chọn (và, nếu bạn bật, nhà cung cấp giọng nói hoặc tóm tắt bạn chọn). Khóa API của bạn ở lại máy này. Nút làm mới tùy chọn cho danh mục mô hình Vertex và giao diện cộng đồng chỉ đọc JSON tĩnh từ gythiro.github.io khi được nhấn. Bản dịch AI dùng chung tùy chọn (mặc định tắt) đọc các nhóm tiền tố 4 hex k-ẩn danh từ endpoint *.workers.dev bạn đã cấu hình và, chỉ khi bạn chọn chia sẻ, tải lên các dòng đã dịch cùng dấu vân tay cue cho video công khai — không bao giờ gồm phụ đề nguồn thô hay khóa API."
@@ -1602,7 +1602,7 @@
     "message": "Tùy chọn khóa riêng toàn cục: xem trước, suy luận & prompt"
   },
   "otourS3Body": {
-    "message": "Ở cuối Dịch vụ dịch, áp dụng cho mọi nhà cung cấp dùng khóa riêng: • Xem trước: Chọn Standard để tăng tốc mượt hoặc Lean (hai dòng tiếp theo) để giảm chi phí API. • Chế độ suy luận: Mặc định tắt chuỗi suy nghĩ dài để phụ đề nhanh hơn và rẻ hơn. • Prompt dịch tùy chỉnh: Thêm quy tắc phong cách an toàn, hoặc mở khóa ghi đè toàn bộ prompt hệ thống với đặt lại một chạm."
+    "message": "Ở cuối mục «Dịch vụ dịch», áp dụng cho mọi nhà cung cấp dùng khóa riêng: • Dịch trước: Chuẩn tự thích ứng tốc độ, Tiết kiệm chỉ dịch hai câu kế, Cả video dịch nền toàn bộ (video quá dài tự quay về Chuẩn). • Chế độ suy luận: Tự thử tắt hoặc hạ xuống mức thấp nhất. • Prompt tùy chỉnh: Thêm thuật ngữ ở trên hoặc xác nhận để ghi đè toàn bộ prompt hệ thống và đặt lại bằng một lần bấm."
   },
   "otourS4Title": {
     "message": "Tùy biến danh sách ngôn ngữ popup"
@@ -1686,7 +1686,7 @@
     "message": "Cho phép suy luận (chậm hơn, tốn token hơn)"
   },
   "optThinkingHint": {
-    "message": "Một số mô hình mặc định suy nghĩ trước khi trả lời, khiến phụ đề đứng ở “…” và nhân số token đầu ra. Tắt sẽ yêu cầu nhà cung cấp tắt suy nghĩ, và tự bỏ tham số nếu mô hình từ chối."
+    "message": "Một số mô hình AI mặc định bật suy luận dài khiến phụ đề chậm. Tiện ích tự thử tắt hoặc hạ xuống mức thấp nhất; mô hình không hỗ trợ sẽ tự bỏ qua."
   },
   "byoErrVertexRegion404": {
     "message": "Mô hình này không khả dụng ở vùng của khóa Vertex. Nhấn “Liệt kê mô hình bằng khóa của tôi” phía trên để xem mô hình khả dụng, hoặc dùng nhà cung cấp Google Gemini."
@@ -1814,7 +1814,7 @@
     "message": "Làm mới giao diện cộng đồng"
   },
   "skinCommunityHint": {
-    "message": "Bài gửi mã nguồn mở trên GitHub, có kiểm tra tương phản tự động; chỉ tải từ chỉ mục công khai khi bạn nhấn Làm mới."
+    "message": "Giao diện từ kho GitHub công khai đã kiểm tra độ tương phản; chỉ tải khi bạn bấm Làm mới."
   },
   "skinCommunityEmpty": {
     "message": "Chưa có giao diện cộng đồng nào."
@@ -2040,5 +2040,61 @@
         "content": "$1"
       }
     }
+  },
+  "optPrefetchFull": {
+    "message": "Cả video: dịch nền toàn bộ (tốn thêm hạn mức)"
+  },
+  "optPrefetchHintFull": {
+    "message": "Dịch theo lô từ vị trí hiện tại vào bộ nhớ đệm trực tiếp, vẫn ưu tiên dòng đang xem. Video quá dài (>45 phút hoặc >800 dòng) tự quay về Chuẩn."
+  },
+  "byoErrBadKey": {
+    "message": "Khóa API chứa khoảng trắng, xuống dòng hoặc ký tự không phải ASCII. Vui lòng chỉ dán riêng khóa."
+  },
+  "menuSourceFree": {
+    "message": "Dịch miễn phí · Dùng AI"
+  },
+  "menuSourceShared": {
+    "message": "Chia sẻ · $MODEL$",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      }
+    }
+  },
+  "menuSourceLocal": {
+    "message": "Cục bộ · Có bản chia sẻ"
+  },
+  "menuSourceSwitch": {
+    "message": "Đổi"
+  },
+  "menuSourceLike": {
+    "message": "Tốt"
+  },
+  "menuSourceLiked": {
+    "message": "Đã thích"
+  },
+  "menuSourceFlag": {
+    "message": "Báo lỗi"
+  },
+  "poolPromptEnable": {
+    "message": "Bật lên"
+  },
+  "poolPromptBodyReadOnly": {
+    "message": "Tính năng miễn phí tùy chọn: dùng bản dịch AI chia sẻ cho video công khai (không tải phụ đề gốc, tiêu đề hay dữ liệu cá nhân)."
+  },
+  "poolSoftInviteText": {
+    "message": "Chia sẻ bản dịch video công khai để giúp mọi người tiết kiệm?"
+  },
+  "poolSoftInviteYes": {
+    "message": "Bật chia sẻ"
+  },
+  "poolSoftInviteNo": {
+    "message": "Để sau"
+  },
+  "poolVideoInviteMsg": {
+    "message": "Đã dịch 25 dòng AI — chia sẻ video công khai này?"
+  },
+  "poolVideoInviteYes": {
+    "message": "Chia sẻ"
   }
 }

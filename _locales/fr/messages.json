@@ -80,7 +80,7 @@
     "message": "Infos moteur"
   },
   "backendAuto": {
-    "message": "Auto (recommandé)"
+    "message": "Auto (YouTube / Google MT)"
   },
   "backendTlang": {
     "message": "Piste complète (YouTube)"
@@ -549,7 +549,7 @@
     "message": "Version"
   },
   "aboutBlurb": {
-    "message": "Une seconde ligne de sous-titres pour YouTube : l’original sur une ligne, la traduction sur l’autre, police, couleur et position au choix. Open source, gratuit, sans pub."
+    "message": "Une seconde ligne de sous-titres pour YouTube : original et traduction personnalisables. Code source consultable, gratuit, sans publicité (partage non commercial)."
   },
   "aboutPrivacy": {
     "message": "Par défaut, cette extension ne contacte aucun serveur du développeur et ne collecte aucune statistique. Le texte des sous-titres n’est envoyé qu’au service que vous avez choisi (et, si vous les activez, à votre fournisseur de synthèse vocale ou de résumé). Vos clés API restent sur cette machine. Les boutons de rafraîchissement facultatifs du catalogue de modèles Vertex et des skins communautaires lisent un JSON statique depuis gythiro.github.io uniquement au clic. Les traductions IA partagées facultatives (désactivées par défaut) lisent des buckets k-anonymes à préfixe de 4 caractères hexadécimaux depuis votre point de terminaison *.workers.dev configuré et, seulement si vous acceptez le partage, envoient les lignes traduites et les empreintes de répliques des vidéos publiques — jamais les sous-titres sources bruts ni les clés API."
@@ -1602,7 +1602,7 @@
     "message": "Options globales de clé personnelle : anticipation, raisonnement et invites"
   },
   "otourS3Body": {
-    "message": "En bas de Service de traduction, s’applique à tous les fournisseurs à clé personnelle : • Anticipation : Choisissez Standard pour des accélérations fluides ou Lean (les deux lignes suivantes) pour réduire les dépenses API. • Mode raisonnement : Désactive par défaut les longues chaînes de réflexion pour des sous-titres plus rapides et moins chers. • Invites de traduction personnalisées : Ajoutez des règles de style sûres, ou débloquez le remplacement complet de l’invite système avec une réinitialisation en un clic."
+    "message": "En bas de « Service de traduction », pour tous les fournisseurs avec votre clé : • Prélecture : Standard s’adapte à la vitesse, Économe traduit seulement les deux phrases suivantes, Piste entière prétraduit la vidéo en arrière-plan (les très longues vidéos repassent en Standard). • Mode raisonnement : Tente de le désactiver ou de le réduire au minimum. • Prompt personnalisé : Ajoutez des termes en haut, ou remplacez le prompt système après confirmation avec réinitialisation en un clic."
   },
   "otourS4Title": {
     "message": "Personnaliser le menu des langues"
@@ -1686,7 +1686,7 @@
     "message": "Autoriser le raisonnement (plus lent, plus de jetons)"
   },
   "optThinkingHint": {
-    "message": "Certains modèles réfléchissent avant de répondre par défaut, ce qui laisse les sous-titres sur « … » et multiplie les jetons de sortie. Désactivé demande aux fournisseurs de couper le raisonnement et ignore automatiquement le paramètre si un modèle le refuse."
+    "message": "Certains modèles IA activent par défaut un long raisonnement qui ralentit les sous-titres. L’extension tente de le désactiver ou de le réduire au minimum ; les modèles non compatibles sont ignorés."
   },
   "byoErrVertexRegion404": {
     "message": "Ce modèle n’est pas disponible dans la région de votre clé Vertex. Cliquez sur « Lister les modèles avec ma clé » ci-dessus pour voir les modèles disponibles, ou utilisez le fournisseur Google Gemini."
@@ -1814,7 +1814,7 @@
     "message": "Actualiser les thèmes communautaires"
   },
   "skinCommunityHint": {
-    "message": "Soumissions GitHub open source avec contrôle de contraste automatique ; lues depuis l’index public uniquement au clic sur Actualiser."
+    "message": "Thèmes issus du catalogue public GitHub avec contrôle de contraste automatique ; chargés uniquement au clic sur Actualiser."
   },
   "skinCommunityEmpty": {
     "message": "Aucun thème communautaire pour l’instant."
@@ -2040,5 +2040,61 @@
         "content": "$1"
       }
     }
+  },
+  "optPrefetchFull": {
+    "message": "Piste entière : prétraduire en arrière-plan (plus de quota)"
+  },
+  "optPrefetchHintFull": {
+    "message": "Traduit par lots depuis la position actuelle vers le cache en direct. La ligne affichée reste prioritaire ; les vidéos très longues (>45 min ou >800 lignes) repassent en Standard."
+  },
+  "byoErrBadKey": {
+    "message": "Cette clé API contient des espaces, retours à la ligne ou caractères non ASCII. Collez uniquement la clé."
+  },
+  "menuSourceFree": {
+    "message": "Traduction gratuite · IA"
+  },
+  "menuSourceShared": {
+    "message": "Partagé · $MODEL$",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      }
+    }
+  },
+  "menuSourceLocal": {
+    "message": "Local · Partage prêt"
+  },
+  "menuSourceSwitch": {
+    "message": "Changer"
+  },
+  "menuSourceLike": {
+    "message": "Bien"
+  },
+  "menuSourceLiked": {
+    "message": "Aimé"
+  },
+  "menuSourceFlag": {
+    "message": "Signaler"
+  },
+  "poolPromptEnable": {
+    "message": "Activer"
+  },
+  "poolPromptBodyReadOnly": {
+    "message": "Fonction gratuite optionnelle : réutiliser les traductions IA partagées de vidéos publiques (aucune source, titre ou donnée personnelle envoyée)."
+  },
+  "poolSoftInviteText": {
+    "message": "Partager vos traductions publiques pour aider les autres ?"
+  },
+  "poolSoftInviteYes": {
+    "message": "Activer le partage"
+  },
+  "poolSoftInviteNo": {
+    "message": "Plus tard"
+  },
+  "poolVideoInviteMsg": {
+    "message": "25 lignes IA traduites — partager cette vidéo publique ?"
+  },
+  "poolVideoInviteYes": {
+    "message": "Partager"
   }
 }

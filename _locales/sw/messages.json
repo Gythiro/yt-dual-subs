@@ -83,7 +83,7 @@
     "message": "Maelezo ya injini"
   },
   "backendAuto": {
-    "message": "Otomatiki (inapendekezwa)"
+    "message": "Otomatiki (YouTube / Google MT)"
   },
   "backendTlang": {
     "message": "Mkondo wa manukuu (YouTube)"
@@ -651,7 +651,7 @@
     "message": "Ilikisiwa kutoka mapendeleo ya lugha ya kivinjari chako kiendelezi kilipowekwa. Ibadilishe hapa kama kisia si sahihi — ibukizi inaweza kuibadilisha wakati wowote."
   },
   "aboutBlurb": {
-    "message": "Mstari wa pili wa manukuu kwa YouTube: asili kwenye mstari mmoja, tafsiri kwenye mwingine; fonti, rangi na nafasi unazichagua wewe. Chanzo huria, bila malipo, bila matangazo."
+    "message": "Mstari wa pili wa manukuu kwa YouTube wenye fonti, rangi na nafasi unayoweza kubadilisha. Msimbo chanzo unaonekana, bure, bila matangazo (kushiriki kusiko kwa kibiashara)."
   },
   "aboutPrivacy": {
     "message": "Kwa chaguo-msingi, kiendelezi hiki hakiwasiliani na seva ya msanidi na hakikusanyi takwimu. Maandishi ya manukuu huenda tu kwa huduma uliyochagua (na, ukiziwasha, mtoa huduma wa sauti au muhtasari uliyemchagua). Funguo zako za API zinabaki kwenye kompyuta hii. Vitufe vya hiari vya kuonyesha upya katalogi ya modeli za Vertex AI na ngozi za jamii husoma JSON tuli kutoka gythiro.github.io unapobofya tu. Tafsiri shiriki za AI za hiari (zimezimwa kwa chaguo-msingi) husoma ndoo za k-anonymous za kiambishi cha hex 4 kutoka kwenye endpoint yako iliyosanidiwa ya *.workers.dev na, ukichagua kushiriki tu, hupakia mistari iliyotafsiriwa na alama za cue kwa video za umma — kamwe si manukuu ghafi ya chanzo wala funguo za API."
@@ -1606,7 +1606,7 @@
     "message": "Chaguo za kimataifa za ufunguo wako: kuangalia mbele, hoja na vidokezo"
   },
   "otourS3Body": {
-    "message": "Chini ya Huduma ya tafsiri, ikitumika kwa watoa huduma wote wa ufunguo wako: • Angalia mbele: Chagua Kawaida kwa kasi laini au Nyepesi (mistari miwili inayofuata) ili kupunguza matumizi ya API. • Hali ya hoja: Huzima minyororo mirefu ya kufikiri kwa chaguo-msingi kwa manukuu ya haraka na nafuu. • Vidokezo maalum vya tafsiri: Ongeza sheria salama za mtindo, au fungua ubatilishaji kamili wa kidokezo cha mfumo kwa kuweka upya kwa mbofyo mmoja."
+    "message": "Chini ya «Huduma ya tafsiri», kwa watoa huduma wote wenye ufunguo wako: • Kusoma mbele: Kawaida hufuata kasi, Akiba hutafsiri sentensi mbili zinazofuata tu, Wimbo mzima hutafsiri video chinichini. • Hali ya kufikiri: Hujaribu kuizima au kuipunguza. • Prompt maalum: Ongeza istilahi juu au ubadilishe prompt ya mfumo baada ya uthibitisho."
   },
   "otourS4Title": {
     "message": "Rekebisha orodha ya lugha za popup"
@@ -1690,7 +1690,7 @@
     "message": "Ruhusu kufikiri (polepole, hutumia tokeni nyingi)"
   },
   "optThinkingHint": {
-    "message": "Baadhi ya modeli hufikiri kwanza kabla ya kujibu kwa chaguo-msingi, na kuacha manukuu kwenye “…” na kuzidisha tokeni za matokeo. Zima huwaomba watoa huduma kuzima kufikiri na huruka kigezo chenyewe ikiwa modeli inakikataa."
+    "message": "Baadhi ya miundo ya AI huwasha fikra ndefu kwa chaguomsingi na kuchelewesha manukuu kwenye „…“. Kiendelezi hujaribu kuizima au kuipunguza hadi kiwango cha chini."
   },
   "byoErrVertexRegion404": {
     "message": "Modeli hii haipatikani katika eneo la ufunguo wako wa Vertex. Bonyeza “Orodhesha modeli kwa ufunguo wangu” hapo juu kuangalia modeli zilizopo, au tumia mtoa huduma wa Google Gemini."
@@ -1818,7 +1818,7 @@
     "message": "Onyesha upya mandhari za jamii"
   },
   "skinCommunityHint": {
-    "message": "Mawasilisho ya GitHub ya chanzo huria yenye ukaguzi wa kiotomatiki wa utofautishaji; huchukuliwa kutoka kwenye faharasa ya umma unapobofya Onyesha upya tu."
+    "message": "Mandhari kutoka orodha ya umma ya GitHub zenye ukaguzi otomatiki wa utofautishaji; hupakiwa tu unapobonyeza Onyesha upya."
   },
   "skinCommunityEmpty": {
     "message": "Bado hakuna mandhari za jamii zilizoorodheshwa."
@@ -2044,5 +2044,61 @@
         "content": "$1"
       }
     }
+  },
+  "optPrefetchFull": {
+    "message": "Wimbo mzima: tafsiri chinichini (kiasi zaidi)"
+  },
+  "optPrefetchHintFull": {
+    "message": "Hutafsiri kwa mafungu kuanzia mahali ulipo hadi kwenye akiba huku mstari wa sasa ukipewa kipaumbele. Video ndefu sana (>dakika 45 au >mistari 800) hurudi Kawaida otomatiki."
+  },
+  "byoErrBadKey": {
+    "message": "Ufunguo huu wa API una nafasi, mistari mipya au herufi zisizo za ASCII. Bandika ufunguo pekee."
+  },
+  "menuSourceFree": {
+    "message": "MT ya bure · Badili kwenda AI"
+  },
+  "menuSourceShared": {
+    "message": "Imeshirikiwa · $MODEL$",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      }
+    }
+  },
+  "menuSourceLocal": {
+    "message": "Ya ndani · Iliyoshirikiwa ipo"
+  },
+  "menuSourceSwitch": {
+    "message": "Badili"
+  },
+  "menuSourceLike": {
+    "message": "Nzuri"
+  },
+  "menuSourceLiked": {
+    "message": "Imependwa"
+  },
+  "menuSourceFlag": {
+    "message": "Ripoti"
+  },
+  "poolPromptEnable": {
+    "message": "Washa"
+  },
+  "poolPromptBodyReadOnly": {
+    "message": "Kipengele cha bure cha hiari: tumia tena tafsiri za AI zilizoshirikiwa kwa video za umma (manukuu asili, vichwa na data binafsi havipakiwi kamwe)."
+  },
+  "poolSoftInviteText": {
+    "message": "Shiriki tafsiri za video za umma ili kusaidia kuokoa kiasi?"
+  },
+  "poolSoftInviteYes": {
+    "message": "Washa kushiriki"
+  },
+  "poolSoftInviteNo": {
+    "message": "Si sasa"
+  },
+  "poolVideoInviteMsg": {
+    "message": "Mistari 25 ya AI imetafsiriwa — shiriki video hii ya umma?"
+  },
+  "poolVideoInviteYes": {
+    "message": "Shiriki"
   }
 }

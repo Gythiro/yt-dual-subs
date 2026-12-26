@@ -80,7 +80,7 @@
     "message": "엔진 정보"
   },
   "backendAuto": {
-    "message": "자동 (권장)"
+    "message": "자동 (YouTube / Google 기계번역)"
   },
   "backendTlang": {
     "message": "전체 트랙 (YouTube)"
@@ -549,7 +549,7 @@
     "message": "버전"
   },
   "aboutBlurb": {
-    "message": "YouTube용 두 번째 자막 줄: 한 줄에는 원문, 다른 줄에는 번역. 글꼴, 색, 위치는 직접 정할 수 있습니다. 오픈 소스, 무료, 광고 없음."
+    "message": "YouTube에 원문과 번역 두 줄 자막을 추가합니다. 글꼴·색상·위치를 자유롭게 설정할 수 있습니다. 소스 공개·무료·광고 없음(비상업 공유)."
   },
   "aboutPrivacy": {
     "message": "기본적으로 이 확장 프로그램은 개발자 서버에 연결하지 않으며 통계도 수집하지 않습니다. 자막 텍스트는 선택한 서비스로만 전송됩니다(음성 또는 요약 기능을 켠 경우 선택한 제공업체로도 전송). API 키는 이 기기에만 저장됩니다. Vertex 모델 목록과 커뮤니티 스킨의 선택적 새로고침 버튼은 클릭했을 때만 gythiro.github.io의 정적 JSON을 읽습니다. 선택적 공유 AI 번역(기본 꺼짐)은 설정한 *.workers.dev 엔드포인트에서 k-익명 4자리 16진 접두 버킷을 읽고, 공유에 동의한 경우에만 공개 영상의 번역된 줄과 큐 지문을 업로드합니다. 원본 자막이나 API 키는 절대 업로드하지 않습니다."
@@ -1602,7 +1602,7 @@
     "message": "자체 키 전역 옵션: 미리 읽기, 추론 및 프롬프트"
   },
   "otourS3Body": {
-    "message": "번역 서비스 하단에 있으며 자체 키를 쓰는 모든 제공자에 적용됩니다: • 미리 읽기: 부드러운 속도 향상을 위해 표준을, API 비용을 줄이려면 간소(다음 두 줄)를 선택합니다. • 추론 모드: 더 빠르고 저렴한 자막을 위해 긴 사고 과정을 기본으로 끕니다. • 사용자 지정 번역 프롬프트: 안전한 스타일 규칙을 추가하거나, 한 번 클릭으로 재설정할 수 있는 시스템 프롬프트 전체 재정의를 잠금 해제합니다."
+    "message": "「번역 서비스」 하단에 있으며 모든 자체 키 제공업체에 적용됩니다: • 미리 읽기: 표준은 재생 속도에 맞추고, 절약은 다음 두 문장만, 전체는 백그라운드에서 영상 전체를 미리 번역합니다(긴 영상은 표준으로 자동 복귀). • 추론 모드: 기본으로 끄거나 최소 수준으로 낮춥니다. • 사용자 정의 프롬프트: 위쪽에서 용어를 안전하게 추가하고, 확인 체크 후 전체 시스템 프롬프트를 덮어쓰거나 한 번에 복원할 수 있습니다."
   },
   "otourS4Title": {
     "message": "팝업의 \"번역 언어 목록\" 정리"
@@ -1686,7 +1686,7 @@
     "message": "추론 허용 (더 느림, 토큰 더 사용)"
   },
   "optThinkingHint": {
-    "message": "일부 모델은 기본적으로 답하기 전에 생각하느라 자막이 “…”에 머물고 출력 토큰이 늘어납니다. 끄기는 제공자에게 생각을 끄도록 요청하며, 모델이 거부하면 해당 매개변수를 자동으로 건너뜁니다."
+    "message": "일부 AI 모델은 긴 추론이 기본으로 켜져 있어 자막이 \"…\"에 머무르고 토큰이 늘어납니다. 기본으로 끄거나 최소 수준으로 낮추며, 미지원 모델은 자동으로 건너뜁니다."
   },
   "byoErrVertexRegion404": {
     "message": "이 모델은 Vertex 키의 리전에서 사용할 수 없습니다. 위의 “내 키로 모델 목록”을 눌러 사용 가능한 모델을 확인하거나 Google Gemini 제공자를 사용하세요."
@@ -1814,7 +1814,7 @@
     "message": "커뮤니티 스킨 새로고침"
   },
   "skinCommunityHint": {
-    "message": "자동 대비 검사를 거친 오픈소스 GitHub 제출물입니다. 새로고침을 누를 때만 공개 색인에서 가져옵니다."
+    "message": "공개 GitHub 스킨 저장소의 제출 스킨(대비 자동 검증). 새로고침을 누를 때만 공개 인덱스를 불러옵니다."
   },
   "skinCommunityEmpty": {
     "message": "아직 등록된 커뮤니티 스킨이 없습니다."
@@ -2040,5 +2040,61 @@
         "content": "$1"
       }
     }
+  },
+  "optPrefetchFull": {
+    "message": "전체: 시청 중 백그라운드 전체 번역 (할당량 더 사용)"
+  },
+  "optPrefetchHintFull": {
+    "message": "현재 재생 위치부터 묶음으로 미리 번역해 캐시에 즉시 저장합니다. 현재 줄은 우선 처리되며, 긴 영상(45분 또는 800줄 초과)은 자동으로 표준 모드로 전환됩니다."
+  },
+  "byoErrBadKey": {
+    "message": "API 키에 공백, 줄바꿈 또는 영문 이외 문자가 포함되어 있습니다. 앞뒤 설명이나 공백 없이 키만 붙여 넣어 주세요."
+  },
+  "menuSourceFree": {
+    "message": "무료 번역 · AI 전환"
+  },
+  "menuSourceShared": {
+    "message": "공유 · $MODEL$",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      }
+    }
+  },
+  "menuSourceLocal": {
+    "message": "로컬 · 공유 가능"
+  },
+  "menuSourceSwitch": {
+    "message": "바꾸기"
+  },
+  "menuSourceLike": {
+    "message": "좋아요"
+  },
+  "menuSourceLiked": {
+    "message": "추천됨"
+  },
+  "menuSourceFlag": {
+    "message": "신고"
+  },
+  "poolPromptEnable": {
+    "message": "사용 켜기"
+  },
+  "poolPromptBodyReadOnly": {
+    "message": "선택 무료 기능: 공개 영상의 공유 AI 번역을 재사용합니다(원본 자막·제목·개인정보는 업로드하지 않습니다)."
+  },
+  "poolSoftInviteText": {
+    "message": "공개 영상 번역을 공유해 다른 사람과 나눌까요?"
+  },
+  "poolSoftInviteYes": {
+    "message": "공유 켜기"
+  },
+  "poolSoftInviteNo": {
+    "message": "나중에"
+  },
+  "poolVideoInviteMsg": {
+    "message": "AI로 25줄 번역했습니다. 이 공개 영상을 공유할까요?"
+  },
+  "poolVideoInviteYes": {
+    "message": "공유하기"
   }
 }

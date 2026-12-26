@@ -80,7 +80,7 @@
     "message": "Mootori teave"
   },
   "backendAuto": {
-    "message": "Automaatne (soovitatav)"
+    "message": "Automaatne (YouTube / Google MT)"
   },
   "backendTlang": {
     "message": "Kogu rada (YouTube)"
@@ -549,7 +549,7 @@
     "message": "Versioon"
   },
   "aboutBlurb": {
-    "message": "Teine subtiitririda YouTube'ile: originaal ühel real, tõlge teisel; font, värv ja asukoht on sinu valida. Avatud lähtekood, tasuta, reklaamideta."
+    "message": "Teine subtiitririda YouTube'i jaoks kohandatava fondi, värvi ja asukohaga. Nähtav lähtekood, tasuta ja reklaamivaba (mitteäriline jagamine)."
   },
   "aboutPrivacy": {
     "message": "Vaikimisi ei võta see laiendus ühendust arendaja serveriga ega kogu statistikat. Subtiitritekst läheb ainult sinu valitud teenusesse (ja kui need sisse lülitad, siis valitud kõne- või kokkuvõtteteenuse pakkujale). Sinu API-võtmed jäävad sellesse seadmesse. Valikulised värskendusnupud Vertex mudelikataloogi ja kogukonna kestade jaoks loevad staatilist JSON-i aadressilt gythiro.github.io ainult klõpsamisel. Valikulised jagatud AI-tõlked (vaikimisi väljas) loevad k-anonüümseid 4-hex-eesliite ämbreid sinu seadistatud *.workers.dev lõpp-punktist ja ainult siis, kui nõustud jagamisega, laaditakse üles avalike videote tõlgitud read ja subtiitriridade sõrmejäljed — mitte kunagi tooreid lähtesubtiitreid ega API-võtmeid."
@@ -1602,7 +1602,7 @@
     "message": "Globaalsed oma võtme valikud: ettenägemine, arutlus ja viibad"
   },
   "otourS3Body": {
-    "message": "Tõlketeenuse allosas, kehtib kõigile oma võtme pakkujatele: • Ettenägemine: Vali Standard sujuvaks kiirenduseks või Lean (järgmised kaks rida), et vähendada API kulusid. • Arutlusrežiim: Keelab vaikimisi pikad mõtteahelad kiiremate ja odavamate subtiitrite jaoks. • Kohandatud tõlkeviibad: Lisa ohutud stiilireeglid või ava täielik süsteemiviiba asendus ühe klõpsuga lähtestamisega."
+    "message": "Jaotise «Tõlketeenus» allosas kõigile oma võtmega teenusepakkujatele: • Ettelugemine: Standard kohandub kiirusega, Säästlik tõlgib vaid kaks järgmist lauset, Kogu rada tõlgib video taustal ette (väga pikad videod lähevad tagasi Standardile). • Arutlusrežiim: Püüab mõtlemise välja lülitada või miinimumini viia. • Kohandatud viip: Lisa termineid ülal või kirjuta süsteemiviip pärast kinnitust üle."
   },
   "otourS4Title": {
     "message": "Kohanda hüpikakna keelemenüüd"
@@ -1686,7 +1686,7 @@
     "message": "Luba mõtlemine (aeglasem, rohkem tokeneid)"
   },
   "optThinkingHint": {
-    "message": "Mõned mudelid mõtlevad enne vastamist vaikimisi, jättes subtiitrid „…“ peale ja mitmekordistades väljundtokeneid. Väljas palub pakkujatel mõtlemise välja lülitada ja jätab parameetri automaatselt vahele, kui mudel selle tagasi lükkab."
+    "message": "Mõned AI-mudelid lülitavad vaikimisi sisse pika mõtlemise, mis jätab subtiitrid olekusse „…“. Laiendus püüab selle välja lülitada või miinimumini viia."
   },
   "byoErrVertexRegion404": {
     "message": "See mudel pole teie Vertexi võtme piirkonnas saadaval. Klõpsake ülal „Loetle mudelid minu võtmega“, et kontrollida saadaolevaid mudeleid, või kasutage Google Gemini pakkujat."
@@ -1814,7 +1814,7 @@
     "message": "Värskenda kogukonna kujundusi"
   },
   "skinCommunityHint": {
-    "message": "Avatud lähtekoodiga GitHubi esildised automaatse kontrastkontrolliga; laaditakse avalikust indeksist ainult siis, kui klõpsate Värskenda."
+    "message": "Teemad avalikust GitHubi kataloogist automaatse kontrastikontrolliga; laaditakse ainult nupul Värskenda klõpsates."
   },
   "skinCommunityEmpty": {
     "message": "Kogukonna kujundusi pole veel loetletud."
@@ -2040,5 +2040,61 @@
         "content": "$1"
       }
     }
+  },
+  "optPrefetchFull": {
+    "message": "Kogu rada: eeltõlgi taustal (rohkem kvooti)"
+  },
+  "optPrefetchHintFull": {
+    "message": "Tõlgib partiidena praegusest kohast vahemällu, hoides aktiivse rea eelisjärjekorras. Väga pikad videod (>45 min või >800 rida) naasevad automaatselt Standardile."
+  },
+  "byoErrBadKey": {
+    "message": "See API-võti sisaldab tühikuid, reavahetusi või mitte-ASCII märke. Kleebi ainult võti ise."
+  },
+  "menuSourceFree": {
+    "message": "Tasuta MT · Vaheta AI-le"
+  },
+  "menuSourceShared": {
+    "message": "Jagatud · $MODEL$",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      }
+    }
+  },
+  "menuSourceLocal": {
+    "message": "Kohalik · Jagatud saadaval"
+  },
+  "menuSourceSwitch": {
+    "message": "Vaheta"
+  },
+  "menuSourceLike": {
+    "message": "Hea"
+  },
+  "menuSourceLiked": {
+    "message": "Meeldib"
+  },
+  "menuSourceFlag": {
+    "message": "Teata"
+  },
+  "poolPromptEnable": {
+    "message": "Lülita sisse"
+  },
+  "poolPromptBodyReadOnly": {
+    "message": "Valikuline tasuta funktsioon: kasuta avalike videote jagatud AI-tõlkeid (algsubtiitreid, pealkirju ega isikuandmeid ei laadita kunagi üles)."
+  },
+  "poolSoftInviteText": {
+    "message": "Jaga avalikke tõlkeid, et säästa teiste kvooti?"
+  },
+  "poolSoftInviteYes": {
+    "message": "Lülita jagamine sisse"
+  },
+  "poolSoftInviteNo": {
+    "message": "Mitte praegu"
+  },
+  "poolVideoInviteMsg": {
+    "message": "25 AI-rida tõlgitud — jaga seda avalikku videot?"
+  },
+  "poolVideoInviteYes": {
+    "message": "Jaga"
   }
 }

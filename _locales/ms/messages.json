@@ -83,7 +83,7 @@
     "message": "Maklumat enjin"
   },
   "backendAuto": {
-    "message": "Auto (disyorkan)"
+    "message": "Auto (YouTube / Google MT)"
   },
   "backendTlang": {
     "message": "Trek penuh (YouTube)"
@@ -651,7 +651,7 @@
     "message": "Diteka dari keutamaan bahasa pelayar kamu bila sambungan dipasang. Tukar di sini kalau tekaan salah — pop timbul boleh tukar bila-bila masa."
   },
   "aboutBlurb": {
-    "message": "Baris sari kata kedua untuk YouTube: asal pada satu baris, terjemahan pada yang lain, dengan fon, warna dan kedudukan ikut kamu. Sumber terbuka, percuma, tiada iklan."
+    "message": "Baris sari kata kedua untuk YouTube dengan fon, warna dan kedudukan boleh laras. Kod sumber boleh dilihat, percuma, tanpa iklan (perkongsian bukan komersial)."
   },
   "aboutPrivacy": {
     "message": "Secara lalai, sambungan ini tidak menghubungi pelayan pembangun dan tidak mengumpul statistik. Teks sari kata hanya dihantar kepada perkhidmatan yang anda pilih (dan, jika dihidupkan, penyedia pertuturan atau ringkasan pilihan anda). Kunci API anda kekal pada mesin ini. Butang muat semula pilihan untuk katalog model Vertex dan kulit komuniti hanya membaca JSON statik daripada gythiro.github.io apabila diklik. Terjemahan AI dikongsi pilihan (mati secara lalai) membaca bakul awalan 4-heks k-anonymous daripada titik akhir *.workers.dev yang anda konfigurasi dan, hanya jika anda memilih untuk berkongsi, memuat naik baris terjemahan dan cap jari isyarat untuk video awam — tidak pernah sari kata sumber mentah atau kunci API."
@@ -1606,7 +1606,7 @@
     "message": "Pilihan kunci sendiri global: lihat ke hadapan, penaakulan & gesaan"
   },
   "otourS3Body": {
-    "message": "Di bahagian bawah Perkhidmatan terjemahan, terpakai kepada semua penyedia kunci sendiri: • Lihat ke hadapan: Pilih Standard untuk pecutan lancar atau Jimat (dua baris seterusnya) untuk mengurangkan perbelanjaan API. • Mod penaakulan: Melumpuhkan rantaian pemikiran panjang secara lalai untuk sari kata yang lebih pantas dan murah. • Gesaan terjemahan tersuai: Tambah peraturan gaya yang selamat, atau buka kunci ganti gesaan sistem penuh dengan tetapan semula satu klik."
+    "message": "Di bahagian bawah «Perkhidmatan terjemahan», terpakai untuk semua penyedia dengan kunci sendiri: • Pra-baca: Standard mengikut kelajuan, Jimat hanya menterjemah dua ayat seterusnya, Trek penuh menterjemah seluruh video di latar belakang. • Mod penaakulan: Cuba matikan atau minimumkan. • Prompt tersuai: Tambah istilah di atas atau ganti prompt sistem selepas pengesahan."
   },
   "otourS4Title": {
     "message": "Sesuaikan menu bahasa popup"
@@ -1690,7 +1690,7 @@
     "message": "Benarkan penaakulan (lebih perlahan, guna lebih token)"
   },
   "optThinkingHint": {
-    "message": "Sesetengah model berfikir dahulu secara lalai, menyebabkan sari kata kekal pada “…” dan menggandakan token output. Mati meminta penyedia mematikan pemikiran dan melangkau parameter secara automatik jika model menolaknya."
+    "message": "Sesetengah model AI mengaktifkan pemikiran panjang secara lalai sehingga sari kata terhenti pada „…“. Sambungan cuba mematikannya atau menurunkannya ke tahap minimum."
   },
   "byoErrVertexRegion404": {
     "message": "Model ini tidak tersedia di rantau kunci Vertex anda. Klik “Senaraikan model dengan kunci saya” di atas untuk semak model yang tersedia, atau gunakan penyedia Google Gemini."
@@ -1818,7 +1818,7 @@
     "message": "Muat semula kulit komuniti"
   },
   "skinCommunityHint": {
-    "message": "Sumbangan GitHub sumber terbuka dengan semakan kontras automatik; diambil daripada indeks awam hanya apabila anda klik Muat semula."
+    "message": "Tema daripada katalog GitHub awam dengan semakan kontras automatik; hanya dimuatkan apabila anda klik Segar semula."
   },
   "skinCommunityEmpty": {
     "message": "Belum ada kulit komuniti yang disenaraikan."
@@ -2044,5 +2044,61 @@
         "content": "$1"
       }
     }
+  },
+  "optPrefetchFull": {
+    "message": "Trek penuh: pra-terjemah di latar belakang (lebih kuota)"
+  },
+  "optPrefetchHintFull": {
+    "message": "Menterjemah secara kelompok dari kedudukan semasa ke cache sambil mengutamakan baris aktif. Video sangat panjang (>45 min atau >800 baris) kembali ke Standard secara automatik."
+  },
+  "byoErrBadKey": {
+    "message": "Kunci API ini mengandungi ruang, pemisah baris atau aksara bukan ASCII. Sila tampal kunci sahaja."
+  },
+  "menuSourceFree": {
+    "message": "MT percuma · Tukar ke AI"
+  },
+  "menuSourceShared": {
+    "message": "Dikongsi · $MODEL$",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      }
+    }
+  },
+  "menuSourceLocal": {
+    "message": "Tempatan · Kongsi tersedia"
+  },
+  "menuSourceSwitch": {
+    "message": "Tukar"
+  },
+  "menuSourceLike": {
+    "message": "Bagus"
+  },
+  "menuSourceLiked": {
+    "message": "Disukai"
+  },
+  "menuSourceFlag": {
+    "message": "Lapor"
+  },
+  "poolPromptEnable": {
+    "message": "Aktifkan"
+  },
+  "poolPromptBodyReadOnly": {
+    "message": "Ciri percuma pilihan: guna semula terjemahan AI kongsi untuk video awam (sari kata asal, tajuk dan data peribadi tidak pernah dimuat naik)."
+  },
+  "poolSoftInviteText": {
+    "message": "Kongsi terjemahan video awam untuk jimatkan kuota bersama?"
+  },
+  "poolSoftInviteYes": {
+    "message": "Aktifkan perkongsian"
+  },
+  "poolSoftInviteNo": {
+    "message": "Tidak sekarang"
+  },
+  "poolVideoInviteMsg": {
+    "message": "25 baris AI diterjemah — kongsi video awam ini?"
+  },
+  "poolVideoInviteYes": {
+    "message": "Kongsi"
   }
 }

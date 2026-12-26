@@ -80,7 +80,7 @@
     "message": "Engine-Info"
   },
   "backendAuto": {
-    "message": "Auto (empfohlen)"
+    "message": "Auto (YouTube / Google-MT)"
   },
   "backendTlang": {
     "message": "Ganze Spur (YouTube)"
@@ -549,7 +549,7 @@
     "message": "Version"
   },
   "aboutBlurb": {
-    "message": "Eine zweite Untertitelzeile für YouTube: das Original in einer Zeile, die Übersetzung in der anderen, Schrift, Farbe und Position nach Wunsch. Open Source, kostenlos, ohne Werbung."
+    "message": "Eine zweite Untertitelzeile für YouTube: Original und Übersetzung mit freier Schrift, Farbe und Position. Quelloffen einsehbar, kostenlos, werbefrei (nicht-kommerziell)."
   },
   "aboutPrivacy": {
     "message": "Standardmäßig kontaktiert diese Erweiterung keinen Entwicklerserver und erfasst keine Statistiken. Untertiteltext geht nur an den von dir gewählten Dienst (und, falls du sie aktivierst, an deinen gewählten Sprach- oder Zusammenfassungsanbieter). Deine API-Schlüssel bleiben auf diesem Gerät. Optionale Aktualisieren-Schaltflächen für den Vertex-Modellkatalog und Community-Skins lesen statisches JSON von gythiro.github.io nur beim Anklicken. Optionale geteilte AI-Übersetzungen (standardmäßig aus) lesen k-anonyme 4-Hex-Präfix-Buckets von deinem konfigurierten *.workers.dev-Endpunkt und laden nur bei Zustimmung zum Teilen übersetzte Zeilen und Cue-Fingerabdrücke für öffentliche Videos hoch — niemals rohe Quelluntertitel oder API-Schlüssel."
@@ -1602,7 +1602,7 @@
     "message": "Globale Optionen für eigenen Schlüssel: Vorausschau, Reasoning & Prompts"
   },
   "otourS3Body": {
-    "message": "Unten bei Übersetzungsdienst, gilt für alle Anbieter mit eigenem Schlüssel: • Vorausschau: Standard für flüssige Beschleunigung oder Lean (die nächsten zwei Zeilen), um API-Kosten zu senken. • Reasoning-Modus: Deaktiviert lange Denkketten standardmäßig für schnellere, günstigere Untertitel. • Eigene Übersetzungs-Prompts: Sichere Stilregeln anhängen oder die vollständige Überschreibung des System-Prompts freischalten, mit Zurücksetzen per Klick."
+    "message": "Unten unter „Übersetzungsdienst“, gültig für alle Anbieter mit eigenem Schlüssel: • Vorauslesen: Standard passt sich dem Tempo an, Sparsam übersetzt nur die nächsten zwei Sätze, Komplett übersetzt das Video im Hintergrund vor (sehr lange Videos fallen auf Standard zurück). • Denkmodus: Schaltet langes Denken standardmäßig ab oder auf das Minimum. • Eigener Prompt: Begriffe oben sicher anhängen oder nach Bestätigung den System-Prompt komplett überschreiben und mit einem Klick zurücksetzen."
   },
   "otourS4Title": {
     "message": "Sprachmenü im Popup anpassen"
@@ -1686,7 +1686,7 @@
     "message": "Reasoning erlauben (langsamer, mehr Tokens)"
   },
   "optThinkingHint": {
-    "message": "Manche Modelle denken standardmäßig vor der Antwort, lassen Untertitel bei „…“ stehen und vervielfachen die Ausgabetokens. Aus bittet Anbieter, das Denken zu deaktivieren, und überspringt den Parameter automatisch, falls ein Modell ihn ablehnt."
+    "message": "Einige KI-Modelle aktivieren standardmäßig langes Denken, was Untertitel auf „…“ hält und Token erhöht. Die Erweiterung schaltet es ab oder senkt es auf das Minimum; nicht unterstützte Modelle werden übersprungen."
   },
   "byoErrVertexRegion404": {
     "message": "Dieses Modell ist in der Region deines Vertex-Schlüssels nicht verfügbar. Klicke oben auf „Modelle mit meinem Schlüssel auflisten“, um verfügbare Modelle zu prüfen, oder nutze den Google Gemini-Anbieter."
@@ -1814,7 +1814,7 @@
     "message": "Community-Skins aktualisieren"
   },
   "skinCommunityHint": {
-    "message": "Open-Source-GitHub-Einreichungen mit automatischen Kontrastprüfungen; werden nur beim Klick auf Aktualisieren aus dem öffentlichen Index geladen."
+    "message": "Beiträge aus dem öffentlichen GitHub-Skin-Katalog mit automatischer Kontrastprüfung; nur beim Klick auf Aktualisieren geladen."
   },
   "skinCommunityEmpty": {
     "message": "Noch keine Community-Skins gelistet."
@@ -2040,5 +2040,61 @@
         "content": "$1"
       }
     }
+  },
+  "optPrefetchFull": {
+    "message": "Komplett: Video im Hintergrund vorübersetzen (mehr Kontingent)"
+  },
+  "optPrefetchHintFull": {
+    "message": "Übersetzt ab der aktuellen Stelle stapelweise in den Live-Cache. Die aktive Zeile bleibt vorrangig; sehr lange Videos (>45 Min. oder >800 Zeilen) wechseln automatisch auf Standard."
+  },
+  "byoErrBadKey": {
+    "message": "Dieser API-Schlüssel enthält Leerzeichen, Zeilenumbrüche oder Nicht-ASCII-Zeichen. Bitte nur den reinen Schlüssel einfügen."
+  },
+  "menuSourceFree": {
+    "message": "Gratis-MT · Zu KI"
+  },
+  "menuSourceShared": {
+    "message": "Geteilt · $MODEL$",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      }
+    }
+  },
+  "menuSourceLocal": {
+    "message": "Lokal · Geteilt verfügbar"
+  },
+  "menuSourceSwitch": {
+    "message": "Wechseln"
+  },
+  "menuSourceLike": {
+    "message": "Gut"
+  },
+  "menuSourceLiked": {
+    "message": "Gelistet"
+  },
+  "menuSourceFlag": {
+    "message": "Melden"
+  },
+  "poolPromptEnable": {
+    "message": "Aktivieren"
+  },
+  "poolPromptBodyReadOnly": {
+    "message": "Optionale Gratis-Funktion: geteilte KI-Übersetzungen öffentlicher Videos nutzen (Originaltexte, Titel und persönliche Daten werden nie hochgeladen)."
+  },
+  "poolSoftInviteText": {
+    "message": "Öffentliche Übersetzungen teilen, um Kontingent zu sparen?"
+  },
+  "poolSoftInviteYes": {
+    "message": "Teilen aktivieren"
+  },
+  "poolSoftInviteNo": {
+    "message": "Später"
+  },
+  "poolVideoInviteMsg": {
+    "message": "25 KI-Zeilen übersetzt — öffentliches Video teilen?"
+  },
+  "poolVideoInviteYes": {
+    "message": "Teilen"
   }
 }

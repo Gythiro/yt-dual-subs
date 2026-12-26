@@ -83,7 +83,7 @@
     "message": "Engine info"
   },
   "backendAuto": {
-    "message": "Auto (recommended)"
+    "message": "Auto (YouTube / Google MT)"
   },
   "backendTlang": {
     "message": "Whole-track (YouTube)"
@@ -651,7 +651,7 @@
     "message": "Guessed from your browser's language preferences when the extension was installed. Change it here if the guess is wrong — the popup can change it any time."
   },
   "aboutBlurb": {
-    "message": "A second subtitle line for YouTube: the original on one line, the translation on the other, with the font, colour and position up to you. Open source, free, no ads."
+    "message": "A second subtitle line for YouTube: the original on one line, the translation on the other, with the font, colour and position up to you. Source-available, free, no ads (non-commercial sharing)."
   },
   "aboutPrivacy": {
     "message": "By default, this extension contacts no developer server and collects no statistics. Subtitle text goes only to the service you chose (and, if you turn them on, your chosen speech or summary provider). Your API keys stay on this machine. Optional refresh buttons for the Vertex model catalog and community skins read static JSON from gythiro.github.io only when clicked. Optional shared AI translations (off by default) read k-anonymous 4-hex prefix buckets from your configured *.workers.dev endpoint and, only if you opt in to sharing, upload translated lines and cue fingerprints for public videos — never raw source captions or API keys."
@@ -1606,7 +1606,7 @@
     "message": "Global own-key options: look-ahead, reasoning & prompts"
   },
   "otourS3Body": {
-    "message": "At the bottom of Translation service, applying to all own-key providers: • Look ahead: Choose Standard for smooth speed-ups or Lean (next two lines) to cut API spend. • Reasoning mode: Disables long thinking chains by default for faster, cheaper subtitles. • Custom translation prompts: Append safe style rules, or unlock full system-prompt override with one-click reset."
+    "message": "At the bottom of Translation service, applying to all own-key providers: • Look ahead: Standard adapts to playback speed, Lean translates only the next two sentences, and Full-track pre-translates the video in the background (ultra-long videos fall back to Standard). • Reasoning mode: Tries to turn off or minimize long chains of thought by default. • Custom prompt: Append terminology safely above, or unlock full system-prompt override with one-click reset."
   },
   "otourS4Title": {
     "message": "Customize the popup's language menu"
@@ -1690,7 +1690,7 @@
     "message": "Allow reasoning (slower, uses more tokens)"
   },
   "optThinkingHint": {
-    "message": "Some models think before answering by default, leaving captions on “…” and multiplying output tokens. Off asks providers to disable thinking and skips the parameter automatically if a model rejects it."
+    "message": "Some AI models enable long chains of thought by default, leaving subtitles on \"…\" and doubling output tokens. The extension tries to turn it off or lower it to the minimum level automatically; unsupported providers or models fall back cleanly."
   },
   "byoErrVertexRegion404": {
     "message": "This model is not available in your Vertex key's region. Click “List models with my key” above to check available models, or use the Google Gemini provider."
@@ -1818,7 +1818,7 @@
     "message": "Refresh community skins"
   },
   "skinCommunityHint": {
-    "message": "Open-source GitHub submissions with automated contrast checks; fetched from the public index only when you click Refresh."
+    "message": "Community submissions from the public GitHub skin catalog with automated contrast checks; fetched from the public index only when you click Refresh."
   },
   "skinCommunityEmpty": {
     "message": "No community skins are listed yet."
@@ -2044,5 +2044,61 @@
         "content": "$1"
       }
     }
+  },
+  "optPrefetchFull": {
+    "message": "Full-track: pre-translate video in background (uses more quota)"
+  },
+  "optPrefetchHintFull": {
+    "message": "Batches ahead from your playhead into live cache for zero-wait seeking while keeping the watched line urgent. Ultra-long videos (>45 min or >800 cues) fall back to Standard automatically; switching videos stops it immediately."
+  },
+  "byoErrBadKey": {
+    "message": "This API key contains spaces, line breaks, or non-ASCII characters. Paste only the key itself without extra labels or whitespace."
+  },
+  "menuSourceFree": {
+    "message": "Free MT · Switch to AI"
+  },
+  "menuSourceShared": {
+    "message": "Shared · $MODEL$",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      }
+    }
+  },
+  "menuSourceLocal": {
+    "message": "Local engine · Shared ready"
+  },
+  "menuSourceSwitch": {
+    "message": "Switch"
+  },
+  "menuSourceLike": {
+    "message": "Good"
+  },
+  "menuSourceLiked": {
+    "message": "Liked"
+  },
+  "menuSourceFlag": {
+    "message": "Report"
+  },
+  "poolPromptEnable": {
+    "message": "Turn on"
+  },
+  "poolPromptBodyReadOnly": {
+    "message": "Optional free feature: reuse shared AI translations for public videos (source captions, titles, and personal data are never uploaded)."
+  },
+  "poolSoftInviteText": {
+    "message": "Share public video translations to help others save quota?"
+  },
+  "poolSoftInviteYes": {
+    "message": "Enable sharing"
+  },
+  "poolSoftInviteNo": {
+    "message": "Not now"
+  },
+  "poolVideoInviteMsg": {
+    "message": "25 AI lines translated — share this public video's subtitles?"
+  },
+  "poolVideoInviteYes": {
+    "message": "Share"
   }
 }

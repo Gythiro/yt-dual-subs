@@ -83,7 +83,7 @@
     "message": "O prevajalniku"
   },
   "backendAuto": {
-    "message": "Samodejno (priporočeno)"
+    "message": "Samodejno (YouTube / Google MT)"
   },
   "backendTlang": {
     "message": "Celotna steza (YouTube)"
@@ -651,7 +651,7 @@
     "message": "Uganjen iz jezikovnih nastavitev brskalnika ob namestitvi razširitve. Spremeni ga tukaj, če ugibanje ni pravo — v pojavnem oknu ga lahko spremeniš kadarkoli."
   },
   "aboutBlurb": {
-    "message": "Druga vrstica podnapisov za YouTube: izvirnik v eni, prevod v drugi, s pisavo, barvo in položajem po tvoji izbiri. Odprta koda, brezplačno, brez oglasov."
+    "message": "Druga vrstica podnapisov za YouTube s prilagodljivo pisavo, barvo in položajem. Vidna izvorna koda, brezplačno, brez oglasov (nekomercialna raba)."
   },
   "aboutPrivacy": {
     "message": "Privzeto ta razširitev ne kliče nobenega razvijalčevega strežnika in ne zbira statistike. Besedilo podnapisov gre samo v storitev, ki ste jo izbrali (in, če ju vklopite, izbranega ponudnika govora ali povzetka). Vaši ključi API ostanejo na tem računalniku. Izbirna gumba za osvežitev kataloga modelov Vertex in skupnostnih preoblek bereta statični JSON z gythiro.github.io samo ob kliku. Izbirni skupni AI prevodi (privzeto izklopljeni) berejo k-anonimna vedra s 4-šestnajstiško predpono z nastavljenega končnega naslova *.workers.dev in, samo če se odločite za deljenje, naložijo prevedene vrstice in prstne odtise namigov za javne videoposnetke — nikoli surovih izvornih podnapisov ali ključev API."
@@ -1606,7 +1606,7 @@
     "message": "Globalne možnosti lastnega ključa: vnaprejšnje nalaganje, sklepanje in pozivi"
   },
   "otourS3Body": {
-    "message": "Na dnu razdelka Storitev prevajanja, velja za vse ponudnike z lastnim ključem: • Vnaprejšnje nalaganje: Izberite Standard za gladko pospeševanje ali Lean (naslednji dve vrstici) za manjšo porabo API. • Način sklepanja: Privzeto izklopi dolge verige sklepanja za hitrejše in cenejše podnapise. • Lastni prevajalski pozivi: Dodajte varna pravila sloga ali odklenite popolno preglasitev sistemskega poziva s ponastavitvijo z enim klikom."
+    "message": "Na dnu «Storitev prevajanja», velja za vse ponudnike z lastnim ključem: • Vnaprej: Standardno sledi hitrosti, Varčno prevede le naslednji dve povedi, Celotna sled prevaja v ozadju. • Način razmišljanja: Poskuša ga izklopiti ali zmanjšati. • Prompt po meri: Zgoraj dodajte izraze ali po potrditvi prepišite sistemski prompt."
   },
   "otourS4Title": {
     "message": "Prilagodi meni jezikov v oknu"
@@ -1690,7 +1690,7 @@
     "message": "Dovoli razmišljanje (počasneje, porabi več žetonov)"
   },
   "optThinkingHint": {
-    "message": "Nekateri modeli privzeto razmišljajo pred odgovorom, zato podnapisi ostanejo na »…« in se izhodni žetoni pomnožijo. Izklopljeno od ponudnikov zahteva, da onemogočijo razmišljanje, in parameter samodejno preskoči, če ga model zavrne."
+    "message": "Nekateri modeli AI privzeto vklopijo dolgo razmišljanje, zato podnapisi ostanejo na „…“. Razširitev ga poskuša izklopiti ali zmanjšati na minimum."
   },
   "byoErrVertexRegion404": {
     "message": "Ta model ni na voljo v regiji vašega ključa Vertex. Zgoraj kliknite »Seznam modelov z mojim ključem«, da preverite razpoložljive modele, ali uporabite ponudnika Google Gemini."
@@ -1818,7 +1818,7 @@
     "message": "Osveži skupnostne preobleke"
   },
   "skinCommunityHint": {
-    "message": "Odprtokodni prispevki z GitHub s samodejnim preverjanjem kontrasta; naložijo se iz javnega indeksa samo ob kliku Osveži."
+    "message": "Teme iz javnega kataloga GitHub s samodejnim preverjanjem kontrasta; naložijo se šele ob kliku na Osveži."
   },
   "skinCommunityEmpty": {
     "message": "Skupnostnih preoblek še ni na seznamu."
@@ -2044,5 +2044,61 @@
         "content": "$1"
       }
     }
+  },
+  "optPrefetchFull": {
+    "message": "Celotna sled: prevedi v ozadju (več kvote)"
+  },
+  "optPrefetchHintFull": {
+    "message": "Prevaja v paketih od trenutnega položaja v predpomnilnik s prednostjo za aktivno vrstico. Zelo dolgi videoposnetki (>45 min ali >800 vrstic) se samodejno vrnejo na Standardno."
+  },
+  "byoErrBadKey": {
+    "message": "Ta ključ API vsebuje presledke, prelome vrstic ali znake zunaj ASCII. Prilepite samo ključ."
+  },
+  "menuSourceFree": {
+    "message": "Brezplačni MT · Na AI"
+  },
+  "menuSourceShared": {
+    "message": "Deljeno · $MODEL$",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      }
+    }
+  },
+  "menuSourceLocal": {
+    "message": "Lokalno · Deljeno na voljo"
+  },
+  "menuSourceSwitch": {
+    "message": "Zamenjaj"
+  },
+  "menuSourceLike": {
+    "message": "Dobro"
+  },
+  "menuSourceLiked": {
+    "message": "Všečkano"
+  },
+  "menuSourceFlag": {
+    "message": "Prijavi"
+  },
+  "poolPromptEnable": {
+    "message": "Vklopi"
+  },
+  "poolPromptBodyReadOnly": {
+    "message": "Izbirna brezplačna funkcija: uporabite deljene prevode AI za javne videoposnetke (izvirni podnapisi, naslovi in osebni podatki se nikoli ne pošiljajo)."
+  },
+  "poolSoftInviteText": {
+    "message": "Deliti javne prevode za prihranek kvote?"
+  },
+  "poolSoftInviteYes": {
+    "message": "Vklopi deljenje"
+  },
+  "poolSoftInviteNo": {
+    "message": "Ne zdaj"
+  },
+  "poolVideoInviteMsg": {
+    "message": "Prevedenih 25 vrstic AI — deliti ta javni videoposnetek?"
+  },
+  "poolVideoInviteYes": {
+    "message": "Deli"
   }
 }

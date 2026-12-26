@@ -80,7 +80,7 @@
     "message": "Info motor"
   },
   "backendAuto": {
-    "message": "Automat (recomandat)"
+    "message": "Auto (YouTube / Google MT)"
   },
   "backendTlang": {
     "message": "Pistă întreagă (YouTube)"
@@ -549,7 +549,7 @@
     "message": "Versiune"
   },
   "aboutBlurb": {
-    "message": "O a doua linie de subtitrare pe YouTube: originalul pe una, traducerea pe cealaltă, cu font, culoare și poziție la alegerea ta. Open source, gratuit, fără reclame."
+    "message": "A doua linie de subtitrări pentru YouTube, cu font, culoare și poziție personalizabile. Cod sursă vizibil, gratuit, fără reclame (partajare necomercială)."
   },
   "aboutPrivacy": {
     "message": "În mod implicit, această extensie nu contactează niciun server al dezvoltatorului și nu colectează statistici. Textul subtitrărilor ajunge doar la serviciul ales (și, dacă le activezi, la furnizorul de vorbire sau de rezumat ales). Cheile API rămân pe acest computer. Butoanele opționale de reîmprospătare pentru catalogul de modele Vertex și temele comunitare citesc JSON static de pe gythiro.github.io doar la clic. Traducerile AI partajate opționale (oprite implicit) citesc bucket-uri k-anonime cu prefix de 4 caractere hex de la endpoint-ul *.workers.dev configurat și, doar dacă optezi pentru partajare, încarcă liniile traduse și amprentele cue pentru videoclipuri publice — niciodată subtitrările sursă brute sau cheile API."
@@ -1602,7 +1602,7 @@
     "message": "Opțiuni globale pentru cheia proprie: anticipare, raționament și prompturi"
   },
   "otourS3Body": {
-    "message": "În partea de jos a secțiunii Serviciu de traducere, se aplică tuturor furnizorilor cu cheie proprie: • Anticipare: Alege Standard pentru accelerări fluide sau Lean (următoarele două rânduri) pentru a reduce cheltuiala API. • Mod raționament: Dezactivează implicit lanțurile lungi de gândire pentru subtitrări mai rapide și mai ieftine. • Prompturi de traducere personalizate: Adaugă reguli de stil sigure sau deblochează înlocuirea completă a promptului de sistem, cu resetare dintr-un clic."
+    "message": "În partea de jos a «Serviciu de traducere», pentru toți furnizorii cu cheie proprie: • Preîncărcare: Standard se adaptează vitezei, Econom traduce doar următoarele două propoziții, Întreaga pistă traduce videoclipul în fundal. • Mod raționament: Încearcă să-l dezactiveze sau să-l minimizeze. • Prompt personalizat: Adaugă termeni sus sau suprascrie promptul de sistem după confirmare."
   },
   "otourS4Title": {
     "message": "Personalizează lista de limbi"
@@ -1686,7 +1686,7 @@
     "message": "Permite raționamentul (mai lent, folosește mai mulți tokeni)"
   },
   "optThinkingHint": {
-    "message": "Unele modele gândesc înainte să răspundă, lăsând subtitrările pe „…” și înmulțind tokenii de ieșire. Oprit cere furnizorilor să dezactiveze gândirea și omite automat parametrul dacă un model îl respinge."
+    "message": "Unele modele AI activează implicit gândirea lungă, lăsând subtitrările pe „…”. Extensia încearcă să o dezactiveze sau să o reducă la minimum."
   },
   "byoErrVertexRegion404": {
     "message": "Acest model nu este disponibil în regiunea cheii tale Vertex. Apasă „Listează modelele cu cheia mea” mai sus pentru a verifica modelele disponibile sau folosește furnizorul Google Gemini."
@@ -1814,7 +1814,7 @@
     "message": "Actualizează temele comunitare"
   },
   "skinCommunityHint": {
-    "message": "Trimiteri GitHub open-source cu verificări automate de contrast; se preiau din indexul public doar când apeși Actualizează."
+    "message": "Teme din catalogul public GitHub cu verificare automată a contrastului; se încarcă doar când apeși Reîmprospătează."
   },
   "skinCommunityEmpty": {
     "message": "Nu există încă teme comunitare listate."
@@ -2040,5 +2040,61 @@
         "content": "$1"
       }
     }
+  },
+  "optPrefetchFull": {
+    "message": "Întreaga pistă: traduce în fundal (mai multă cotă)"
+  },
+  "optPrefetchHintFull": {
+    "message": "Traduce în loturi de la poziția curentă în cache, păstrând prioritate pe linia activă. Videoclipurile foarte lungi (>45 min sau >800 linii) revin automat la Standard."
+  },
+  "byoErrBadKey": {
+    "message": "Această cheie API conține spații, linii noi sau caractere non-ASCII. Lipește doar cheia."
+  },
+  "menuSourceFree": {
+    "message": "MT gratuit · La AI"
+  },
+  "menuSourceShared": {
+    "message": "Partajat · $MODEL$",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      }
+    }
+  },
+  "menuSourceLocal": {
+    "message": "Local · Partajat gata"
+  },
+  "menuSourceSwitch": {
+    "message": "Schimbă"
+  },
+  "menuSourceLike": {
+    "message": "Bun"
+  },
+  "menuSourceLiked": {
+    "message": "Apreciat"
+  },
+  "menuSourceFlag": {
+    "message": "Raportează"
+  },
+  "poolPromptEnable": {
+    "message": "Activează"
+  },
+  "poolPromptBodyReadOnly": {
+    "message": "Funcție gratuită opțională: refolosește traduceri AI partajate pentru videoclipuri publice (subtitrările originale, titlurile și datele personale nu sunt încărcate niciodată)."
+  },
+  "poolSoftInviteText": {
+    "message": "Partajezi traducerile publice pentru a economisi cota?"
+  },
+  "poolSoftInviteYes": {
+    "message": "Activează partajarea"
+  },
+  "poolSoftInviteNo": {
+    "message": "Nu acum"
+  },
+  "poolVideoInviteMsg": {
+    "message": "25 de linii AI traduse — partajezi acest videoclip public?"
+  },
+  "poolVideoInviteYes": {
+    "message": "Partajează"
   }
 }

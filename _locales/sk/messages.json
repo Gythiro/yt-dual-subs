@@ -83,7 +83,7 @@
     "message": "O prekladači"
   },
   "backendAuto": {
-    "message": "Auto (odporúčané)"
+    "message": "Automaticky (YouTube / Google MT)"
   },
   "backendTlang": {
     "message": "Celá stopa (YouTube)"
@@ -651,7 +651,7 @@
     "message": "Odhadnutý podľa jazykových preferencií prehliadača pri inštalácii rozšírenia. Ak odhad nesedí, zmeň ho tu — v okne ho môžeš zmeniť kedykoľvek."
   },
   "aboutBlurb": {
-    "message": "Druhý riadok titulkov na YouTube: originál na jednom, preklad na druhom, písmo, farba aj pozícia podľa teba. Open source, zadarmo, bez reklám."
+    "message": "Druhý riadok titulkov pre YouTube s vlastným písmom, farbou a polohou. Viditeľný zdrojový kód, zadarmo, bez reklám (nekomerčné zdieľanie)."
   },
   "aboutPrivacy": {
     "message": "Predvolene toto rozšírenie nekontaktuje žiadny server vývojára a nezbiera štatistiky. Text titulkov ide len do vami zvolenej služby (a ak ich zapnete, k vami zvolenému poskytovateľovi reči alebo zhrnutia). Vaše API kľúče ostávajú v tomto zariadení. Voliteľné tlačidlá obnovenia katalógu modelov Vertex a komunitných vzhľadov načítajú statický JSON z gythiro.github.io len po kliknutí. Voliteľné zdieľané AI preklady (predvolene vypnuté) čítajú k-anonymné skupiny so 4-hex prefixom z vami nastaveného koncového bodu *.workers.dev a, len ak sa rozhodnete zdieľať, nahrajú preložené riadky a odtlačky cue pre verejné videá — nikdy surové zdrojové titulky ani API kľúče."
@@ -1606,7 +1606,7 @@
     "message": "Globálne možnosti vlastného kľúča: predstih, uvažovanie a prompty"
   },
   "otourS3Body": {
-    "message": "V spodnej časti sekcie Prekladová služba, platí pre všetkých poskytovateľov s vlastným kľúčom: • Predstih: Zvoľte Standard pre plynulé zrýchlenie alebo Lean (ďalšie dva riadky) na zníženie výdavkov na API. • Režim uvažovania: Predvolene vypína dlhé reťazce uvažovania pre rýchlejšie a lacnejšie titulky. • Vlastné prekladové prompty: Pridajte bezpečné pravidlá štýlu alebo odomknite úplné prepísanie systémového promptu s resetom jedným kliknutím."
+    "message": "V spodnej časti «Prekladová služba», platí pre všetkých poskytovateľov s vlastným kľúčom: • Načítať dopredu: Štandard sa prispôsobí rýchlosti, Úsporný preloží len ďalšie dve vety, Celá stopa predpreloží video na pozadí. • Režim uvažovania: Skúsi ho vypnúť alebo minimalizovať. • Vlastný prompt: Hore bezpečne pridajte pojmy alebo po potvrdení prepíšte systémový prompt."
   },
   "otourS4Title": {
     "message": "Úprava zoznamu jazykov v okne"
@@ -1690,7 +1690,7 @@
     "message": "Povoliť uvažovanie (pomalšie, viac tokenov)"
   },
   "optThinkingHint": {
-    "message": "Niektoré modely predvolene uvažujú pred odpoveďou, titulky ostávajú na „…“ a počet výstupných tokenov sa násobí. Vypnutie požiada poskytovateľov o vypnutie uvažovania a parameter automaticky preskočí, ak ho model odmietne."
+    "message": "Niektoré AI modely predvolene zapínajú dlhé uvažovanie, takže titulky ostanú na „…“. Rozšírenie sa ho snaží vypnúť alebo znížiť na minimum."
   },
   "byoErrVertexRegion404": {
     "message": "Tento model nie je dostupný v regióne vášho kľúča Vertex. Kliknite vyššie na „Zobraziť modely s mojím kľúčom“ a skontrolujte dostupné modely, alebo použite poskytovateľa Google Gemini."
@@ -1818,7 +1818,7 @@
     "message": "Obnoviť komunitné vzhľady"
   },
   "skinCommunityHint": {
-    "message": "Open-source príspevky z GitHub s automatickou kontrolou kontrastu; načítajú sa z verejného indexu len po kliknutí na Obnoviť."
+    "message": "Motívy z verejného katalógu GitHub s automatickou kontrolou kontrastu; načítajú sa až po kliknutí na Obnoviť."
   },
   "skinCommunityEmpty": {
     "message": "Zatiaľ nie sú uvedené žiadne komunitné vzhľady."
@@ -2044,5 +2044,61 @@
         "content": "$1"
       }
     }
+  },
+  "optPrefetchFull": {
+    "message": "Celá stopa: predpreložiť na pozadí (viac kvóty)"
+  },
+  "optPrefetchHintFull": {
+    "message": "Prekladá po dávkach od aktuálnej pozície do vyrovnávacej pamäte s prioritou aktuálneho riadka. Veľmi dlhé videá (>45 min alebo >800 riadkov) sa automaticky vrátia na Štandard."
+  },
+  "byoErrBadKey": {
+    "message": "Tento API kľúč obsahuje medzery, zalomenia riadkov alebo ne-ASCII znaky. Vložte iba samotný kľúč."
+  },
+  "menuSourceFree": {
+    "message": "Zadarmo MT · Na AI"
+  },
+  "menuSourceShared": {
+    "message": "Zdieľané · $MODEL$",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      }
+    }
+  },
+  "menuSourceLocal": {
+    "message": "Lokálne · Zdieľané dostupné"
+  },
+  "menuSourceSwitch": {
+    "message": "Prepnúť"
+  },
+  "menuSourceLike": {
+    "message": "Dobré"
+  },
+  "menuSourceLiked": {
+    "message": "Ocenené"
+  },
+  "menuSourceFlag": {
+    "message": "Nahlásiť"
+  },
+  "poolPromptEnable": {
+    "message": "Zapnúť"
+  },
+  "poolPromptBodyReadOnly": {
+    "message": "Voliteľná bezplatná funkcia: využívajte zdieľané AI preklady verejných videí (pôvodné titulky, názvy ani osobné údaje sa nikdy nenahrávajú)."
+  },
+  "poolSoftInviteText": {
+    "message": "Zdieľať preklady verejných videí a ušetriť ostatným kvótu?"
+  },
+  "poolSoftInviteYes": {
+    "message": "Zapnúť zdieľanie"
+  },
+  "poolSoftInviteNo": {
+    "message": "Teraz nie"
+  },
+  "poolVideoInviteMsg": {
+    "message": "Preložených 25 riadkov cez AI — zdieľať toto verejné video?"
+  },
+  "poolVideoInviteYes": {
+    "message": "Zdieľať"
   }
 }

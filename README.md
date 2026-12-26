@@ -7,7 +7,7 @@
 **Watch in two languages at once — the original and your translation in one clean, non‑overlapping layer that switches sentence by sentence.**
 
 [![Chrome Web Store version](https://img.shields.io/chrome-web-store/v/ndifcigakimmibkgeabchfaolhjpcmge?style=flat-square&logo=googlechrome&logoColor=white&label=chrome%20web%20store)](https://chromewebstore.google.com/detail/dual-subtitles-for-youtub/ndifcigakimmibkgeabchfaolhjpcmge)
-[![License: MIT](https://img.shields.io/badge/license-MIT-green?style=flat-square)](LICENSE)
+[![License: Source-Available (Non-Commercial)](https://img.shields.io/badge/license-Source--Available%20(Non--Commercial)-blue?style=flat-square)](LICENSE)
 
 <a href="https://chromewebstore.google.com/detail/dual-subtitles-for-youtub/ndifcigakimmibkgeabchfaolhjpcmge"><img src="https://img.shields.io/badge/Install-Chrome%20Web%20Store-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Install from the Chrome Web Store"></a>&nbsp;&nbsp;<a href="https://gythiro.github.io/yt-dual-subs/"><img src="https://img.shields.io/badge/Official%20Website-gythiro.github.io-2ea44f?style=for-the-badge" alt="Official Website"></a>&nbsp;&nbsp;<a href="README.zh-CN.md"><img src="https://img.shields.io/badge/%E4%B8%AD%E6%96%87%E6%96%87%E6%A1%A3-README.zh--CN-orange?style=for-the-badge" alt="中文文档"></a>
 
@@ -17,7 +17,7 @@ English | [简体中文](README.zh-CN.md)
 
 <img src="https://gythiro.github.io/yt-dual-subs/img/screenshot-overlay.png" width="800" alt="Dual-language subtitles shown over a YouTube video — original English line above, translated line below, in a single overlay">
 
-<sub>A clean‑room, open‑source <b>Manifest V3</b> extension. It reads the video's real caption track, translates it, and renders both languages in one tidy overlay you can fully style and drag.</sub>
+<sub>A clean‑room, source‑available <b>Manifest V3</b> extension. It reads the video's real caption track, translates it, and renders both languages in one tidy overlay you can fully style and drag.</sub>
 
 </div>
 
@@ -184,7 +184,7 @@ A clean‑room reimplementation inspired by the (closed‑source, discontinued) 
 
 ## 📜 License
 
-[MIT](LICENSE).
+[Source-Available Non-Commercial License](LICENSE) (v4.1.1+; earlier releases `<= v4.1.0` remain MIT).
 
 ---
 

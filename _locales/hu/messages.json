@@ -83,7 +83,7 @@
     "message": "A motorról"
   },
   "backendAuto": {
-    "message": "Auto (ajánlott)"
+    "message": "Automatikus (YouTube / Google MT)"
   },
   "backendTlang": {
     "message": "Teljes sáv (YouTube)"
@@ -651,7 +651,7 @@
     "message": "A bővítmény telepítésekor a böngésződ nyelvi beállításaiból tippelte. Itt módosítsd, ha a tipp hibás — a popup bármikor átállíthatja."
   },
   "aboutBlurb": {
-    "message": "Egy második feliratsor YouTube-hoz: az eredeti az egyik soron, a fordítás a másikon, betű, szín és helyzet a te döntésed. Nyílt forrású, ingyenes, reklám nélkül."
+    "message": "Második feliratsor YouTube-hoz testreszabható betűtípussal, színnel és pozícióval. Megtekinthető forráskód, ingyenes, reklámmentes (nem kereskedelmi megosztás)."
   },
   "aboutPrivacy": {
     "message": "Alapértelmezés szerint ez a bővítmény nem lép kapcsolatba fejlesztői szerverrel, és nem gyűjt statisztikát. A feliratszöveg csak a választott szolgáltatáshoz kerül (és ha bekapcsolod, a választott beszéd- vagy összefoglalószolgáltatóhoz). Az API-kulcsaid ezen a gépen maradnak. A Vertex modellkatalógus és a közösségi témák opcionális frissítőgombjai csak kattintáskor olvasnak statikus JSON-t a gythiro.github.io oldalról. Az opcionális megosztott AI-fordítások (alapból ki) k-anonim, 4 hexadecimális előtagú tárolókat olvasnak a beállított *.workers.dev végpontról, és csak ha beleegyezel a megosztásba, töltik fel a nyilvános videók lefordított sorait és feliratsor-ujjlenyomatait — soha a nyers forrásfeliratokat vagy API-kulcsokat."
@@ -1606,7 +1606,7 @@
     "message": "Globális saját kulcs beállításai: előretekintés, gondolkodás és promptok"
   },
   "otourS3Body": {
-    "message": "A Fordítási szolgáltatás alján, minden saját kulcsos szolgáltatóra érvényes: • Előretekintés: Válassza a Standard módot a sima gyorsításhoz, vagy a Lean módot (következő két sor) az API-költség csökkentéséhez. • Gondolkodási mód: Alapból kikapcsolja a hosszú gondolkodási láncokat a gyorsabb, olcsóbb feliratokért. • Egyéni fordítási promptok: Fűzzön hozzá biztonságos stílusszabályokat, vagy oldja fel a teljes rendszerprompt-felülírást egykattintásos visszaállítással."
+    "message": "A «Fordítási szolgáltatás» alján, minden saját kulcsos szolgáltatóra érvényes: • Előreolvasás: a Normál követi a sebességet, a Takarékos csak a következő két mondatot, a Teljes sáv a háttérben fordítja a videót. • Gondolkodásmód: Próbálja kikapcsolni vagy minimalizálni. • Egyéni prompt: Fent biztonságosan adhatsz hozzá kifejezéseket, vagy jóváhagyással felülírhatod a rendszerpromptot."
   },
   "otourS4Title": {
     "message": "Felugró nyelvlistájának testreszabása"
@@ -1690,7 +1690,7 @@
     "message": "Gondolkodás engedélyezése (lassabb, több token)"
   },
   "optThinkingHint": {
-    "message": "Egyes modellek alapból gondolkodnak a válasz előtt, így a felirat „…” marad, és megsokszorozódnak a kimeneti tokenek. A Ki kéri a szolgáltatót, hogy kapcsolja ki a gondolkodást, és automatikusan kihagyja a paramétert, ha a modell elutasítja."
+    "message": "Egyes AI-modellek alapértelmezetten hosszú gondolkodást használnak, így a felirat „…” állapoton marad. A bővítmény megpróbálja kikapcsolni vagy minimumra csökkenteni."
   },
   "byoErrVertexRegion404": {
     "message": "Ez a modell nem érhető el a Vertex-kulcsod régiójában. Kattints fent a „Modellek listázása a kulcsommal” gombra az elérhető modellek ellenőrzéséhez, vagy használd a Google Gemini szolgáltatót."
@@ -1818,7 +1818,7 @@
     "message": "Közösségi skinek frissítése"
   },
   "skinCommunityHint": {
-    "message": "Nyílt forráskódú GitHub-beküldések automatikus kontrasztellenőrzéssel; a nyilvános indexből csak a Frissítés gombra kattintva töltődnek le."
+    "message": "Témák a nyilvános GitHub katalógusból automatikus kontraszt-ellenőrzéssel; csak a Frissítés gombra kattintva töltődnek be."
   },
   "skinCommunityEmpty": {
     "message": "Még nincs listázott közösségi skin."
@@ -2044,5 +2044,61 @@
         "content": "$1"
       }
     }
+  },
+  "optPrefetchFull": {
+    "message": "Teljes sáv: előfordítás a háttérben (több kvóta)"
+  },
+  "optPrefetchHintFull": {
+    "message": "Kötegekben fordít az aktuális helytől a gyorsítótárba, az aktuális sor elsőbbségével. A nagyon hosszú videók (>45 perc vagy >800 sor) automatikusan Normálra váltanak."
+  },
+  "byoErrBadKey": {
+    "message": "Ez az API-kulcs szóközöket, sortöréseket vagy nem ASCII karaktereket tartalmaz. Csak magát a kulcsot illeszd be."
+  },
+  "menuSourceFree": {
+    "message": "Ingyenes MT · AI-ra"
+  },
+  "menuSourceShared": {
+    "message": "Megosztott · $MODEL$",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      }
+    }
+  },
+  "menuSourceLocal": {
+    "message": "Helyi · Megosztott elérhető"
+  },
+  "menuSourceSwitch": {
+    "message": "Csere"
+  },
+  "menuSourceLike": {
+    "message": "Jó"
+  },
+  "menuSourceLiked": {
+    "message": "Kedvelt"
+  },
+  "menuSourceFlag": {
+    "message": "Jelentés"
+  },
+  "poolPromptEnable": {
+    "message": "Bekapcsolás"
+  },
+  "poolPromptBodyReadOnly": {
+    "message": "Opcionális ingyenes funkció: nyilvános videók megosztott AI-fordításainak használata (az eredeti felirat, a cím és a személyes adatok sosem kerülnek feltöltésre)."
+  },
+  "poolSoftInviteText": {
+    "message": "Megosztod a nyilvános fordításokat mások kvótájának kíméléséhez?"
+  },
+  "poolSoftInviteYes": {
+    "message": "Megosztás be"
+  },
+  "poolSoftInviteNo": {
+    "message": "Most nem"
+  },
+  "poolVideoInviteMsg": {
+    "message": "25 AI-sor lefordítva — megosztod ezt a nyilvános videót?"
+  },
+  "poolVideoInviteYes": {
+    "message": "Megosztás"
   }
 }

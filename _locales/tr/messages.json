@@ -80,7 +80,7 @@
     "message": "Motor bilgisi"
   },
   "backendAuto": {
-    "message": "Otomatik (önerilen)"
+    "message": "Otomatik (YouTube / Google MT)"
   },
   "backendTlang": {
     "message": "Tüm parça (YouTube)"
@@ -549,7 +549,7 @@
     "message": "Sürüm"
   },
   "aboutBlurb": {
-    "message": "YouTube için ikinci bir altyazı satırı: bir satırda orijinal, diğerinde çeviri; yazı tipi, renk ve konum sana kalmış. Açık kaynak, ücretsiz, reklamsız."
+    "message": "YouTube için özelleştirilebilir yazı tipi, renk ve konuma sahip ikinci altyazı satırı. Kaynak kodu görünür, ücretsiz, reklamsız (ticari olmayan paylaşım)."
   },
   "aboutPrivacy": {
     "message": "Varsayılan olarak bu uzantı hiçbir geliştirici sunucusuna bağlanmaz ve istatistik toplamaz. Altyazı metni yalnızca seçtiğiniz hizmete gider (ve açarsanız, seçtiğiniz konuşma veya özet sağlayıcısına). API anahtarlarınız bu cihazda kalır. Vertex model kataloğu ve topluluk görünümleri için isteğe bağlı yenile düğmeleri, yalnızca tıklandığında gythiro.github.io adresinden statik JSON okur. İsteğe bağlı paylaşılan AI çevirileri (varsayılan kapalı), yapılandırdığınız *.workers.dev uç noktasından k-anonim 4 onaltılık önek kovalarını okur ve yalnızca paylaşmayı seçerseniz herkese açık videoların çevrilmiş satırlarını ve altyazı parmak izlerini yükler — ham kaynak altyazılar veya API anahtarları asla yüklenmez."
@@ -1602,7 +1602,7 @@
     "message": "Genel kendi anahtar seçenekleri: ileri bakış, akıl yürütme ve istemler"
   },
   "otourS3Body": {
-    "message": "Çeviri hizmetinin altında, tüm kendi anahtar sağlayıcılarına uygulanır: • İleri bakış: Akıcı hızlanmalar için Standard veya API harcamasını azaltmak için Lean (sonraki iki satır) seçin. • Akıl yürütme modu: Daha hızlı ve daha ucuz altyazılar için uzun düşünme zincirlerini varsayılan olarak kapatır. • Özel çeviri istemleri: Güvenli stil kuralları ekleyin veya tek tıkla sıfırlamayla tam sistem istemi geçersiz kılmayı açın."
+    "message": "«Çeviri hizmeti» bölümünün altında, kendi anahtarınızla çalışan tüm sağlayıcılar için: • Önceden oku: Standart hıza uyum sağlar, Tasarruflu yalnızca sonraki iki cümleyi, Tam iz videoyu arka planda çevirir. • Düşünme modu: Kapatmayı veya en aza indirmeyi dener. • Özel istem: Üstte güvenle terim ekleyin veya onaylayarak sistem istemini değiştirin."
   },
   "otourS4Title": {
     "message": "Açılır pencere dil listesini özelleştir"
@@ -1686,7 +1686,7 @@
     "message": "Akıl yürütmeye izin ver (daha yavaş, daha fazla token)"
   },
   "optThinkingHint": {
-    "message": "Bazı modeller varsayılan olarak yanıtlamadan önce düşünür; altyazılar “…” üzerinde kalır ve çıktı tokenları katlanır. Kapalı, sağlayıcılardan düşünmeyi kapatmalarını ister ve bir model parametreyi reddederse otomatik atlar."
+    "message": "Bazı yapay zekâ modelleri varsayılan olarak uzun düşünmeyi açık tutar ve altyazıları „…“ üzerinde bekletir. Uzantı bunu kapatmayı veya en aza indirmeyi dener."
   },
   "byoErrVertexRegion404": {
     "message": "Bu model, Vertex anahtarınızın bölgesinde yok. Kullanılabilir modelleri görmek için yukarıdaki “Anahtarımla modelleri listele”ye tıklayın veya Google Gemini sağlayıcısını kullanın."
@@ -1814,7 +1814,7 @@
     "message": "Topluluk temalarını yenile"
   },
   "skinCommunityHint": {
-    "message": "Otomatik kontrast denetimli açık kaynak GitHub gönderileri; yalnızca Yenile'ye tıkladığınızda genel dizinden alınır."
+    "message": "Otomatik kontrast kontrolüne sahip herkese açık GitHub tema kataloğu; yalnızca Yenile'ye tıkladığınızda yüklenir."
   },
   "skinCommunityEmpty": {
     "message": "Henüz listelenmiş topluluk teması yok."
@@ -2040,5 +2040,61 @@
         "content": "$1"
       }
     }
+  },
+  "optPrefetchFull": {
+    "message": "Tam iz: videoyu arka planda çevir (daha fazla kota)"
+  },
+  "optPrefetchHintFull": {
+    "message": "Geçerli konumdan itibaren toplu olarak önbelleğe çevirir ve aktif satıra öncelik verir. Çok uzun videolar (>45 dk veya >800 satır) otomatik olarak Standart'a döner."
+  },
+  "byoErrBadKey": {
+    "message": "Bu API anahtarı boşluk, satır sonu veya ASCII dışı karakter içeriyor. Lütfen yalnızca anahtarın kendisini yapıştırın."
+  },
+  "menuSourceFree": {
+    "message": "Ücretsiz MT · AI'ya geç"
+  },
+  "menuSourceShared": {
+    "message": "Paylaşılan · $MODEL$",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      }
+    }
+  },
+  "menuSourceLocal": {
+    "message": "Yerel · Paylaşılan hazır"
+  },
+  "menuSourceSwitch": {
+    "message": "Değiştir"
+  },
+  "menuSourceLike": {
+    "message": "İyi"
+  },
+  "menuSourceLiked": {
+    "message": "Beğenildi"
+  },
+  "menuSourceFlag": {
+    "message": "Bildir"
+  },
+  "poolPromptEnable": {
+    "message": "Etkinleştir"
+  },
+  "poolPromptBodyReadOnly": {
+    "message": "İsteğe bağlı ücretsiz özellik: herkese açık videoların paylaşılan AI çevirilerini kullanın (kaynak altyazı, başlık veya kişisel veri asla yüklenmez)."
+  },
+  "poolSoftInviteText": {
+    "message": "Kotadan tasarruf etmek için herkese açık çevirileri paylaşalım mı?"
+  },
+  "poolSoftInviteYes": {
+    "message": "Paylaşımı aç"
+  },
+  "poolSoftInviteNo": {
+    "message": "Şimdi değil"
+  },
+  "poolVideoInviteMsg": {
+    "message": "25 AI satırı çevrildi — bu herkese açık videoyu paylaşalım mı?"
+  },
+  "poolVideoInviteYes": {
+    "message": "Paylaş"
   }
 }

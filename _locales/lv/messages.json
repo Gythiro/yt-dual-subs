@@ -83,7 +83,7 @@
     "message": "Par Engine"
   },
   "backendAuto": {
-    "message": "Automātiski (ieteicams)"
+    "message": "Automātiski (YouTube / Google MT)"
   },
   "backendTlang": {
     "message": "Viss celiņš (YouTube)"
@@ -651,7 +651,7 @@
     "message": "Uzminēta no pārlūka valodas iestatījumiem, kad paplašinājums tika instalēts. Maini šeit, ja minējums nebija trāpīgs — lodziņā to vari mainīt jebkurā brīdī."
   },
   "aboutBlurb": {
-    "message": "Otra subtitru rinda YouTube: oriģināls vienā, tulkojums otrā, bet fonts, krāsa un vieta ir tavi. Atvērtais kods, bez maksas, bez reklāmām."
+    "message": "Otra subtitru rinda YouTube ar pielāgojamu fontu, krāsu un novietojumu. Redzams pirmkods, bez maksas, bez reklāmām (nekomerciāla kopīgošana)."
   },
   "aboutPrivacy": {
     "message": "Pēc noklusējuma šis paplašinājums nesazinās ar izstrādātāja serveri un nevāc statistiku. Subtitru teksts nonāk tikai jūsu izvēlētajā pakalpojumā (un, ja tos ieslēdzat, izvēlētajā runas vai kopsavilkuma sniedzējā). Jūsu API atslēgas paliek šajā datorā. Izvēles atsvaidzināšanas pogas Vertex modeļu katalogam un kopienas tēmām nolasa statisku JSON no gythiro.github.io tikai pēc noklikšķināšanas. Izvēles kopīgotie AI tulkojumi (pēc noklusējuma izslēgti) nolasa k-anonīmas 4 hex prefiksu grupas no jūsu iestatītā *.workers.dev galapunkta un tikai tad, ja piekrītat kopīgošanai, augšupielādē tulkotās rindas un titru nospiedumus publiskiem video — nekad neapstrādātus avota subtitrus vai API atslēgas."
@@ -1606,7 +1606,7 @@
     "message": "Globālās paša atslēgas opcijas: priekšielāde, spriešana un uzvednes"
   },
   "otourS3Body": {
-    "message": "Tulkošanas pakalpojuma apakšā, attiecas uz visiem paša atslēgas pakalpojumu sniedzējiem: • Priekšielāde: Izvēlieties Standarta vienmērīgam paātrinājumam vai Taupīgo (nākamās divas rindas), lai samazinātu API izdevumus. • Spriešanas režīms: Pēc noklusējuma atspējo garas domāšanas ķēdes ātrākiem un lētākiem subtitriem. • Pielāgotas tulkošanas uzvednes: Pievienojiet drošus stila noteikumus vai atbloķējiet pilnu sistēmas uzvednes aizstāšanu ar atiestatīšanu vienā klikšķī."
+    "message": "Sadaļas «Tulkošanas pakalpojums» apakšā visiem pakalpojumu sniedzējiem ar savu atslēgu: • Iepriekšēja tulkošana: Standarta pielāgojas ātrumam, Taupīgais tulko tikai nākamās divas frāzes, Viss celiņš tulko fonā. • Domāšanas režīms: Mēģina izslēgt vai minimizēt. • Pielāgota uzvedne: Augšā pievienojiet terminus vai pēc apstiprināšanas pārrakstiet sistēmas uzvedni."
   },
   "otourS4Title": {
     "message": "Pielāgojiet uznirstošā loga valodu sarakstu"
@@ -1690,7 +1690,7 @@
     "message": "Atļaut spriešanu (lēnāk, vairāk tokenu)"
   },
   "optThinkingHint": {
-    "message": "Daži modeļi pēc noklusējuma vispirms domā, atstājot titrus uz “…” un palielinot izvades tokenus. Izslēgts lūdz pakalpojumu sniedzējiem atspējot domāšanu un automātiski izlaiž parametru, ja modelis to noraida."
+    "message": "Daži AI modeļi pēc noklusējuma ieslēdz ilgu domāšanu, aizkavējot subtitrus pie „…“. Paplašinājums mēģina to izslēgt vai samazināt līdz minimumam."
   },
   "byoErrVertexRegion404": {
     "message": "Šis modelis nav pieejams jūsu Vertex atslēgas reģionā. Noklikšķiniet uz “Uzskaitīt modeļus ar manu atslēgu” augstāk, lai pārbaudītu pieejamos modeļus, vai izmantojiet Google Gemini pakalpojumu."
@@ -1818,7 +1818,7 @@
     "message": "Atsvaidzināt kopienas tēmas"
   },
   "skinCommunityHint": {
-    "message": "Atvērtā koda GitHub iesniegumi ar automātiskām kontrasta pārbaudēm; no publiskā indeksa tiek ielādēti tikai pēc klikšķa uz Atsvaidzināt."
+    "message": "Motīvi no publiskā GitHub kataloga ar automātisku kontrasta pārbaudi; tiek ielādēti tikai nospiežot Atsvaidzināt."
   },
   "skinCommunityEmpty": {
     "message": "Kopienas tēmas vēl nav uzskaitītas."
@@ -2044,5 +2044,61 @@
         "content": "$1"
       }
     }
+  },
+  "optPrefetchFull": {
+    "message": "Viss celiņš: tulkot fonā (vairāk kvotas)"
+  },
+  "optPrefetchHintFull": {
+    "message": "Tulko pa daļām no pašreizējās vietas kešatmiņā, dodot priekšroku aktīvajai rindai. Ļoti gari video (>45 min vai >800 rindas) automātiski atgriežas pie Standarta."
+  },
+  "byoErrBadKey": {
+    "message": "Šajā API atslēgā ir atstarpes, rindu pārtraukumi vai ne-ASCII rakstzīmes. Ielīmējiet tikai pašu atslēgu."
+  },
+  "menuSourceFree": {
+    "message": "Bezmaksas MT · Uz AI"
+  },
+  "menuSourceShared": {
+    "message": "Kopīgots · $MODEL$",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      }
+    }
+  },
+  "menuSourceLocal": {
+    "message": "Lokāli · Pieejams kopīgots"
+  },
+  "menuSourceSwitch": {
+    "message": "Mainīt"
+  },
+  "menuSourceLike": {
+    "message": "Labi"
+  },
+  "menuSourceLiked": {
+    "message": "Patīk"
+  },
+  "menuSourceFlag": {
+    "message": "Ziņot"
+  },
+  "poolPromptEnable": {
+    "message": "Ieslēgt"
+  },
+  "poolPromptBodyReadOnly": {
+    "message": "Neobligāta bezmaksas funkcija: izmantojiet publisko video kopīgotos AI tulkojumus (oriģinālie subtitri, nosaukumi un personas dati nekad netiek augšupielādēti)."
+  },
+  "poolSoftInviteText": {
+    "message": "Kopīgot publiskos tulkojumus, lai taupītu kvotu?"
+  },
+  "poolSoftInviteYes": {
+    "message": "Ieslēgt kopīgošanu"
+  },
+  "poolSoftInviteNo": {
+    "message": "Ne tagad"
+  },
+  "poolVideoInviteMsg": {
+    "message": "Iztulkotas 25 AI rindas — kopīgot šo publisko video?"
+  },
+  "poolVideoInviteYes": {
+    "message": "Kopīgot"
   }
 }

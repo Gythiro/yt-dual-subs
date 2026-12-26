@@ -83,7 +83,7 @@
     "message": "O mehanizmu"
   },
   "backendAuto": {
-    "message": "Automatski (preporučeno)"
+    "message": "Automatski (YouTube / Google MT)"
   },
   "backendTlang": {
     "message": "Cijela traka (YouTube)"
@@ -651,7 +651,7 @@
     "message": "Pogođen iz jezičnih postavki preglednika pri instalaciji proširenja. Promijeni ovdje ako pogodak nije točan — u prozorčiću ga možeš mijenjati bilo kada."
   },
   "aboutBlurb": {
-    "message": "Drugi redak titlova za YouTube: izvornik u jednom, prijevod u drugom, a font, boja i položaj po tebi. Otvoreni kod, besplatno, bez oglasa."
+    "message": "Drugi redak titlova za YouTube s prilagodljivim fontom, bojom i položajem. Vidljiv izvorni kod, besplatno, bez oglasa (nekomercijalno dijeljenje)."
   },
   "aboutPrivacy": {
     "message": "Prema zadanim postavkama ovo proširenje ne kontaktira poslužitelj razvojnog tima i ne prikuplja statistiku. Tekst titlova ide samo usluzi koju ste odabrali (i, ako ih uključite, odabranom pružatelju govora ili sažetka). Vaši API ključevi ostaju na ovom računalu. Neobavezni gumbi za osvježavanje kataloga Vertex modela i skinova zajednice čitaju statički JSON s gythiro.github.io samo kad ih kliknete. Neobavezni dijeljeni AI prijevodi (isključeni prema zadanim postavkama) čitaju k-anonimne spremnike s 4-heks prefiksom s vaše konfigurirane *.workers.dev krajnje točke i, samo ako pristanete na dijeljenje, prenose prevedene retke i otiske titlova za javne videozapise — nikad sirove izvorne titlove ni API ključeve."
@@ -1606,7 +1606,7 @@
     "message": "Globalne opcije vlastitog ključa: unaprijed, rasuđivanje i promptovi"
   },
   "otourS3Body": {
-    "message": "Na dnu Usluge prijevoda, primjenjuje se na sve pružatelje vlastitog ključa: • Unaprijed: Odaberite Standard za glatka ubrzanja ili Lean (sljedeća dva retka) za manju API potrošnju. • Način rasuđivanja: Prema zadanom isključuje duge lance razmišljanja za brže i jeftinije titlove. • Prilagođeni promptovi prijevoda: Dodajte sigurna pravila stila ili otključajte potpunu zamjenu sistemskog prompta uz reset jednim klikom."
+    "message": "Na dnu «Usluga prijevoda», za sve pružatelje s vlastitim ključem: • Unaprijed: Standardno prati brzinu, Štedljivo prevodi samo sljedeće dvije rečenice, Cijela traka prevodi u pozadini (vrlo dugi videozapisi vraćaju se na Standardno). • Način razmišljanja: Pokušava ga isključiti ili smanjiti. • Prilagođeni prompt: Dodajte pojmove gore ili potvrdite za zamjenu cijelog sistemskog prompta."
   },
   "otourS4Title": {
     "message": "Prilagodi popis jezika u prozoru"
@@ -1690,7 +1690,7 @@
     "message": "Dopusti razmišljanje (sporije, više tokena)"
   },
   "optThinkingHint": {
-    "message": "Neki modeli prema zadanim postavkama razmišljaju prije odgovora, pa titlovi ostaju na „…” i umnožavaju se izlazni tokeni. Isključeno traži od pružatelja da onemoguće razmišljanje i automatski preskače parametar ako ga model odbije."
+    "message": "Neki AI modeli zadano uključuju dugo razmišljanje pa titlovi zapnu na „…“. Proširenje ga pokušava isključiti ili smanjiti na minimum."
   },
   "byoErrVertexRegion404": {
     "message": "Ovaj model nije dostupan u regiji vašeg Vertex ključa. Kliknite „Popis modela s mojim ključem” iznad da provjerite dostupne modele ili koristite pružatelja Google Gemini."
@@ -1818,7 +1818,7 @@
     "message": "Osvježi skinove zajednice"
   },
   "skinCommunityHint": {
-    "message": "Open-source prijave na GitHubu s automatskom provjerom kontrasta; dohvaćaju se s javnog indeksa samo kad kliknete Osvježi."
+    "message": "Teme iz javnog GitHub kataloga s automatskom provjerom kontrasta; učitavaju se samo klikom na Osvježi."
   },
   "skinCommunityEmpty": {
     "message": "Još nema navedenih skinova zajednice."
@@ -2044,5 +2044,61 @@
         "content": "$1"
       }
     }
+  },
+  "optPrefetchFull": {
+    "message": "Cijela traka: prevedi u pozadini (više kvote)"
+  },
+  "optPrefetchHintFull": {
+    "message": "Prevodi u grupama od trenutne pozicije u predmemoriju uz prioritet trenutnog retka. Vrlo dugi videozapisi (>45 min ili >800 redaka) automatski se vraćaju na Standardno."
+  },
+  "byoErrBadKey": {
+    "message": "Ovaj API ključ sadrži razmake, nove retke ili ne-ASCII znakove. Zalijepite samo sam ključ."
+  },
+  "menuSourceFree": {
+    "message": "Besplatni MT · Na AI"
+  },
+  "menuSourceShared": {
+    "message": "Dijeljeno · $MODEL$",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1"
+      }
+    }
+  },
+  "menuSourceLocal": {
+    "message": "Lokalno · Dijeljeno spremno"
+  },
+  "menuSourceSwitch": {
+    "message": "Promijeni"
+  },
+  "menuSourceLike": {
+    "message": "Dobro"
+  },
+  "menuSourceLiked": {
+    "message": "Sviđa mi se"
+  },
+  "menuSourceFlag": {
+    "message": "Prijavi"
+  },
+  "poolPromptEnable": {
+    "message": "Uključi"
+  },
+  "poolPromptBodyReadOnly": {
+    "message": "Neobavezna besplatna značajka: koristite dijeljene AI prijevode javnih videozapisa (izvorni titlovi, naslovi i osobni podaci nikada se ne šalju)."
+  },
+  "poolSoftInviteText": {
+    "message": "Dijeliti prijevode javnih videozapisa radi uštede kvote?"
+  },
+  "poolSoftInviteYes": {
+    "message": "Uključi dijeljenje"
+  },
+  "poolSoftInviteNo": {
+    "message": "Ne sada"
+  },
+  "poolVideoInviteMsg": {
+    "message": "Prevedeno 25 AI redaka — podijeliti ovaj javni video?"
+  },
+  "poolVideoInviteYes": {
+    "message": "Podijeli"
   }
 }

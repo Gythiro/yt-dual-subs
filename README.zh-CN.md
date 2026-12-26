@@ -7,7 +7,7 @@
 **一次看两种语言 —— 原文与译文同处一层、互不遮挡，按整句干净切换。**
 
 [![Chrome Web Store 版本](https://img.shields.io/chrome-web-store/v/ndifcigakimmibkgeabchfaolhjpcmge?style=flat-square&logo=googlechrome&logoColor=white&label=chrome%20web%20store)](https://chromewebstore.google.com/detail/dual-subtitles-for-youtub/ndifcigakimmibkgeabchfaolhjpcmge)
-[![许可: MIT](https://img.shields.io/badge/license-MIT-green?style=flat-square)](LICENSE)
+[![许可: 源码公开（非商用）](https://img.shields.io/badge/license-Source--Available%20(Non--Commercial)-blue?style=flat-square)](LICENSE)
 
 <a href="https://chromewebstore.google.com/detail/dual-subtitles-for-youtub/ndifcigakimmibkgeabchfaolhjpcmge"><img src="https://img.shields.io/badge/%E5%AE%89%E8%A3%85-Chrome%20%E7%BD%91%E4%B8%8A%E5%BA%94%E7%94%A8%E5%BA%97-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white" alt="从 Chrome 网上应用店安装"></a>&nbsp;&nbsp;<a href="https://gythiro.github.io/yt-dual-subs/"><img src="https://img.shields.io/badge/%E5%AE%98%E6%96%B9%E7%BD%91%E7%AB%99-gythiro.github.io-2ea44f?style=for-the-badge" alt="官方网站"></a>&nbsp;&nbsp;<a href="README.md"><img src="https://img.shields.io/badge/English-README.md-orange?style=for-the-badge" alt="English README"></a>
 
@@ -17,7 +17,7 @@
 
 <img src="https://gythiro.github.io/yt-dual-subs/img/screenshot-overlay.png" width="800" alt="YouTube 视频上的双语字幕 —— 英文原文在上、中文译文在下，同处一个覆盖层">
 
-<sub>一个完全独立（clean-room）、开源的 <b>Manifest V3</b> 扩展。它读取视频真正的字幕轨、即时翻译，再把两种语言渲染在一个可自定义、可拖动的图层里。</sub>
+<sub>一个完全独立（clean-room）、源码公开可审计的 <b>Manifest V3</b> 扩展。它读取视频真正的字幕轨、即时翻译，再把两种语言渲染在一个可自定义、可拖动的图层里。</sub>
 
 </div>
 
@@ -184,7 +184,7 @@ YouTube 的字幕来自 `/api/timedtext` 接口，如今每次请求都需要一
 
 ## 📜 许可
 
-[MIT](LICENSE)。
+[源码公开非商用共享许可](LICENSE)（自 `v4.1.1` 起生效；`<= v4.1.0` 历史版本维持原 MIT 许可）。
 
 ---
 
