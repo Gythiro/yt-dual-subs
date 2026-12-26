@@ -2125,5 +2125,33 @@
         "content": "$2"
       }
     }
+  },
+  "poolStatsVideosFmt": {
+    "message": "Szinkronstatisztika: $VIDEOS$ videó ($SHARED$ sor) megosztva · $SAVED$ sor megtakarítva",
+    "placeholders": {
+      "VIDEOS": {
+        "content": "$1"
+      },
+      "SHARED": {
+        "content": "$2"
+      },
+      "SAVED": {
+        "content": "$3"
+      }
+    }
+  },
+  "poolCommunityStatsUsersFmt": {
+    "message": "Közösségi készlet: $USERS$ felhasználó osztott meg $VIDEOS$ videót ($CUES$ sor)",
+    "placeholders": {
+      "USERS": {
+        "content": "$1"
+      },
+      "VIDEOS": {
+        "content": "$2"
+      },
+      "CUES": {
+        "content": "$3"
+      }
+    }
   }
 }

@@ -2125,5 +2125,33 @@
         "content": "$2"
       }
     }
+  },
+  "poolStatsVideosFmt": {
+    "message": "Статистика: $VIDEOS$ видеа ($SHARED$ реда) споделени · $SAVED$ спестени реда",
+    "placeholders": {
+      "VIDEOS": {
+        "content": "$1"
+      },
+      "SHARED": {
+        "content": "$2"
+      },
+      "SAVED": {
+        "content": "$3"
+      }
+    }
+  },
+  "poolCommunityStatsUsersFmt": {
+    "message": "Общ пул: $USERS$ потребители споделиха $VIDEOS$ видеа ($CUES$ реда)",
+    "placeholders": {
+      "USERS": {
+        "content": "$1"
+      },
+      "VIDEOS": {
+        "content": "$2"
+      },
+      "CUES": {
+        "content": "$3"
+      }
+    }
   }
 }

@@ -2125,5 +2125,33 @@
         "content": "$2"
       }
     }
+  },
+  "poolStatsVideosFmt": {
+    "message": "Statistika sinkronizacije: $VIDEOS$ videozapisa ($SHARED$ redaka) podijeljeno · $SAVED$ redaka ušteđeno",
+    "placeholders": {
+      "VIDEOS": {
+        "content": "$1"
+      },
+      "SHARED": {
+        "content": "$2"
+      },
+      "SAVED": {
+        "content": "$3"
+      }
+    }
+  },
+  "poolCommunityStatsUsersFmt": {
+    "message": "Pool zajednice: $USERS$ korisnika podijelilo je $VIDEOS$ videozapisa ($CUES$ redaka)",
+    "placeholders": {
+      "USERS": {
+        "content": "$1"
+      },
+      "VIDEOS": {
+        "content": "$2"
+      },
+      "CUES": {
+        "content": "$3"
+      }
+    }
   }
 }

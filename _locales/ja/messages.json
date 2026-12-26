@@ -2121,5 +2121,33 @@
         "content": "$2"
       }
     }
+  },
+  "poolStatsVideosFmt": {
+    "message": "同期統計: 共有 $VIDEOS$ 本（$SHARED$ 行） · 節約 $SAVED$ 行",
+    "placeholders": {
+      "VIDEOS": {
+        "content": "$1"
+      },
+      "SHARED": {
+        "content": "$2"
+      },
+      "SAVED": {
+        "content": "$3"
+      }
+    }
+  },
+  "poolCommunityStatsUsersFmt": {
+    "message": "コミュニティプール：$USERS$ 人が $VIDEOS$ 本の動画を共有（$CUES$ 行）",
+    "placeholders": {
+      "USERS": {
+        "content": "$1"
+      },
+      "VIDEOS": {
+        "content": "$2"
+      },
+      "CUES": {
+        "content": "$3"
+      }
+    }
   }
 }

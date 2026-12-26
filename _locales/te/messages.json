@@ -2125,5 +2125,33 @@
         "content": "$2"
       }
     }
+  },
+  "poolStatsVideosFmt": {
+    "message": "సింక్ గణాంకాలు: $VIDEOS$ వీడియోలు ($SHARED$ లైన్లు) షేర్ · $SAVED$ లైన్లు సేవ్",
+    "placeholders": {
+      "VIDEOS": {
+        "content": "$1"
+      },
+      "SHARED": {
+        "content": "$2"
+      },
+      "SAVED": {
+        "content": "$3"
+      }
+    }
+  },
+  "poolCommunityStatsUsersFmt": {
+    "message": "సముదాయ పూల్: $USERS$ మంది వినియోగదారులు $VIDEOS$ వీడియోలను షేర్ చేశారు ($CUES$ పంక్తులు)",
+    "placeholders": {
+      "USERS": {
+        "content": "$1"
+      },
+      "VIDEOS": {
+        "content": "$2"
+      },
+      "CUES": {
+        "content": "$3"
+      }
+    }
   }
 }

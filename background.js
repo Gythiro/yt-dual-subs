@@ -3904,7 +3904,9 @@ function getPoolDeviceId() {
   return poolDeviceIdPromise;
 }
 
-function bumpPoolStats(sharedAdd, savedAdd) {
+const POOL_SHARED_VID_CAP = 500;
+
+function bumpPoolStats(sharedAdd, savedAdd, videoHash) {
   if (!sharedAdd && !savedAdd) return Promise.resolve();
   poolStatsChain = poolStatsChain.then(async () => {
     try {
@@ -3916,35 +3918,67 @@ function bumpPoolStats(sharedAdd, savedAdd) {
           catch (_e) { res({}); }
         }),
         new Promise((res) => {
-          try { chrome.storage.local.get({ poolStats: { sharedLines: 0, savedLines: 0 } }, (g) => res(g || {})); }
-          catch (_e) { res({}); }
+          try {
+            chrome.storage.local.get(
+              { poolStats: { sharedLines: 0, savedLines: 0, sharedVideos: 0 }, poolSharedVidHashes: [] },
+              (g) => res(g || {})
+            );
+          } catch (_e) { res({}); }
         })
       ]);
+      const rawSeen = (localGot && Array.isArray(localGot.poolSharedVidHashes)) ? localGot.poolSharedVidHashes : [];
+      const seenVids = rawSeen.filter((h) => typeof h === "string" && /^[0-9a-f]{16}$/.test(h));
+      let seenChanged = seenVids.length !== rawSeen.length;
+      let videosAdd = 0;
+      const vhKey = (sharedAdd > 0 && typeof videoHash === "string" && /^[0-9a-f]{16,64}$/i.test(videoHash))
+        ? videoHash.slice(0, 16).toLowerCase()
+        : "";
+      if (vhKey) {
+        const idx = seenVids.indexOf(vhKey);
+        if (idx === -1) {
+          videosAdd = 1;
+          seenVids.push(vhKey);
+          if (seenVids.length > POOL_SHARED_VID_CAP) {
+            seenVids.splice(0, seenVids.length - POOL_SHARED_VID_CAP);
+          }
+          seenChanged = true;
+        } else if (idx !== seenVids.length - 1) {
+          seenVids.splice(idx, 1);
+          seenVids.push(vhKey);
+          seenChanged = true;
+        }
+      }
       let curMap = (syncGot && syncGot.poolStatsByDev && typeof syncGot.poolStatsByDev === "object")
         ? Object.assign({}, syncGot.poolStatsByDev) : {};
       const leg = (localGot && localGot.poolStats && typeof localGot.poolStats === "object")
-        ? localGot.poolStats : { sharedLines: 0, savedLines: 0 };
+        ? localGot.poolStats : { sharedLines: 0, savedLines: 0, sharedVideos: 0 };
       if (POOL) {
         if (!Object.keys(POOL.sanitizePoolStatsMap(curMap)).length &&
-            ((Number(leg.sharedLines) || 0) > 0 || (Number(leg.savedLines) || 0) > 0)) {
+            ((Number(leg.sharedLines) || 0) > 0 || (Number(leg.savedLines) || 0) > 0 || (Number(leg.sharedVideos) || 0) > 0)) {
           curMap[devKey] = {
             s: Math.max(0, Math.floor(Number(leg.sharedLines) || 0)),
             v: Math.max(0, Math.floor(Number(leg.savedLines) || 0)),
+            w: Math.max(0, Math.floor(Number(leg.sharedVideos) || 0)),
             t: Math.floor(Date.now() / 1000)
           };
         }
-        const merged = POOL.mergePoolStats(curMap, devKey, sharedAdd, savedAdd, Math.floor(Date.now() / 1000));
+        const merged = POOL.mergePoolStats(curMap, devKey, sharedAdd, savedAdd, Math.floor(Date.now() / 1000), videosAdd);
+        const localUpdate = { poolStats: merged.totals };
+        if (seenChanged) localUpdate.poolSharedVidHashes = seenVids;
         await Promise.all([
           new Promise((r) => { try { chrome.storage.sync.set({ poolStatsByDev: merged.map }, r); } catch (_e) { r(); } }),
-          new Promise((r) => { try { chrome.storage.local.set({ poolStats: merged.totals }, r); } catch (_e) { r(); } })
+          new Promise((r) => { try { chrome.storage.local.set(localUpdate, r); } catch (_e) { r(); } })
         ]);
         return;
       }
       const next = {
         sharedLines: (Number(leg.sharedLines) || 0) + (Number(sharedAdd) || 0),
-        savedLines: (Number(leg.savedLines) || 0) + (Number(savedAdd) || 0)
+        savedLines: (Number(leg.savedLines) || 0) + (Number(savedAdd) || 0),
+        sharedVideos: (Number(leg.sharedVideos) || 0) + videosAdd
       };
-      await new Promise((r) => { try { chrome.storage.local.set({ poolStats: next }, r); } catch (_e) { r(); } });
+      const localUpdate = { poolStats: next };
+      if (seenChanged) localUpdate.poolSharedVidHashes = seenVids;
+      await new Promise((r) => { try { chrome.storage.local.set(localUpdate, r); } catch (_e) { r(); } });
     } catch (_e) { /* best-effort */ }
   });
   return poolStatsChain;
@@ -4120,7 +4154,7 @@ async function poolContrib(msg) {
       if (data && data.ok && !data.skipped) {
         clearPoolBucketCacheFor(ep.baseUrl);
         const added = typeof data.added === "number" ? data.added : (data.merged === 0 ? 0 : cues.length);
-        if (added > 0) bumpPoolStats(added, 0);
+        if (added > 0) bumpPoolStats(added, 0, vp.videoHash);
         return { ok: true, status: data.status || "community", count: added };
       }
       return { ok: false };

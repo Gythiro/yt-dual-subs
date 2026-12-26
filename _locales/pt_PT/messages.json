@@ -2121,5 +2121,33 @@
         "content": "$2"
       }
     }
+  },
+  "poolStatsVideosFmt": {
+    "message": "Estatísticas de sincronização: $VIDEOS$ vídeos ($SHARED$ linhas) partilhadas · $SAVED$ linhas guardadas",
+    "placeholders": {
+      "VIDEOS": {
+        "content": "$1"
+      },
+      "SHARED": {
+        "content": "$2"
+      },
+      "SAVED": {
+        "content": "$3"
+      }
+    }
+  },
+  "poolCommunityStatsUsersFmt": {
+    "message": "Pool da comunidade: $USERS$ utilizadores partilharam $VIDEOS$ vídeos ($CUES$ linhas)",
+    "placeholders": {
+      "USERS": {
+        "content": "$1"
+      },
+      "VIDEOS": {
+        "content": "$2"
+      },
+      "CUES": {
+        "content": "$3"
+      }
+    }
   }
 }

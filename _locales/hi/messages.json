@@ -2125,5 +2125,33 @@
         "content": "$2"
       }
     }
+  },
+  "poolStatsVideosFmt": {
+    "message": "सिंक आँकड़े: $VIDEOS$ वीडियो ($SHARED$ पंक्तियाँ) साझा · $SAVED$ पंक्तियाँ सहेजी",
+    "placeholders": {
+      "VIDEOS": {
+        "content": "$1"
+      },
+      "SHARED": {
+        "content": "$2"
+      },
+      "SAVED": {
+        "content": "$3"
+      }
+    }
+  },
+  "poolCommunityStatsUsersFmt": {
+    "message": "सामुदायिक पूल: $USERS$ उपयोगकर्ताओं ने $VIDEOS$ वीडियो साझा किए ($CUES$ पंक्तियाँ)",
+    "placeholders": {
+      "USERS": {
+        "content": "$1"
+      },
+      "VIDEOS": {
+        "content": "$2"
+      },
+      "CUES": {
+        "content": "$3"
+      }
+    }
   }
 }

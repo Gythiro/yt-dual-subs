@@ -2125,5 +2125,33 @@
         "content": "$2"
       }
     }
+  },
+  "poolStatsVideosFmt": {
+    "message": "सिंक आकडे: $VIDEOS$ व्हिडिओ ($SHARED$ ओळी) शेअर केल्या · $SAVED$ ओळी जतन",
+    "placeholders": {
+      "VIDEOS": {
+        "content": "$1"
+      },
+      "SHARED": {
+        "content": "$2"
+      },
+      "SAVED": {
+        "content": "$3"
+      }
+    }
+  },
+  "poolCommunityStatsUsersFmt": {
+    "message": "समुदाय पूल: $USERS$ वापरकर्त्यांनी $VIDEOS$ व्हिडिओ शेअर केले ($CUES$ ओळी)",
+    "placeholders": {
+      "USERS": {
+        "content": "$1"
+      },
+      "VIDEOS": {
+        "content": "$2"
+      },
+      "CUES": {
+        "content": "$3"
+      }
+    }
   }
 }

@@ -4300,28 +4300,43 @@ function initPool() {
   const defaultEp = (P && P.DEFAULT_POOL_ENDPOINT) || "";
   const parseEp = (raw) => (P ? P.parsePoolEndpoint(raw) : parsePoolUrlClient(raw));
   const COMM_STATS_TTL_MS = 6 * 3600 * 1000;
+  const COMM_CONTRIB_MIN = 10;
 
   let lastSyncStatsMap = null;
-  let lastLocalStats = { sharedLines: 0, savedLines: 0 };
+  let lastLocalStats = { sharedLines: 0, savedLines: 0, sharedVideos: 0 };
   const paintStats = () => {
     if (!statsEl) return;
     const totals = (P && typeof P.sumPoolStats === "function")
       ? P.sumPoolStats(lastSyncStatsMap, lastLocalStats)
       : {
           sharedLines: Number((lastLocalStats && lastLocalStats.sharedLines) || 0),
-          savedLines: Number((lastLocalStats && lastLocalStats.savedLines) || 0)
+          savedLines: Number((lastLocalStats && lastLocalStats.savedLines) || 0),
+          sharedVideos: Number((lastLocalStats && lastLocalStats.sharedVideos) || 0)
         };
-    statsEl.textContent = tsub("poolStatsFmt", [String(totals.sharedLines), String(totals.savedLines)],
-      "累计统计：已共享 " + totals.sharedLines + " 句 · 为你省下 " + totals.savedLines + " 句");
+    if (totals.sharedVideos > 0) {
+      statsEl.textContent = tsub("poolStatsVideosFmt",
+        [String(totals.sharedVideos), String(totals.sharedLines), String(totals.savedLines)],
+        "累计统计：已共享 " + totals.sharedVideos + " 个视频（" + totals.sharedLines + " 句）· 为你省下 " + totals.savedLines + " 句");
+    } else {
+      statsEl.textContent = tsub("poolStatsFmt", [String(totals.sharedLines), String(totals.savedLines)],
+        "累计统计：已共享 " + totals.sharedLines + " 句 · 为你省下 " + totals.savedLines + " 句");
+    }
   };
 
   const paintCommunityStats = (data) => {
     if (!commEl) return;
     const videos = Number((data && data.videos) || 0);
     const cues = Number((data && data.cues) || 0);
+    const contributors = Number((data && data.contributors) || 0);
     if (videos <= 0) { commEl.hidden = true; return; }
-    commEl.textContent = tsub("poolCommunityStatsFmt", [String(videos), String(cues)],
-      "全网共享池：已有 " + videos + " 个视频共享了 AI 译文（共 " + cues + " 句）");
+    if (contributors >= COMM_CONTRIB_MIN) {
+      commEl.textContent = tsub("poolCommunityStatsUsersFmt",
+        [String(contributors), String(videos), String(cues)],
+        "全网共享池：已有 " + contributors + " 位用户共享了 " + videos + " 个视频（共 " + cues + " 句）");
+    } else {
+      commEl.textContent = tsub("poolCommunityStatsFmt", [String(videos), String(cues)],
+        "全网共享池：已有 " + videos + " 个视频共享了 AI 译文（共 " + cues + " 句）");
+    }
     commEl.hidden = false;
   };
 
@@ -4350,7 +4365,8 @@ function initPool() {
               endpoint: parsed.baseUrl,
               videos: Number(d.videos || 0),
               packs: Number(d.packs || 0),
-              cues: Number(d.cues || 0)
+              cues: Number(d.cues || 0),
+              contributors: Number(d.contributors || 0)
             };
             try { chrome.storage.local.set({ poolCommunityStatsCache: entry }); } catch (_e) { /* ignore */ }
             paintCommunityStats(entry);
@@ -4371,8 +4387,8 @@ function initPool() {
     paintStats();
     loadCommunityStats();
   });
-  chrome.storage.local.get({ poolStats: { sharedLines: 0, savedLines: 0 } }, (got) => {
-    lastLocalStats = (got && got.poolStats) || { sharedLines: 0, savedLines: 0 };
+  chrome.storage.local.get({ poolStats: { sharedLines: 0, savedLines: 0, sharedVideos: 0 } }, (got) => {
+    lastLocalStats = (got && got.poolStats) || { sharedLines: 0, savedLines: 0, sharedVideos: 0 };
     paintStats();
   });
 
@@ -4470,7 +4486,7 @@ function initPool() {
   try {
     chrome.storage.onChanged.addListener((ch, area) => {
       if (area === "local" && ch.poolStats) {
-        lastLocalStats = ch.poolStats.newValue || { sharedLines: 0, savedLines: 0 };
+        lastLocalStats = ch.poolStats.newValue || { sharedLines: 0, savedLines: 0, sharedVideos: 0 };
         paintStats();
       }
       if (area === "sync") {

@@ -2121,5 +2121,33 @@
         "content": "$2"
       }
     }
+  },
+  "poolStatsVideosFmt": {
+    "message": "สถิติซิงค์: แชร์ $VIDEOS$ วิดีโอ ($SHARED$ บรรทัด) · บันทึก $SAVED$ บรรทัด",
+    "placeholders": {
+      "VIDEOS": {
+        "content": "$1"
+      },
+      "SHARED": {
+        "content": "$2"
+      },
+      "SAVED": {
+        "content": "$3"
+      }
+    }
+  },
+  "poolCommunityStatsUsersFmt": {
+    "message": "พูลชุมชน: ผู้ใช้ $USERS$ คนแชร์ $VIDEOS$ วิดีโอ ($CUES$ บรรทัด)",
+    "placeholders": {
+      "USERS": {
+        "content": "$1"
+      },
+      "VIDEOS": {
+        "content": "$2"
+      },
+      "CUES": {
+        "content": "$3"
+      }
+    }
   }
 }

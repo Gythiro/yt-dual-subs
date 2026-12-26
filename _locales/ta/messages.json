@@ -2125,5 +2125,33 @@
         "content": "$2"
       }
     }
+  },
+  "poolStatsVideosFmt": {
+    "message": "ஒத்திசைவு புள்ளிவிவரம்: $VIDEOS$ வீடியோக்கள் ($SHARED$ வரி) பகிரப்பட்டது · $SAVED$ வரி சேமிக்கப்பட்டது",
+    "placeholders": {
+      "VIDEOS": {
+        "content": "$1"
+      },
+      "SHARED": {
+        "content": "$2"
+      },
+      "SAVED": {
+        "content": "$3"
+      }
+    }
+  },
+  "poolCommunityStatsUsersFmt": {
+    "message": "சமூகத் தொகுப்பு: $USERS$ பயனர்கள் $VIDEOS$ வீடியோக்களைப் பகிர்ந்தனர் ($CUES$ வரிகள்)",
+    "placeholders": {
+      "USERS": {
+        "content": "$1"
+      },
+      "VIDEOS": {
+        "content": "$2"
+      },
+      "CUES": {
+        "content": "$3"
+      }
+    }
   }
 }

@@ -1157,7 +1157,7 @@ async function handleStatsGet(req, env) {
   if (obj) {
     try { doc = await obj.json(); } catch (_e) { doc = null; }
   }
-  if (!doc || typeof doc.ts !== "number" || now - doc.ts >= STATS_TTL_MS) {
+  if (!doc || typeof doc.ts !== "number" || typeof doc.contributors !== "number" || now - doc.ts >= STATS_TTL_MS) {
     const row = await env.DB.prepare(
       `SELECT COUNT(DISTINCT video_hash) AS videos,
               COUNT(*) AS packs,
@@ -1165,12 +1165,18 @@ async function handleStatsGet(req, env) {
        FROM packs
        WHERE status IN ('community', 'verified')`
     ).first();
+    const devRow = await env.DB.prepare(
+      `SELECT COUNT(*) AS contributors
+       FROM devices
+       WHERE good_count > 0 AND report_strikes < 5`
+    ).first();
     doc = {
       schema: SCHEMA_VERSION,
       ok: true,
       videos: Number((row && row.videos) || 0),
       packs: Number((row && row.packs) || 0),
       cues: Number((row && row.cues) || 0),
+      contributors: Number((devRow && devRow.contributors) || 0),
       ts: now,
       updatedAt: new Date(now).toISOString()
     };

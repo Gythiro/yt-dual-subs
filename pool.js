@@ -275,8 +275,9 @@
       if (!entry || typeof entry !== "object") continue;
       const s = toNonNegInt(entry.s);
       const v = toNonNegInt(entry.v);
+      const w = toNonNegInt(entry.w);
       const t = toNonNegInt(entry.t);
-      if (s || v || k === "_arch") out[k] = { s, v, t };
+      if (s || v || w || k === "_arch") out[k] = { s, v, w, t };
     }
     return out;
   }
@@ -287,35 +288,40 @@
     if (!keys.length && legacyLocal && typeof legacyLocal === "object") {
       return {
         sharedLines: toNonNegInt(legacyLocal.sharedLines),
-        savedLines: toNonNegInt(legacyLocal.savedLines)
+        savedLines: toNonNegInt(legacyLocal.savedLines),
+        sharedVideos: toNonNegInt(legacyLocal.sharedVideos)
       };
     }
     let sharedLines = 0;
     let savedLines = 0;
+    let sharedVideos = 0;
     for (const k of keys) {
       sharedLines += clean[k].s;
       savedLines += clean[k].v;
+      sharedVideos += clean[k].w;
     }
-    return { sharedLines, savedLines };
+    return { sharedLines, savedLines, sharedVideos };
   }
 
-  function mergePoolStats(syncMap, devKey, addShared, addSaved, nowSec) {
+  function mergePoolStats(syncMap, devKey, addShared, addSaved, nowSec, addVideos) {
     const out = sanitizePoolStatsMap(syncMap);
     const key = /^[0-9a-f]{4,16}$/.test(String(devKey || "")) ? String(devKey) : "00000000";
     const ds = toNonNegInt(addShared);
     const dv = toNonNegInt(addSaved);
+    const dw = toNonNegInt(addVideos);
     const ts = toNonNegInt(nowSec);
-    const prev = out[key] || { s: 0, v: 0, t: 0 };
-    out[key] = { s: prev.s + ds, v: prev.v + dv, t: Math.max(prev.t, ts) };
+    const prev = out[key] || { s: 0, v: 0, w: 0, t: 0 };
+    out[key] = { s: prev.s + ds, v: prev.v + dv, w: prev.w + dw, t: Math.max(prev.t, ts) };
 
     const devKeys = Object.keys(out).filter((k) => k !== "_arch");
     if (devKeys.length > MAX_STATS_DEVICES) {
       devKeys.sort((a, b) => out[a].t - out[b].t || (a < b ? -1 : 1));
-      const arch = out._arch ? Object.assign({}, out._arch) : { s: 0, v: 0, t: 0 };
+      const arch = out._arch ? Object.assign({ w: 0 }, out._arch) : { s: 0, v: 0, w: 0, t: 0 };
       const overflow = devKeys.slice(0, devKeys.length - MAX_STATS_DEVICES);
       for (const oldK of overflow) {
         arch.s += out[oldK].s;
         arch.v += out[oldK].v;
+        arch.w += out[oldK].w;
         arch.t = Math.max(arch.t, out[oldK].t);
         delete out[oldK];
       }
