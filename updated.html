@@ -9,13 +9,13 @@
 <link rel="alternate" hreflang="en" href="https://gythiro.github.io/yt-dual-subs/updated.html?lang=en">
 <link rel="alternate" hreflang="zh" href="https://gythiro.github.io/yt-dual-subs/updated.html?lang=zh">
 <link rel="alternate" hreflang="x-default" href="https://gythiro.github.io/yt-dual-subs/updated.html">
-<meta name="description" content="Release notes and version history for Dual Subtitles for YouTube™ — the free, open-source bilingual subtitle extension." data-desc-en="Release notes and version history for Dual Subtitles for YouTube™ — the free, open-source bilingual subtitle extension." data-desc-zh="Dual Subtitles for YouTube™ 的更新说明与版本历史——免费开源的双语字幕扩展。">
+<meta name="description" content="Release notes and version history for Dual Subtitles for YouTube™ — the free, source-available bilingual subtitle extension." data-desc-en="Release notes and version history for Dual Subtitles for YouTube™ — the free, source-available bilingual subtitle extension." data-desc-zh="Dual Subtitles for YouTube™ 的更新说明与版本历史——免费、源码公开（非商用）的双语字幕扩展。">
 <!-- Link preview. Title and description are this page's own, so there is one
      place to change them. Card image is script-generated. -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Dual Subtitles for YouTube">
 <meta property="og:title" content="Changelog — Dual Subtitles for YouTube™">
-<meta property="og:description" content="Release notes and version history for Dual Subtitles for YouTube™ — the free, open-source bilingual subtitle extension.">
+<meta property="og:description" content="Release notes and version history for Dual Subtitles for YouTube™ — the free, source-available bilingual subtitle extension.">
 <meta property="og:url" content="https://gythiro.github.io/yt-dual-subs/updated.html">
 <meta property="og:image" content="https://gythiro.github.io/yt-dual-subs/assets/og.png">
 <meta property="og:image:width" content="1200">
@@ -23,7 +23,7 @@
 <meta property="og:image:alt" content="A YouTube player showing one subtitle box with an English line above its Chinese translation.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Changelog — Dual Subtitles for YouTube™">
-<meta name="twitter:description" content="Release notes and version history for Dual Subtitles for YouTube™ — the free, open-source bilingual subtitle extension.">
+<meta name="twitter:description" content="Release notes and version history for Dual Subtitles for YouTube™ — the free, source-available bilingual subtitle extension.">
 <meta name="twitter:image" content="https://gythiro.github.io/yt-dual-subs/assets/og.png">
 <style>
   :root{
@@ -300,8 +300,8 @@
         <span data-en>Star on GitHub</span><span data-zh>GitHub 点个 Star</span>
       </a>
     </div>
-    <p class="microcopy" data-en>Reviews are the biggest support for an independent open-source developer.</p>
-    <p class="microcopy" data-zh>好评是对独立开源开发者最大的支持。</p>
+    <p class="microcopy" data-en>Reviews are the biggest support for an independent developer.</p>
+    <p class="microcopy" data-zh>好评是对独立开发者最大的支持。</p>
   </div>
 </header>
 
@@ -324,11 +324,46 @@
     </section>
     ═════════════════════════════════════════════════════════════════════ -->
 
+    <section class="entry" data-ver="4.1.1" id="v4-1-1">
+      <div class="head">
+        <span class="v mono">v4.1.1</span>
+        <span class="date">2026-12-27</span>
+        <span class="youare"><span data-en>You are here</span><span data-zh>当前版本</span></span>
+      </div>
+      <p class="lead"><span data-en>New in v4.1.1: thinking-off downgrade ladders and temperature compatibility across all 16 own-key providers, a full cure for stuck "…" subtitles with queue promotion, a Full-track background look-ahead option, a more compact player menu with free-MT clarity, API key character validation, ultra-long ASR export splitting, stricter shared-pool opt-in safety, and a non-commercial source-available license for v4.1.1+.</span><span data-zh>这次 v4.1.1 带来：全 16 家自带 Key 服务商的深度思考降级阶梯与温度参数兼容、根治字幕永久卡在「…」并支持队列提拔、设置页新增「整轨」后台预读档位、播放器快捷菜单精简合并与免费机翻标注更清晰、API Key 非法字符前置拦截、超长无标点字幕导出切分、共享池本机确认与模型快照锁定，以及自 v4.1.1 起采用非商用源码公开许可。</span></p>
+      <ul>
+        <li><span class="tag fix"><span data-en>FIXED</span><span data-zh>修复</span></span>
+          <p data-en><b>Subtitles no longer stay stuck on "…".</b> Identical same-track caption refreshes no longer invalidate in-flight translations, in-flight requests are isolated by epoch, stale/shed responses recover on screen even when paused, and queued look-ahead jobs are promoted to the urgent lane when they become the active line.</p>
+          <p data-zh><b>根治字幕永久卡在「…」。</b>同轨同文刷新字幕不再作废在飞请求，在飞集合改为按世代隔离，被顶掉或限流丢弃的在屏句即使暂停也会自动补要，仍在排队未发出的预读任务在变成当前句时可插队到急件通道。</p>
+        </li>
+        <li><span class="tag imp"><span data-en>IMPROVED</span><span data-zh>改进</span></span>
+          <p data-en><b>Smarter reasoning-off downgrade &amp; temperature compatibility across all providers.</b> Vertex AI, TokenHub, OpenRouter, OpenAI, Kimi, Grok, and other providers now step down through supported reasoning levels and persist the working tier instead of jumping straight to off, while omitting incompatible <code>temperature</code> values cleanly on reasoning models. Model lists now sort by release timestamp (newest first), and Vertex filters non-text media models.</p>
+          <p data-zh><b>全服务商深度思考降级阶梯与温度参数兼容。</b>Vertex AI、TokenHub、OpenRouter、OpenAI、Kimi、Grok 等供应商改为逐档降级并持久化试通档位，避免直接跳过关闭参数；同时独立处理 <code>temperature</code> 不兼容与主动省略。模型列表改为按发布时间倒序排列，并过滤非文本媒体模型。</p>
+        </li>
+        <li><span class="tag new"><span data-en>NEW</span><span data-zh>新增</span></span>
+          <p data-en><b>Full-track background look-ahead (optional).</b> Settings adds a third look-ahead option, <b>Full-track</b>, which batches translations ahead into the live cache while keeping the watched line urgent. Ultra-long videos (&gt;45 min or &gt;800 lines) fall back to Standard automatically.</p>
+          <p data-zh><b>新增可选的「整轨」后台预读模式。</b>设置页「往前预读」下拉新增第三档「整轨」，从当前播放位置往后后台合批翻完本片并实时写入缓存（当前屏幕句仍走急件）；超长视频（&gt;45 分钟或 &gt;800 句）自动退回标准模式以防误耗额度。</p>
+        </li>
+        <li><span class="tag imp"><span data-en>IMPROVED</span><span data-zh>改进</span></span>
+          <p data-en><b>Cleaner player menu &amp; clearer free-engine label.</b> The three separate shared-pool rows in the player menu are merged into one compact source/action card at the bottom, and the popup's default engine is now labelled <b>Auto (YouTube / Google MT)</b>.</p>
+          <p data-zh><b>播放器快捷菜单更紧凑、免费引擎标识更清晰。</b>播放器菜单里原来的三行共享池操作合并为底部一张紧凑来源/操作卡（菜单从 9 行减到 7 行），弹窗默认引擎名明确标为「自动（YouTube / Google 机翻）」。</p>
+        </li>
+        <li><span class="tag fix"><span data-en>FIXED</span><span data-zh>修复</span></span>
+          <p data-en><b>API key character validation &amp; ultra-long ASR export splitting.</b> Keys pasted with spaces, line breaks, or non-ASCII prefixes are rejected immediately before saving or sending (and legacy stored bad keys report <code>badKey</code> instead of a network error). Single ASR sentence groups over 25 lines now split cleanly at natural pauses during export.</p>
+          <p data-zh><b>API Key 非法字符拦截与超长无标点字幕导出切分。</b>粘贴含空格、换行或非英文字符的 Key 时在保存与测通前当场拦截（已存旧脏 Key 也明确提示而非误报网络故障）；导出字幕时超过 25 行的超长单句组改为按最长停顿自动切分，避免 AI 导出留空。</p>
+        </li>
+        <li><span class="tag imp"><span data-en>IMPROVED</span><span data-zh>改进</span></span>
+          <p data-en><b>Shared-pool safety, self-upvote blocking, partial-coverage clarity &amp; license update.</b> Cross-device synced sharing now requires local confirmation before uploading, uploaded entries lock the provider/model snapshot captured when the line was translated, contributors cannot upvote their own shared translations, partial shared packs clearly display their coverage percentage while seamlessly falling back to your active engine on uncovered lines, Settings tracks newly shared video counts (hiding 0 videos for existing accounts), shows the community contributor count once it reaches 10+, and refreshes local stats cache every 30 minutes to match the server, the popup prompt lets free-engine users enable read-only reuse directly, and v4.1.1+ ships under a concise source-available non-commercial license (releases up to v4.1.0 remain under MIT).</p>
+          <p data-zh><b>共享池本机确认、防自赞、部分覆盖提示与许可更新。</b>跨设备同步的共享开关需在本机确认后才会上传，上传条目全程锁定翻译当时的服务商与模型快照，禁止同设备或同 IP 给自己共享的译文点赞，未全覆盖的共享包会明确标注覆盖百分比并在未命中句子自动回退当前引擎，设置页新增已共享视频计数（老用户为 0 时隐藏）、满 10 位贡献者后展示全网人数并把本机统计缓存与服务端对齐为 30 分钟，弹窗提示支持免费引擎用户一键仅开启使用；同时自 v4.1.1 起采用精简的非商用源码公开许可（v4.1.0 及更早版本仍保留原 MIT 许可）。</p>
+        </li>
+      </ul>
+      <p class="more"><a href="https://github.com/Gythiro/yt-dual-subs/releases/tag/v4.1.1" target="_blank" rel="noopener"><span data-en>Full release notes on GitHub →</span><span data-zh>GitHub 查看完整发布说明 →</span></a></p>
+    </section>
+
     <section class="entry" data-ver="4.1.0" id="v4-1-0">
       <div class="head">
         <span class="v mono">v4.1.0</span>
         <span class="date">2026-12-25</span>
-        <span class="youare"><span data-en>You are here</span><span data-zh>当前版本</span></span>
       </div>
       <p class="lead"><span data-en>New in v4.1.0: optional Shared AI translations (Beta), faster seek response with a dedicated urgent translation slot, manual reasoning-mode control with SiliconFlow and Vertex AI fixes, live Vertex AI model discovery with 404 auto-recovery, a redesigned two-row popup provider/model card, and a custom skin studio with community JSON themes.</span><span data-zh>这次 v4.1.0 新增：可选的「共享 AI 译文」（测试版）、自带 Key 紧急句独立通道加快快进响应、深度思考模式开关与硅基流动/Vertex 兼容性修复、Vertex 零维护自动拉取模型与 404 自救、弹窗双行自绘服务商/模型卡，以及自定义皮肤编辑器与 Git 社区皮肤库。</span></p>
       <ul>
@@ -772,15 +807,15 @@
           <a href="feedback.html"><span data-en>Feedback &amp; support</span><span data-zh>反馈与支持</span></a>
         </div>
         <div class="foot-col">
-          <h3><span data-en>Open source</span><span data-zh>开放源代码</span></h3>
+          <h3><span data-en>Source code</span><span data-zh>源码与许可</span></h3>
           <a href="https://github.com/Gythiro/yt-dual-subs" target="_blank" rel="noopener">GitHub</a>
-          <a href="https://github.com/Gythiro/yt-dual-subs/blob/main/LICENSE" target="_blank" rel="noopener"><span data-en>MIT license</span><span data-zh>MIT 许可</span></a>
+          <a href="https://github.com/Gythiro/yt-dual-subs/blob/main/LICENSE" target="_blank" rel="noopener"><span data-en>Non-commercial license</span><span data-zh>非商用许可</span></a>
           <a href="./#privacy"><span data-en>Privacy</span><span data-zh>隐私</span></a>
         </div>
       </div>
     </div>
     <div class="foot-bottom">
-      <span class="ver">v4.1.0 · Chromium 111+ · Manifest V3</span>
+      <span class="ver">v4.1.1 · Chromium 111+ · Manifest V3</span>
       <p class="disclaimer" data-en>Not affiliated with, endorsed by, or sponsored by YouTube or Google LLC. "YouTube" is a trademark of Google LLC, used here only to describe compatibility.</p>
       <p class="disclaimer" data-zh>本站与本扩展非 YouTube 或 Google LLC 官方出品，与其无任何关联，亦未获其背书或赞助。「YouTube」是 Google LLC 的商标，此处仅用于说明兼容性。</p>
     </div>
