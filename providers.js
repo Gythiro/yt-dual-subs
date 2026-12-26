@@ -398,7 +398,7 @@
   // translate a line of text (embeddings, TTS, image, rerank) or that would be
   // far too slow (reasoning/thinking variants — see the reasoning error code).
   const MODEL_REJECT =
-    /embed|rerank|tts|audio|speech|image|vision|ocr|video|guard|moderation|whisper|search|live|realtime|codex|thinking|reasoner|-r1\b|[-/]asr\b|[-/]vl\b|[-/]omni\b|captioner|(?:^|[-/])(?:hi|hy-?)3d\b/i;
+    /embed|rerank|tts|audio|speech|image|vision|ocr|video|guard|moderation|whisper|search|live|realtime|codex|thinking|reasoner|-r1\b|[-/]asr\b|[-/]vl\b|[-/]omni\b|captioner|(?:^|[-/])(?:hi|hy-?)3d\b|[-/]3d\b|\bmusic\b|dubbing|voice-(?:clone|design)|simulmt|previs|panorama|world2-scene/i;
 
   // Narrower name guard used alongside modality metadata for Vertex AI catalogs:
   // keeps multimodal-input text models (which may carry "vision" in metadata or
@@ -478,25 +478,54 @@
       seen.add(id);
       const params = Array.isArray(m.supported_parameters) ? m.supported_parameters : [];
       const hasReason = params.includes("reasoning") || params.includes("include_reasoning");
-      const thinking = /^gemini-3/i.test(id) ? "level"
-        : /^gemini-2\.5-flash-lite/i.test(id) ? "none"
+      const thinking = /^gemini-[34]/i.test(id) ? "level"
+        : /^gemini-(?:1\.|2\.0|2\.5-flash-lite)/i.test(id) ? "none"
         : /^gemini-2\.5-(flash|pro)/i.test(id) ? "budget"
         : (hasReason ? "level" : "");
-      out.push({ id, thinking });
+      const createdRaw = Number(m.created) || 0;
+      const created = createdRaw > 1e12 ? Math.floor(createdRaw / 1000) : createdRaw;
+      out.push({ id, thinking, created });
     }
     return out;
   }
 
-  function usableModels(ids) {
+  function parseModelCreated(v) {
+    if (typeof v === "number" && Number.isFinite(v) && v > 0) {
+      return v > 1e12 ? Math.floor(v / 1000) : v;
+    }
+    if (typeof v === "string" && v.trim()) {
+      const n = Number(v);
+      if (Number.isFinite(n) && n > 0) return n > 1e12 ? Math.floor(n / 1000) : n;
+      const ts = Date.parse(v);
+      if (Number.isFinite(ts) && ts > 0) return Math.floor(ts / 1000);
+    }
+    return 0;
+  }
+
+  function usableModels(items) {
     const seen = new Set();
     const out = [];
-    for (const raw of ids || []) {
-      const id = String(raw || "").replace(/^models\//, "");
+    let hasCreated = false;
+    let idx = 0;
+    for (const raw of items || []) {
+      const rawId = typeof raw === "string" ? raw : (raw && raw.id);
+      const id = String(rawId || "").replace(/^models\//, "");
       if (!id || MODEL_REJECT.test(id) || seen.has(id)) continue;
       seen.add(id);
-      out.push(id);
+      const created = (raw && typeof raw === "object") ? parseModelCreated(raw.created) : 0;
+      if (created > 0) hasCreated = true;
+      out.push({ id, created, idx: idx++ });
     }
-    return out.sort();
+    if (hasCreated) {
+      out.sort((a, b) => {
+        const ca = a.created > 0 ? 1 : 0;
+        const cb = b.created > 0 ? 1 : 0;
+        if (ca !== cb) return cb - ca;
+        if (ca && b.created !== a.created) return b.created - a.created;
+        return a.idx - b.idx;
+      });
+    }
+    return out.map((x) => x.id);
   }
 
   // Error code (from background.js) -> i18n key. Lives here so the popup and
@@ -857,6 +886,7 @@
   const ERROR_KEYS = {
     noProvider: "byoErrNoProvider",
     noKey: "byoErrNoKey",
+    badKey: "byoErrBadKey",
     noModel: "byoErrNoModel",
     noModelEmpty: "byoErrNoModelEmpty",
     notApi: "byoErrNotApi",
@@ -911,6 +941,14 @@
   // chrome.storage.sync; keys live in local. A key smuggled into the address
   // would ride sync to the browser account — the one thing the privacy page
   // promises never happens — so the address is refused before it is saved.
+  // Visible ASCII only (0x21..0x7e) for non-empty API keys; empty string stays
+  // valid so keyless presets (Ollama, unauthenticated Custom) continue to work.
+  function isValidApiKey(key) {
+    const s = String(key || "");
+    if (!s) return true;
+    return !/[^\x21-\x7e]/.test(s);
+  }
+
   const SECRET_PARAM = /[?&#](api[_-]?key|apikey|key|token|access[_-]?token|secret|password|passwd|sig|signature|credential)=/i;
   function urlCarriesSecret(raw) {
     return SECRET_PARAM.test(String(raw || ""));
@@ -1224,6 +1262,7 @@
     extractVertexCandidatesFromCatalog,
     extractVertexCandidatesFromOpenRouter,
     errorKey,
+    isValidApiKey,
     isLoopback,
     urlCarriesSecret,
     tts: {

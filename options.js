@@ -357,9 +357,11 @@ function modelChoices(p) {
     seen.add(id);
     out.push(id);
   };
+  // Pin the currently saved model first so users always see their active pick
+  // right away, followed by fetched models in remote/created-descending order.
+  add(modelFor(p.id));
   (p.models || []).forEach(add);
   (fetchedModels[p.id] || []).forEach(add);
-  add(modelFor(p.id));
   add(p.defaultModel);
   return out;
 }
@@ -737,6 +739,9 @@ function plan() {
   if (!p) return { error: "noProvider" };
 
   const typedKey = $("key").value.trim();
+  if (typedKey && !P.isValidApiKey(typedKey)) {
+    return { error: "badKey", focusKey: true };
+  }
   const sel = $("modelSel");
   const model = p.kind !== "llm"
     ? ""
@@ -876,7 +881,15 @@ function restoreByoAfterFailedTest(pl) {
 
 function withSetup(btn, busyLabel, onError, run, adopt) {
   const pl = plan();
-  if (pl.error) { onError(pl.error); return; }
+  if (pl.error) {
+    if (pl.focusKey && $("key")) {
+      $("key").classList.add("is-err");
+      try { $("key").focus(); } catch (_e) { /* ignore */ }
+    }
+    onError(pl.error);
+    return;
+  }
+  if ($("key")) $("key").classList.remove("is-err");
   // A custom endpoint is allowed to have no key at all — Ollama and LM Studio
   // ignore auth; the worker sends no Authorization header for an empty key.
   if (!pl.typedKey && !storedKeys[pl.provider.id] &&
@@ -985,6 +998,7 @@ async function runTest(pl) {
       byoInUseBeforeTest = null;          // it worked: this IS the one in use now
       renderList();
       showMsg(tsub("byoTestOk", [sample], "连接成功：" + sample), "ok");
+      maybeShowPoolTestInvite(pl.provider);
       freshenModels(pl.provider);
     } else {
       markVerified(pl.provider.id, false);
@@ -2088,7 +2102,7 @@ function sanitizeConfigObject(raw) {
     } else if (k === "posMode") {
       if (v === "preset" || v === "custom") out[k] = v;
     } else if (k === "byoPrefetch") {
-      if (v === "standard" || v === "lean") out[k] = v;
+      if (v === "standard" || v === "lean" || v === "full") out[k] = v;
     } else if (k === "byoThinking") {
       if (v === "off" || v === "auto") out[k] = v;
     } else if (k === "uiLocale") {
@@ -3272,6 +3286,13 @@ function initReadaloud() {
     const p = ttsProvider();
     if (!p) { showTtsMsg(errText("noProvider"), "err"); return; }
     const typedNow = ($("ttsKey") && $("ttsKey").value.trim()) || "";
+    if (typedNow && !P.isValidApiKey(typedNow)) {
+      $("ttsKey").classList.add("is-err");
+      try { $("ttsKey").focus(); } catch (_e) { /* ignore */ }
+      showTtsMsg(errText("badKey"), "err");
+      return;
+    }
+    if ($("ttsKey")) $("ttsKey").classList.remove("is-err");
     if (!typedNow && !ttsStored[p.id] && !p.keyless) {
       showTtsMsg(errText("noKey"), "err"); return;
     }
@@ -3440,6 +3461,13 @@ function initReadaloud() {
     const spokeBefore = state.ttsProvider;
     if (!p) { showTtsMsg(errText("noProvider"), "err"); return; }
     const typed = $("ttsKey").value.trim();
+    if (typed && !P.isValidApiKey(typed)) {
+      $("ttsKey").classList.add("is-err");
+      try { $("ttsKey").focus(); } catch (_e) { /* ignore */ }
+      showTtsMsg(errText("badKey"), "err");
+      return;
+    }
+    if ($("ttsKey")) $("ttsKey").classList.remove("is-err");
     // An empty key is a valid custom configuration (no Authorization header)
     // — the same bargain the translation pane's custom entry strikes.
     if (!typed && !ttsStored[p.id] && !p.custom) { showTtsMsg(errText("noKey"), "err"); return; }
@@ -3674,7 +3702,9 @@ function initCrossPageSync() {
         }
       }
       if (c.byoPrefetch && $("byoPrefetch")) {
-        $("byoPrefetch").value = c.byoPrefetch.newValue === "lean" ? "lean" : "standard";
+        const pv = c.byoPrefetch.newValue;
+        $("byoPrefetch").value = (pv === "lean" || pv === "full") ? pv : "standard";
+        paintPrefetchHint();
       }
       if (c.byoPromptExtra || c.byoPromptOverride || c.byoPromptSystem) {
         const patch = {};
@@ -4144,14 +4174,88 @@ function initSkinStudio(repaintRadios) {
 
 // How far ahead own-key translation looks: standard (the next sentences,
 // further at higher speeds) or lean (the next two, whatever the speed).
+function normPrefetchVal(v) {
+  return (v === "lean" || v === "full") ? v : "standard";
+}
+
+function paintPrefetchHint() {
+  const sel = $("byoPrefetch");
+  const hint = $("prefetchHint");
+  if (!sel || !hint) return;
+  const isFull = sel.value === "full";
+  hint.textContent = isFull
+    ? t("optPrefetchHintFull", "从当前播放位置往后后台合批翻完全片并实时写入缓存（拖进度条 0 等待），当前屏幕句仍走急件槽不排队；超长视频（>45 分钟或 >800 句）自动退回标准模式以防误烧额度；切视频立即停止。")
+    : t("optPrefetchHint", "对所有自带 Key 的服务商生效。省流请求更少、花得更少，代价是跳着看的时候偶尔要等一下；免费引擎不受影响。");
+  hint.classList.toggle("is-warn", isFull);
+}
+
 function initPrefetch() {
   const sel = $("byoPrefetch");
   if (!sel) return;
   chrome.storage.sync.get({ byoPrefetch: "standard" }, (got) => {
-    sel.value = got && got.byoPrefetch === "lean" ? "lean" : "standard";
+    sel.value = normPrefetchVal(got && got.byoPrefetch);
+    paintPrefetchHint();
   });
   sel.addEventListener("change", () => {
-    chrome.storage.sync.set({ byoPrefetch: sel.value === "lean" ? "lean" : "standard" });
+    const val = normPrefetchVal(sel.value);
+    chrome.storage.sync.set({ byoPrefetch: val });
+    paintPrefetchHint();
+  });
+}
+
+let poolTestInviteWired = false;
+function maybeShowPoolTestInvite(provider) {
+  const bar = $("poolTestInvite");
+  if (!bar || !provider) return;
+  const P2 = self.YTDS_POOL || null;
+  if (!P2 || !P2.ALLOWED_PROVIDERS.has(String(provider.id || "").toLowerCase())) {
+    bar.hidden = true;
+    return;
+  }
+  const hasCustomPrompt = !!((($("byoPromptOverride") && $("byoPromptOverride").checked) ||
+    ($("byoPromptExtra") && String($("byoPromptExtra").value || "").trim())));
+  if (hasCustomPrompt) { bar.hidden = true; return; }
+  Promise.all([
+    new Promise((res) => {
+      try { chrome.storage.local.get({ poolTestInviteDismissed: false }, (g) => res(!!(g && g.poolTestInviteDismissed))); }
+      catch (_e) { res(true); }
+    }),
+    new Promise((res) => {
+      try { chrome.storage.sync.get({ poolShare: false, poolEndpoint: "" }, (g) => res(g || {})); }
+      catch (_e) { res({ poolShare: true }); }
+    })
+  ]).then(([dismissed, sg]) => {
+    if (dismissed || sg.poolShare) { bar.hidden = true; return; }
+    const ep = P2.parsePoolEndpoint(sg.poolEndpoint || P2.DEFAULT_POOL_ENDPOINT);
+    if (!ep) { bar.hidden = true; return; }
+    if (!poolTestInviteWired) {
+      poolTestInviteWired = true;
+      const yes = $("poolTestInviteYes");
+      const no = $("poolTestInviteNo");
+      if (yes) yes.addEventListener("click", () => {
+        const curEp = P2.parsePoolEndpoint(($("poolEndpointIn") && $("poolEndpointIn").value.trim()) ||
+          sg.poolEndpoint || P2.DEFAULT_POOL_ENDPOINT);
+        if (!curEp) { bar.hidden = true; return; }
+        try {
+          chrome.permissions.request({ origins: [curEp.origin + "/*"] }, (granted) => {
+            if (chrome.runtime.lastError || !granted) {
+              showMsg(t("poolErrNoPerm", "需要授予该域名访问权限才能启用。"), "err");
+              return;
+            }
+            chrome.storage.sync.set({ poolRead: true, poolShare: true });
+            chrome.storage.local.set({ poolShareLocalAck: true });
+            bar.hidden = true;
+          });
+        } catch (_e) {
+          showMsg(t("poolErrNoPerm", "需要授予该域名访问权限才能启用。"), "err");
+        }
+      });
+      if (no) no.addEventListener("click", () => {
+        bar.hidden = true;
+        try { chrome.storage.local.set({ poolTestInviteDismissed: true }); } catch (_e) { /* ignore */ }
+      });
+    }
+    bar.hidden = false;
   });
 }
 
@@ -4350,6 +4454,9 @@ function initPool() {
       requestPoolOriginPerm(parsed.origin, () => {
         showAdvMsg("poolMsg", "", null);
         chrome.storage.sync.set({ [key]: true });
+        if (key === "poolShare") {
+          try { chrome.storage.local.set({ poolShareLocalAck: true }); } catch (_e) { /* ignore */ }
+        }
         loadCommunityStats();
       }, () => {
         chk.checked = false;
@@ -4548,9 +4655,13 @@ function wire() {
   });
   $("key").addEventListener("input", () => {
     paintShowKey("key", "showKeyWrap");
+    if (P.isValidApiKey($("key").value.trim())) $("key").classList.remove("is-err");
     const p = current(); if (p) paintModelGate(p);   // typing a key unlocks the model row at once
   });
-  $("ttsKey").addEventListener("input", () => paintShowKey("ttsKey", "ttsShowKeyWrap"));
+  $("ttsKey").addEventListener("input", () => {
+    paintShowKey("ttsKey", "ttsShowKeyWrap");
+    if (P.isValidApiKey($("ttsKey").value.trim())) $("ttsKey").classList.remove("is-err");
+  });
 
   // "Replace" only swaps the clothes: the old key stays until a new one is
   // saved, so backing out costs nothing. Cancel puts the row back.
@@ -4926,7 +5037,7 @@ const OPTIONS_TOUR_STEPS = [
     expandAdv: true,
     scroll: "target",
     title: () => t("otourS3Title", "全局自带 Key 选项：预读、思考与提示词"),
-    body: () => t("otourS3Body", "在「翻译服务」底部，对所有自带 Key 服务商生效： • 往前预读：标准模式连看更稳，省流模式只翻下两句更省额度。 • 深度思考模式：默认尝试关闭长思维链，出字更快更省。 • 自定义翻译提示词：上栏安全追加术语风格，勾选确认后可覆写完整系统提示词并一键恢复默认。")
+    body: () => t("otourS3Body", "在「翻译服务」底部，对所有自带 Key 服务商生效： • 往前预读：标准模式连看更稳，省流模式只翻下两句，整轨模式后台合批翻完本片（超长视频自动退回标准）。 • 深度思考模式：默认尝试关闭或降到最低档，出字更快更省。 • 自定义翻译提示词：上栏安全追加术语风格，勾选确认后可覆写完整系统提示词并一键恢复默认。")
   },
   {
     sec: "pool",

@@ -43,6 +43,7 @@ const cfg = {
   byoProvider: "",       // providers.js id
   byoModel: "",
   byoBaseUrl: "",        // custom provider only
+  byoModelBy: {},        // per-provider saved model map (for non-active probes)
   byoPromptExtra: "",    // optional appended translation instruction
   byoPromptOverride: false, // explicit risk opt-in for full system prompt override
   byoPromptSystem: "",   // custom full system prompt when override is enabled
@@ -73,6 +74,7 @@ const cfg = {
 const cfgReady = new Promise((resolve) => {
   chrome.storage.sync.get(
     { engine: "auto", backend: "tlang", byoProvider: "", byoModel: "", byoBaseUrl: "",
+      byoModelBy: {},
       byoPromptExtra: "", byoPromptOverride: false, byoPromptSystem: "", byoThinking: "off",
       poolRead: false, poolShare: false, poolEndpoint: "",
       ttsProvider: "local-speech", ttsVoice: "", ttsRegion: "", ttsBaseUrl: "",
@@ -89,6 +91,8 @@ const cfgReady = new Promise((resolve) => {
       cfg.byoProvider = String(got.byoProvider || "");
       cfg.byoModel = String(got.byoModel || "");
       cfg.byoBaseUrl = String(got.byoBaseUrl || "");
+      cfg.byoModelBy = (got.byoModelBy && typeof got.byoModelBy === "object")
+        ? got.byoModelBy : {};
       cfg.byoPromptExtra = String(got.byoPromptExtra || "").slice(0, MAX_PROMPT_EXTRA);
       cfg.byoPromptOverride = !!got.byoPromptOverride;
       cfg.byoPromptSystem = String(got.byoPromptSystem || "").slice(0, MAX_PROMPT_SYSTEM);
@@ -129,7 +133,8 @@ function cfgRefresh() {
   return new Promise((resolve) => {
     chrome.storage.sync.get(
       { byoProvider: cfg.byoProvider, byoModel: cfg.byoModel,
-        byoBaseUrl: cfg.byoBaseUrl, byoPromptExtra: cfg.byoPromptExtra,
+        byoBaseUrl: cfg.byoBaseUrl, byoModelBy: cfg.byoModelBy,
+        byoPromptExtra: cfg.byoPromptExtra,
         byoPromptOverride: cfg.byoPromptOverride, byoPromptSystem: cfg.byoPromptSystem,
         byoThinking: cfg.byoThinking,
         poolRead: cfg.poolRead, poolShare: cfg.poolShare, poolEndpoint: cfg.poolEndpoint,
@@ -150,6 +155,9 @@ function cfgRefresh() {
         cfg.poolRead = !!got.poolRead;
         cfg.poolShare = !!got.poolShare;
         cfg.poolEndpoint = String(got.poolEndpoint || "");
+        if (got.byoModelBy && typeof got.byoModelBy === "object") {
+          cfg.byoModelBy = got.byoModelBy;
+        }
         if (got.ttsModelBy && typeof got.ttsModelBy === "object") {
           cfg.ttsModelBy = got.ttsModelBy;
         }
@@ -206,6 +214,12 @@ chrome.storage.onChanged.addListener((changes, area) => {
     if (!(k in changes)) continue;
     const v = changes[k].newValue;
     cfg[k] = typeof v === "string" ? v : cfg[k];
+  }
+  if ("byoModelBy" in changes) {
+    const v = changes.byoModelBy.newValue;
+    cfg.byoModelBy = (v && typeof v === "object") ? v : {};
+    // Do NOT set byoChanged: editing a non-active provider's model must not
+    // flush the active video's translation lane.
   }
   if ("ttsModelBy" in changes) {
     const v = changes.ttsModelBy.newValue;
@@ -296,6 +310,9 @@ async function resolveByo(opts) {
   if (!key && !p.custom && !p.noKey) {
     throw tag(new Error("no api key"), { noKey: true, code: "noKey" });
   }
+  if (key && !PROVIDERS.isValidApiKey(key)) {
+    throw tag(new Error("invalid api key characters"), { noKey: true, code: "badKey" });
+  }
 
   const endpoint = PROVIDERS.endpointFor(p, { baseUrl, key });
   if (p.kind === "deepl") origin = new URL(endpoint).origin;   // free vs pro
@@ -337,6 +354,23 @@ async function ensureHostPermission(origin, opts) {
 
 function tag(err, props) {
   return Object.assign(err, props || {});
+}
+
+function isTimeoutError(e) {
+  return !!e && (e.name === "TimeoutError" || e.name === "AbortError");
+}
+
+function isHeaderTypeError(e) {
+  return !!e && (e instanceof TypeError || e.name === "TypeError") &&
+    /ISO-8859-1|Headers|invalid header/i.test(String(e.message || e));
+}
+
+function fetchErrorToTag(e, label) {
+  if (isHeaderTypeError(e)) {
+    return tag(new Error(label + " bad key header"), { noKey: true, code: "badKey" });
+  }
+  const timedOut = isTimeoutError(e);
+  return tag(new Error(label + " fetch failed"), { netfail: true, timedOut, code: "netfail" });
 }
 
 // ---------------------------------------------------------------------------
@@ -847,7 +881,27 @@ async function pump(lane, only) {
 // rather than a corner of one.
 // `usageTo`, when given, receives this line's share of what its request cost
 // (see shareMeter); a line served from the cache cost nothing and gets none.
-async function translate(text, targetLang, urgent, owner, usageTo) {
+function promoteJob(lane, jobId, owner) {
+  if (!jobId) return false;
+  const q = lane.qNormal;
+  const idx = q.findIndex((j) => j && j.jobId === jobId && (owner == null || j.owner === owner));
+  if (idx < 0) return false;
+  const [job] = q.splice(idx, 1);
+  job.urgent = true;
+  if (lane.singleUrgent) {
+    const keep = [];
+    for (const stale of lane.qUrgent.splice(0)) {
+      if (job.owner != null && stale.owner !== job.owner) { keep.push(stale); continue; }
+      stale.reject(tag(new Error(lane.id + " superseded"), { stale: true, code: "stale" }));
+    }
+    lane.qUrgent.push(...keep);
+  }
+  lane.qUrgent.push(job);
+  pump(lane, lane.urgentSlot ? "urgent" : "");
+  return true;
+}
+
+async function translate(text, targetLang, urgent, owner, usageTo, jobId) {
   await cfgReady;
   await hydrated;
   const lane = laneFor();
@@ -855,7 +909,7 @@ async function translate(text, targetLang, urgent, owner, usageTo) {
   const cached = cacheGet(cacheKey);
   if (cached !== undefined) return Promise.resolve(cached);  // hits skip the gate
   return new Promise((resolve, reject) =>
-    enqueue(lane, { text, targetLang, cacheKey, urgent: !!urgent, owner, usageTo, resolve, reject }));
+    enqueue(lane, { text, targetLang, cacheKey, urgent: !!urgent, owner, usageTo, jobId: jobId || "", resolve, reject }));
 }
 
 // ---------------------------------------------------------------------------
@@ -945,7 +999,7 @@ async function withNetRetry(run) {
   try {
     return await run();
   } catch (err) {
-    if (!err || !err.netfail) throw err;
+    if (!err || !err.netfail || err.timedOut) throw err;
     await sleep(600);
     return run();
   }
@@ -1041,7 +1095,7 @@ async function byoAlignedSend(texts, targetLang, meter) {
 // Queued on the byo lane as a solo job so it still respects pacing and backoff.
 // Not cached here: the caller owns per-cue caching (the same fragment can mean
 // different things in a different sentence).
-function translateAligned(texts, targetLang, urgent, owner, usageTo) {
+function translateAligned(texts, targetLang, urgent, owner, usageTo, jobId) {
   return cfgReady.then(() => {
     if (cfg.engine !== "byo") return { aligned: false, translated: "" };
     return new Promise((resolve, reject) => enqueue(byoLane, {
@@ -1050,6 +1104,7 @@ function translateAligned(texts, targetLang, urgent, owner, usageTo) {
       urgent: !!urgent,
       owner,
       usageTo,
+      jobId: jobId || "",
       solo: true,
       cacheKey: "",
       send: () => metered((meter) => byoAlignedSend(texts, targetLang, meter).then((r) => [r])),
@@ -1260,14 +1315,183 @@ const VERTEX_ROUTE_FALLBACK_TTL_MS = 24 * 3600 * 1000;
 const VERTEX_PROBE_CONCURRENCY = 3;
 const VERTEX_PROBE_TIMEOUT_MS = 8000;
 const VERTEX_PROBE_CACHE_TTL_MS = 12 * 3600 * 1000;
-const VERTEX_PROBE_CACHE_VER = 2;
+const VERTEX_PROBE_CACHE_VER = 3;
 const VERTEX_CATALOG_STALE_MS = 7 * 24 * 3600 * 1000;
-const VERTEX_THINKING_ERR_RE = /thinking|thinkingConfig|thinkingBudget|thinkingLevel|unknown (?:name|field|param|parameter)|unrecognized request argument/i;
 const VERTEX_ROUTE_400_RE = /(?:invalid|unsupported|unknown)\s+(?:resource\s+name|location|region|project|endpoint)|projects\/[^/\s]+\/locations\/global|locations?\/global\b/i;
+const THINKING_CACHE_CAP = 250;
 
-let vertexCaps = Object.create(null);         // persisted per-model thinking capability
-const vertexCatalogCaps = Object.create(null); // hint table from remote catalog
-let vertexCapsLoaded = false;
+// Versioned caches so v4.1.0 entries poisoned by bare "unknown parameter" or
+// unversioned "none" defaults never block v4.1.1 downgrade ladders.
+let thinkingCapMap = Object.create(null);     // capKey -> succeeded step key
+let tempSkipSet = new Set();                  // capKey values rejecting temperature
+let vertexCatalogCaps = Object.create(null);  // persisted remote catalog hints
+let thinkingCachesLoaded = false;
+let thinkingCachesLoadPromise = null;
+
+function ensureThinkingCaches() {
+  if (thinkingCachesLoaded) return Promise.resolve();
+  if (thinkingCachesLoadPromise) return thinkingCachesLoadPromise;
+  thinkingCachesLoadPromise = new Promise((resolve) => {
+    try {
+      chrome.storage.local.get({
+        thinkingCapCacheV2: {},
+        tempSkipCacheV1: [],
+        vertexCatalogCapsV1: {}
+      }, (got) => {
+        got = got || {};
+        const caps = (got.thinkingCapCacheV2 && typeof got.thinkingCapCacheV2 === "object")
+          ? got.thinkingCapCacheV2 : {};
+        thinkingCapMap = Object.assign(Object.create(null), caps);
+        tempSkipSet = new Set(Array.isArray(got.tempSkipCacheV1) ? got.tempSkipCacheV1.map(String) : []);
+        const vcat = (got.vertexCatalogCapsV1 && typeof got.vertexCatalogCapsV1 === "object")
+          ? got.vertexCatalogCapsV1 : {};
+        vertexCatalogCaps = Object.assign(Object.create(null), vcat);
+        thinkingCachesLoaded = true;
+        resolve();
+      });
+    } catch (_e) {
+      thinkingCachesLoaded = true;
+      resolve();
+    }
+  });
+  return thinkingCachesLoadPromise;
+}
+
+function saveThinkingCap(capKey, stepKey) {
+  if (!capKey || !stepKey) return;
+  thinkingCapMap[capKey] = stepKey;
+  const keys = Object.keys(thinkingCapMap);
+  if (keys.length > THINKING_CACHE_CAP) {
+    for (const k of keys.slice(0, keys.length - THINKING_CACHE_CAP)) delete thinkingCapMap[k];
+  }
+  try {
+    chrome.storage.local.set({ thinkingCapCacheV2: Object.assign({}, thinkingCapMap) });
+  } catch (_e) { /* best-effort */ }
+}
+
+function saveTempSkip(capKey) {
+  if (!capKey) return;
+  tempSkipSet.add(capKey);
+  const arr = [...tempSkipSet].slice(-THINKING_CACHE_CAP);
+  tempSkipSet = new Set(arr);
+  try {
+    chrome.storage.local.set({ tempSkipCacheV1: arr });
+  } catch (_e) { /* best-effort */ }
+}
+
+function saveVertexCatalogCaps() {
+  try {
+    chrome.storage.local.set({ vertexCatalogCapsV1: Object.assign({}, vertexCatalogCaps) });
+  } catch (_e) { /* best-effort */ }
+}
+
+function capKeyFor(providerId, target, modelId) {
+  const pid = String(providerId || "").toLowerCase();
+  const siteHost = String((target && target.endpoint) || "")
+    .replace(/^https?:\/\//i, "").split("/")[0].toLowerCase();
+  return pid + "|" + siteHost + "|" + String(modelId || "");
+}
+
+function thinkingLadderFor(providerId, modelId, catalogHint) {
+  const pid = String(providerId || "").toLowerCase();
+  const id = String(modelId || "");
+  if (pid === "vertex") {
+    if (/^gemini-(?:1\.|2\.0|2\.5-flash-lite)/i.test(id) || catalogHint === "none") return ["omit"];
+    if (/^gemini-2\.5-pro/i.test(id)) return ["budget:128", "omit"];
+    if (/^gemini-2\.5-flash/i.test(id) || catalogHint === "budget") return ["budget:0", "budget:128", "omit"];
+    return ["level:MINIMAL", "level:LOW", "omit"];
+  }
+  if (pid === "gemini") {
+    if (!/^gemini-/i.test(id) || /^gemini-(?:1\.|2\.0|2\.5-flash-lite)/i.test(id)) return ["omit"];
+    if (/^gemini-2\.5-pro/i.test(id)) return ["effort:low", "omit"];
+    return ["effort:none", "effort:low", "omit"];
+  }
+  if (pid === "openai") {
+    if (/^gpt-4/i.test(id)) return ["omit"];
+    if (/^o\d+(?:$|[-._])/i.test(id)) return ["effort:low", "omit"];
+    if (/^gpt-5/i.test(id)) return ["effort:none", "effort:minimal", "effort:low", "omit"];
+    return ["omit"];
+  }
+  if (pid === "kimi" || pid === "doubao" || pid === "deepseek") return ["thinking:disabled", "omit"];
+  if (pid === "tokenhub") return ["effort:none", "effort:low", "omit"];
+  if (pid === "grok") {
+    if (/^grok-4\.3/i.test(id)) return ["effort:none", "effort:low", "omit"];
+    if (/^grok-(?:3-mini|4)/i.test(id)) return ["effort:low", "omit"];
+    return ["omit"];
+  }
+  if (pid === "ollama") return ["effort:none", "omit"];
+  if (pid === "openrouter") return ["or:disabled", "or:minimal", "or:low", "omit"];
+  if (pid === "glm") return ["thinking:disabled", "effort:none", "omit"];
+  if (pid === "qwen" || pid === "siliconflow") return ["enable_thinking:false", "omit"];
+  return ["omit"];
+}
+
+function thinkingExtraForStep(stepKey) {
+  if (stepKey === "effort:none") return { reasoning_effort: "none" };
+  if (stepKey === "effort:minimal") return { reasoning_effort: "minimal" };
+  if (stepKey === "effort:low") return { reasoning_effort: "low" };
+  if (stepKey === "thinking:disabled") return { thinking: { type: "disabled" } };
+  if (stepKey === "enable_thinking:false") return { enable_thinking: false };
+  if (stepKey === "or:disabled") return { reasoning: { enabled: false } };
+  if (stepKey === "or:minimal") return { reasoning: { effort: "minimal" } };
+  if (stepKey === "or:low") return { reasoning: { effort: "low" } };
+  return null;
+}
+
+function isTempError(detail) {
+  return /\btemperature\b|温度/i.test(String(detail || ""));
+}
+
+function isThinkingParamError(detail, stepKey) {
+  const s = String(detail || "");
+  if (!s || !stepKey || stepKey === "omit") return false;
+  if (stepKey.startsWith("level:") || stepKey.startsWith("budget:")) {
+    return /thinkingConfig|thinkingLevel|thinkingBudget|\bthinking\b|思考/i.test(s);
+  }
+  if (stepKey.startsWith("effort:")) {
+    return /reasoning_effort|\breasoning\b|思考|推理/i.test(s);
+  }
+  if (stepKey === "thinking:disabled") {
+    return /\bthinking\b|思考|推理/i.test(s);
+  }
+  if (stepKey === "enable_thinking:false") {
+    return /enable_thinking|\bthinking\b|思考|推理/i.test(s);
+  }
+  if (stepKey.startsWith("or:")) {
+    return /\breasoning\b|\beffort\b|mandatory|思考|推理/i.test(s);
+  }
+  return false;
+}
+
+function isVertexFieldUnsupportedError(detail) {
+  const s = String(detail || "");
+  return /unknown\s+(?:name|field)[\s:'"`]*(?:thinkingConfig|thinkingLevel|thinkingBudget)|cannot find field[\s:'"`]*(?:thinkingConfig|thinkingLevel|thinkingBudget)|unrecognized[^\n]{0,40}(?:thinkingConfig|thinkingLevel|thinkingBudget)/i.test(s);
+}
+
+function shouldOmitTemp(providerId, modelId, stepKey, isAuto, capKey) {
+  if (capKey && tempSkipSet.has(capKey)) return true;
+  const pid = String(providerId || "").toLowerCase();
+  const id = String(modelId || "");
+  if (pid === "openai") {
+    if (/^o\d+(?:$|[-._])/i.test(id)) return true;
+    if (/^gpt-5/i.test(id) && (isAuto || stepKey !== "effort:none")) return true;
+  }
+  if (pid === "kimi" || (pid === "tokenhub" && /^kimi-/i.test(id))) {
+    if (isAuto || stepKey === "omit" || /^kimi-k(?:2\.5|3)/i.test(id)) return true;
+  }
+  return false;
+}
+
+function startLadder(providerId, modelId, capKey, catalogHint, isAuto) {
+  if (isAuto) return ["omit"];
+  const full = thinkingLadderFor(providerId, modelId, catalogHint);
+  const cached = thinkingCapMap[capKey];
+  if (cached) {
+    const idx = full.indexOf(cached);
+    if (idx >= 0) return full.slice(idx);
+  }
+  return full;
+}
 
 let vertexRouteMap = Object.create(null);     // per-key endpoint routing cache
 let vertexRouteLoaded = false;
@@ -1393,42 +1617,17 @@ async function resolveVertexBase(target) {
 }
 
 function ensureVertexCaps() {
-  if (vertexCapsLoaded) return Promise.resolve();
-  return new Promise((resolve) => {
-    try {
-      chrome.storage.local.get({ vertexModelCaps: {} }, (got) => {
-        const map = (got && got.vertexModelCaps && typeof got.vertexModelCaps === "object")
-          ? got.vertexModelCaps : {};
-        vertexCaps = Object.assign(Object.create(null), map);
-        vertexCapsLoaded = true;
-        resolve();
-      });
-    } catch (_e) {
-      vertexCapsLoaded = true;
-      resolve();
-    }
-  });
-}
-
-function saveVertexCap(modelId, mode) {
-  if (!modelId) return;
-  vertexCaps[modelId] = mode;
-  try {
-    chrome.storage.local.set({ vertexModelCaps: Object.assign({}, vertexCaps) });
-  } catch (_e) { /* best-effort */ }
+  return ensureThinkingCaches();
 }
 
 function vertexThinkingMode(modelId) {
-  if (!modelId) return "none";
-  const persisted = vertexCaps[modelId];
-  if (persisted === "level" || persisted === "budget" || persisted === "none") return persisted;
-  const fromCatalog = vertexCatalogCaps[modelId];
-  if (fromCatalog === "level" || fromCatalog === "budget" || fromCatalog === "none") return fromCatalog;
-  if (/^gemini-3/i.test(modelId)) return "level";
+  const step = thinkingLadderFor("vertex", modelId, vertexCatalogCaps[modelId])[0];
+  if (step === "level:MINIMAL" || step === "level:LOW") return "level";
+  if (step === "budget:0" || step === "budget:128") return "budget";
   return "none";
 }
 
-function vertexRequestBody(messages, target, thinkingOverride) {
+function vertexRequestBody(messages, target, thinkingOverride, omitTemp) {
   const sysParts = [];
   const contents = [];
   for (const m of messages || []) {
@@ -1444,14 +1643,18 @@ function vertexRequestBody(messages, target, thinkingOverride) {
   }
   const modelId = PROVIDERS.normalizeVertexModelId(target && target.model) ||
     String((target && target.model) || "").replace(/^(?:publishers\/google\/)?models\//, "");
-  const generationConfig = { temperature: 0.2 };
-  // Minimal thinking keeps subtitle latency and reasoning-token cost low while
-  // letting models that reject thinkingConfig fall back cleanly on HTTP 400.
-  const thinkingMode = thinkingOverride !== undefined ? thinkingOverride : vertexThinkingMode(modelId);
-  if (thinkingMode === "level") {
+  const generationConfig = omitTemp ? {} : { temperature: 0.2 };
+  const step = thinkingOverride !== undefined
+    ? thinkingOverride
+    : thinkingLadderFor("vertex", modelId, vertexCatalogCaps[modelId])[0];
+  if (step === "level" || step === "level:MINIMAL") {
     generationConfig.thinkingConfig = { thinkingLevel: "MINIMAL" };
-  } else if (thinkingMode === "budget") {
+  } else if (step === "level:LOW") {
+    generationConfig.thinkingConfig = { thinkingLevel: "LOW" };
+  } else if (step === "budget" || step === "budget:0") {
     generationConfig.thinkingConfig = { thinkingBudget: 0 };
+  } else if (step === "budget:128") {
+    generationConfig.thinkingConfig = { thinkingBudget: 128 };
   }
   const body = Object.assign({
     contents,
@@ -1464,7 +1667,7 @@ function vertexRequestBody(messages, target, thinkingOverride) {
 }
 
 async function vertexOnce(texts, targetLang, target, opts) {
-  await ensureVertexCaps();
+  await ensureThinkingCaches();
   const bareOk = !!(opts && opts.bareOk);
   const messages = (opts && opts.messages) ? opts.messages
     : (opts && opts.aligned) ? alignedMessages(texts, targetLang)
@@ -1480,28 +1683,35 @@ async function vertexOnce(texts, targetLang, target, opts) {
   const route = await resolveVertexBase(target);
   let activeBase = route.base;
   let usingGlobal = route.isGlobal;
-  let mode = cfg.byoThinking === "auto" ? "none" : vertexThinkingMode(modelId);
+  const isAuto = cfg.byoThinking === "auto";
+  const timeoutMs = isAuto ? BYO_AUTO_TIMEOUT_MS : BYO_TIMEOUT_MS;
+  const capKey = capKeyFor("vertex", target, modelId);
+  const ladder = startLadder("vertex", modelId, capKey, vertexCatalogCaps[modelId], isAuto);
+  let stepIdx = 0;
+  let omitTemp = tempSkipSet.has(capKey);
+  let triedTempStrip = false;
+  let triedThinkingFallback = false;
+  let triedRouteFallback = false;
 
-  const sendReq = async (base, thinkingMode) => {
+  const sendReq = async (base, stepKey, skipTemp) => {
     const url = base + "/publishers/google/models/" + encodeURIComponent(modelId) + ":generateContent";
-    const body = vertexRequestBody(messages, target, thinkingMode);
+    const body = vertexRequestBody(messages, target, stepKey, skipTemp);
     try {
       return await fetch(url, {
         method: "POST",
         headers,
         body: JSON.stringify(body),
-        signal: AbortSignal.timeout(BYO_TIMEOUT_MS)
+        signal: AbortSignal.timeout(timeoutMs)
       });
-    } catch (_e) {
-      throw tag(new Error("vertex fetch failed"), { netfail: true, code: "netfail" });
+    } catch (e) {
+      throw fetchErrorToTag(e, "vertex");
     }
   };
 
-  let triedThinkingStrip = false;
-  let triedRouteFallback = false;
   let res;
   while (true) {
-    res = await sendReq(activeBase, mode);
+    const curStep = ladder[stepIdx] || "omit";
+    res = await sendReq(activeBase, curStep, omitTemp);
     if (usingGlobal && !triedRouteFallback && res.status === 403) {
       triedRouteFallback = true;
       markVertexRouteFallback(route.forKey);
@@ -1509,13 +1719,23 @@ async function vertexOnce(texts, targetLang, target, opts) {
       usingGlobal = false;
       continue;
     }
-    if (res.status === 400 && ((!triedThinkingStrip && mode !== "none") || (usingGlobal && !triedRouteFallback))) {
+    if ((res.status === 400 || res.status === 422) &&
+        (stepIdx < ladder.length - 1 || (!omitTemp && !triedTempStrip) || (usingGlobal && !triedRouteFallback))) {
       const clone = typeof res.clone === "function" ? res.clone() : null;
       const rawDetail = clone ? await bodyDetail(clone) : "";
-      if (!triedThinkingStrip && mode !== "none" && rawDetail && VERTEX_THINKING_ERR_RE.test(rawDetail)) {
-        triedThinkingStrip = true;
-        saveVertexCap(modelId, "none");
-        mode = "none";
+      if (rawDetail && !omitTemp && !triedTempStrip && isTempError(rawDetail)) {
+        triedTempStrip = true;
+        omitTemp = true;
+        saveTempSkip(capKey);
+        continue;
+      }
+      if (rawDetail && curStep !== "omit" && stepIdx < ladder.length - 1 && isThinkingParamError(rawDetail, curStep)) {
+        triedThinkingFallback = true;
+        if (isVertexFieldUnsupportedError(rawDetail)) {
+          stepIdx = ladder.length - 1;
+        } else {
+          stepIdx++;
+        }
         continue;
       }
       if (usingGlobal && !triedRouteFallback && rawDetail && VERTEX_ROUTE_400_RE.test(rawDetail)) {
@@ -1529,6 +1749,9 @@ async function vertexOnce(texts, targetLang, target, opts) {
     break;
   }
   await throwForStatus(res, "vertex");
+  if (!isAuto && triedThinkingFallback) {
+    saveThinkingCap(capKey, ladder[stepIdx] || "omit");
+  }
 
   let data;
   try {
@@ -1543,6 +1766,7 @@ async function vertexOnce(texts, targetLang, target, opts) {
   }
   meterAdd(target.meter, data && data.usageMetadata);
   const cand = data && data.candidates && data.candidates[0];
+  const truncated = !!(cand && cand.finishReason === "MAX_TOKENS");
   const parts = (cand && cand.content && Array.isArray(cand.content.parts)) ? cand.content.parts : [];
   const rawContent = parts.filter((p) => p && !p.thought && typeof p.text === "string")
     .map((p) => p.text).join("");
@@ -1559,7 +1783,12 @@ async function vertexOnce(texts, targetLang, target, opts) {
     ? opts.unpack(content)
     : unpackNumbered(content, texts.length);
   if (parsed) return parsed;
-  if (bareOk && texts.length === 1) {
+  if (truncated && hasThought) {
+    throw tag(new Error("vertex truncated after reasoning"), {
+      badShape: true, code: "reasoning"
+    });
+  }
+  if (!truncated && bareOk && texts.length === 1) {
     const bare = String(content).replace(/^```[^\n]*\n?|\n?```$/g, "").trim();
     const line = bare ? bare.split(/\r?\n/)[0].replace(/^\s*\d+\s*\|/, "").trim() : "";
     if (line && !/<\/?think\b/i.test(line)) return [line];
@@ -1567,50 +1796,23 @@ async function vertexOnce(texts, targetLang, target, opts) {
   return null;
 }
 
-let llmThinkingSkipSet = new Set();
-let llmThinkingSkipLoaded = false;
-
-function ensureLlmThinkingSkip() {
-  if (llmThinkingSkipLoaded) return Promise.resolve();
-  return new Promise((resolve) => {
-    try {
-      chrome.storage.local.get({ llmThinkingSkip: [] }, (got) => {
-        const list = (got && Array.isArray(got.llmThinkingSkip)) ? got.llmThinkingSkip : [];
-        llmThinkingSkipSet = new Set(list.map(String));
-        llmThinkingSkipLoaded = true;
-        resolve();
-      });
-    } catch (_e) {
-      llmThinkingSkipLoaded = true;
-      resolve();
-    }
-  });
-}
-
-function saveLlmThinkingSkip(capKey) {
-  if (!capKey) return;
-  llmThinkingSkipSet.add(capKey);
-  try {
-    chrome.storage.local.set({ llmThinkingSkip: [...llmThinkingSkipSet].slice(-200) });
-  } catch (_e) { /* best-effort */ }
-}
-
 async function llmOnce(texts, targetLang, target, opts) {
   if (target.provider && target.provider.api === "vertex") {
     return vertexOnce(texts, targetLang, target, opts);
   }
-  await ensureLlmThinkingSkip();
+  await ensureThinkingCaches();
   const bareOk = !!(opts && opts.bareOk);
   const provId = (target.provider && target.provider.id) || "";
-  const capKey = provId + "|" + String(target.model || "");
-  const thinkingOffBody = (cfg.byoThinking !== "auto" &&
-    target.provider && target.provider.thinkingOffBody &&
-    !llmThinkingSkipSet.has(capKey))
-    ? target.provider.thinkingOffBody : null;
+  const modelId = String(target.model || "");
+  const isAuto = cfg.byoThinking === "auto";
+  const timeoutMs = isAuto ? BYO_AUTO_TIMEOUT_MS : BYO_TIMEOUT_MS;
+  const capKey = capKeyFor(provId, target, modelId);
+  const ladder = startLadder(provId, modelId, capKey, "", isAuto);
+  let stepIdx = 0;
+  let triedThinkingFallback = false;
+  let triedTempStrip = false;
   const headers = Object.assign(
     { "Content-Type": "application/json" },
-    // No key (keyless custom endpoint) means no Authorization header at all —
-    // "Bearer " with nothing after it is the shape some servers 401 on.
     target.key ? { Authorization: "Bearer " + target.key } : {},
     target.provider.extraHeaders || {}
   );
@@ -1618,48 +1820,57 @@ async function llmOnce(texts, targetLang, target, opts) {
     : (opts && opts.aligned) ? alignedMessages(texts, targetLang)
     : llmMessages(texts, targetLang, opts);
 
-  const sendReq = async (extraThinking) => {
-    // Merge extraBody and optional thinking-disable parameters when enabled.
+  const sendReq = async (stepKey, skipTemp) => {
+    const extraThinking = thinkingExtraForStep(stepKey);
     const body = Object.assign({
       model: target.model,
       messages,
-      temperature: 0.2,
       stream: false
-    }, target.provider.extraBody || {}, extraThinking || {});
+    }, skipTemp ? {} : { temperature: 0.2 },
+    target.provider.extraBody || {}, extraThinking || {});
     try {
       return await fetch(target.endpoint + "/chat/completions", {
         method: "POST",
         headers,
         body: JSON.stringify(body),
-        // Without this a hung socket owns the "Testing…" button, and later the
-        // lane, until the worker is killed. The read-aloud side has had it since
-        // it shipped; this side had none at all.
-        signal: AbortSignal.timeout(BYO_TIMEOUT_MS)
+        signal: AbortSignal.timeout(timeoutMs)
       });
-    } catch (_e) {
-      throw tag(new Error("llm fetch failed"), { netfail: true, code: "netfail" });
+    } catch (e) {
+      throw fetchErrorToTag(e, "llm");
     }
   };
 
-  let res = await sendReq(thinkingOffBody);
-  if (res.status === 400 && thinkingOffBody) {
-    const clone = typeof res.clone === "function" ? res.clone() : null;
-    const rawDetail = clone ? await bodyDetail(clone) : "";
-    if (rawDetail && /thinking|enable_thinking|reasoning|unknown (?:name|field|param|parameter)|unrecognized (?:request )?(?:argument|field|param|parameter)/i.test(rawDetail)) {
-      saveLlmThinkingSkip(capKey);
-      res = await sendReq(null);
+  let res;
+  while (true) {
+    const curStep = ladder[stepIdx] || "omit";
+    const skipTemp = triedTempStrip || shouldOmitTemp(provId, modelId, curStep, isAuto, capKey);
+    res = await sendReq(curStep, skipTemp);
+    if ((res.status === 400 || res.status === 422) &&
+        (stepIdx < ladder.length - 1 || (!skipTemp && !triedTempStrip))) {
+      const clone = typeof res.clone === "function" ? res.clone() : null;
+      const rawDetail = clone ? await bodyDetail(clone) : "";
+      if (rawDetail && !skipTemp && !triedTempStrip && isTempError(rawDetail)) {
+        triedTempStrip = true;
+        saveTempSkip(capKey);
+        continue;
+      }
+      if (rawDetail && curStep !== "omit" && stepIdx < ladder.length - 1 && isThinkingParamError(rawDetail, curStep)) {
+        triedThinkingFallback = true;
+        stepIdx++;
+        continue;
+      }
     }
+    break;
   }
   await throwForStatus(res, "llm");
+  if (!isAuto && triedThinkingFallback) {
+    saveThinkingCap(capKey, ladder[stepIdx] || "omit");
+  }
 
   let data;
   try {
     data = await res.json();
   } catch (_e) {
-    // A 200 whose body is a web page is not a model misbehaving: it is a login
-    // wall, a captive portal or a challenge page standing where the API should
-    // be. Blaming the model sent the reader off to pick a different one, which
-    // could never have helped.
     const ct = (res.headers.get("content-type") || "").toLowerCase();
     if (ct.includes("html") || ct.includes("text/plain")) {
       throw tag(new Error("llm answered with a page, not JSON"),
@@ -1667,16 +1878,14 @@ async function llmOnce(texts, targetLang, target, opts) {
     }
     throw tag(new Error("llm bad json"), { badShape: true, code: "badShape" });
   }
-  // Paid for from here on, whatever the answer turns out to be worth.
   meterAdd(target.meter, data && data.usage);
   const choice = data && data.choices && data.choices[0];
+  const truncated = !!(choice && choice.finish_reason === "length");
   const msg = (choice && choice.message) || null;
   const cleaned = stripThinking(normalizeMsgContent(msg && msg.content));
   const content = cleaned.text;
-  // A reasoning model can spend the whole answer on its chain of thought and
-  // hand back an empty content field (or only <think>…</think>). Splitting the
-  // batch cannot fix that — it is a model choice — so say which problem it is.
-  if (!content && (cleaned.hadThink || (msg && (msg.reasoning_content || msg.reasoning)))) {
+  const hasThought = cleaned.hadThink || !!(msg && (msg.reasoning_content || msg.reasoning));
+  if (!content && hasThought) {
     throw tag(new Error("llm answered with reasoning only"), {
       badShape: true, code: "reasoning"
     });
@@ -1685,8 +1894,12 @@ async function llmOnce(texts, targetLang, target, opts) {
     ? opts.unpack(content)
     : unpackNumbered(content, texts.length);
   if (parsed) return parsed;
-  // Single line, unnumbered answer: the most common harmless deviation.
-  if (bareOk && texts.length === 1) {
+  if (truncated && hasThought) {
+    throw tag(new Error("llm truncated after reasoning"), {
+      badShape: true, code: "reasoning"
+    });
+  }
+  if (!truncated && bareOk && texts.length === 1) {
     const bare = String(content).replace(/^```[^\n]*\n?|\n?```$/g, "").trim();
     const line = bare ? bare.split(/\r?\n/)[0].replace(/^\s*\d+\s*\|/, "").trim() : "";
     if (line && !/<\/?think\b/i.test(line)) return [line];
@@ -1801,7 +2014,18 @@ async function llmExport(groups, targetLang, target) {
   // A lone sentence that still fails is given up on: its fragments come back
   // empty and the caller keeps YouTube's line for those cues. One bad sentence
   // must not cost the whole download.
-  if (groups.length === 1) return [groups[0].map(() => "")];
+  if (groups.length === 1) {
+    // Ultra-long single sentence fallback: if flat numbering still slipped on a
+    // lone >10-cue sentence, halve the fragments once rather than blanking all.
+    if (groups[0].length > 10) {
+      const mid = Math.ceil(groups[0].length / 2);
+      const a = await llmExport([groups[0].slice(0, mid)], targetLang, target);
+      await sleep(200);
+      const b = await llmExport([groups[0].slice(mid)], targetLang, target);
+      return [a[0].concat(b[0])];
+    }
+    return [groups[0].map(() => "")];
+  }
   const mid = Math.ceil(groups.length / 2);
   const a = await llmExport(groups.slice(0, mid), targetLang, target);
   await sleep(200);
@@ -2036,8 +2260,8 @@ async function deeplTranslate(texts, targetLang, target, context) {
       body: JSON.stringify(payload),
       signal: AbortSignal.timeout(BYO_TIMEOUT_MS)
     });
-  } catch (_e) {
-    throw tag(new Error("deepl fetch failed"), { netfail: true, code: "netfail" });
+  } catch (e) {
+    throw fetchErrorToTag(e, "deepl");
   }
   await throwForStatus(res, "deepl");
 
@@ -2162,8 +2386,9 @@ function keyForTts(providerId) {
 // wrong" rather than a budget: past it, falling
 // back to YouTube's own translation beats waiting.
 const GTX_TIMEOUT_MS = 12000;
-const BYO_TIMEOUT_MS = 45000;   // one translate/chat call; generous, because a
-                                // long batch legitimately takes a while
+const BYO_TIMEOUT_MS = 45000;      // one translate/chat call; generous, because a
+                                   // long batch legitimately takes a while
+const BYO_AUTO_TIMEOUT_MS = 90000; // auto thinking mode allows longer reasoning
 const BYO_LIST_TIMEOUT_MS = 15000;  // asking a provider what models it has
 const TTS_TIMEOUT_MS = 15000;   // synthesis AND the three voice-list fetches:
                                 // "Fetch more voices" spins forever otherwise
@@ -2237,6 +2462,9 @@ async function resolveTts(lang, askedProvider) {
     // auth) — there an empty key means "send no Authorization header", the
     // same bargain resolveByo strikes for its custom sibling.
     if (!key && !p.custom) throw tag(new Error("no tts api key"), { noKey: true, code: "noKey" });
+    if (key && !PROVIDERS.isValidApiKey(key)) {
+      throw tag(new Error("invalid tts api key characters"), { noKey: true, code: "badKey" });
+    }
     // …and its origin may be one the manifest cannot name (a tunnel domain):
     // soft-check it and let CORS decide, exactly as resolveByo does.
     await ensureHostPermission(origin, { soft: !!p.custom });
@@ -2678,6 +2906,9 @@ async function ttsSynthesize(text, t, targetLang) {
       signal: AbortSignal.timeout(TTS_TIMEOUT_MS)
     }));
   } catch (e) {
+    if (isHeaderTypeError(e)) {
+      throw tag(new Error("tts bad key header"), { noKey: true, code: "badKey" });
+    }
     // Which kind of "no answer" this was. A dropped connection is worth one
     // more try; the fifteen-second timeout above is not — see withTtsRetry.
     const timedOut = !!e && (e.name === "TimeoutError" || e.name === "AbortError");
@@ -2875,6 +3106,7 @@ async function fetchJsonSoft(url, timeoutMs) {
 }
 
 async function vertexModels(t, opts) {
+  await ensureThinkingCaches();
   const forKey = await keyFingerprint(t.key);
   const forBase = t.endpoint || "";
   const force = !!(opts && opts.force);
@@ -2892,16 +3124,31 @@ async function vertexModels(t, opts) {
         cached.routeVer === VERTEX_PROBE_CACHE_VER && cached.route === route.base &&
         Array.isArray(cached.models) && cached.models.length &&
         (Date.now() - Number(cached.at || 0)) < VERTEX_PROBE_CACHE_TTL_MS) {
+      if (cached.catalogCaps && typeof cached.catalogCaps === "object") {
+        let dirty = false;
+        for (const [cid, hint] of Object.entries(cached.catalogCaps)) {
+          if (hint && !vertexCatalogCaps[cid]) { vertexCatalogCaps[cid] = hint; dirty = true; }
+        }
+        if (dirty) saveVertexCatalogCaps();
+      }
       return cached;
     }
   }
 
   const candidateIds = [];
   const seen = new Set();
+  const runCaps = Object.create(null);
+  let capsDirty = false;
   const addCandidate = (rawId, thinkingHint) => {
     const id = PROVIDERS.normalizeVertexModelId(rawId);
     if (!id || !PROVIDERS.isVertexCandidateId(id)) return;
-    if (thinkingHint && !vertexCatalogCaps[id]) vertexCatalogCaps[id] = thinkingHint;
+    if (thinkingHint === "level" || thinkingHint === "budget" || thinkingHint === "none") {
+      runCaps[id] = thinkingHint;
+      if (vertexCatalogCaps[id] !== thinkingHint) {
+        vertexCatalogCaps[id] = thinkingHint;
+        capsDirty = true;
+      }
+    }
     if (seen.has(id)) return;
     seen.add(id);
     candidateIds.push(id);
@@ -2931,15 +3178,12 @@ async function vertexModels(t, opts) {
   const orDoc = await fetchJsonSoft(OPENROUTER_MODELS_URL, VERTEX_PROBE_TIMEOUT_MS);
   if (orDoc) {
     const orEntries = PROVIDERS.extractVertexCandidatesFromOpenRouter(orDoc).slice();
-    orEntries.sort((a, b) => {
-      const va = (a.id.match(/(\d+(?:\.\d+)?)/) || [])[1];
-      const vb = (b.id.match(/(\d+(?:\.\d+)?)/) || [])[1];
-      return (Number(vb) || 0) - (Number(va) || 0);
-    });
+    orEntries.sort((a, b) => (Number(b.created) || 0) - (Number(a.created) || 0));
     for (const entry of orEntries) {
       addCandidate(entry.id, entry.thinking);
     }
   }
+  if (capsDirty) saveVertexCatalogCaps();
 
   const queue = candidateIds.slice(0, 24);
   if (!queue.length) return { models: [], forKey, forBase };
@@ -2952,8 +3196,7 @@ async function vertexModels(t, opts) {
   const probeBody = JSON.stringify({ contents: [{ role: "user", parts: [{ text: "ping" }] }] });
 
   async function runProbe(probeBase, allowRouteFallback) {
-    const verified = [];
-    const uncertain = [];
+    const statusMap = new Map();
     let fatalErr = null;
     let routeRejected = false;
     let rateLimited = false;
@@ -2974,12 +3217,13 @@ async function vertexModels(t, opts) {
               signal: AbortSignal.timeout(VERTEX_PROBE_TIMEOUT_MS)
             }
           );
-        } catch (_e) {
+        } catch (e) {
+          if (isHeaderTypeError(e)) { fatalErr = fetchErrorToTag(e, "vertex"); return; }
           netErrors++;
           continue;
         }
         if (res.ok) {
-          verified.push(id);
+          statusMap.set(id, "ok");
         } else if (res.status === 401) {
           try { await throwForStatus(res, "vertex"); } catch (e) { fatalErr = e; }
           return;
@@ -3002,7 +3246,7 @@ async function vertexModels(t, opts) {
               return;
             }
           }
-          uncertain.push(id);
+          statusMap.set(id, "uncertain");
         }
         // 404 (and other non-auth status) means this model id is unavailable for
         // this Express Mode key / region and is simply excluded.
@@ -3019,6 +3263,8 @@ async function vertexModels(t, opts) {
       markVertexRouteFallback(route.forKey);
       return runProbe(forBase, false);
     }
+    const verified = queue.filter((id) => statusMap.get(id) === "ok");
+    const uncertain = queue.filter((id) => statusMap.get(id) === "uncertain");
     return { verified, uncertain, rateLimited, netErrors, usedBase: probeBase };
   }
 
@@ -3037,6 +3283,7 @@ async function vertexModels(t, opts) {
     rateLimited,
     catalogStale,
     catalogGeneratedAt,
+    catalogCaps: Object.assign({}, runCaps),
     forKey,
     forBase,
     route: usedBase,
@@ -3064,8 +3311,8 @@ async function byoModels(providerId, opts) {
   try {
     res = await fetch(t.endpoint + "/models",
       { headers, signal: AbortSignal.timeout(BYO_LIST_TIMEOUT_MS) });
-  } catch (_e) {
-    throw tag(new Error("models fetch failed"), { netfail: true, code: "netfail" });
+  } catch (e) {
+    throw fetchErrorToTag(e, "models");
   }
   await throwForStatus(res, "llm");
   let data;
@@ -3074,11 +3321,11 @@ async function byoModels(providerId, opts) {
   } catch (_e) {
     throw tag(new Error("models bad json"), { badShape: true, code: "badShape" });
   }
-  const ids = ((data && data.data) || []).map((m) => m && m.id);
+  const rows = (data && Array.isArray(data.data)) ? data.data : [];
   // The endpoint and the key this list belongs to travel WITH it: the settings
   // page keeps the list across reloads, and a list fetched from one server (or
   // with one key) must not be shown for another. It never sees the key itself.
-  return { models: PROVIDERS.usableModels(ids),
+  return { models: PROVIDERS.usableModels(rows),
     forKey: await keyFingerprint(t.key), forBase: t.endpoint || "" };
 }
 
@@ -3111,8 +3358,8 @@ async function ttsModels(providerId) {
     // that has never returned anything.
     res = await fetch(base + (p.modelsPath || "/models"),
       { headers, signal: AbortSignal.timeout(TTS_TIMEOUT_MS) });
-  } catch (_e) {
-    throw tag(new Error("tts models fetch failed"), { netfail: true, code: "netfail" });
+  } catch (e) {
+    throw fetchErrorToTag(e, "tts models");
   }
   await ttsThrowForStatus(res);
   let data;
@@ -3175,8 +3422,8 @@ async function ttsVoices(asked) {
     try {
       res = await fetch(p.baseUrl + "/v1/voices?languageCode=" + encodeURIComponent(lang),
         { headers: { "X-Goog-Api-Key": t.key }, signal: AbortSignal.timeout(TTS_TIMEOUT_MS) });
-    } catch (_e) {
-      throw tag(new Error("voices fetch failed"), { netfail: true, code: "netfail" });
+    } catch (e) {
+      throw fetchErrorToTag(e, "voices");
     }
     await ttsThrowForStatus(res);
     const data = await res.json().catch(() => null);
@@ -3192,8 +3439,8 @@ async function ttsVoices(asked) {
       res = await fetch(base + "/audio/voices",
         { headers: t.key ? { Authorization: "Bearer " + t.key } : {},
           signal: AbortSignal.timeout(TTS_TIMEOUT_MS) });
-    } catch (_e) {
-      throw tag(new Error("voices fetch failed"), { netfail: true, code: "netfail" });
+    } catch (e) {
+      throw fetchErrorToTag(e, "voices");
     }
     // A server that never heard of this path says 404, and that is not a
     // failure worth a red line: it means "type the name", which is what this
@@ -3229,8 +3476,8 @@ async function ttsVoices(asked) {
         res = await fetch(p.baseUrl + "/v2/voices?page_size=100" +
           (token ? "&next_page_token=" + encodeURIComponent(token) : ""),
           { headers: { "xi-api-key": t.key }, signal: AbortSignal.timeout(TTS_TIMEOUT_MS) });
-      } catch (_e) {
-        throw tag(new Error("voices fetch failed"), { netfail: true, code: "netfail" });
+      } catch (e) {
+        throw fetchErrorToTag(e, "voices");
       }
       await ttsThrowForStatus(res);
       const data = await res.json().catch(() => null);
@@ -3258,8 +3505,8 @@ async function ttsVoices(asked) {
       "/cognitiveservices/voices/list",
       { headers: { "Ocp-Apim-Subscription-Key": t.key },
         signal: AbortSignal.timeout(TTS_TIMEOUT_MS) });
-  } catch (_e) {
-    throw tag(new Error("voices fetch failed"), { netfail: true, code: "netfail" });
+  } catch (e) {
+    throw fetchErrorToTag(e, "voices");
   }
   await ttsThrowForStatus(res);
   const data = await res.json().catch(() => null);
@@ -3758,11 +4005,38 @@ async function poolLookup(msg) {
   return { ok: true, packKey, variants };
 }
 
+async function hasLocalPoolShareAck() {
+  return new Promise((resolve) => {
+    try {
+      chrome.storage.local.get({ poolShareLocalAck: null, poolStats: { sharedLines: 0 } }, (got) => {
+        got = got || {};
+        if (got.poolShareLocalAck === true) return resolve(true);
+        if (got.poolShareLocalAck === false) return resolve(false);
+        const shared = Number((got.poolStats && got.poolStats.sharedLines) || 0);
+        if (shared > 0) {
+          try { chrome.storage.local.set({ poolShareLocalAck: true }); } catch (_e) { /* ignore */ }
+          return resolve(true);
+        }
+        resolve(false);
+      });
+    } catch (_e) { resolve(false); }
+  });
+}
+
 async function poolContrib(msg) {
   if (!cfg.poolShare || !POOL) return { ok: false };
+  const acked = await hasLocalPoolShareAck();
+  if (!acked) return { ok: false, reason: "no_local_ack" };
   const ep = resolvePoolBase();
   if (!ep) return { ok: false };
-  const hasCustomPrompt = !!(cfg.byoPromptOverride || String(cfg.byoPromptExtra || "").trim());
+  // Lock translation metadata to the request snapshot captured when the line
+  // was actually translated (never re-read live cfg after model switches).
+  const snapEngine = (msg && typeof msg.engine === "string" && msg.engine) ? msg.engine : cfg.engine;
+  const snapProvider = (msg && typeof msg.provider === "string" && msg.provider)
+    ? msg.provider.toLowerCase() : String(cfg.byoProvider || "").toLowerCase();
+  const snapHasCustomPrompt = (msg && "hasCustomPrompt" in msg)
+    ? !!msg.hasCustomPrompt
+    : !!(cfg.byoPromptOverride || String(cfg.byoPromptExtra || "").trim());
   const vmMeta = msg.videoMeta || {};
   const srcLang = String(msg.srcLang || vmMeta.srcLang || "").trim().toLowerCase();
   const trackFp = String(msg.trackFp || "").toLowerCase();
@@ -3779,11 +4053,18 @@ async function poolContrib(msg) {
     isScrapeFallback: !!vmMeta.isScrapeFallback,
     srcLang,
     trackKind: msg.trackKind,
-    engine: cfg.engine,
-    provider: cfg.byoProvider,
-    hasCustomPrompt
+    engine: snapEngine,
+    provider: snapProvider,
+    hasCustomPrompt: snapHasCustomPrompt
   });
   if (!eligible || !/^[0-9a-f]{24}$/.test(trackFp)) return { ok: false, reason: "ineligible" };
+
+  const prov = PROVIDERS.get(snapProvider);
+  if (!prov) return { ok: false, reason: "ineligible" };
+  const snapModel = (msg && typeof msg.model === "string"
+    ? msg.model
+    : (cfg.byoModel || prov.defaultModel || "")).trim();
+  if (!snapModel || !/^[\x21-\x7e]{1,128}$/.test(snapModel)) return { ok: false };
 
   const cues = POOL.sanitizeContribCues(msg.items, String(msg.targetLang || ""));
   if (!cues.length) return { ok: false, reason: "empty" };
@@ -3795,14 +4076,14 @@ async function poolContrib(msg) {
   const deviceHash = await POOL.sha256Hex(deviceId);
   const cuesDig = await POOL.cuesDigest(cues);
   const powBits = await getPoolPowBits(ep);
-  const prov = PROVIDERS.get(cfg.byoProvider);
-  const model = (cfg.byoModel || (prov && prov.defaultModel) || "").trim();
-  if (!model) return { ok: false };
   const runOnce = async (attempt) => {
     const gap = 10500 - (Date.now() - poolLastContribAt);
     if (poolLastContribAt > 0 && gap > 0) {
       await new Promise((r) => setTimeout(r, gap));
     }
+    // Re-check opt-in after waiting in the 10.5s chain so disabling sharing
+    // immediately stops queued uploads.
+    if (!cfg.poolShare) return { ok: false, reason: "disabled" };
     const powNonce = await POOL.solvePow(deviceHash, POOL.contribPowKey(packKey, cuesDig), powBits);
     if (!powNonce) return { ok: false };
     try {
@@ -3816,8 +4097,8 @@ async function poolContrib(msg) {
           packKey,
           targetLang: String(msg.targetLang || ""),
           trackKind: msg.trackKind,
-          provider: cfg.byoProvider,
-          model,
+          provider: snapProvider,
+          model: snapModel,
           deviceId,
           powNonce,
           totalCues: Math.max(1, Number(msg.totalCues) || cues.length),
@@ -3948,11 +4229,51 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     return true;                                            // async reply
   }
   if (msg && msg.type === "openOptions") {
-    // The in-player menu's settings row. A content script cannot call
-    // openOptionsPage itself; this is the whole errand.
-    try { chrome.runtime.openOptionsPage(); } catch (_e) { /* ignore */ }
+    const safeHash = (typeof msg.hash === "string" &&
+      /^#(?:setup|pool|start|langs|fonts|readaloud|general|about)$/.test(msg.hash))
+      ? msg.hash : "";
+    try {
+      if (safeHash && chrome.tabs && typeof chrome.tabs.create === "function" &&
+          chrome.runtime && typeof chrome.runtime.getURL === "function") {
+        chrome.tabs.create({ url: chrome.runtime.getURL("options.html") + safeHash });
+      } else {
+        chrome.runtime.openOptionsPage();
+      }
+    } catch (_e) { /* ignore */ }
     sendResponse({ ok: true });
     return false;
+  }
+  if (msg && msg.type === "promoteJob") {
+    const owner = sender && sender.tab ? sender.tab.id : undefined;
+    const jobId = typeof msg.jobId === "string" ? msg.jobId : "";
+    const promoted = promoteJob(byoLane, jobId, owner) || promoteJob(gtxLane, jobId, owner);
+    sendResponse({ ok: true, promoted });
+    return false;
+  }
+  if (msg && msg.type === "poolEnableShareFromPage") {
+    if (!isYouTubeExtensionSender(sender)) { sendResponse({ ok: false }); return false; }
+    cfgReady.then(async () => {
+      const ep = resolvePoolBase();
+      if (!ep) { sendResponse({ ok: true, enabled: false, needPerm: true }); return; }
+      let granted = false;
+      try {
+        granted = !!(chrome.permissions && await chrome.permissions.contains({ origins: [ep.origin + "/*"] }));
+      } catch (_e) { granted = false; }
+      if (!granted) {
+        sendResponse({ ok: true, enabled: false, needPerm: true });
+        return;
+      }
+      cfg.poolRead = true;
+      cfg.poolShare = true;
+      await new Promise((r) => {
+        try { chrome.storage.sync.set({ poolRead: true, poolShare: true }, r); } catch (_e) { r(); }
+      });
+      await new Promise((r) => {
+        try { chrome.storage.local.set({ poolShareLocalAck: true }, r); } catch (_e) { r(); }
+      });
+      sendResponse({ ok: true, enabled: true });
+    }).catch(() => sendResponse({ ok: false }));
+    return true;
   }
   if (msg && msg.type === "replayTour") {
     replayTourOnAnyTab()
@@ -4021,7 +4342,8 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     // What this line cost rides back with it, answered or not (see shareMeter).
     const usageTo = {};
     translate(msg.text, msg.targetLang, msg.urgent,
-      sender && sender.tab ? sender.tab.id : undefined, usageTo)
+      sender && sender.tab ? sender.tab.id : undefined, usageTo,
+      typeof msg.jobId === "string" ? msg.jobId : "")
       .then((translated) => sendResponse({ ok: true, translated, usage: spent(usageTo) }))
       .catch((err) => sendResponse({
         ok: false,
@@ -4041,7 +4363,8 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   if (msg && msg.type === "translateAligned") {
     const usageTo = {};
     translateAligned(msg.texts, msg.targetLang, msg.urgent,
-      sender && sender.tab ? sender.tab.id : undefined, usageTo)
+      sender && sender.tab ? sender.tab.id : undefined, usageTo,
+      typeof msg.jobId === "string" ? msg.jobId : "")
       .then((r) => sendResponse(Object.assign({ ok: true }, r, { usage: spent(usageTo) })))
       .catch((err) => sendResponse({
         ok: false,
@@ -4141,6 +4464,7 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   }
   if (msg && msg.type === "byoModels") {
     cfgReady
+      .then(cfgRefresh)
       .then(() => byoModels(msg.provider, { force: !!msg.force }))
       .then((r) => sendResponse({ ok: true, models: r.models,
         uncertain: r.uncertain || [],

@@ -47,11 +47,11 @@ function parseModalityString(mod) {
 
 function inferThinking(id, reasoningFlag) {
   const lower = String(id || "").toLowerCase();
-  if (/^gemini-3/i.test(lower)) return "level";
-  if (/^gemini-2\.5-flash-lite/i.test(lower)) return "none";
+  if (/^gemini-[34]/i.test(lower)) return "level";
+  if (/^gemini-(?:1\.|2\.0|2\.5-flash-lite)/i.test(lower)) return "none";
   if (/^gemini-2\.5-(flash|pro)/i.test(lower)) return "budget";
   if (reasoningFlag === true) return "level";
-  return "none";
+  return "";
 }
 
 async function fetchJson(url) {
