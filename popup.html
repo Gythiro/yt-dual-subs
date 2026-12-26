@@ -101,7 +101,7 @@
           </button>
         </label>
         <select id="backend" aria-label="翻译引擎" data-i18n-aria="backendLabel">
-          <option value="auto" data-i18n="backendAuto">自动（推荐）</option>
+          <option value="auto" data-i18n="backendAuto">自动（YouTube / Google 机翻）</option>
           <option value="tlang" data-i18n="backendTlang">整轨翻译（YouTube）</option>
           <option value="gtx" data-i18n="backendGtx">智能整句（Google）</option>
           <option value="byo" data-i18n="backendByo">自带 Key（LLM / DeepL）</option>
@@ -168,10 +168,10 @@
 
         <div class="pool-prompt" id="poolPrompt" hidden>
           <p class="pool-prompt-title"><span data-i18n="poolPromptTitle">开启共享 AI 译文？</span><span class="beta-pill" data-i18n="poolBetaBadge">测试版</span></p>
-          <p class="pool-prompt-body" data-i18n="poolPromptBody">可选免费功能：直接复用他人共享的公开视频 AI 译文；自带 Key 时也可顺手共享译文（绝不上传原字幕、标题或 Key）。</p>
-          <div class="pool-prompt-btns">
-            <button type="button" class="pool-prompt-btn primary" id="poolPromptRead" data-i18n="poolPromptRead">仅使用</button>
+          <p class="pool-prompt-body" id="poolPromptBody" data-i18n="poolPromptBody">可选免费功能：直接复用他人共享的公开视频 AI 译文；自带 Key 时也可顺手共享译文（绝不上传原字幕、标题或 Key）。</p>
+          <div class="pool-prompt-btns" id="poolPromptBtns">
             <button type="button" class="pool-prompt-btn" id="poolPromptBoth" data-i18n="poolPromptBoth">使用并共享</button>
+            <button type="button" class="pool-prompt-btn primary" id="poolPromptRead" data-i18n="poolPromptRead">仅使用</button>
             <button type="button" class="free-note-off" id="poolPromptNo" data-i18n="poolPromptNo">暂不开启</button>
           </div>
           <p class="engine-msg" id="poolPromptMsg" role="status" aria-live="polite" hidden></p>

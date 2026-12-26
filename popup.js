@@ -3406,22 +3406,50 @@ function maybeShowPoolPrompt() {
   if (!P) return;
   Promise.all([
     new Promise((res) => {
-      try { chrome.storage.local.get({ poolPromptSeen: false }, (g) => res(!!(g && g.poolPromptSeen))); }
-      catch (_e) { res(true); }
+      try {
+        chrome.storage.local.get({ poolPromptSeen: false, byoKeys: {} }, (g) => res(g || {}));
+      } catch (_e) { res({ poolPromptSeen: true, byoKeys: {} }); }
     }),
     new Promise((res) => {
       try {
-        chrome.storage.sync.get({ poolPromptSeen: false, poolRead: false, poolShare: false, poolEndpoint: "" },
-          (g) => res(g || {}));
+        chrome.storage.sync.get({
+          poolPromptSeen: false, poolRead: false, poolShare: false, poolEndpoint: "",
+          engine: "auto", byoProvider: "", byoPromptOverride: false, byoPromptExtra: ""
+        }, (g) => res(g || {}));
       } catch (_e) { res({ poolPromptSeen: true }); }
     })
-  ]).then(([seenLocal, sg]) => {
-    if (seenLocal || sg.poolPromptSeen || sg.poolRead || sg.poolShare) {
+  ]).then(([lg, sg]) => {
+    if ((lg && lg.poolPromptSeen) || sg.poolPromptSeen || sg.poolRead || sg.poolShare) {
       el.hidden = true;
       return;
     }
     const ep = P.parsePoolEndpoint(sg.poolEndpoint || P.DEFAULT_POOL_ENDPOINT);
     if (!ep) { el.hidden = true; return; }
+    const keys = (lg && lg.byoKeys && typeof lg.byoKeys === "object") ? lg.byoKeys : {};
+    const provId = String(sg.byoProvider || (state && state.byoProvider) || "").toLowerCase();
+    const eng = String(sg.engine || (state && state.engine) || "auto");
+    const hasCustomPrompt = !!(sg.byoPromptOverride || String(sg.byoPromptExtra || "").trim());
+    const canUploadNow = eng === "byo" && P.ALLOWED_PROVIDERS.has(provId) &&
+      !!keys[provId] && !hasCustomPrompt;
+
+    const bodyEl = $("poolPromptBody");
+    const btnRead = $("poolPromptRead");
+    const btnBoth = $("poolPromptBoth");
+    const btnNo = $("poolPromptNo");
+    if (bodyEl) {
+      bodyEl.textContent = canUploadNow
+        ? t("poolPromptBody", "可选免费功能：直接复用他人共享的公开视频 AI 译文；自带 Key 时也可顺手共享译文（绝不上传原字幕、标题或 Key）。")
+        : t("poolPromptBodyReadOnly", "可选免费功能：直接复用他人共享的公开视频 AI 译文（绝不上传原字幕、标题或任何个人数据）。");
+    }
+    if (btnBoth && btnRead) {
+      btnBoth.hidden = !canUploadNow;
+      btnBoth.classList.toggle("primary", canUploadNow);
+      btnRead.classList.toggle("primary", !canUploadNow);
+      btnRead.textContent = canUploadNow
+        ? t("poolPromptRead", "仅使用")
+        : t("poolPromptEnable", "开启使用");
+    }
+
     if (!poolPromptWired) {
       poolPromptWired = true;
       const msg = $("poolPromptMsg");
@@ -3443,16 +3471,15 @@ function maybeShowPoolPrompt() {
             state.poolRead = true;
             state.poolShare = !!shareAlso;
             try { chrome.storage.sync.set(patch); } catch (_e) { /* ignore */ }
-            try { chrome.storage.local.set({ poolPromptSeen: true }); } catch (_e) { /* ignore */ }
+            const localPatch = { poolPromptSeen: true };
+            if (shareAlso) localPatch.poolShareLocalAck = true;
+            try { chrome.storage.local.set(localPatch); } catch (_e) { /* ignore */ }
             el.hidden = true;
           });
         } catch (_e) {
           showPromptErr(t("poolErrNoPerm", "需要授予该域名访问权限才能启用。"));
         }
       };
-      const btnRead = $("poolPromptRead");
-      const btnBoth = $("poolPromptBoth");
-      const btnNo = $("poolPromptNo");
       if (btnRead) btnRead.addEventListener("click", () => enablePool(false));
       if (btnBoth) btnBoth.addEventListener("click", () => enablePool(true));
       if (btnNo) btnNo.addEventListener("click", () => markPoolPromptSeen());
