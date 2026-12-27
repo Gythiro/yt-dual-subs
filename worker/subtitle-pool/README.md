@@ -1,6 +1,6 @@
 # Shared AI Translations Service (Cloudflare Workers + R2 + D1)
 
-Open-source, zero-cost-tier backend for optional shared AI translations in Dual Subtitles for YouTube™.
+Source-available, zero-cost-tier backend for optional shared AI translations in Dual Subtitles for YouTube™.
 
 ## Privacy & Architecture Summary
 
@@ -35,3 +35,7 @@ Set the resulting `https://ytds-subtitle-pool.<your-subdomain>.workers.dev` URL 
   `CREATE TABLE IF NOT EXISTS daily_global (day_key TEXT PRIMARY KEY, writes INTEGER NOT NULL DEFAULT 0);`
 - **Self-upvote prevention**: `pack_contributors` tracks every device/IP that created or merged cues into a pack variant so contributors cannot upvote their own shared translations (`403 self_upvote_not_allowed`). For existing D1 deployments, run:
   `CREATE TABLE IF NOT EXISTS pack_contributors (pack_key TEXT NOT NULL, variant_id TEXT NOT NULL, device_hash TEXT NOT NULL, ip_hash TEXT NOT NULL DEFAULT '', created_at INTEGER NOT NULL, PRIMARY KEY (pack_key, variant_id, device_hash));`
+
+## License & Data Use
+
+This backend is governed by the repository's [Source-Available Non-Commercial License](../../LICENSE) (`v4.1.1+`). The official hosted endpoint and shared community subtitle translations served through it are strictly for personal, non-commercial use via official extension builds — third-party builds, scraping, mirroring, and commercial use are not permitted.

@@ -1,32 +1,85 @@
-Dual Subtitles for YouTube™ Source-Available Non-Commercial License (v4.1.1+)
+Dual Subtitles — Source-Available Non-Commercial License (v4.1.1+)
 
-Copyright (c) 2026 Gythiro
+Copyright (c) 2026 Gythiro. All rights reserved, except as expressly granted below.
+
+Definitions:
+- "The Software" means all source code, scripts, styles, localization files,
+  build artifacts, and documentation in this repository from version 4.1.1 onward.
+- "Brand and Store Assets" means product names, logos, icons, store screenshots,
+  promotional graphics, and store listing descriptions.
 
 Scope:
-This license governs this version (v4.1.1) and all subsequent versions and
-modifications of this repository. Earlier releases published at or before
-v4.1.0 remain under the MIT License under which they were originally released.
+This license governs version 4.1.1 and all subsequent versions and modifications
+of this repository. Earlier releases published at or before v4.1.0 remain under
+the MIT License under which they were originally released.
 
-Permissions:
-1. View and audit: You may read and inspect the source code.
-2. Personal use: You may copy, run, and modify the Software for personal,
-   non-commercial use.
-3. Free redistribution: You may redistribute unmodified or modified versions
-   solely free of charge and strictly for non-commercial purposes, subject to
-   all conditions below.
+Permitted Use (Subject to Strict Conditions):
+Subject to your strict compliance with all conditions and restrictions below —
+which are explicit conditions to every copyright license granted here, not mere
+contractual covenants — the copyright holder grants you a limited,
+non-exclusive, non-transferable, royalty-free copyright license solely to:
+1. View and audit: Read and inspect the source code (and view or fork this
+   repository on GitHub solely for personal inspection, personal modification,
+   local building, or submitting pull requests to this repository, and not to
+   distribute modified versions or pre-built packages to others, including via
+   GitHub Releases).
+2. Personal use: Install, run, and use official builds of the Software free of
+   charge for your own personal viewing, study, or individual work assistance
+   (including on a computer owned by your employer), provided such use is by an
+   individual and not an organizational deployment or commercial integration.
+3. Personal modification and local build: Copy, modify, and load unpacked or
+   self-built versions of the Software locally on your own devices strictly for
+   your own personal, non-commercial use.
 
-Conditions and Restrictions:
-1. No closed-source forks: If you redistribute or publish a modified version
-   (including submitting to any browser extension store), you must preserve the
-   original copyright notice and publish the complete corresponding source code
-   of your modifications publicly and free of charge under these same terms.
-2. No commercial use or monetization: You may not sell, license, charge
-   subscriptions for, bundle into paid products, or monetize the Software or
-   derivative works (including via ads, paywalls, or paid access) without prior
-   written permission from the copyright holder.
-3. No official backend abuse or brand impersonation: You may not use the
-   official hosted backend services for third-party forks, nor present a
-   modified fork under the original product name, icon, or brand identity.
+Conditions and Restrictions (Rights Not Granted):
+1. No redistribution or extension-store publishing: You may not redistribute,
+   mirror, repackage, or submit unmodified or modified copies of the Software
+   (as CRX, XPI, ZIP, or otherwise) to the Chrome Web Store, Microsoft Edge
+   Add-ons, Firefox Add-ons, Opera Add-ons, or any other extension store or
+   third-party download channel without prior written permission from the
+   copyright holder.
+2. No commercial use, monetization, or exploitation: Without prior written
+   permission from the copyright holder, you may not sell, license, lease,
+   charge subscriptions for, bundle into paid products or services, inject ads
+   or affiliate/referral links, use the Software as a lead-generation or
+   delivery component for paid courses, SaaS, or communities, collect or
+   monetize user data, deploy organization-wide for commercial operations, or
+   solicit or accept third-party donations or sponsorships for unmodified or
+   modified copies or derivative works.
+3. No official backend abuse: Unmodified or modified third-party builds,
+   re-uploads, or forks may not connect to, query, scrape, or write to official
+   hosted backend services (including the official Shared AI Subtitle Pool API).
+4. Shared subtitle pool data: Publicly shared community subtitle translations
+   served through the official backend are provided solely for personal,
+   non-commercial use via official builds of the Software. They may not be
+   bulk-scraped, mirrored, redistributed, or used to power third-party builds or
+   commercial products or services.
+5. No trademark, patent, or brand asset rights: This license grants no patent
+   license and no rights to any trademarks, trade names, or Brand and Store
+   Assets. You may not use the original product name, icons, logos, screenshots,
+   or listing copy to imply affiliation or endorsement. ("YouTube" is a
+   trademark of Google LLC; this project is independent and not affiliated with
+   or endorsed by Google LLC or YouTube.)
+
+Automatic Termination:
+Any violation of these conditions, or any copying, redistribution, store
+submission, or use outside the scope expressly granted above, is unlicensed
+copyright infringement and automatically and immediately terminates all rights
+granted to you under this license.
+
+Contributions:
+The copyright holder has no obligation to accept or merge any contribution.
+Unless otherwise agreed in writing, by submitting a pull request or other
+contribution to this repository, you retain copyright in your contribution and
+grant the copyright holder a perpetual, worldwide, non-exclusive, irrevocable,
+royalty-free, sublicensable copyright and patent license to use, modify,
+distribute, and relicense your contribution under this license or any other
+terms (including official store distribution and commercial licensing), and you
+represent that you have the legal right to grant this license.
+
+Severability:
+If any provision of this license is held invalid or unenforceable, the
+remaining provisions shall continue in full force and effect.
 
 Disclaimer:
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR

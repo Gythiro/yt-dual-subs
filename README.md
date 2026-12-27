@@ -184,7 +184,7 @@ A clean‑room reimplementation inspired by the (closed‑source, discontinued) 
 
 ## 📜 License
 
-[Source-Available Non-Commercial License](LICENSE) (v4.1.1+; earlier releases `<= v4.1.0` remain MIT).
+[Source-Available Non-Commercial License](LICENSE) (v4.1.1+; earlier releases `<= v4.1.0` remain MIT). Free for personal use, source auditing, and local self-builds; not an OSI open-source license, and no rights are granted for commercial use or third-party redistribution / extension-store publishing. See [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request.
 
 ---
 
