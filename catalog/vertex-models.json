@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-26T09:36:24.194Z",
+  "generatedAt": "2026-12-27T09:58:11.910Z",
   "sources": [
     "models.dev",
     "openrouter"
@@ -68,7 +68,7 @@
     },
     {
       "id": "codestral-2",
-      "thinking": "none"
+      "thinking": ""
     },
     {
       "id": "gemini-2.5-flash-lite",
