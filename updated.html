@@ -1,29 +1,29 @@
 <!doctype html>
-<html lang="en" data-title-en="Changelog — Dual Subtitles for YouTube™" data-title-zh="更新日志 — Dual Subtitles for YouTube™">
+<html lang="en" data-title-en="Changelog — Dueto — Dual Subtitles for YouTube™" data-title-zh="更新日志 — Dueto — Dual Subtitles for YouTube™">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/png" href="assets/icon.png">
-<title>Changelog — Dual Subtitles for YouTube™</title>
+<title>Changelog — Dueto — Dual Subtitles for YouTube™</title>
 <link rel="canonical" href="https://gythiro.github.io/yt-dual-subs/updated.html">
 <link rel="alternate" hreflang="en" href="https://gythiro.github.io/yt-dual-subs/updated.html?lang=en">
 <link rel="alternate" hreflang="zh" href="https://gythiro.github.io/yt-dual-subs/updated.html?lang=zh">
 <link rel="alternate" hreflang="x-default" href="https://gythiro.github.io/yt-dual-subs/updated.html">
-<meta name="description" content="Release notes and version history for Dual Subtitles for YouTube™ — the free, source-available bilingual subtitle extension." data-desc-en="Release notes and version history for Dual Subtitles for YouTube™ — the free, source-available bilingual subtitle extension." data-desc-zh="Dual Subtitles for YouTube™ 的更新说明与版本历史——免费、源码公开（非商用）的双语字幕扩展。">
+<meta name="description" content="Release notes and version history for Dueto — Dual Subtitles for YouTube™ — the free, source-available bilingual subtitle extension." data-desc-en="Release notes and version history for Dueto — Dual Subtitles for YouTube™ — the free, source-available bilingual subtitle extension." data-desc-zh="Dueto — Dual Subtitles for YouTube™ 的更新说明与版本历史——免费、源码公开（非商用）的双语字幕扩展。">
 <!-- Link preview. Title and description are this page's own, so there is one
      place to change them. Card image is script-generated. -->
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Dual Subtitles for YouTube">
-<meta property="og:title" content="Changelog — Dual Subtitles for YouTube™">
-<meta property="og:description" content="Release notes and version history for Dual Subtitles for YouTube™ — the free, source-available bilingual subtitle extension.">
+<meta property="og:site_name" content="Dueto">
+<meta property="og:title" content="Changelog — Dueto — Dual Subtitles for YouTube™">
+<meta property="og:description" content="Release notes and version history for Dueto — Dual Subtitles for YouTube™ — the free, source-available bilingual subtitle extension.">
 <meta property="og:url" content="https://gythiro.github.io/yt-dual-subs/updated.html">
 <meta property="og:image" content="https://gythiro.github.io/yt-dual-subs/assets/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="A YouTube player showing one subtitle box with an English line above its Chinese translation.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Changelog — Dual Subtitles for YouTube™">
-<meta name="twitter:description" content="Release notes and version history for Dual Subtitles for YouTube™ — the free, source-available bilingual subtitle extension.">
+<meta name="twitter:title" content="Changelog — Dueto — Dual Subtitles for YouTube™">
+<meta name="twitter:description" content="Release notes and version history for Dueto — Dual Subtitles for YouTube™ — the free, source-available bilingual subtitle extension.">
 <meta name="twitter:image" content="https://gythiro.github.io/yt-dual-subs/assets/og.png">
 <style>
   :root{
@@ -78,7 +78,7 @@
      was hiding today only because every section carries its own 78–103px
      of padding — which is luck, not a decision, and stops being true the
      moment a section is laid out more tightly. */
-  html{scroll-padding-top:76px}
+  html{scroll-padding-top:84px}
   .nav{position:sticky;top:0;z-index:50;backdrop-filter:saturate(140%) blur(12px);background:rgba(10,10,15,0.72);border-bottom:1px solid var(--line)}
   /* nav + footer span the same width as the homepage (1160px); only the
      reading column stays at --maxw so entries keep a comfortable measure */
@@ -219,13 +219,83 @@
   a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent, #8571FF); outline-offset: 3px; border-radius: 6px; }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; } }
   .lang-toggle button:focus-visible { outline-offset: -2px; }
+
+  /* release timeline rail (desktop >=1120px) + mobile horizontal pills */
+  @keyframes ytdsJumpPulse {
+    0% { box-shadow: 0 0 0 0 rgba(133,113,255,0.5); border-color: var(--accent); }
+    100% { box-shadow: 0 0 0 12px rgba(133,113,255,0); border-color: var(--line); }
+  }
+  .entry.jump-pulse { animation: ytdsJumpPulse 1.15s cubic-bezier(.22,1,.36,1) 1; }
+  .tl-mobile { display: none; }
+  @media (min-width: 1120px) {
+    .log .wrap { max-width: 1120px; }
+    .tl-layout { display: grid; grid-template-columns: 210px 1fr; gap: 40px; align-items: start; }
+    .tl-rail { position: sticky; top: 88px; padding: 6px 0 8px; }
+    .tl-title {
+      font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--muted-2); margin-bottom: 14px; padding-left: 18px;
+    }
+    .tl-list { position: relative; display: flex; flex-direction: column; gap: 2px; }
+    .tl-list::before {
+      content: ""; position: absolute; left: 6px; top: 12px; bottom: 12px;
+      width: 1px; background: var(--line-2);
+    }
+    .tl-item {
+      position: relative; display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; width: 100%; appearance: none; border: 0; background: transparent;
+      padding: 7px 10px 7px 24px; border-radius: 8px; cursor: pointer;
+      color: var(--muted); text-align: left; font-family: inherit;
+      transition: color .15s, background .15s;
+    }
+    .tl-item::before {
+      content: ""; position: absolute; left: 2px; top: 50%; transform: translateY(-50%);
+      width: 9px; height: 9px; border-radius: 50%;
+      background: var(--bg); border: 1.5px solid var(--muted-2);
+      transition: transform .15s, background .15s, border-color .15s, box-shadow .15s;
+    }
+    .tl-item.major::before { width: 11px; height: 11px; left: 1px; }
+    .tl-item:hover { color: var(--ink); background: rgba(255,255,255,0.04); }
+    .tl-item.active { color: var(--ink); background: rgba(133,113,255,0.12); }
+    .tl-item.active::before {
+      background: var(--grad-on); border-color: transparent;
+      box-shadow: 0 0 0 4px rgba(133,113,255,0.22);
+    }
+    .tl-ver { font-family: ui-monospace,"SF Mono",Menlo,Consolas,monospace; font-size: 13.5px; font-weight: 600; }
+    .tl-item.active .tl-ver { font-weight: 700; color: #fff; }
+    .tl-date { font-family: ui-monospace,"SF Mono",Menlo,Consolas,monospace; font-size: 11.5px; color: var(--muted-2); }
+    .tl-item.active .tl-date { color: var(--muted); }
+    .tl-top {
+      margin-top: 14px; display: inline-flex; align-items: center; gap: 6px;
+      padding: 7px 12px; border-radius: 8px; border: 1px solid var(--line);
+      background: transparent; color: var(--muted); font-size: 12.5px; font-weight: 600;
+      font-family: inherit; cursor: pointer; margin-left: 16px;
+      transition: color .15s, border-color .15s, background .15s;
+    }
+    .tl-top:hover { color: var(--ink); border-color: var(--line-2); background: rgba(255,255,255,0.04); }
+  }
+  @media (max-width: 1119px) {
+    .tl-rail { display: none; }
+    .tl-mobile {
+      display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; -ms-overflow-style: none;
+      margin-bottom: 18px; padding: 2px 0 8px; border-bottom: 1px solid var(--line);
+    }
+    .tl-mobile::-webkit-scrollbar { display: none; }
+    .tl-mpill {
+      flex: none; appearance: none; border: 1px solid var(--line);
+      background: rgba(255,255,255,0.03); color: var(--muted);
+      font-family: ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+      font-size: 12.5px; font-weight: 600; padding: 7px 11px; border-radius: 999px;
+      cursor: pointer; white-space: nowrap;
+    }
+    .tl-mpill.active { background: var(--grad-on); border-color: transparent; color: #fff; }
+  }
 </style>
 </head>
 <body class="mode-log">
 
 <nav class="nav">
   <div class="wrap nav-in">
-    <a class="brand" href="./"><img src="assets/icon.png" alt="Dual Subtitles for YouTube icon" width="30" height="30">Dual Subtitles<span class="tm">for YouTube™</span></a>
+    <a class="brand" href="./"><img src="assets/icon.png" alt="Dueto icon" width="30" height="30">Dueto<span class="tm">for YouTube™</span></a>
     <div class="nav-links">
       <a href="./#how"><span data-en>How it works</span><span data-zh>工作原理</span></a>
       <a href="./#features"><span data-en>Features</span><span data-zh>功能特性</span></a>
@@ -293,8 +363,8 @@
     <h1 class="log-only" data-zh><span class="g">更新日志</span></h1>
     <p class="sub upd-only" data-en>Your extension updated itself in the background. Everything you had configured stays exactly the same.</p>
     <p class="sub upd-only" data-zh>扩展已在后台自动完成更新，所有设置保持原样。</p>
-    <p class="sub log-only" data-en>Every release of Dual Subtitles for YouTube™ — what's new, what improved, and what got fixed.</p>
-    <p class="sub log-only" data-zh>Dual Subtitles for YouTube™ 的每一次发布——新功能、改进与修复，全在这里。</p>
+    <p class="sub log-only" data-en>Every release of Dueto — Dual Subtitles for YouTube™ — what's new, what improved, and what got fixed.</p>
+    <p class="sub log-only" data-zh>Dueto — Dual Subtitles for YouTube™ 的每一次发布——新功能、改进与修复，全在这里。</p>
     <div class="cta">
       <a class="btn" href="https://chromewebstore.google.com/detail/dual-subtitles-for-youtub/ndifcigakimmibkgeabchfaolhjpcmge/reviews" target="_blank" rel="noopener">
         ⭐ <span data-en>Enjoying it? Leave a review</span><span data-zh>喜欢的话，给个五星好评</span>
@@ -311,6 +381,14 @@
 
 <main class="log">
   <div class="wrap">
+    <div class="tl-mobile" id="tlMobile" aria-label="Versions"></div>
+    <div class="tl-layout">
+      <aside class="tl-rail" id="tlRail" aria-label="Release timeline">
+        <div class="tl-title"><span data-en>Release timeline</span><span data-zh>版本时间轴</span></div>
+        <div class="tl-list" id="tlList"></div>
+        <button type="button" class="tl-top" id="tlTop"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M18 15l-6-6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-en>Back to top</span><span data-zh>回到顶部</span></button>
+      </aside>
+      <div class="tl-main">
 
     <!-- ════════ RELEASE TEMPLATE (copy above v3.4.0 when shipping) ════════
         <section class="entry" data-ver="3.5.0" id="v3-5-0">
@@ -328,7 +406,39 @@
     </section>
     ═════════════════════════════════════════════════════════════════════ -->
 
-    <section class="entry" data-ver="4.1.1" id="v4-1-1">
+        <section class="entry" data-ver="4.1.2" id="v4-1-2">
+      <div class="head">
+        <span class="v mono">v4.1.2</span>
+        <span class="date">2026-12-29</span>
+        <span class="youare"><span data-en>You are here</span><span data-zh>当前版本</span></span>
+      </div>
+      <p class="lead"><span data-en>New in v4.1.2: introducing the <b>Dueto</b> brand prefix (<b>Dueto — Dual Subtitles for YouTube™</b>), a native Qwen-MT translation adapter, system-role fallback and clearer protocol error reporting, smarter model catalog filtering, Shorts shared-pool debouncing with session-backed caching, a quiet dismissible rating prompt with automatic Chrome/Edge store routing, and expanded summaries across all 44 locales.</span><span data-zh>这次 v4.1.2 带来：正式启用品牌前缀 <b>Dueto</b>（<b>Dueto — Dual Subtitles for YouTube™</b>）、原生 Qwen-MT 翻译适配、Gemma 系模型系统角色回退与更清晰的协议错误提示、更准确的模型列表筛选、Shorts 共享池防抖与会话级缓存、克制的可关闭评分提示与 Chrome/Edge 商店及快捷键自动分流，以及全部 44 门语言简介关键词优化。</span></p>
+      <ul>
+        <li><span class="tag new"><span data-en>NEW</span><span data-zh>新增</span></span>
+          <p data-en><b>Introducing Dueto &amp; automatic Edge routing.</b> The extension now uses the full title <b>Dueto — Dual Subtitles for YouTube™</b> (<code>short_name: "Dueto"</code>). Installs from Microsoft Edge Add-ons automatically route rating links to their Edge listing, shortcuts open <code>edge://extensions/shortcuts</code> on Edge, and tooltips stay browser-neutral across all 44 languages.</p>
+          <p data-zh><b>启用 Dueto 品牌名与 Edge 自动分流。</b>扩展标题更新为 <b>Dueto — Dual Subtitles for YouTube™</b>（工具栏短名 <code>Dueto</code>）。从 Microsoft Edge 商店安装的副本会自动将评分入口跳往对应 Edge 商店页，Edge 浏览器下快捷键按钮自动打开 <code>edge://extensions/shortcuts</code>，44 门语言评分提示改为浏览器通用措辞。</p>
+        </li>
+        <li><span class="tag new"><span data-en>NEW</span><span data-zh>新增</span></span>
+          <p data-en><b>Native Qwen-MT translation adapter.</b> Dedicated <code>qwen-mt-*</code> models now use Alibaba Cloud's native <code>translation_options</code> request shape with 50-language mapping, bounded concurrency, and clear <code>unsupportedTarget</code> / summary guards.</p>
+          <p data-zh><b>原生 Qwen-MT 翻译适配。</b>识别 <code>qwen-mt-*</code> 专用翻译模型并走原生 <code>translation_options</code> 协议，支持 50 语种映射、受控并发，并准确拦截不支持的目标语种与视频总结请求。</p>
+        </li>
+        <li><span class="tag imp"><span data-en>IMPROVED</span><span data-zh>改进</span></span>
+          <p data-en><b>System-role fallback, protocol error reporting &amp; catalog filtering.</b> Hosted Gemma models automatically fold system instructions into the first user message when required, incompatible endpoints report a dedicated protocol error instead of a generic failure, Claude <code>/v1/models</code> sends native headers, and non-chat/media models are filtered more strictly.</p>
+          <p data-zh><b>系统角色回退、协议错误提示与模型列表筛选增强。</b>托管 Gemma 模型在需要时自动把系统提示词折入首条消息，不兼容协议返回专属错误说明，Claude <code>/v1/models</code> 使用原生请求头，并更严格过滤非对话/多模态媒体模型。</p>
+        </li>
+        <li><span class="tag imp"><span data-en>IMPROVED</span><span data-zh>改进</span></span>
+          <p data-en><b>Shorts shared-pool debounce &amp; session-backed bucket cache.</b> Fast Shorts swipes now wait 1.8 s before querying the optional subtitle pool, and bucket caches persist in <code>chrome.storage.session</code> (capped at 24 entries) to survive service worker restarts.</p>
+          <p data-zh><b>Shorts 共享池防抖与会话级分桶缓存。</b>快速划过 Shorts 时等待 1.8 秒再查共享池；分桶缓存同步到 <code>chrome.storage.session</code>（上限 24 条），减少后台休眠重启后的重复请求。</p>
+        </li>
+        <li><span class="tag imp"><span data-en>IMPROVED</span><span data-zh>改进</span></span>
+          <p data-en><b>Quiet rating prompt &amp; expanded 44-locale summaries.</b> After 14 days and 15+ translated videos (with no active warning or other banner), a compact dismissible rating prompt appears in the popup footer and hides permanently on any action. All 44 localized store summaries now describe AI, read-aloud, and SRT export within 132 characters.</p>
+          <p data-zh><b>克制的可关闭评分提示与 44 语简介优化。</b>安装满 14 天且至少观看 15 个双语视频、且当前无任何警告或其他横幅时，弹窗底部才会出现紧凑评分提示，点击任一操作永久关闭。全部 44 门语言简介均已精简补全 AI、朗读与 SRT 导出关键词（≤132 字符）。</p>
+        </li>
+      </ul>
+      <p class="more"><a href="https://github.com/Gythiro/yt-dual-subs/releases/tag/v4.1.2" target="_blank" rel="noopener"><span data-en>Full release notes on GitHub →</span><span data-zh>GitHub 查看完整发布说明 →</span></a></p>
+    </section>
+
+<section class="entry" data-ver="4.1.1" id="v4-1-1">
       <div class="head">
         <span class="v mono">v4.1.1</span>
         <span class="date">2026-12-27</span>
@@ -738,8 +848,8 @@
       </div>
       <ul>
         <li><span class="tag new"><span data-en>NEW</span><span data-zh>新增</span></span>
-          <p data-en><b>New name: Dual Subtitles for YouTube™</b>, plus a full privacy policy and in-popup disclaimer.</p>
-          <p data-zh><b>更名为 Dual Subtitles for YouTube™</b>，并新增完整隐私政策与弹窗免责声明。</p>
+          <p data-en><b>New name: Dueto — Dual Subtitles for YouTube™</b>, plus a full privacy policy and in-popup disclaimer.</p>
+          <p data-zh><b>更名为 Dueto — Dual Subtitles for YouTube™</b>，并新增完整隐私政策与弹窗免责声明。</p>
         </li>
         <li><span class="tag fix"><span data-en>FIXED</span><span data-zh>修复</span></span>
           <p data-en><b>Captions now auto-enable</b> when you open a video directly from the address bar (cold load).</p>
@@ -766,6 +876,8 @@
       </ul>
     </section>
 
+      </div>
+    </div>
   </div>
 </main>
 
@@ -794,7 +906,7 @@
   <div class="wrap">
     <div class="foot-top">
       <div class="foot-brand">
-        <a href="./" class="brand"><img src="assets/icon.png" alt="Dual Subtitles for YouTube icon" width="30" height="30">Dual Subtitles<span class="tm">for YouTube™</span></a>
+        <a href="./" class="brand"><img src="assets/icon.png" alt="Dueto icon" width="30" height="30">Dueto<span class="tm">for YouTube™</span></a>
         <p data-en>Bilingual subtitles for YouTube — the original language and your translation together in one clean, non-overlapping layer.</p>
         <p data-zh>YouTube 的双语字幕——原文和你的译文同处一层，不会叠在一起糊成一团。</p>
       </div>
@@ -821,7 +933,7 @@
       </div>
     </div>
     <div class="foot-bottom">
-      <span class="ver">v4.1.1 · Chromium 111+ · Manifest V3</span>
+      <span class="ver">v4.1.2 · Chromium 111+ · Manifest V3</span>
       <p class="disclaimer" data-en>Not affiliated with, endorsed by, or sponsored by YouTube or Google LLC. "YouTube" is a trademark of Google LLC, used here only to describe compatibility.</p>
       <p class="disclaimer" data-zh>本站与本扩展非 YouTube 或 Google LLC 官方出品，与其无任何关联，亦未获其背书或赞助。「YouTube」是 Google LLC 的商标，此处仅用于说明兼容性。</p>
     </div>
@@ -835,7 +947,9 @@
   // two chrome controls carry both strings and are set here.
   var ARIA = [
     ["lang-toggle-group", "Language", "语言"],
-    ["navBurger", "Menu", "菜单"]
+    ["navBurger", "Menu", "菜单"],
+    ["tlMobile", "Versions", "版本列表"],
+    ["tlRail", "Release timeline", "版本时间轴"]
   ];
   var setAria = function (lang) {
     ARIA.forEach(function (row) {
@@ -909,6 +1023,95 @@
     if (pz) pz.textContent = "v" + ver;
     var list = entry.parentElement;
     if (list.firstElementChild !== entry) list.insertBefore(entry, list.firstElementChild);
+  }
+
+  // Build timeline rail and mobile pills dynamically from rendered release entries.
+  var tlList = document.getElementById("tlList");
+  var tlMobile = document.getElementById("tlMobile");
+  var entries = Array.prototype.slice.call(document.querySelectorAll(".tl-main > .entry[data-ver]"));
+  if (tlList && tlMobile && entries.length) {
+    var tlBtns = [];
+    entries.forEach(function (sec, idx) {
+      var v = sec.getAttribute("data-ver") || "";
+      var id = sec.id || "";
+      var dateEl = sec.querySelector(".date");
+      var ym = dateEl ? dateEl.textContent.trim().slice(0, 7) : "";
+      var isMajor = /\.0\.0$/.test(v) || v === "4.1.1" || v === "3.6.0";
+      var rb = document.createElement("button");
+      rb.type = "button";
+      rb.className = "tl-item" + (isMajor ? " major" : "") + (idx === 0 ? " active" : "");
+      rb.setAttribute("data-target", id);
+      var vs = document.createElement("span");
+      vs.className = "tl-ver";
+      vs.textContent = "v" + v;
+      var ds = document.createElement("span");
+      ds.className = "tl-date";
+      ds.textContent = ym;
+      rb.appendChild(vs);
+      rb.appendChild(ds);
+      tlList.appendChild(rb);
+      tlBtns.push(rb);
+
+      var mb = document.createElement("button");
+      mb.type = "button";
+      mb.className = "tl-mpill" + (idx === 0 ? " active" : "");
+      mb.setAttribute("data-target", id);
+      mb.textContent = "v" + v;
+      tlMobile.appendChild(mb);
+      tlBtns.push(mb);
+    });
+
+    var reduceMotion = function () {
+      return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    };
+    var setActiveTl = function (id) {
+      tlBtns.forEach(function (b) {
+        var on = b.getAttribute("data-target") === id;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-current", on ? "true" : "false");
+        if (on && b.classList.contains("tl-mpill") && tlMobile.scrollWidth > tlMobile.clientWidth) {
+          var left = b.offsetLeft - (tlMobile.clientWidth - b.offsetWidth) / 2;
+          tlMobile.scrollTo({ left: Math.max(0, left), behavior: reduceMotion() ? "auto" : "smooth" });
+        }
+      });
+    };
+    tlBtns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        var id = b.getAttribute("data-target");
+        var sec = document.getElementById(id);
+        if (!sec) return;
+        setActiveTl(id);
+        sec.scrollIntoView({ behavior: reduceMotion() ? "auto" : "smooth", block: "start" });
+        sec.classList.remove("jump-pulse");
+        void sec.offsetWidth;
+        sec.classList.add("jump-pulse");
+        try { history.replaceState(null, "", location.pathname + location.search + "#" + id); } catch (_e) {}
+      });
+    });
+    var tlTop = document.getElementById("tlTop");
+    if (tlTop) tlTop.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: reduceMotion() ? "auto" : "smooth" });
+    });
+
+    var curId = entries[0].id;
+    setActiveTl(curId);
+    if ("IntersectionObserver" in window) {
+      var visMap = new Map();
+      var spy = new IntersectionObserver(function (es) {
+        es.forEach(function (en) {
+          if (en.isIntersecting) visMap.set(en.target.id, en.boundingClientRect.top);
+          else visMap.delete(en.target.id);
+        });
+        if (!visMap.size) return;
+        var bestId = null, bestScore = Infinity;
+        visMap.forEach(function (top, id) {
+          var score = Math.abs(top - 120);
+          if (score < bestScore) { bestScore = score; bestId = id; }
+        });
+        if (bestId && bestId !== curId) { curId = bestId; setActiveTl(curId); }
+      }, { rootMargin: "-90px 0px -55% 0px", threshold: [0, 0.15, 0.4] });
+      entries.forEach(function (sec) { spy.observe(sec); });
+    }
   }
 })();
 </script>
