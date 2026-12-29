@@ -1115,7 +1115,7 @@
     "message": "先把字幕打開再總結——總結是照著字幕軌做的。"
   },
   "sumNeedKey": {
-    "message": "總結需要你自己的翻譯服務（填過 Key 的任何一家，或本機跑的模型）。免費引擎只翻譯，不總結。",
+    "message": "總結需要你自己的通用聊天模型（自備金鑰或本機模型）。免費引擎和專用翻譯模型只翻譯，不總結。",
     "description": "Summary panel empty state: summaries need a BYO-key or local-endpoint provider."
   },
   "sumConfigure": {
@@ -1423,7 +1423,7 @@
     "message": "例如：保留專業術語與程式碼英文；譯文更貼近口語。"
   },
   "optPromptExtraHint": {
-    "message": "附加在內建對齊規則末尾，不破壞字幕行號格式；適用於自備金鑰的聊天模型（DeepL 與免費引擎不使用提示詞）。"
+    "message": "附加在內建對齊規則末尾，不破壞字幕行號格式；適用於自備金鑰的聊天模型（DeepL、Qwen-MT 與免費引擎不使用提示詞）。"
   },
   "optPromptRiskWarn": {
     "message": "改寫整段系統提示詞可能破壞字幕行號對齊、觸發拆分重試並消耗更多 API 額度。建議先點擊下方「匯出設定」備份目前設定。"
@@ -2143,5 +2143,8 @@
         "content": "$3"
       }
     }
+  },
+  "byoErrProtoIncompatible": {
+    "message": "目前模型不相容一般聊天協定（不支援系統提示詞或需使用專用介面），請改選通用聊天模型。"
   }
 }

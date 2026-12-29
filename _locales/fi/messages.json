@@ -1089,7 +1089,7 @@
     "message": "Ota tekstitykset ensin käyttöön tiivistääksesi — tiivistelmä luodaan tekstitysraidasta."
   },
   "sumNeedKey": {
-    "message": "Tiivistelmä vaatii oman palvelusi: palveluntarjoajan, jolle annoit avaimen, tai paikallisen mallin tällä koneella. Ilmaiset moottorit vain kääntävät, eivät tiivistä.",
+    "message": "Yhteenvedot vaativat oman keskustelumallin (API-avain tai paikallinen malli). Ilmaismoottorit ja pelkät käännösmallit vain kääntävät.",
     "description": "Summary panel empty state: summaries need a BYO-key or local-endpoint provider."
   },
   "sumConfigure": {
@@ -1429,7 +1429,7 @@
     "message": "Esim. Säilytä tekniset termit ja koodi englanniksi; suosi luontevaa puhekieltä."
   },
   "optPromptExtraHint": {
-    "message": "Lisätään sisäänrakennettujen kohdistussääntöjen perään rikkomatta rivinumerointia. Koskee oman avaimen chat-malleja (DeepL ja ilmaiset moottorit eivät käytä kehotteita)."
+    "message": "Lisätään sisäänrakennettujen kohdistussääntöjen loppuun muuttamatta rivinumerointia. Koskee oman avaimen keskustelumalleja (DeepL, Qwen-MT ja ilmaismoottorit eivät käytä kehotteita)."
   },
   "optPromptRiskWarn": {
     "message": "Koko järjestelmäkehotteen korvaaminen voi rikkoa tekstitysrivien kohdistuksen, käynnistää jaetut uudelleenyritykset ja kuluttaa ylimääräistä API-kiintiötä. Varmuuskopioi asetuksesi ensin alla olevalla \"Vie asetukset\" -toiminnolla."
@@ -2149,5 +2149,8 @@
         "content": "$3"
       }
     }
+  },
+  "byoErrProtoIncompatible": {
+    "message": "Tämä malli ei tue täällä tavallista keskusteluprotokollaa (esim. ei järjestelmäkehotetta tai eri API-päätepiste). Valitse yleinen keskustelumalli."
   }
 }

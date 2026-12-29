@@ -1120,7 +1120,7 @@
     "message": "Washa tena manukuu ili ufanye muhtasari — muhtasari unatengenezwa kutoka mkondo wa manukuu."
   },
   "sumNeedKey": {
-    "message": "Muhtasari unahitaji huduma yako: mtoa huduma yeyote aliye na ufunguo wako kwenye paneli ya tafsiri, au modeli ya ndani kwenye kompyuta hii. Injini za bure hutafsiri tu. Hazifanyi muhtasari.",
+    "message": "Muhtasari unahitaji muundo wako wa gumzo (ufunguo wa API au wa ndani). Injini za bure na miundo ya kutafsiri pekee hutafsiri tu.",
     "description": "Summary panel empty state: summaries need a BYO-key or local-endpoint provider."
   },
   "sumConfigure": {
@@ -1433,7 +1433,7 @@
     "message": "Mfano: acha istilahi za kiufundi na msimbo kwa Kiingereza; tumia mazungumzo ya asili."
   },
   "optPromptExtraHint": {
-    "message": "Huongezwa mwishoni mwa kanuni zilizojengwa ndani bila kuharibu mpangilio wa namba za mistari. Hutumika kwa mifumo ya gumzo yenye ufunguo wako (DeepL na injini za bure hazitumii maelekezo)."
+    "message": "Huongezwa baada ya kanuni za upangaji bila kubadili namba za mistari. Inatumika kwa miundo ya gumzo yenye ufunguo wako (DeepL, Qwen-MT na injini za bure hazitumii vidokezo)."
   },
   "optPromptRiskWarn": {
     "message": "Kubadilisha kidokezo kamili cha mfumo kunaweza kuvunja mpangilio wa mistari ya manukuu, kusababisha majaribio ya kugawanya tena, na kutumia ziada ya mgao wa API. Hifadhi kwanza mipangilio yako kwa \"Hamisha mipangilio\" hapa chini."
@@ -2153,5 +2153,8 @@
         "content": "$3"
       }
     }
+  },
+  "byoErrProtoIncompatible": {
+    "message": "Muundo huu hautumii itifaki ya kawaida ya gumzo hapa (k.m. hakuna system prompt au API tofauti). Chagua muundo wa gumzo wa jumla."
   }
 }

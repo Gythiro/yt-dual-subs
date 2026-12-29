@@ -1089,7 +1089,7 @@
     "message": "Hãy bật phụ đề lên trước để tóm tắt — bản tóm tắt được lấy từ chính phụ đề."
   },
   "sumNeedKey": {
-    "message": "Tóm tắt cần dịch vụ của riêng bạn: một nhà cung cấp có khóa của bạn, hoặc mô hình chạy trên máy này. Công cụ miễn phí chỉ dịch, không tóm tắt.",
+    "message": "Tóm tắt cần mô hình trò chuyện riêng của bạn (khóa API hoặc mô hình cục bộ). Công cụ miễn phí và mô hình chỉ dịch không hỗ trợ tóm tắt.",
     "description": "Summary panel empty state: summaries need a BYO-key or local-endpoint provider."
   },
   "sumConfigure": {
@@ -1429,7 +1429,7 @@
     "message": "Ví dụ: giữ nguyên thuật ngữ kỹ thuật và mã nguồn bằng tiếng Anh; dùng văn phong tự nhiên."
   },
   "optPromptExtraHint": {
-    "message": "Được nối sau quy tắc căn dòng có sẵn mà không phá vỡ định dạng số dòng. Áp dụng cho mô hình chat dùng khóa riêng (DeepL và công cụ miễn phí không dùng prompt)."
+    "message": "Nối vào cuối quy tắc căn chỉnh tích hợp mà không đổi đánh số dòng. Áp dụng cho mô hình trò chuyện dùng khóa riêng (DeepL, Qwen-MT và công cụ miễn phí không dùng prompt)."
   },
   "optPromptRiskWarn": {
     "message": "Thay toàn bộ prompt hệ thống có thể làm lệch căn dòng phụ đề, kích hoạt thử lại khi tách dòng và tốn thêm hạn mức API. Hãy sao lưu cài đặt trước bằng \"Xuất cài đặt\" bên dưới."
@@ -2149,5 +2149,8 @@
         "content": "$3"
       }
     }
+  },
+  "byoErrProtoIncompatible": {
+    "message": "Mô hình này không hỗ trợ giao thức trò chuyện tiêu chuẩn tại đây (vd. không có system prompt hoặc dùng API endpoint khác). Hãy chọn mô hình trò chuyện chung."
   }
 }

@@ -1089,7 +1089,7 @@
     "message": "Schalte zuerst die Untertitel ein, um zusammenzufassen — die Zusammenfassung wird aus der Untertitelspur erstellt."
   },
   "sumNeedKey": {
-    "message": "Zusammenfassungen brauchen deinen eigenen Dienst: einen Anbieter mit deinem Schlüssel oder ein lokales Modell auf diesem Rechner. Die kostenlosen Engines übersetzen nur, sie fassen nicht zusammen.",
+    "message": "Zusammenfassungen brauchen ein eigenes Chat-Modell (API-Key oder lokal). Gratis-Dienste und reine Übersetzungsmodelle übersetzen nur.",
     "description": "Summary panel empty state: summaries need a BYO-key or local-endpoint provider."
   },
   "sumConfigure": {
@@ -1429,7 +1429,7 @@
     "message": "z. B. Fachbegriffe und Code auf Englisch belassen; lockere Umgangssprache verwenden."
   },
   "optPromptExtraHint": {
-    "message": "Wird an die integrierten Ausrichtungsregeln angehängt, ohne die Zeilennummerierung zu verändern. Gilt für eigene Chat-Modelle (DeepL und kostenlose Engines nutzen keine Prompts)."
+    "message": "Wird an die integrierten Ausrichtungsregeln angehängt, ohne die Zeilennummerierung zu ändern. Gilt für Chat-Modelle mit eigenem Key (DeepL, Qwen-MT und Gratis-Dienste nutzen keine Prompts)."
   },
   "optPromptRiskWarn": {
     "message": "Das Ersetzen des vollständigen System-Prompts kann die Zeilenausrichtung der Untertitel stören, geteilte Wiederholungsversuche auslösen und zusätzliches API-Kontingent verbrauchen. Sichern Sie Ihre Einstellungen zuerst unten mit \"Einstellungen exportieren\"."
@@ -2149,5 +2149,8 @@
         "content": "$3"
       }
     }
+  },
+  "byoErrProtoIncompatible": {
+    "message": "Dieses Modell unterstützt hier nicht das übliche Chat-Protokoll (z. B. kein System-Prompt oder anderer API-Endpunkt). Wähle stattdessen ein allgemeines Chat-Modell."
   }
 }

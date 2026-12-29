@@ -1120,7 +1120,7 @@
     "message": "Ieslēdz subtitrus, lai veidotu kopsavilkumu — kopsavilkums tiek būvēts no subtitru celiņa."
   },
   "sumNeedKey": {
-    "message": "Kopsavilkumiem vajag tavu pakalpojumu: jebkuru sniedzēju ar atslēgu tulkošanas sadaļā vai vietējo modeli šajā datorā. Bezmaksas Engine tikai tulko. Tie neveido kopsavilkumus.",
+    "message": "Kopsavilkumiem vajadzīgs jūsu tērzēšanas modelis (API atslēga vai lokāls modelis). Bezmaksas dzinēji un tulkošanas modeļi tikai tulko.",
     "description": "Summary panel empty state: summaries need a BYO-key or local-endpoint provider."
   },
   "sumConfigure": {
@@ -1433,7 +1433,7 @@
     "message": "Piem., atstāt tehniskos terminus un kodu angļu valodā; lietot dabisku sarunvalodu."
   },
   "optPromptExtraHint": {
-    "message": "Tiek pievienots aiz iebūvētajiem izlīdzināšanas noteikumiem, nemainot rindu numerāciju. Attiecas uz tērzēšanas modeļiem ar savu atslēgu (DeepL un bezmaksas dzinēji uzvednes nelieto)."
+    "message": "Tiek pievienots aiz iebūvētajiem līdzināšanas noteikumiem, nemainot rindu numerāciju. Attiecas uz tērzēšanas modeļiem ar savu atslēgu (DeepL, Qwen-MT un bezmaksas dzinēji nelieto uzvednes)."
   },
   "optPromptRiskWarn": {
     "message": "Pilnas sistēmas uzvednes aizstāšana var izjaukt subtitru rindu līdzinājumu, izraisīt sadalīšanas atkārtojumus un patērēt papildu API kvotu. Vispirms dublējiet iestatījumus ar \"Eksportēt iestatījumus\" zemāk."
@@ -2153,5 +2153,8 @@
         "content": "$3"
       }
     }
+  },
+  "byoErrProtoIncompatible": {
+    "message": "Šis modelis šeit neatbalsta parasto tērzēšanas protokolu (piem., nav sistēmas uzvednes vai cits API galapunkts). Izvēlieties vispārīgu tērzēšanas modeli."
   }
 }

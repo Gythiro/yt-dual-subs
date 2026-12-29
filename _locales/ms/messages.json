@@ -1120,7 +1120,7 @@
     "message": "Hidupkan semula sari kata untuk rumuskan — rumusan dibuat daripada trek sari kata."
   },
   "sumNeedKey": {
-    "message": "Rumusan perlukan perkhidmatan sendiri: mana-mana penyedia dengan kunci kamu dalam panel terjemahan, atau model tempatan pada mesin ni. Enjin percuma hanya terjemah. Mereka tak rumuskan.",
+    "message": "Ringkasan perlukan model sembang anda sendiri (kunci API atau model setempat). Enjin percuma dan model terjemahan sahaja hanya menterjemah.",
     "description": "Summary panel empty state: summaries need a BYO-key or local-endpoint provider."
   },
   "sumConfigure": {
@@ -1433,7 +1433,7 @@
     "message": "Cth.: kekalkan istilah teknikal dan kod dalam bahasa Inggeris; gunakan gaya bahasa pertuturan semula jadi."
   },
   "optPromptExtraHint": {
-    "message": "Ditambah selepas peraturan penjajaran terbina dalam tanpa mengubah penomboran baris. Terpakai untuk model sembang kunci sendiri (DeepL dan enjin percuma tidak menggunakan prompt)."
+    "message": "Ditambah selepas peraturan penjajaran terbina dalam tanpa mengubah penomboran baris. Terpakai untuk model sembang berkunci sendiri (DeepL, Qwen-MT dan enjin percuma tidak memakai prompt)."
   },
   "optPromptRiskWarn": {
     "message": "Menggantikan gesaan sistem penuh boleh merosakkan penjajaran baris sari kata, mencetuskan percubaan semula pemisahan, dan membakar kuota API tambahan. Sandarkan tetapan anda dahulu dengan \"Eksport tetapan\" di bawah."
@@ -2153,5 +2153,8 @@
         "content": "$3"
       }
     }
+  },
+  "byoErrProtoIncompatible": {
+    "message": "Model ini tidak menyokong protokol sembang standard di sini (cth. tiada system prompt atau endpoint API berbeza). Pilih model sembang umum."
   }
 }

@@ -1120,7 +1120,7 @@
     "message": "Kapcsold vissza a feliratokat az összefoglaláshoz — az összefoglaló a feliratsávból készül."
   },
   "sumNeedKey": {
-    "message": "Az összefoglalóhoz saját szolgáltatás kell: bármelyik szolgáltató a kulcsoddal a fordítás panelen, vagy egy helyi modell ezen a gépen. Az ingyenes motorok csak fordítanak. Nem foglalnak össze.",
+    "message": "Az összefoglalóhoz saját csevegőmodell kell (API-kulcs vagy helyi modell). Az ingyenes motorok és fordítómodellek csak fordítanak.",
     "description": "Summary panel empty state: summaries need a BYO-key or local-endpoint provider."
   },
   "sumConfigure": {
@@ -1433,7 +1433,7 @@
     "message": "Pl.: a szakkifejezések és a kód maradjanak angolul; használj természetes beszélt nyelvet."
   },
   "optPromptExtraHint": {
-    "message": "A beépített igazítási szabályok végére fűződik a sorszámozás módosítása nélkül. Saját kulcsos csevegőmodellekre érvényes (a DeepL és az ingyenes motorok nem használnak promptot)."
+    "message": "A beépített igazítási szabályok végéhez fűződik a sorszámozás módosítása nélkül. Saját kulcsos csevegőmodellekre érvényes (a DeepL, a Qwen-MT és az ingyenes motorok nem használnak utasítást)."
   },
   "optPromptRiskWarn": {
     "message": "A teljes rendszerprompt cseréje megtörheti a feliratsorok igazítását, újrapróbálkozásokat indíthat, és extra API-kvótát fogyaszthat. Először készítsen biztonsági mentést a beállításairól az alábbi \"Beállítások exportálása\" gombbal."
@@ -2153,5 +2153,8 @@
         "content": "$3"
       }
     }
+  },
+  "byoErrProtoIncompatible": {
+    "message": "Ez a modell itt nem támogatja a szokásos csevegési protokollt (pl. nincs rendszerutasítás vagy más API-végpont). Válasszon általános csevegőmodellt."
   }
 }

@@ -1120,7 +1120,7 @@
     "message": "Znova zapni titulky, aby sa dalo zhrnúť — zhrnutie sa tvorí zo stopy titulkov."
   },
   "sumNeedKey": {
-    "message": "Zhrnutie potrebuje tvoju vlastnú službu: poskytovateľa s tvojím kľúčom v paneli prekladu, alebo lokálny model na tomto počítači. Bezplatné prekladače len prekladajú. Nezhrňujú.",
+    "message": "Zhrnutia vyžadujú vlastný chatovací model (API kľúč alebo lokálny model). Bezplatné enginy a prekladové modely iba prekladajú.",
     "description": "Summary panel empty state: summaries need a BYO-key or local-endpoint provider."
   },
   "sumConfigure": {
@@ -1433,7 +1433,7 @@
     "message": "Napr.: odborné výrazy a kód ponechaj v angličtine; používaj prirodzenú hovorovú reč."
   },
   "optPromptExtraHint": {
-    "message": "Pripojí sa za vstavané pravidlá zarovnania bez narušenia číslovania riadkov. Platí pre chatové modely s vlastným kľúčom (DeepL a bezplatné nástroje prompty nepoužívajú)."
+    "message": "Pripojí sa za vstavané pravidlá zarovnania bez zmeny číslovania. Platí pre chatovacie modely s vlastným kľúčom (DeepL, Qwen-MT a bezplatné enginy prompty nepoužívajú)."
   },
   "optPromptRiskWarn": {
     "message": "Nahradenie celého systémového promptu môže narušiť zarovnanie riadkov titulkov, spustiť opakované pokusy o rozdelenie a minúť ďalšiu kvótu API. Najprv si zálohujte nastavenia pomocou „Exportovať nastavenia“ nižšie."
@@ -2153,5 +2153,8 @@
         "content": "$3"
       }
     }
+  },
+  "byoErrProtoIncompatible": {
+    "message": "Tento model tu nepodporuje bežný chatovací protokol (napr. chýba systémový prompt alebo iný endpoint API). Vyberte všeobecný chatovací model."
   }
 }

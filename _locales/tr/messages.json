@@ -1089,7 +1089,7 @@
     "message": "Özetlemek için önce altyazıları açın — özet altyazı parçasından oluşturulur."
   },
   "sumNeedKey": {
-    "message": "Özet için kendi hizmetiniz gerekir: anahtarını girdiğiniz bir sağlayıcı ya da bu bilgisayardaki yerel bir model. Ücretsiz motorlar yalnızca çevirir, özetlemez.",
+    "message": "Özetler kendi sohbet modelinizi gerektirir (API anahtarı veya yerel model). Ücretsiz motorlar ve yalnızca çeviri modelleri özetlemez.",
     "description": "Summary panel empty state: summaries need a BYO-key or local-endpoint provider."
   },
   "sumConfigure": {
@@ -1429,7 +1429,7 @@
     "message": "Örn. Teknik terimleri ve kodu İngilizce bırak; doğal konuşma dili kullan."
   },
   "optPromptExtraHint": {
-    "message": "Satır numaralandırma biçimini bozmadan yerleşik hizalama kurallarının sonuna eklenir. Kendi anahtarınızla kullanılan sohbet modelleri için geçerlidir (DeepL ve ücretsiz motorlar istem kullanmaz)."
+    "message": "Satır numaralandırmayı değiştirmeden yerleşik hizalama kurallarının sonuna eklenir. Kendi anahtarlı sohbet modellerinde geçerlidir (DeepL, Qwen-MT ve ücretsiz motorlar istem kullanmaz)."
   },
   "optPromptRiskWarn": {
     "message": "Sistem isteminin tamamını değiştirmek altyazı satır hizasını bozabilir, bölünmüş yeniden denemeleri tetikleyebilir ve ek API kotası harcayabilir. Önce aşağıdaki \"Ayarları dışa aktar\" ile ayarlarınızı yedekleyin."
@@ -2149,5 +2149,8 @@
         "content": "$3"
       }
     }
+  },
+  "byoErrProtoIncompatible": {
+    "message": "Bu model burada standart sohbet protokolünü desteklemiyor (ör. sistem istemi yok veya farklı bir API uç noktası). Genel bir sohbet modeli seçin."
   }
 }

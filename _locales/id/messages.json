@@ -1120,7 +1120,7 @@
     "message": "Nyalakan lagi subtitle-nya dulu untuk merangkum — ringkasan dibuat dari trek subtitle."
   },
   "sumNeedKey": {
-    "message": "Ringkasan butuh layanan milikmu: penyedia mana pun dengan kuncimu di panel terjemahan, atau model lokal di mesin ini. Engine gratis hanya menerjemahkan. Mereka tidak merangkum.",
+    "message": "Ringkasan memerlukan model chat Anda sendiri (kunci API atau model lokal). Mesin gratis dan model khusus terjemahan hanya menerjemahkan.",
     "description": "Summary panel empty state: summaries need a BYO-key or local-endpoint provider."
   },
   "sumConfigure": {
@@ -1433,7 +1433,7 @@
     "message": "Mis.: pertahankan istilah teknis dan kode dalam bahasa Inggris; gunakan gaya bahasa lisan yang alami."
   },
   "optPromptExtraHint": {
-    "message": "Ditambahkan setelah aturan perataan bawaan tanpa mengubah penomoran baris. Berlaku untuk model obrolan dengan kunci sendiri (DeepL dan mesin gratis tidak memakai prompt)."
+    "message": "Ditambahkan setelah aturan perataan bawaan tanpa mengubah penomoran baris. Berlaku untuk model chat dengan kunci sendiri (DeepL, Qwen-MT, dan mesin gratis tidak memakai prompt)."
   },
   "optPromptRiskWarn": {
     "message": "Mengganti seluruh prompt sistem dapat merusak perataan baris subtitle, memicu percobaan ulang pemisahan, dan menghabiskan kuota API ekstra. Cadangkan pengaturan Anda terlebih dahulu dengan \"Ekspor pengaturan\" di bawah."
@@ -2153,5 +2153,8 @@
         "content": "$3"
       }
     }
+  },
+  "byoErrProtoIncompatible": {
+    "message": "Model ini tidak mendukung protokol chat standar di sini (mis. tanpa system prompt atau endpoint API berbeda). Pilih model chat umum."
   }
 }

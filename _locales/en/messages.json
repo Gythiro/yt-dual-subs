@@ -1120,7 +1120,7 @@
     "message": "Turn the subtitles back on to summarize — the summary is built from the subtitle track."
   },
   "sumNeedKey": {
-    "message": "Summaries need a service of your own: any provider with your key in the Translation service pane, or a local model on this machine. The free engines only translate. They don't summarize.",
+    "message": "Summaries need your own chat model (an API key or a local model). Free engines and translation-only models translate only.",
     "description": "Summary panel empty state: summaries need a BYO-key or local-endpoint provider."
   },
   "sumConfigure": {
@@ -1433,7 +1433,7 @@
     "message": "e.g. Keep technical terms and code in English; prefer casual spoken phrasing."
   },
   "optPromptExtraHint": {
-    "message": "Appended after the built-in alignment rules without altering line-numbering rules. Applies to own-key chat models (DeepL and free engines do not use prompts)."
+    "message": "Appended after the built-in alignment rules without altering line-numbering rules. Applies to own-key chat models (DeepL, Qwen-MT, and free engines do not use prompts)."
   },
   "optPromptRiskWarn": {
     "message": "Replacing the full system prompt can break subtitle line alignment, trigger split retries, and burn extra API quota. Back up your settings first with \"Export settings\" below."
@@ -2153,5 +2153,8 @@
         "content": "$3"
       }
     }
+  },
+  "byoErrProtoIncompatible": {
+    "message": "This model does not support the standard chat protocol here (for example, no system prompt or a different API endpoint). Choose a general chat model instead."
   }
 }

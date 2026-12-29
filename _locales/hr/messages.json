@@ -1120,7 +1120,7 @@
     "message": "Uključi titlove pa sažmi — sažetak se radi po traci titlova."
   },
   "sumNeedKey": {
-    "message": "Sažeci trebaju tvoju uslugu: bilo kojeg pružatelja s tvojim ključem u odjeljku prijevoda ili lokalni model na ovom računalu. Besplatni mehanizmi samo prevode. Ne sažimaju.",
+    "message": "Sažeci trebaju vaš vlastiti chat model (API ključ ili lokalni model). Besplatni servisi i modeli samo za prijevod ne sažimaju.",
     "description": "Summary panel empty state: summaries need a BYO-key or local-endpoint provider."
   },
   "sumConfigure": {
@@ -1433,7 +1433,7 @@
     "message": "Npr.: zadrži stručne pojmove i kôd na engleskom; koristi prirodan govorni stil."
   },
   "optPromptExtraHint": {
-    "message": "Dodaje se nakon ugrađenih pravila poravnanja bez promjene numeriranja redaka. Vrijedi za chat modele s vlastitim ključem (DeepL i besplatni alati ne koriste upite)."
+    "message": "Dodaje se nakon ugrađenih pravila poravnanja bez promjene numeriranja. Vrijedi za chat modele s vlastitim ključem (DeepL, Qwen-MT i besplatni servisi ne koriste upute)."
   },
   "optPromptRiskWarn": {
     "message": "Zamjena cijelog sistemskog prompta može pokvariti poravnanje redaka titlova, pokrenuti ponovne pokušaje dijeljenja i potrošiti dodatnu API kvotu. Prvo napravite sigurnosnu kopiju postavki pomoću \"Izvezi postavke\" u nastavku."
@@ -2153,5 +2153,8 @@
         "content": "$3"
       }
     }
+  },
+  "byoErrProtoIncompatible": {
+    "message": "Ovaj model ovdje ne podržava standardni chat protokol (npr. bez sistemske upute ili drugi API endpoint). Odaberite opći chat model."
   }
 }

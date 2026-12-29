@@ -1873,6 +1873,9 @@ let terminalEpoch = -1;
     if (code === "badKey") {
       return ct("byoErrBadKey", "API Key 含有空格、换行或非英文字符，请只粘贴纯 Key。");
     }
+    if (code === "protoIncompatible") {
+      return ct("byoErrProtoIncompatible", "当前模型不兼容普通聊天协议（不支持系统提示词或需使用专用接口），请改选通用聊天模型。");
+    }
     if (code === "netfail") {
       return ct("byoErrNetfail", "连不上这个接口(网络或区域限制)。");
     }
@@ -1892,7 +1895,7 @@ let terminalEpoch = -1;
     const body = sumBody();
     if (!body) return;
     body.appendChild(sumNode("p", null,
-      ct("sumNeedKey", "总结需要你自己的翻译服务（填过 Key 的任何一家，或本机跑的模型）。免费引擎只翻译，不总结。")));
+      ct("sumNeedKey", "总结需要你自己的通用聊天模型（自带 Key 或本机模型）。免费引擎和专用翻译模型只翻译，不总结。")));
     body.appendChild(sumButton(ct("sumConfigure", "去配置翻译服务"), "ytds-sum-primary",
       () => extCall(() => chrome.runtime.sendMessage({ type: "openOptions" }))));
   }
@@ -7303,7 +7306,7 @@ let terminalEpoch = -1;
   // chunk thirty, and an account that may not call this model never may. So
   // was "badRequest" — one typo in a model name used to spend the whole track.
   const EXPORT_FATAL = new Set(["auth", "forbidden", "noKey", "noPerm", "noProvider",
-                                "noModel", "quota", "badRequest",
+                                "noModel", "quota", "badRequest", "protoIncompatible",
                                 "badBaseUrl", "unsupportedTarget"]);
 
   async function runByoExport(variant) {

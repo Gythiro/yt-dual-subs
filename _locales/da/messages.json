@@ -1120,7 +1120,7 @@
     "message": "Slå underteksterne til igen for at opsummere — resuméet bygges ud fra undertekstsporet."
   },
   "sumNeedKey": {
-    "message": "Resuméer kræver en tjeneste af din egen: en hvilken som helst udbyder med din nøgle i oversættelsesruden, eller en lokal model på denne computer. Gratis-motorerne oversætter kun og laver ikke resumé.",
+    "message": "Resuméer kræver din egen chatmodel (API-nøgle eller lokal model). Gratis motorer og rene oversættelsesmodeller oversætter kun.",
     "description": "Summary panel empty state: summaries need a BYO-key or local-endpoint provider."
   },
   "sumConfigure": {
@@ -1433,7 +1433,7 @@
     "message": "F.eks.: Behold fagudtryk og kode på engelsk; brug naturligt talesprog."
   },
   "optPromptExtraHint": {
-    "message": "Tilføjes efter de indbyggede justeringsregler uden at ændre linjenummereringen. Gælder chatmodeller med egen nøgle (DeepL og gratis motorer bruger ikke prompts)."
+    "message": "Tilføjes efter de indbyggede justeringsregler uden at ændre linjenummerering. Gælder for chatmodeller med egen nøgle (DeepL, Qwen-MT og gratis motorer bruger ikke prompts)."
   },
   "optPromptRiskWarn": {
     "message": "Hvis du erstatter hele systemprompten, kan undertekstlinjernes justering gå i stykker, opdelte genforsøg udløses, og ekstra API-kvote brændes af. Sikkerhedskopiér først dine indstillinger med \"Eksportér indstillinger\" nedenfor."
@@ -2153,5 +2153,8 @@
         "content": "$3"
       }
     }
+  },
+  "byoErrProtoIncompatible": {
+    "message": "Denne model understøtter ikke standard chatprotokollen her (f.eks. ingen systemprompt eller et andet API-endpoint). Vælg en generel chatmodel i stedet."
   }
 }

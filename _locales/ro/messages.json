@@ -1089,7 +1089,7 @@
     "message": "Activează mai întâi subtitrările pentru a face rezumatul — rezumatul este creat pe baza pistei de subtitrări."
   },
   "sumNeedKey": {
-    "message": "Rezumatul are nevoie de un serviciu al tău: un furnizor cu cheia ta, sau un model local pe acest calculator. Motoarele gratuite doar traduc, nu rezumă.",
+    "message": "Rezumatele au nevoie de propriul model de chat (cheie API sau model local). Motoarele gratuite și modelele doar pentru traducere nu rezumă.",
     "description": "Summary panel empty state: summaries need a BYO-key or local-endpoint provider."
   },
   "sumConfigure": {
@@ -1429,7 +1429,7 @@
     "message": "De ex.: păstrează termenii tehnici și codul în engleză; folosește un stil colocvial natural."
   },
   "optPromptExtraHint": {
-    "message": "Adăugat după regulile integrate de aliniere fără a afecta numerotarea rândurilor. Se aplică modelelor de chat cu cheie proprie (DeepL și motoarele gratuite nu folosesc prompturi)."
+    "message": "Adăugat după regulile integrate de aliniere fără a schimba numerotarea liniilor. Valabil pentru modele de chat cu cheie proprie (DeepL, Qwen-MT și motoarele gratuite nu folosesc prompturi)."
   },
   "optPromptRiskWarn": {
     "message": "Înlocuirea întregului prompt de sistem poate strica alinierea liniilor de subtitrare, poate declanșa reîncercări de împărțire și poate consuma cotă API suplimentară. Fă mai întâi o copie de rezervă a setărilor cu „Exportă setările” de mai jos."
@@ -2149,5 +2149,8 @@
         "content": "$3"
       }
     }
+  },
+  "byoErrProtoIncompatible": {
+    "message": "Acest model nu acceptă protocolul de chat standard aici (de ex. fără prompt de sistem sau alt endpoint API). Alege un model de chat general."
   }
 }

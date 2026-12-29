@@ -1330,6 +1330,7 @@ const THINKING_CACHE_CAP = 250;
 // unversioned "none" defaults never block v4.1.1 downgrade ladders.
 let thinkingCapMap = Object.create(null);     // capKey -> succeeded step key
 let tempSkipSet = new Set();                  // capKey values rejecting temperature
+let noSystemSet = new Set();                  // capKey values rejecting system role
 let vertexCatalogCaps = Object.create(null);  // persisted remote catalog hints
 let thinkingCachesLoaded = false;
 let thinkingCachesLoadPromise = null;
@@ -1342,6 +1343,7 @@ function ensureThinkingCaches() {
       chrome.storage.local.get({
         thinkingCapCacheV2: {},
         tempSkipCacheV1: [],
+        noSystemCapCacheV1: [],
         vertexCatalogCapsV1: {}
       }, (got) => {
         got = got || {};
@@ -1349,6 +1351,7 @@ function ensureThinkingCaches() {
           ? got.thinkingCapCacheV2 : {};
         thinkingCapMap = Object.assign(Object.create(null), caps);
         tempSkipSet = new Set(Array.isArray(got.tempSkipCacheV1) ? got.tempSkipCacheV1.map(String) : []);
+        noSystemSet = new Set(Array.isArray(got.noSystemCapCacheV1) ? got.noSystemCapCacheV1.map(String) : []);
         const vcat = (got.vertexCatalogCapsV1 && typeof got.vertexCatalogCapsV1 === "object")
           ? got.vertexCatalogCapsV1 : {};
         vertexCatalogCaps = Object.assign(Object.create(null), vcat);
@@ -1382,6 +1385,16 @@ function saveTempSkip(capKey) {
   tempSkipSet = new Set(arr);
   try {
     chrome.storage.local.set({ tempSkipCacheV1: arr });
+  } catch (_e) { /* best-effort */ }
+}
+
+function saveNoSystem(capKey) {
+  if (!capKey) return;
+  noSystemSet.add(capKey);
+  const arr = [...noSystemSet].slice(-THINKING_CACHE_CAP);
+  noSystemSet = new Set(arr);
+  try {
+    chrome.storage.local.set({ noSystemCapCacheV1: arr });
   } catch (_e) { /* best-effort */ }
 }
 
@@ -1446,6 +1459,43 @@ function thinkingExtraForStep(stepKey) {
 
 function isTempError(detail) {
   return /\btemperature\b|温度/i.test(String(detail || ""));
+}
+
+// Excludes "Role must be in [user, assistant]" so unrecognized dedicated MT
+// models surface protoIncompatible instead of translating the system prompt.
+function isSystemRoleError(detail) {
+  const s = String(detail || "");
+  return /developer\s+instruction\s+is\s+not\s+enabled|system\s+instruction\s+is\s+not\s+enabled|does\s+not\s+support\s+['"`]?system['"`]?|system\s+(?:role|message)s?\s+(?:is|are)\s+not\s+supported/i.test(s);
+}
+
+function shouldFoldSystem(providerId, modelId, capKey) {
+  if (capKey && noSystemSet.has(capKey)) return true;
+  const pid = String(providerId || "").toLowerCase();
+  const id = String(modelId || "");
+  if ((pid === "gemini" || pid === "openrouter") && /(?:^|\/)gemma-/i.test(id)) return true;
+  return false;
+}
+
+function foldSystemMessages(messages) {
+  const sysParts = [];
+  const rest = [];
+  for (const m of messages || []) {
+    if (!m) continue;
+    if (m.role === "system") {
+      if (m.content) sysParts.push(String(m.content));
+      continue;
+    }
+    rest.push({ role: m.role, content: m.content });
+  }
+  if (!sysParts.length) return rest;
+  const prefix = sysParts.join("\n\n");
+  const idx = rest.findIndex((m) => m.role === "user");
+  if (idx >= 0) {
+    rest[idx] = { role: "user", content: prefix + "\n\n" + String(rest[idx].content || "") };
+  } else {
+    rest.unshift({ role: "user", content: prefix });
+  }
+  return rest;
 }
 
 function isThinkingParamError(detail, stepKey) {
@@ -1695,13 +1745,15 @@ async function vertexOnce(texts, targetLang, target, opts) {
   const ladder = startLadder("vertex", modelId, capKey, vertexCatalogCaps[modelId], isAuto);
   let stepIdx = 0;
   let omitTemp = tempSkipSet.has(capKey);
+  let foldSystem = shouldFoldSystem("vertex", modelId, capKey);
   let triedTempStrip = false;
+  let triedSystemFold = false;
   let triedThinkingFallback = false;
   let triedRouteFallback = false;
 
-  const sendReq = async (base, stepKey, skipTemp) => {
+  const sendReq = async (base, stepKey, skipTemp, useFolded) => {
     const url = base + "/publishers/google/models/" + encodeURIComponent(modelId) + ":generateContent";
-    const body = vertexRequestBody(messages, target, stepKey, skipTemp);
+    const body = vertexRequestBody(useFolded ? foldSystemMessages(messages) : messages, target, stepKey, skipTemp);
     try {
       return await fetch(url, {
         method: "POST",
@@ -1717,7 +1769,7 @@ async function vertexOnce(texts, targetLang, target, opts) {
   let res;
   while (true) {
     const curStep = ladder[stepIdx] || "omit";
-    res = await sendReq(activeBase, curStep, omitTemp);
+    res = await sendReq(activeBase, curStep, omitTemp, foldSystem);
     if (usingGlobal && !triedRouteFallback && res.status === 403) {
       triedRouteFallback = true;
       markVertexRouteFallback(route.forKey);
@@ -1726,13 +1778,20 @@ async function vertexOnce(texts, targetLang, target, opts) {
       continue;
     }
     if ((res.status === 400 || res.status === 422) &&
-        (stepIdx < ladder.length - 1 || (!omitTemp && !triedTempStrip) || (usingGlobal && !triedRouteFallback))) {
+        (stepIdx < ladder.length - 1 || (!omitTemp && !triedTempStrip) ||
+          (!foldSystem && !triedSystemFold) || (usingGlobal && !triedRouteFallback))) {
       const clone = typeof res.clone === "function" ? res.clone() : null;
       const rawDetail = clone ? await bodyDetail(clone) : "";
       if (rawDetail && !omitTemp && !triedTempStrip && isTempError(rawDetail)) {
         triedTempStrip = true;
         omitTemp = true;
         saveTempSkip(capKey);
+        continue;
+      }
+      if (rawDetail && !foldSystem && !triedSystemFold && isSystemRoleError(rawDetail)) {
+        triedSystemFold = true;
+        foldSystem = true;
+        saveNoSystem(capKey);
         continue;
       }
       if (rawDetail && curStep !== "omit" && stepIdx < ladder.length - 1 && isThinkingParamError(rawDetail, curStep)) {
@@ -1817,6 +1876,8 @@ async function llmOnce(texts, targetLang, target, opts) {
   let stepIdx = 0;
   let triedThinkingFallback = false;
   let triedTempStrip = false;
+  let foldSystem = shouldFoldSystem(provId, modelId, capKey);
+  let triedSystemFold = false;
   const headers = Object.assign(
     { "Content-Type": "application/json" },
     target.key ? { Authorization: "Bearer " + target.key } : {},
@@ -1826,11 +1887,11 @@ async function llmOnce(texts, targetLang, target, opts) {
     : (opts && opts.aligned) ? alignedMessages(texts, targetLang)
     : llmMessages(texts, targetLang, opts);
 
-  const sendReq = async (stepKey, skipTemp) => {
+  const sendReq = async (stepKey, skipTemp, useFolded) => {
     const extraThinking = thinkingExtraForStep(stepKey);
     const body = Object.assign({
       model: target.model,
-      messages,
+      messages: useFolded ? foldSystemMessages(messages) : messages,
       stream: false
     }, skipTemp ? {} : { temperature: 0.2 },
     target.provider.extraBody || {}, extraThinking || {});
@@ -1850,14 +1911,20 @@ async function llmOnce(texts, targetLang, target, opts) {
   while (true) {
     const curStep = ladder[stepIdx] || "omit";
     const skipTemp = triedTempStrip || shouldOmitTemp(provId, modelId, curStep, isAuto, capKey);
-    res = await sendReq(curStep, skipTemp);
+    res = await sendReq(curStep, skipTemp, foldSystem);
     if ((res.status === 400 || res.status === 422) &&
-        (stepIdx < ladder.length - 1 || (!skipTemp && !triedTempStrip))) {
+        (stepIdx < ladder.length - 1 || (!skipTemp && !triedTempStrip) || (!foldSystem && !triedSystemFold))) {
       const clone = typeof res.clone === "function" ? res.clone() : null;
       const rawDetail = clone ? await bodyDetail(clone) : "";
       if (rawDetail && !skipTemp && !triedTempStrip && isTempError(rawDetail)) {
         triedTempStrip = true;
         saveTempSkip(capKey);
+        continue;
+      }
+      if (rawDetail && !foldSystem && !triedSystemFold && isSystemRoleError(rawDetail)) {
+        triedSystemFold = true;
+        foldSystem = true;
+        saveNoSystem(capKey);
         continue;
       }
       if (rawDetail && curStep !== "omit" && stepIdx < ladder.length - 1 && isThinkingParamError(rawDetail, curStep)) {
@@ -2426,6 +2493,12 @@ function redactSecrets(text) {
 // been told to allow us). Merging them cost a real user two rounds of checking
 // a key that was never wrong, and cost us the ability to tell from the report
 // which of the two they had actually hit.
+function isProtoIncompatibleError(detail) {
+  const s = String(detail || "");
+  if (!s) return false;
+  return /role\s+must\s+be\s+in\s*\[|developer\s+instruction\s+is\s+not\s+enabled|does\s+not\s+support\s+['"`]?system['"`]?|only\s+supported\s+in\s+v1\/responses|not\s+a\s+chat\s+model|not\s+supported\s+in\s+the\s+v1\/chat\/completions|chat\s+completions\s+api\s+is\s+not\s+supported/i.test(s);
+}
+
 async function throwForStatus(res, who) {
   if (res.ok) return;
   const s = res.status;
@@ -2466,8 +2539,12 @@ async function throwForStatus(res, who) {
     throw tag(new Error(who + " limited " + s),
       { rateLimited: true, code: code, detail: detail, httpStatus: s });
   }
+  const isProto = (s === 400 || s === 404 || s === 422) && isProtoIncompatibleError(detail);
   throw tag(new Error(who + " http " + s + " " + detail), {
-    badRequest: true, code: s === 400 || s === 404 ? "badRequest" : "http", detail: detail, httpStatus: s
+    badRequest: true,
+    code: isProto ? "protoIncompatible" : (s === 400 || s === 404 ? "badRequest" : "http"),
+    detail: detail,
+    httpStatus: s
   });
 }
 
@@ -3425,13 +3502,18 @@ async function byoModels(providerId, opts) {
   const t = await resolveByo({ needModel: false, provider: providerId });
   if (t.provider.kind === "deepl" || t.provider.noModelList) return { models: [] };
   if (t.provider.vertexModelProbe) return vertexModels(t, opts);
+  const authHeaders = !t.key ? {}
+    : (t.provider.modelsKeyHeader
+      ? { [t.provider.modelsKeyHeader]: t.key }
+      : { Authorization: "Bearer " + t.key });
   const headers = Object.assign(
-    t.key ? { Authorization: "Bearer " + t.key } : {},   // keyless custom: no header
-    t.provider.extraHeaders || {}
+    authHeaders,
+    t.provider.extraHeaders || {},
+    t.provider.modelsHeaders || {}
   );
   let res;
   try {
-    res = await fetch(t.endpoint + "/models",
+    res = await fetch(t.endpoint + (t.provider.modelsPath || "/models"),
       { headers, signal: AbortSignal.timeout(BYO_LIST_TIMEOUT_MS) });
   } catch (e) {
     throw fetchErrorToTag(e, "models");

@@ -1120,7 +1120,7 @@
     "message": "Įjunk subtitrus, kad apibendrintum — santrauka daroma iš subtitrų takelio."
   },
   "sumNeedKey": {
-    "message": "Santraukoms reikia tavo paslaugos: bet kurio teikėjo su raktu vertimo srityje arba vietinio modelio šiame kompiuteryje. Nemokami Engine tik verčia. Jie nedaro santraukų.",
+    "message": "Santraukoms reikia jūsų pokalbių modelio (API rakto arba vietinio). Nemokami varikliai ir tik vertimo modeliai tik verčia.",
     "description": "Summary panel empty state: summaries need a BYO-key or local-endpoint provider."
   },
   "sumConfigure": {
@@ -1433,7 +1433,7 @@
     "message": "Pvz.: techninius terminus ir kodą palikti anglų kalba; naudoti natūralią šnekamąją kalbą."
   },
   "optPromptExtraHint": {
-    "message": "Pridedama po integruotų lygiavimo taisyklių nekeičiant eilučių numeravimo. Taikoma pokalbių modeliams su savo raktu (DeepL ir nemokami varikliai raginimų nenaudoja)."
+    "message": "Pridedama po integruotų lygiavimo taisyklių nekeičiant eilučių numeravimo. Taikoma pokalbių modeliams su savo raktu (DeepL, Qwen-MT ir nemokami varikliai nenaudoja užklausų)."
   },
   "optPromptRiskWarn": {
     "message": "Pakeitus visą sistemos raginimą gali sutrikti subtitrų eilučių lygiavimas, įsijungti skaidymo pakartojimai ir sunaudoti papildoma API kvota. Pirmiausia sukurkite nustatymų atsarginę kopiją naudodami „Eksportuoti nustatymus“ žemiau."
@@ -2153,5 +2153,8 @@
         "content": "$3"
       }
     }
+  },
+  "byoErrProtoIncompatible": {
+    "message": "Šis modelis čia nepalaiko standartinio pokalbių protokolo (pvz., nėra sistemos užklausos arba kitas API galinis taškas). Pasirinkite bendrą pokalbių modelį."
   }
 }

@@ -1120,7 +1120,7 @@
     "message": "Slå på undertekstene igjen for å oppsummere — sammendraget bygges fra undertekstsporet."
   },
   "sumNeedKey": {
-    "message": "Sammendrag trenger en tjeneste av din egen: en leverandør med nøkkelen din i oversettelsesruten, eller en lokal modell på denne maskinen. De gratis motorene oversetter bare. De lager ikke sammendrag.",
+    "message": "Sammendrag krever din egen chatmodell (API-nøkkel eller lokal modell). Gratis motorer og rene oversettelsesmodeller oversetter bare.",
     "description": "Summary panel empty state: summaries need a BYO-key or local-endpoint provider."
   },
   "sumConfigure": {
@@ -1433,7 +1433,7 @@
     "message": "F.eks.: behold faguttrykk og kode på engelsk; bruk naturlig muntlig språk."
   },
   "optPromptExtraHint": {
-    "message": "Legges til etter de innebygde justeringsreglene uten å endre linjenummereringen. Gjelder chatmodeller med egen nøkkel (DeepL og gratismotorer bruker ikke ledetekster)."
+    "message": "Legges til etter de innebygde justeringsreglene uten å endre linjenummereringen. Gjelder for chatmodeller med egen nøkkel (DeepL, Qwen-MT og gratis motorer bruker ikke prompter)."
   },
   "optPromptRiskWarn": {
     "message": "Å erstatte hele systemprompten kan ødelegge linjejusteringen i undertekster, utløse nye forsøk med oppdeling og bruke ekstra API-kvote. Sikkerhetskopier innstillingene først med «Eksporter innstillinger» nedenfor."
@@ -2153,5 +2153,8 @@
         "content": "$3"
       }
     }
+  },
+  "byoErrProtoIncompatible": {
+    "message": "Denne modellen støtter ikke standard chatprotokoll her (f.eks. ingen systemprompt eller annet API-endepunkt). Velg en generell chatmodell i stedet."
   }
 }

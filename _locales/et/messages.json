@@ -1089,7 +1089,7 @@
     "message": "Kokkuvõtte tegemiseks luba uuesti subtiitrid — kokkuvõte koostatakse subtiitriraja põhjal."
   },
   "sumNeedKey": {
-    "message": "Kokkuvõte vajab sinu enda teenust: võtmega teenusepakkujat või kohalikku mudelit selles arvutis. Tasuta mootorid ainult tõlgivad, kokku ei võta.",
+    "message": "Kokkuvõtted vajavad teie oma vestlusmudelit (API-võti või kohalik mudel). Tasuta mootorid ja ainult tõlkemudelid ainult tõlgivad.",
     "description": "Summary panel empty state: summaries need a BYO-key or local-endpoint provider."
   },
   "sumConfigure": {
@@ -1429,7 +1429,7 @@
     "message": "Nt: jäta erialaterminid ja kood inglise keelde; eelista loomulikku kõnekeelt."
   },
   "optPromptExtraHint": {
-    "message": "Lisatakse sisseehitatud joondusreeglite lõppu ridade nummerdust rikkumata. Kehtib oma võtmega vestlusmudelitele (DeepL ja tasuta mootorid ei kasuta viipasid)."
+    "message": "Lisatakse sisseehitatud joondamisreeglite lõppu ilma reanumeratsiooni muutmata. Kehtib oma võtmega vestlusmudelitele (DeepL, Qwen-MT ja tasuta mootorid viipasid ei kasuta)."
   },
   "optPromptRiskWarn": {
     "message": "Kogu süsteemiviiba asendamine võib rikkuda subtiitrite ridade joonduse, käivitada jagatud korduskatsed ja kulutada lisaks API kvooti. Varunda esmalt oma sätted allpool oleva nupuga \"Ekspordi sätted\"."
@@ -2149,5 +2149,8 @@
         "content": "$3"
       }
     }
+  },
+  "byoErrProtoIncompatible": {
+    "message": "See mudel ei toeta siin tavalist vestlusprotokolli (nt puudub süsteemiviip või muu API lõpp-punkt). Valige üldine vestlusmudel."
   }
 }

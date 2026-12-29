@@ -1120,7 +1120,7 @@
     "message": "I-on ulit ang mga subtitle para makapag-buod — ang buod ay galing sa subtitle track."
   },
   "sumNeedKey": {
-    "message": "Kailangan ng buod ng sarili mong serbisyo: anumang provider na may key mo sa panel ng pagsasalin, o lokal na modelo sa machine na 'to. Nagsasalin lang ang libreng engine. Hindi sila nagbu-buod.",
+    "message": "Kailangan ng buod ang sarili mong chat model (API key o lokal na model). Ang libreng engine at translation-only model ay nagsasalin lang.",
     "description": "Summary panel empty state: summaries need a BYO-key or local-endpoint provider."
   },
   "sumConfigure": {
@@ -1433,7 +1433,7 @@
     "message": "Hal.: Panatilihin sa Ingles ang mga teknikal na termino at code; gumamit ng natural na pananalita."
   },
   "optPromptExtraHint": {
-    "message": "Idinurugtong pagkatapos ng built-in na mga panuntunan nang hindi sinisira ang bilang ng linya. Gumagana sa mga chat model na may sariling key (hindi gumagamit ng prompt ang DeepL at mga libreng engine)."
+    "message": "Idinaragdag pagkatapos ng built-in alignment rules nang hindi binabago ang pagbilang ng linya. Para sa own-key chat models (hindi gumagamit ng prompt ang DeepL, Qwen-MT, at libreng engine)."
   },
   "optPromptRiskWarn": {
     "message": "Ang pagpapalit ng buong system prompt ay maaaring sumira sa pagkakahanay ng mga linya ng subtitle, mag-trigger ng split retries, at gumamit ng dagdag na API quota. I-back up muna ang iyong mga setting gamit ang \"I-export ang mga setting\" sa ibaba."
@@ -2153,5 +2153,8 @@
         "content": "$3"
       }
     }
+  },
+  "byoErrProtoIncompatible": {
+    "message": "Hindi sinusuportahan ng modelong ito ang karaniwang chat protocol dito (hal. walang system prompt o ibang API endpoint). Pumili ng general chat model."
   }
 }

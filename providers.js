@@ -40,7 +40,6 @@
       // the live list fetched with their key (or type a model ID directly).
       defaultModel: "",
       models: [],
-      thinkingOffBody: { thinking: { type: "disabled" } },
       keyUrl: "https://platform.deepseek.com/api_keys",
       pricingUrl: "https://api-docs.deepseek.com/quick_start/pricing",
       tint: "#4D6BFE", initials: "DS"
@@ -81,6 +80,10 @@
       // Anthropic blocks browser-originated calls unless this opt-in is present.
       // UNVERIFIED — not yet tried against a live key.
       extraHeaders: { "anthropic-dangerous-direct-browser-access": "true" },
+      // Anthropic's OpenAI compatibility layer covers /chat/completions; its
+      // /v1/models endpoint uses native x-api-key and anthropic-version headers.
+      modelsKeyHeader: "x-api-key",
+      modelsHeaders: { "anthropic-version": "2023-06-01" },
       tint: "#D97757", initials: "C"
     },
     {
@@ -131,7 +134,6 @@
       origin: "https://open.bigmodel.cn",
       defaultModel: "",
       models: [],
-      thinkingOffBody: { thinking: { type: "disabled" } },
       keyUrl: "https://bigmodel.cn/usercenter/apikeys",
       pricingUrl: "https://bigmodel.cn/pricing",
       tint: "#3859FF", initials: "智"
@@ -160,7 +162,6 @@
       models: [],
       keyUrl: "https://bailian.console.aliyun.com/?tab=model#/api-key",
       pricingUrl: "https://help.aliyun.com/zh/model-studio/model-pricing",
-      thinkingOffBody: { enable_thinking: false },
       tint: "#FF6A00", initials: "百"
     },
     {
@@ -180,6 +181,7 @@
       // asked for a name, and a reader who trusts sentences over placeholders
       // typed a public model name that this provider does not answer to.
       modelIsEndpointId: true,
+      noModelList: true,
       models: [],
       keyUrl: "https://console.volcengine.com/ark/region:ark+cn-beijing/apikey",
       pricingUrl: "https://www.volcengine.com/docs/82379/1544106",
@@ -207,9 +209,9 @@
       origin: "https://api.siliconflow.cn",
       defaultModel: "",
       models: [],
+      modelsPath: "/models?sub_type=chat",
       keyUrl: "https://cloud.siliconflow.cn/account/ak",
       pricingUrl: "https://siliconflow.cn/pricing",
-      thinkingOffBody: { enable_thinking: false },
       tint: "#6E56CF", initials: "SF"
     },
     {
@@ -220,7 +222,6 @@
       models: [],
       keyUrl: "https://openrouter.ai/keys",
       pricingUrl: "https://openrouter.ai/pricing",
-      thinkingOffBody: { reasoning: { enabled: false } },
       tint: "#6467F2", initials: "OR"
     },
     {
@@ -412,7 +413,7 @@
   // translate a line of text (embeddings, TTS, image, rerank) or that would be
   // far too slow (reasoning/thinking variants — see the reasoning error code).
   const MODEL_REJECT =
-    /embed|rerank|tts|audio|speech|image|vision|ocr|video|guard|moderation|whisper|search|live|realtime|codex|thinking|reasoner|-r1\b|[-/]asr\b|[-/]vl\b|[-/]omni\b|captioner|(?:^|[-/])(?:hi|hy-?)3d\b|[-/]3d\b|\bmusic\b|dubbing|voice-(?:clone|design)|simulmt|previs|panorama|world2-scene/i;
+    /embed|rerank|tts|audio|speech|image|vision|ocr|video|guard|moderation|whisper|search|live|realtime|codex|thinking|reasoner|-r1\b|[-/]asr\b|[-/]vl\b|[-/]omni\b|captioner|(?:^|[-/])(?:hi|hy-?)3d\b|[-/]3d\b|\bmusic\b|dubbing|voice-(?:clone|design)|simulmt|previs|panorama|world2-scene|gpt-3\.5-turbo-instruct|(?:^|[-/])(?:davinci|babbage)(?:$|[-.])|(?:^|[-/])(?:o\d+|gpt-5(?:\.\d+)?)-pro\b|computer-use|robotics|(?:^|[-/])aqa(?:$|[-.])|dall-e|(?:^|[-/])sora(?:$|[-.\d])|(?:^|[-/])wanx|(?:^|[-/])wan2(?:\.\d+)?(?:$|[-_])|(?:^|[-/])flux(?:$|[-.])|(?:^|[-/])kolors(?:$|[-.])|stable-diffusion|(?:^|[-/])cogview|(?:^|[-/])veo(?:$|[-.\d])|(?:^|[-/])lyria(?:$|[-.\d])|nano-banana|(?:^|[-/])imagine(?:$|[-.\d])|cosyvoice|sambert|paraformer|sensevoice|transcribe|glm-4-voice|(?:^|[-/])bge-|(?:^|[-/])q[wv]q(?:$|[-.])|glm-4v|(?:^|[-/])(?:charglm|emohaa|farui)(?:$|[-.])|qwen-doc|qwen-mt-uni|translation|translategemma|hunyuan-mt/i;
 
   // Narrower name guard used alongside modality metadata for Vertex AI catalogs:
   // keeps multimodal-input text models (which may carry "vision" in metadata or
@@ -525,8 +526,24 @@
       const rawId = typeof raw === "string" ? raw : (raw && raw.id);
       const id = String(rawId || "").replace(/^models\//, "");
       if (!id || MODEL_REJECT.test(id) || seen.has(id)) continue;
+      if (raw && typeof raw === "object" && raw.architecture && typeof raw.architecture === "object") {
+        const arch = raw.architecture;
+        let ins = arch.input_modalities;
+        let outs = arch.output_modalities;
+        if ((!Array.isArray(ins) || !Array.isArray(outs)) && typeof arch.modality === "string") {
+          const arrow = arch.modality.toLowerCase().indexOf("->");
+          if (arrow >= 0) {
+            ins = arch.modality.slice(0, arrow).split("+").map((x) => x.trim()).filter(Boolean);
+            outs = arch.modality.slice(arrow + 2).split("+").map((x) => x.trim()).filter(Boolean);
+          }
+        }
+        if (isTextOnlyModalities(ins, outs) === false) continue;
+      }
       seen.add(id);
-      const created = (raw && typeof raw === "object") ? parseModelCreated(raw.created) : 0;
+      const rawTs = (raw && typeof raw === "object")
+        ? (raw.created != null ? raw.created : raw.created_at)
+        : 0;
+      const created = parseModelCreated(rawTs);
       if (created > 0) hasCreated = true;
       out.push({ id, created, idx: idx++ });
     }
@@ -914,6 +931,7 @@
     limited: "byoErrLimited",
     quota: "byoErrQuota",
     badRequest: "byoErrBadRequest",
+    protoIncompatible: "byoErrProtoIncompatible",
     badShape: "byoErrBadShape",
     reasoning: "byoErrReasoning",
     netfail: "byoErrNetfail",

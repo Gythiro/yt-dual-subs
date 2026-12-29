@@ -1089,7 +1089,7 @@
     "message": "Attiva prima i sottotitoli per riassumere — il riassunto si basa sulla traccia di sottotitoli."
   },
   "sumNeedKey": {
-    "message": "Il riassunto richiede un servizio tuo: un provider con la tua chiave, o un modello locale su questo computer. I motori gratuiti traducono soltanto, non riassumono.",
+    "message": "I riassunti richiedono il tuo modello chat (chiave API o locale). I motori gratuiti e i modelli di sola traduzione traducono soltanto.",
     "description": "Summary panel empty state: summaries need a BYO-key or local-endpoint provider."
   },
   "sumConfigure": {
@@ -1429,7 +1429,7 @@
     "message": "Es.: mantieni termini tecnici e codice in inglese; preferisci un registro parlato naturale."
   },
   "optPromptExtraHint": {
-    "message": "Aggiunto dopo le regole integrate di allineamento senza alterare la numerazione delle righe. Valido per i modelli chat con chiave propria (DeepL e motori gratuiti non usano prompt)."
+    "message": "Aggiunto dopo le regole di allineamento integrate senza alterare la numerazione. Valido per i modelli chat con chiave propria (DeepL, Qwen-MT e motori gratuiti non usano prompt)."
   },
   "optPromptRiskWarn": {
     "message": "Sostituire l'intero prompt di sistema può rompere l'allineamento delle righe dei sottotitoli, attivare nuovi tentativi di suddivisione e consumare quota API extra. Esegui prima il backup delle impostazioni con \"Esporta impostazioni\" qui sotto."
@@ -2149,5 +2149,8 @@
         "content": "$3"
       }
     }
+  },
+  "byoErrProtoIncompatible": {
+    "message": "Questo modello non supporta il protocollo chat standard qui (es. nessun prompt di sistema o endpoint API diverso). Scegli un modello chat generico."
   }
 }

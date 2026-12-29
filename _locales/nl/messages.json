@@ -1120,7 +1120,7 @@
     "message": "Zet de ondertitels weer aan om samen te vatten — de samenvatting komt uit het ondertitelspoor."
   },
   "sumNeedKey": {
-    "message": "Samenvattingen hebben een dienst van jezelf nodig: een aanbieder met je sleutel in het vertaalpaneel, of een lokaal model op deze machine. De gratis engines vertalen alleen. Ze vatten niet samen.",
+    "message": "Samenvattingen vereisen je eigen chatmodel (API-sleutel of lokaal model). Gratis engines en pure vertaalmodellen vertalen alleen.",
     "description": "Summary panel empty state: summaries need a BYO-key or local-endpoint provider."
   },
   "sumConfigure": {
@@ -1433,7 +1433,7 @@
     "message": "Bijv.: laat vaktermen en code in het Engels; kies een natuurlijke spreektaal."
   },
   "optPromptExtraHint": {
-    "message": "Wordt toegevoegd na de ingebouwde uitlijnregels zonder de regelnummering aan te tasten. Geldt voor chatmodellen met eigen sleutel (DeepL en gratis engines gebruiken geen prompts)."
+    "message": "Wordt toegevoegd achter de ingebouwde uitlijnregels zonder de regelnummering te wijzigen. Geldt voor chatmodellen met eigen sleutel (DeepL, Qwen-MT en gratis engines gebruiken geen prompts)."
   },
   "optPromptRiskWarn": {
     "message": "Het vervangen van de volledige systeemprompt kan de uitlijning van ondertitelregels verstoren, gesplitste nieuwe pogingen veroorzaken en extra API-quotum verbruiken. Maak eerst een back-up van je instellingen met \"Instellingen exporteren\" hieronder."
@@ -2153,5 +2153,8 @@
         "content": "$3"
       }
     }
+  },
+  "byoErrProtoIncompatible": {
+    "message": "Dit model ondersteunt hier niet het standaard chatprotocol (bijv. geen systeemprompt of ander API-eindpunt). Kies een algemeen chatmodel."
   }
 }

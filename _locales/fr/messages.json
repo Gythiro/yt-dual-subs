@@ -1089,7 +1089,7 @@
     "message": "Active d’abord les sous-titres pour résumer — le résumé est créé à partir de la piste de sous-titres."
   },
   "sumNeedKey": {
-    "message": "Le résumé demande un service à vous : un fournisseur avec votre clé, ou un modèle local sur cette machine. Les moteurs gratuits traduisent, ils ne résument pas.",
+    "message": "Les résumés demandent votre propre modèle de chat (clé API ou local). Les moteurs gratuits et modèles de traduction seuls ne résument pas.",
     "description": "Summary panel empty state: summaries need a BYO-key or local-endpoint provider."
   },
   "sumConfigure": {
@@ -1429,7 +1429,7 @@
     "message": "Ex. : conserver les termes techniques et le code en anglais ; privilégier un ton oral naturel."
   },
   "optPromptExtraHint": {
-    "message": "Ajouté après les règles d’alignement intégrées sans modifier le format de numérotation. S’applique aux modèles chat avec clé personnelle (DeepL et moteurs gratuits exclus)."
+    "message": "Ajouté après les règles d’alignement intégrées sans modifier la numérotation. S’applique aux modèles de chat avec clé propre (DeepL, Qwen-MT et moteurs gratuits n’utilisent pas de prompts)."
   },
   "optPromptRiskWarn": {
     "message": "Remplacer l’invite système complète peut casser l’alignement des lignes de sous-titres, déclencher des nouvelles tentatives fractionnées et consommer un quota API supplémentaire. Sauvegardez d’abord vos réglages avec \"Exporter les réglages\" ci-dessous."
@@ -2149,5 +2149,8 @@
         "content": "$3"
       }
     }
+  },
+  "byoErrProtoIncompatible": {
+    "message": "Ce modèle ne gère pas le protocole de chat standard ici (ex. pas de prompt système ou autre endpoint API). Choisissez un modèle de chat général."
   }
 }

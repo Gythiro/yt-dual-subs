@@ -1120,7 +1120,7 @@
     "message": "Torna a activar els subtítols per resumir — el resum es fa a partir de la pista de subtítols."
   },
   "sumNeedKey": {
-    "message": "Els resums necessiten un servei teu: qualsevol proveïdor amb la teva clau al panell de traducció, o un model local en aquest ordinador. Els motors gratuïts només tradueixen. No resumeixen.",
+    "message": "Els resums necessiten el teu propi model de xat (clau API o model local). Els motors gratuïts i els models només de traducció no resumeixen.",
     "description": "Summary panel empty state: summaries need a BYO-key or local-endpoint provider."
   },
   "sumConfigure": {
@@ -1433,7 +1433,7 @@
     "message": "Ex.: mantén els termes tècnics i el codi en anglès; fes servir un registre col·loquial natural."
   },
   "optPromptExtraHint": {
-    "message": "S'afegeix al final de les regles d'alineació integrades sense alterar la numeració de línies. S'aplica als models de xat amb clau pròpia (DeepL i els motors gratuïts no fan servir prompts)."
+    "message": "S'afegeix després de les regles d'alineació integrades sense alterar la numeració. S'aplica als models de xat amb clau pròpia (DeepL, Qwen-MT i motors gratuïts no usen prompts)."
   },
   "optPromptRiskWarn": {
     "message": "Substituir el prompt de sistema complet pot trencar l'alineació de les línies de subtítols, provocar reintents de divisió i consumir quota API addicional. Feu primer una còpia de la configuració amb \"Exporta la configuració\" a sota."
@@ -2153,5 +2153,8 @@
         "content": "$3"
       }
     }
+  },
+  "byoErrProtoIncompatible": {
+    "message": "Aquest model no admet el protocol de xat estàndard aquí (per exemple, sense prompt de sistema o amb un altre endpoint API). Tria un model de xat general."
   }
 }

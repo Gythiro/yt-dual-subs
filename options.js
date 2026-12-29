@@ -966,6 +966,7 @@ function withSetup(btn, busyLabel, onError, run, adopt) {
 
 function isModelNotFoundResp(resp) {
   if (!resp || resp.ok) return false;
+  if (resp.code === "protoIncompatible") return false;
   if (resp.status === 404) return true;
   if (resp.code === "badRequest" && resp.detail) {
     return /model.{0,32}(not found|does not exist|deprecated|retired|unsupported|no longer available)|not_found/i

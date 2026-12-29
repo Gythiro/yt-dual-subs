@@ -1089,7 +1089,7 @@
     "message": "Ative as legendas novamente para resumir — o resumo é feito a partir da faixa de legendas."
   },
   "sumNeedKey": {
-    "message": "O resumo precisa de um serviço seu: um fornecedor com a sua chave, ou um modelo local nesta máquina. Os motores gratuitos só traduzem, não resumem.",
+    "message": "Os resumos precisam do seu próprio modelo de chat (chave API ou modelo local). Os motores gratuitos e modelos só de tradução apenas traduzem.",
     "description": "Summary panel empty state: summaries need a BYO-key or local-endpoint provider."
   },
   "sumConfigure": {
@@ -1429,7 +1429,7 @@
     "message": "Ex.: manter termos técnicos e código em inglês; usar registo oral natural."
   },
   "optPromptExtraHint": {
-    "message": "Adicionado após as regras integradas de alinhamento sem alterar a numeração. Aplica-se a modelos de chat com chave própria (DeepL e motores gratuitos não usam prompts)."
+    "message": "Adicionado após as regras integradas de alinhamento sem alterar a numeração. Aplica-se a modelos de chat com chave própria (DeepL, Qwen-MT e motores gratuitos não usam prompts)."
   },
   "optPromptRiskWarn": {
     "message": "Substituir o prompt completo do sistema pode quebrar o alinhamento das linhas das legendas, acionar novas tentativas com divisão e consumir quota extra da API. Faça primeiro uma cópia de segurança das definições com \"Exportar definições\" abaixo."
@@ -2149,5 +2149,8 @@
         "content": "$3"
       }
     }
+  },
+  "byoErrProtoIncompatible": {
+    "message": "Este modelo não suporta o protocolo de chat padrão aqui (ex.: sem prompt de sistema ou outro endpoint API). Escolha um modelo de chat geral."
   }
 }

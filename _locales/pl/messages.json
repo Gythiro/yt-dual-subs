@@ -1089,7 +1089,7 @@
     "message": "Najpierw włącz napisy, aby podsumować — podsumowanie powstaje na podstawie ścieżki napisów."
   },
   "sumNeedKey": {
-    "message": "Podsumowanie wymaga własnej usługi: dostawcy z Twoim kluczem albo lokalnego modelu na tym komputerze. Darmowe silniki tylko tłumaczą, nie podsumowują.",
+    "message": "Podsumowania wymagają własnego modelu czatu (klucz API lub model lokalny). Darmowe silniki i modele tylko do tłumaczenia nie podsumowują.",
     "description": "Summary panel empty state: summaries need a BYO-key or local-endpoint provider."
   },
   "sumConfigure": {
@@ -1429,7 +1429,7 @@
     "message": "Np.: zostawiaj terminy techniczne i kod po angielsku; używaj naturalnego języka mówionego."
   },
   "optPromptExtraHint": {
-    "message": "Dopisywane na końcu wbudowanych reguł wyrównywania bez naruszania numeracji linii. Dotyczy modeli czatu z własnym kluczem (DeepL i darmowe silniki nie używają promptów)."
+    "message": "Dopisywane po wbudowanych regułach wyrównania bez zmiany numeracji wierszy. Dotyczy modeli czatu z własnym kluczem (DeepL, Qwen-MT i darmowe silniki nie używają promptów)."
   },
   "optPromptRiskWarn": {
     "message": "Zastąpienie całego promptu systemowego może zepsuć wyrównanie linii napisów, wywołać ponowne próby z podziałem i zużyć dodatkową pulę API. Najpierw utwórz kopię ustawień za pomocą „Eksportuj ustawienia” poniżej."
@@ -2149,5 +2149,8 @@
         "content": "$3"
       }
     }
+  },
+  "byoErrProtoIncompatible": {
+    "message": "Ten model nie obsługuje tu standardowego protokołu czatu (np. brak promptu systemowego lub inny punkt końcowy API). Wybierz ogólny model czatu."
   }
 }

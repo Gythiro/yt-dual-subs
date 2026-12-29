@@ -1120,7 +1120,7 @@
     "message": "Znova vklopi podnapise za povzetek — povzetek nastane iz steze podnapisov."
   },
   "sumNeedKey": {
-    "message": "Povzetki potrebujejo tvojo lastno storitev: katerega koli ponudnika s tvojim ključem v podoknu prevoda ali lokalni model na tem računalniku. Brezplačni prevajalniki samo prevajajo. Ne povzemajo.",
+    "message": "Povzetki potrebujejo vaš model klepeta (ključ API ali lokalni model). Brezplačni motorji in prevajalni modeli samo prevajajo.",
     "description": "Summary panel empty state: summaries need a BYO-key or local-endpoint provider."
   },
   "sumConfigure": {
@@ -1433,7 +1433,7 @@
     "message": "Npr.: strokovne izraze in kodo ohrani v angleščini; uporabi naraven pogovorni slog."
   },
   "optPromptExtraHint": {
-    "message": "Doda se za vgrajenimi pravili poravnave, ne da bi spremenilo številčenje vrstic. Velja za klepetalne modele z lastnim ključem (DeepL in brezplačni mehanizmi ne uporabljajo pozivov)."
+    "message": "Dodano za vgrajenimi pravili poravnave brez spreminjanja oštevilčenja vrstic. Velja za modele klepeta z lastnim ključem (DeepL, Qwen-MT in brezplačni motorji ne uporabljajo pozivov)."
   },
   "optPromptRiskWarn": {
     "message": "Zamenjava celotnega sistemskega poziva lahko pokvari poravnavo vrstic podnapisov, sproži ponovne poskuse deljenja in porabi dodatno kvoto API. Najprej varnostno kopirajte nastavitve z gumbom »Izvozi nastavitve« spodaj."
@@ -2153,5 +2153,8 @@
         "content": "$3"
       }
     }
+  },
+  "byoErrProtoIncompatible": {
+    "message": "Ta model tukaj ne podpira običajnega protokola klepeta (npr. brez sistemskega poziva ali druga končna točka API). Izberite splošni model klepeta."
   }
 }
