@@ -148,7 +148,7 @@ function applyI18n() {
     if (s) el.setAttribute("title", s);
   });
   const title = t("optTitle", "翻译服务设置");
-  if (title) document.title = title + " — " + t("extName", "Dual Subtitles for YouTube™");
+  if (title) document.title = title + " — " + t("extName", "Dueto — Dual Subtitles for YouTube™");
 }
 
 // ---- provider helpers ------------------------------------------------------
@@ -1297,7 +1297,7 @@ function showSection(name) {
   // "Translation service setup" whichever pane you were on. The heading and
   // the title come from the same key, so they cannot disagree.
   const heading = $("pageTitle").textContent;
-  if (heading) document.title = heading + " — " + t("extName", "Dual Subtitles for YouTube™");
+  if (heading) document.title = heading + " — " + t("extName", "Dueto — Dual Subtitles for YouTube™");
   // The footer's privacy/trademark lines show per pane (options.css keys off
   // this attribute); the feedback link stays on every pane.
   const oft = $("oft");

@@ -1,8 +1,8 @@
 <div align="center">
 
-<a href="https://gythiro.github.io/yt-dual-subs/"><img src="https://gythiro.github.io/yt-dual-subs/img/icon128.png" width="110" alt="Dual Subtitles for YouTube icon"></a>
+<a href="https://gythiro.github.io/yt-dual-subs/"><img src="https://gythiro.github.io/yt-dual-subs/img/icon128.png" width="110" alt="Dueto — Dual Subtitles for YouTube icon"></a>
 
-# Dual Subtitles for YouTube™
+# Dueto — Dual Subtitles for YouTube™
 
 **Watch in two languages at once — the original and your translation in one clean, non‑overlapping layer that switches sentence by sentence.**
 
@@ -34,7 +34,7 @@ English | [简体中文](README.zh-CN.md)
 
 <h3>One layer. No overlap. Whole sentences.</h3>
 
-<img src="https://gythiro.github.io/yt-dual-subs/img/compare-en.png" width="400" alt="Before and after: other tools let the two caption lines collide; Dual Subtitles for YouTube keeps them cleanly separated">
+<img src="https://gythiro.github.io/yt-dual-subs/img/compare-en.png" width="400" alt="Before and after: other tools let the two caption lines collide; Dueto keeps them cleanly separated">
 
 </td>
 <td width="50%" valign="top" align="center">

@@ -1,8 +1,8 @@
 <div align="center">
 
-<a href="https://gythiro.github.io/yt-dual-subs/"><img src="https://gythiro.github.io/yt-dual-subs/img/icon128.png" width="110" alt="Dual Subtitles for YouTube 图标"></a>
+<a href="https://gythiro.github.io/yt-dual-subs/"><img src="https://gythiro.github.io/yt-dual-subs/img/icon128.png" width="110" alt="Dueto — Dual Subtitles for YouTube 图标"></a>
 
-# Dual Subtitles for YouTube™
+# Dueto — Dual Subtitles for YouTube™
 
 **一次看两种语言 —— 原文与译文同处一层、互不遮挡，按整句干净切换。**
 

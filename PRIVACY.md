@@ -1,7 +1,7 @@
-# Privacy Policy — Dual Subtitles for YouTube™
+# Privacy Policy — Dueto — Dual Subtitles for YouTube™
 
 **Effective date:** 25 December 2026
-**Extension:** Dual Subtitles for YouTube™ (Chrome / Chromium browser extension)
+**Extension:** Dueto — Dual Subtitles for YouTube™ (Chrome / Chromium browser extension)
 **Developer:** Gythiro · Source code: https://github.com/Gythiro/yt-dual-subs
 
 This extension is built to be private by design. It has **no account system, no analytics, no tracking, and no advertising.** By default, everything runs locally in your browser and contacts no developer-operated backend. Optional features described below contact only the host you explicitly enable or click to refresh.
