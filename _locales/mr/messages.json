@@ -2156,5 +2156,14 @@
   },
   "byoErrProtoIncompatible": {
     "message": "हे मॉडेल येथे मानक चॅट प्रोटोकॉल समर्थित करत नाही (उदा. सिस्टम प्रॉम्प्ट नाही किंवा वेगळा API एंडपॉइंट). त्याऐवजी सामान्य चॅट मॉडेल निवडा."
+  },
+  "reviewPromptText": {
+    "message": "Dual Subtitles आवडले का? एक छोटे रेटिंग इतरांना मदत करते."
+  },
+  "reviewRateBtn": {
+    "message": "रेट करा"
+  },
+  "reviewFeedbackBtn": {
+    "message": "अभिप्राय"
   }
 }

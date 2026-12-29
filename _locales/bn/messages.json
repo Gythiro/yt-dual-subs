@@ -2156,5 +2156,14 @@
   },
   "byoErrProtoIncompatible": {
     "message": "এই মডেলটি এখানে সাধারণ চ্যাট প্রোটোকল সমর্থন করে না (যেমন সিস্টেম প্রম্পট নেই বা ভিন্ন API এন্ডপয়েন্ট)। এর বদলে সাধারণ চ্যাট মডেল বেছে নিন।"
+  },
+  "reviewPromptText": {
+    "message": "Dual Subtitles ভালো লাগছে? একটি ছোট রেটিং অন্যদের এটি খুঁজে পেতে সাহায্য করে।"
+  },
+  "reviewRateBtn": {
+    "message": "রেট করুন"
+  },
+  "reviewFeedbackBtn": {
+    "message": "মতামত"
   }
 }

@@ -2152,5 +2152,14 @@
   },
   "byoErrProtoIncompatible": {
     "message": "このモデルはこの通常のチャット方式に非対応です（システムプロンプト非対応、または専用 API が必要）。汎用チャットモデルを選んでください。"
+  },
+  "reviewPromptText": {
+    "message": "Dual Subtitles は使いやすいですか？評価していただけると励みになります。"
+  },
+  "reviewRateBtn": {
+    "message": "評価する"
+  },
+  "reviewFeedbackBtn": {
+    "message": "ご意見"
   }
 }

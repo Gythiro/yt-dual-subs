@@ -2152,5 +2152,14 @@
   },
   "byoErrProtoIncompatible": {
     "message": "Tämä malli ei tue täällä tavallista keskusteluprotokollaa (esim. ei järjestelmäkehotetta tai eri API-päätepiste). Valitse yleinen keskustelumalli."
+  },
+  "reviewPromptText": {
+    "message": "Pidätkö Dual Subtitlesista? Arvio auttaa muita löytämään sen."
+  },
+  "reviewRateBtn": {
+    "message": "Arvioi"
+  },
+  "reviewFeedbackBtn": {
+    "message": "Palaute"
   }
 }

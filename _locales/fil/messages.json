@@ -2156,5 +2156,14 @@
   },
   "byoErrProtoIncompatible": {
     "message": "Hindi sinusuportahan ng modelong ito ang karaniwang chat protocol dito (hal. walang system prompt o ibang API endpoint). Pumili ng general chat model."
+  },
+  "reviewPromptText": {
+    "message": "Nagugustuhan mo ba ang Dual Subtitles? Nakakatulong ang maikling rating."
+  },
+  "reviewRateBtn": {
+    "message": "I-rate"
+  },
+  "reviewFeedbackBtn": {
+    "message": "Feedback"
   }
 }

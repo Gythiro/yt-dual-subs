@@ -2156,5 +2156,14 @@
   },
   "byoErrProtoIncompatible": {
     "message": "Αυτό το μοντέλο δεν υποστηρίζει το τυπικό πρωτόκολλο συνομιλίας εδώ (π.χ. χωρίς system prompt ή άλλο API endpoint). Επιλέξτε ένα γενικό μοντέλο συνομιλίας."
+  },
+  "reviewPromptText": {
+    "message": "Σας αρέσει το Dual Subtitles; Μια σύντομη αξιολόγηση βοηθά άλλους."
+  },
+  "reviewRateBtn": {
+    "message": "Αξιολόγηση"
+  },
+  "reviewFeedbackBtn": {
+    "message": "Σχόλια"
   }
 }

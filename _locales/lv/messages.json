@@ -2156,5 +2156,14 @@
   },
   "byoErrProtoIncompatible": {
     "message": "Šis modelis šeit neatbalsta parasto tērzēšanas protokolu (piem., nav sistēmas uzvednes vai cits API galapunkts). Izvēlieties vispārīgu tērzēšanas modeli."
+  },
+  "reviewPromptText": {
+    "message": "Patīk Dual Subtitles? Īss vērtējums palīdz citiem to atrast."
+  },
+  "reviewRateBtn": {
+    "message": "Novērtēt"
+  },
+  "reviewFeedbackBtn": {
+    "message": "Atsauksme"
   }
 }

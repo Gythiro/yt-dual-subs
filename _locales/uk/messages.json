@@ -2156,5 +2156,14 @@
   },
   "byoErrProtoIncompatible": {
     "message": "Ця модель тут не підтримує звичайний протокол чату (напр., немає системного промпту або потрібна інша адреса API). Оберіть універсальну чат-модель."
+  },
+  "reviewPromptText": {
+    "message": "Подобається Dual Subtitles? Коротка оцінка допоможе іншим."
+  },
+  "reviewRateBtn": {
+    "message": "Оцінити"
+  },
+  "reviewFeedbackBtn": {
+    "message": "Відгук"
   }
 }

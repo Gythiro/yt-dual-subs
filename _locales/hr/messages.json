@@ -2156,5 +2156,14 @@
   },
   "byoErrProtoIncompatible": {
     "message": "Ovaj model ovdje ne podržava standardni chat protokol (npr. bez sistemske upute ili drugi API endpoint). Odaberite opći chat model."
+  },
+  "reviewPromptText": {
+    "message": "Sviđa vam se Dual Subtitles? Kratka ocjena pomaže drugima."
+  },
+  "reviewRateBtn": {
+    "message": "Ocijeni"
+  },
+  "reviewFeedbackBtn": {
+    "message": "Povratne info"
   }
 }

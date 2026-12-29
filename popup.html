@@ -519,6 +519,14 @@
 
   <!-- ============================ FOOTER ============================ -->
   <footer class="ft">
+    <div class="review-prompt" id="reviewPrompt" hidden>
+      <p class="review-prompt-txt" data-i18n="reviewPromptText">用着顺手吗？留个评分能帮更多人发现它。</p>
+      <div class="review-prompt-actions">
+        <a class="review-prompt-cta" id="reviewRateBtn" target="_blank" rel="noopener" data-i18n="reviewRateBtn">去评分</a>
+        <a class="review-prompt-link" id="reviewFeedbackBtn" target="_blank" rel="noopener" data-i18n="reviewFeedbackBtn">提建议</a>
+        <button type="button" class="free-note-off review-prompt-off" id="reviewDismissBtn" data-i18n="ttsCompleteHintNever">不再提示</button>
+      </div>
+    </div>
     <!-- Above the divider so nothing actionable touches the destructive reset
          below it. Every entry carries a label — bare glyphs are not
          recognisable — and all four share one colour: dimming the review link

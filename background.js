@@ -3833,6 +3833,22 @@ function deriveTargetLang(force, done) {
   } catch (_e) { finished(""); }
 }
 
+// ---------------------------------------------------------------------------
+// review prompt eligibility (usage stays strictly local; no videoId persisted)
+// ---------------------------------------------------------------------------
+const REVIEW_MIN_AGE_MS = 14 * 24 * 60 * 60 * 1000;
+const REVIEW_MIN_VIDEOS = 15;
+const REVIEW_COUNT_CAP = 20;
+let lastReviewVid = "";
+
+function isReviewPromptEligible(st, now) {
+  if (!st || st.reviewPromptDismissed) return false;
+  const firstSeenAt = Number(st.reviewFirstSeenAt) || 0;
+  if (firstSeenAt <= 0) return false;
+  const count = Number(st.reviewRenderCount) || 0;
+  return (now - firstSeenAt) >= REVIEW_MIN_AGE_MS && count >= REVIEW_MIN_VIDEOS;
+}
+
 chrome.runtime.onInstalled.addListener((details) => {
   const cur = chrome.runtime.getManifest().version;
   if (details.reason === "install") {
@@ -3840,7 +3856,9 @@ chrome.runtime.onInstalled.addListener((details) => {
     // Let the drag grip show itself on the first few videos. Install only:
     // an upgrade must not pester people who already know how to drag.
     // The corner-menu arrow rides along — new installs have never seen it.
-    try { chrome.storage.local.set({ handleHintsLeft: 3, menuHintsLeft: 3 }); } catch (_e) {}
+    try {
+      chrome.storage.local.set({ handleHintsLeft: 3, menuHintsLeft: 3, reviewFirstSeenAt: Date.now() });
+    } catch (_e) {}
     // The extension's own page, not the site: it works offline, it is already
     // in the user's language, and step 2 (the subtitle box can be dragged) is
     // the one thing new users demonstrably miss.
@@ -3856,10 +3874,11 @@ chrome.runtime.onInstalled.addListener((details) => {
   // never re-pester (the grip's install-only rule, kept for a feature that
   // this time is genuinely new to everyone).
   try {
-    chrome.storage.local.get({ menuHintsLeft: null }, (got) => {
-      if (!got || got.menuHintsLeft == null) {
-        chrome.storage.local.set({ menuHintsLeft: 3 });
-      }
+    chrome.storage.local.get({ menuHintsLeft: null, reviewFirstSeenAt: 0 }, (got) => {
+      const patch = {};
+      if (!got || got.menuHintsLeft == null) patch.menuHintsLeft = 3;
+      if (!got || !(Number(got.reviewFirstSeenAt) > 0)) patch.reviewFirstSeenAt = Date.now();
+      if (Object.keys(patch).length) chrome.storage.local.set(patch);
     });
   } catch (_e) { /* ignore */ }
   const prev = details.previousVersion || "";
@@ -4876,6 +4895,31 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     if (!isYouTubeExtensionSender(sender)) { sendResponse({ ok: false }); return false; }
     bumpPoolStats(0, Math.max(0, Math.min(200, Number(msg.count) || 0)));
     sendResponse({ ok: true });
+    return true;
+  }
+  if (msg && msg.type === "bumpReviewUse") {
+    if (!isYouTubeExtensionSender(sender)) { sendResponse({ ok: false }); return false; }
+    const vid = String(msg.videoId || "").slice(0, 32);
+    if (!vid || vid === lastReviewVid) {
+      sendResponse({ ok: true, counted: false });
+      return false;
+    }
+    lastReviewVid = vid;
+    try {
+      chrome.storage.local.get({ reviewFirstSeenAt: 0, reviewRenderCount: 0 }, (got) => {
+        const curSeen = got && Number(got.reviewFirstSeenAt) > 0 ? Number(got.reviewFirstSeenAt) : Date.now();
+        const nextCount = Math.min(REVIEW_COUNT_CAP, (got ? (Number(got.reviewRenderCount) || 0) : 0) + 1);
+        try {
+          chrome.storage.local.set({ reviewFirstSeenAt: curSeen, reviewRenderCount: nextCount }, () => {
+            sendResponse({ ok: true, counted: true });
+          });
+        } catch (_e) {
+          sendResponse({ ok: true, counted: false });
+        }
+      });
+    } catch (_e) {
+      sendResponse({ ok: false });
+    }
     return true;
   }
   if (msg && msg.type === "ttsSpeak") {

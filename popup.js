@@ -449,7 +449,7 @@ function paintDiagBtn() {
 // One exit for a function with eight early returns: whatever paintEngineStatus
 // decided, the diagnostics button is re-gated on the way out.
 async function refreshEngineStatus() {
-  try { await paintEngineStatus(); } finally { paintDiagBtn(); }
+  try { await paintEngineStatus(); } finally { paintDiagBtn(); paintReviewPrompt(); }
 }
 
 // Codes that mean "not set up yet". The byo panel already says so ("not
@@ -2636,6 +2636,7 @@ function bindUI() {
   // Last on purpose: it is the only part of the paint that depends on another
   // script, so if it ever throws the rest of the popup is already drawn.
   paintByoPanel();
+  paintReviewPrompt();
 }
 
 // ---- wire events ---------------------------------------------------------
@@ -3067,10 +3068,13 @@ function wire() {
       chrome.storage.sync.remove(["ttsProvider", "ttsVoice", "ttsRegion",
         "ttsComplete", "byoModelBy", "ttsModelBy", "byoSiteBy",
         "tourDoneVer", "popupTourDoneVer", "optionsTourDoneVer",
-        "byoPromptExtra", "byoPromptOverride", "byoPromptSystem"]);
+        "byoPromptExtra", "byoPromptOverride", "byoPromptSystem",
+        "reviewPromptDismissed"]);
       freeNoteDismissed = false;
+      reviewState.dismissed = false;
       paintByoPanel();               // the summary must stop claiming a key
       paintTtsCard();                // …and so must the read-aloud card
+      paintReviewPrompt();
     } catch (_e) { /* ignore */ }
     bindUI();
     refreshEngineStatus();
@@ -3116,14 +3120,78 @@ function popupLang() {
 // real bug once) and everything stays in one place.
 const STORE_URL =
   "https://chromewebstore.google.com/detail/dual-subtitles-for-youtub/ndifcigakimmibkgeabchfaolhjpcmge";
+const EDGE_STORE_URL = "";
+
+function activeStoreUrl() {
+  if (EDGE_STORE_URL && /\bEdg\//.test(navigator.userAgent || "")) return EDGE_STORE_URL;
+  return STORE_URL + "/reviews";
+}
 
 function initFooterLinks() {
   const lang = popupLang();
   const set = (id, href) => { const el = $(id); if (el) el.href = href; };
+  const fb = SITE_URL + "feedback.html?src=popup&lang=" + lang;
   set("lnkSite", SITE_URL + "?src=popup&lang=" + lang);
   set("lnkGithub", "https://github.com/Gythiro/yt-dual-subs");
-  set("lnkFeedback", SITE_URL + "feedback.html?src=popup&lang=" + lang);
-  set("lnkReview", STORE_URL + "/reviews");
+  set("lnkFeedback", fb);
+  set("lnkReview", activeStoreUrl());
+  set("reviewRateBtn", activeStoreUrl());
+  set("reviewFeedbackBtn", fb);
+}
+
+const REVIEW_MIN_AGE_MS = 14 * 24 * 60 * 60 * 1000;
+const REVIEW_MIN_VIDEOS = 15;
+const reviewState = { loaded: false, firstSeenAt: 0, count: 0, dismissed: false };
+
+function paintReviewPrompt() {
+  const el = $("reviewPrompt");
+  if (!el) return;
+  const diag = $("diagCopy");
+  const wn = $("whatsNew");
+  const pp = $("poolPrompt");
+  const st = $("backendStatus");
+  const eligible = reviewState.loaded && !reviewState.dismissed &&
+    reviewState.firstSeenAt > 0 &&
+    (Date.now() - reviewState.firstSeenAt) >= REVIEW_MIN_AGE_MS &&
+    reviewState.count >= REVIEW_MIN_VIDEOS;
+  const healthy = !!(state && state.enabled === true) &&
+    (!diag || diag.hidden) &&
+    (!wn || wn.hidden) &&
+    (!pp || pp.hidden) &&
+    !(st && !st.hidden && st.classList.contains("warn"));
+  el.hidden = !(eligible && healthy);
+}
+
+function dismissReviewPrompt() {
+  reviewState.dismissed = true;
+  try { chrome.storage.sync.set({ reviewPromptDismissed: true }); } catch (_e) { /* ignore */ }
+  paintReviewPrompt();
+}
+
+function initReviewPrompt() {
+  for (const id of ["reviewRateBtn", "reviewFeedbackBtn", "reviewDismissBtn"]) {
+    const btn = $(id);
+    if (btn) btn.addEventListener("click", dismissReviewPrompt);
+  }
+  try {
+    chrome.storage.local.get({ reviewFirstSeenAt: 0, reviewRenderCount: 0 }, (lg) => {
+      reviewState.firstSeenAt = (lg && Number(lg.reviewFirstSeenAt)) || 0;
+      reviewState.count = (lg && Number(lg.reviewRenderCount)) || 0;
+      try {
+        chrome.storage.sync.get({ reviewPromptDismissed: false }, (sg) => {
+          reviewState.dismissed = !!(sg && sg.reviewPromptDismissed);
+          reviewState.loaded = true;
+          paintReviewPrompt();
+        });
+      } catch (_e) {
+        reviewState.loaded = true;
+        paintReviewPrompt();
+      }
+    });
+  } catch (_e) {
+    reviewState.loaded = true;
+    paintReviewPrompt();
+  }
 }
 
 function initWhatsNew() {
@@ -3140,9 +3208,11 @@ function initWhatsNew() {
       el.textContent = label || ("See what's new in v" + ver + " →");
       el.href = SITE_URL + "updated.html?ver=" + ver + "&lang=" + lang + "&src=popup";
       el.hidden = false;
+      paintReviewPrompt();
       el.addEventListener("click", () => {
         try { chrome.storage.local.set({ updRowSeen: ver }); } catch (_e) { /* ignore */ }
         el.hidden = true;
+        paintReviewPrompt();
       });
     });
   } catch (_e) { /* ignore */ }
@@ -3401,6 +3471,7 @@ let poolPromptWired = false;
 function markPoolPromptSeen() {
   const el = $("poolPrompt");
   if (el) el.hidden = true;
+  paintReviewPrompt();
   try { chrome.storage.local.set({ poolPromptSeen: true }); } catch (_e) { /* ignore */ }
   try { chrome.storage.sync.set({ poolPromptSeen: true }); } catch (_e) { /* ignore */ }
 }
@@ -3481,6 +3552,7 @@ function maybeShowPoolPrompt() {
             if (shareAlso) localPatch.poolShareLocalAck = true;
             try { chrome.storage.local.set(localPatch); } catch (_e) { /* ignore */ }
             el.hidden = true;
+            paintReviewPrompt();
           });
         } catch (_e) {
           showPromptErr(t("poolErrNoPerm", "需要授予该域名访问权限才能启用。"));
@@ -3491,6 +3563,7 @@ function maybeShowPoolPrompt() {
       if (btnNo) btnNo.addEventListener("click", () => markPoolPromptSeen());
     }
     el.hidden = false;
+    paintReviewPrompt();
   });
 }
 
@@ -3507,6 +3580,7 @@ self.YTDS_I18N.init().then(() => {
   initWhatsNew();
   initCompleteHint();
   initFreeNote();
+  initReviewPrompt();
   // get(null): fetch only what is actually stored, so normalizeEngine can tell
   // "engine never set" apart from an explicit value (see content.js).
   chrome.storage.sync.get(null, (got) => {

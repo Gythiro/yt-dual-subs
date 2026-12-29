@@ -2156,5 +2156,14 @@
   },
   "byoErrProtoIncompatible": {
     "message": "Ez a modell itt nem támogatja a szokásos csevegési protokollt (pl. nincs rendszerutasítás vagy más API-végpont). Válasszon általános csevegőmodellt."
+  },
+  "reviewPromptText": {
+    "message": "Tetszik a Dual Subtitles? Egy rövid értékelés másoknak is segít."
+  },
+  "reviewRateBtn": {
+    "message": "Értékelés"
+  },
+  "reviewFeedbackBtn": {
+    "message": "Visszajelzés"
   }
 }

@@ -2156,5 +2156,14 @@
   },
   "byoErrProtoIncompatible": {
     "message": "Denne model understøtter ikke standard chatprotokollen her (f.eks. ingen systemprompt eller et andet API-endpoint). Vælg en generel chatmodel i stedet."
+  },
+  "reviewPromptText": {
+    "message": "Glad for Dual Subtitles? En hurtig bedømmelse hjælper andre."
+  },
+  "reviewRateBtn": {
+    "message": "Bedøm"
+  },
+  "reviewFeedbackBtn": {
+    "message": "Feedback"
   }
 }

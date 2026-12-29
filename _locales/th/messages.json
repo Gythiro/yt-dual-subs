@@ -2152,5 +2152,14 @@
   },
   "byoErrProtoIncompatible": {
     "message": "โมเดลนี้ไม่รองรับโปรโตคอลแชตมาตรฐานที่นี่ (เช่น ไม่มี system prompt หรือใช้ API endpoint อื่น) โปรดเลือกโมเดลแชตทั่วไปแทน"
+  },
+  "reviewPromptText": {
+    "message": "ชอบ Dual Subtitles ไหม? ให้คะแนนสั้นๆ ช่วยให้คนอื่นค้นพบได้ง่ายขึ้น"
+  },
+  "reviewRateBtn": {
+    "message": "ให้คะแนน"
+  },
+  "reviewFeedbackBtn": {
+    "message": "ข้อเสนอแนะ"
   }
 }

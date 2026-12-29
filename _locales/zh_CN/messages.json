@@ -2147,5 +2147,14 @@
   },
   "byoErrProtoIncompatible": {
     "message": "当前模型不兼容普通聊天协议（不支持系统提示词或需使用专用接口），请改选通用聊天模型。"
+  },
+  "reviewPromptText": {
+    "message": "用着顺手吗？留个评分能帮更多人发现它。"
+  },
+  "reviewRateBtn": {
+    "message": "去评分"
+  },
+  "reviewFeedbackBtn": {
+    "message": "提建议"
   }
 }

@@ -2156,5 +2156,14 @@
   },
   "byoErrProtoIncompatible": {
     "message": "ఈ మోడల్ ఇక్కడ సాధారణ చాట్ ప్రోటోకాల్‌ను సపోర్ట్ చేయదు (ఉదా. సిస్టమ్ ప్రాంప్ట్ లేదు లేదా వేరే API ఎండ్‌పాయింట్). సాధారణ చాట్ మోడల్‌ను ఎంచుకోండి."
+  },
+  "reviewPromptText": {
+    "message": "Dual Subtitles నచ్చిందా? చిన్న రేటింగ్ ఇతరులకు సహాయపడుతుంది."
+  },
+  "reviewRateBtn": {
+    "message": "రేట్ చేయండి"
+  },
+  "reviewFeedbackBtn": {
+    "message": "అభిప్రాయం"
   }
 }

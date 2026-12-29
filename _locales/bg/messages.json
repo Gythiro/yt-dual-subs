@@ -2156,5 +2156,14 @@
   },
   "byoErrProtoIncompatible": {
     "message": "Този модел не поддържа стандартния чат протокол тук (напр. няма системна подкана или ползва друг API адрес). Изберете общ чат модел."
+  },
+  "reviewPromptText": {
+    "message": "Харесва ли ви Dual Subtitles? Кратка оценка помага на другите да го открият."
+  },
+  "reviewRateBtn": {
+    "message": "Оцени"
+  },
+  "reviewFeedbackBtn": {
+    "message": "Отзив"
   }
 }

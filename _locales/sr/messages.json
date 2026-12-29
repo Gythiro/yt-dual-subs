@@ -2156,5 +2156,14 @@
   },
   "byoErrProtoIncompatible": {
     "message": "Овај модел овде не подржава стандардни чет протокол (нпр. нема системског упита или друга API адреса). Изаберите општи чет модел."
+  },
+  "reviewPromptText": {
+    "message": "Свиђа вам се Dual Subtitles? Кратка оцена помаже другима."
+  },
+  "reviewRateBtn": {
+    "message": "Оцени"
+  },
+  "reviewFeedbackBtn": {
+    "message": "Повратне инфо"
   }
 }

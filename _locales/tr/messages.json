@@ -2152,5 +2152,14 @@
   },
   "byoErrProtoIncompatible": {
     "message": "Bu model burada standart sohbet protokolünü desteklemiyor (ör. sistem istemi yok veya farklı bir API uç noktası). Genel bir sohbet modeli seçin."
+  },
+  "reviewPromptText": {
+    "message": "Dual Subtitles işinize yarıyor mu? Kısa bir puan başkalarına yardımcı olur."
+  },
+  "reviewRateBtn": {
+    "message": "Puan ver"
+  },
+  "reviewFeedbackBtn": {
+    "message": "Geri bildirim"
   }
 }

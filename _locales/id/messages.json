@@ -2156,5 +2156,14 @@
   },
   "byoErrProtoIncompatible": {
     "message": "Model ini tidak mendukung protokol chat standar di sini (mis. tanpa system prompt atau endpoint API berbeda). Pilih model chat umum."
+  },
+  "reviewPromptText": {
+    "message": "Suka dengan Dual Subtitles? Rating singkat membantu orang lain menemukannya."
+  },
+  "reviewRateBtn": {
+    "message": "Beri nilai"
+  },
+  "reviewFeedbackBtn": {
+    "message": "Masukan"
   }
 }

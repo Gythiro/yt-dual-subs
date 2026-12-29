@@ -2156,5 +2156,14 @@
   },
   "byoErrProtoIncompatible": {
     "message": "Šis modelis čia nepalaiko standartinio pokalbių protokolo (pvz., nėra sistemos užklausos arba kitas API galinis taškas). Pasirinkite bendrą pokalbių modelį."
+  },
+  "reviewPromptText": {
+    "message": "Patinka Dual Subtitles? Trumpas įvertinimas padeda kitiems."
+  },
+  "reviewRateBtn": {
+    "message": "Įvertinti"
+  },
+  "reviewFeedbackBtn": {
+    "message": "Atsiliepimas"
   }
 }

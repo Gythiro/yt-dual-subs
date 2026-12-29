@@ -2152,5 +2152,14 @@
   },
   "byoErrProtoIncompatible": {
     "message": "Este modelo no admite el protocolo de chat estándar aquí (p. ej., sin prompt de sistema u otro endpoint API). Elige un modelo de chat general."
+  },
+  "reviewPromptText": {
+    "message": "¿Te resulta útil Dual Subtitles? Una valoración ayuda a otros."
+  },
+  "reviewRateBtn": {
+    "message": "Valorar"
+  },
+  "reviewFeedbackBtn": {
+    "message": "Opinión"
   }
 }

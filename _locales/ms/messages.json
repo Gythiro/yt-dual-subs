@@ -2156,5 +2156,14 @@
   },
   "byoErrProtoIncompatible": {
     "message": "Model ini tidak menyokong protokol sembang standard di sini (cth. tiada system prompt atau endpoint API berbeza). Pilih model sembang umum."
+  },
+  "reviewPromptText": {
+    "message": "Suka Dual Subtitles? Penilaian ringkas membantu pengguna lain."
+  },
+  "reviewRateBtn": {
+    "message": "Nilai"
+  },
+  "reviewFeedbackBtn": {
+    "message": "Maklum balas"
   }
 }

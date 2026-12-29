@@ -2152,5 +2152,14 @@
   },
   "byoErrProtoIncompatible": {
     "message": "See mudel ei toeta siin tavalist vestlusprotokolli (nt puudub süsteemiviip või muu API lõpp-punkt). Valige üldine vestlusmudel."
+  },
+  "reviewPromptText": {
+    "message": "Kas Dual Subtitles meeldib? Lühike hinnang aitab teistel seda leida."
+  },
+  "reviewRateBtn": {
+    "message": "Hinda"
+  },
+  "reviewFeedbackBtn": {
+    "message": "Tagasiside"
   }
 }

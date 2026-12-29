@@ -2152,5 +2152,14 @@
   },
   "byoErrProtoIncompatible": {
     "message": "Tento model zde nepodporuje běžný chatovací protokol (např. chybí systémový prompt nebo jiný endpoint API). Vyberte obecný chatovací model."
+  },
+  "reviewPromptText": {
+    "message": "Líbí se vám Dual Subtitles? Krátké hodnocení pomůže ostatním."
+  },
+  "reviewRateBtn": {
+    "message": "Ohodnotit"
+  },
+  "reviewFeedbackBtn": {
+    "message": "Zpětná vazba"
   }
 }

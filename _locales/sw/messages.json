@@ -2156,5 +2156,14 @@
   },
   "byoErrProtoIncompatible": {
     "message": "Muundo huu hautumii itifaki ya kawaida ya gumzo hapa (k.m. hakuna system prompt au API tofauti). Chagua muundo wa gumzo wa jumla."
+  },
+  "reviewPromptText": {
+    "message": "Unaipenda Dual Subtitles? Ukadiriaji mfupi husaidia wengine."
+  },
+  "reviewRateBtn": {
+    "message": "Kadiria"
+  },
+  "reviewFeedbackBtn": {
+    "message": "Maoni"
   }
 }

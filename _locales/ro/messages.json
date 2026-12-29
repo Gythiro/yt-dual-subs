@@ -2152,5 +2152,14 @@
   },
   "byoErrProtoIncompatible": {
     "message": "Acest model nu acceptă protocolul de chat standard aici (de ex. fără prompt de sistem sau alt endpoint API). Alege un model de chat general."
+  },
+  "reviewPromptText": {
+    "message": "Îți place Dual Subtitles? O evaluare scurtă îi ajută pe alții."
+  },
+  "reviewRateBtn": {
+    "message": "Evaluează"
+  },
+  "reviewFeedbackBtn": {
+    "message": "Feedback"
   }
 }

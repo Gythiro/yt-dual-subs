@@ -2156,5 +2156,14 @@
   },
   "byoErrProtoIncompatible": {
     "message": "Aquest model no admet el protocol de xat estàndard aquí (per exemple, sense prompt de sistema o amb un altre endpoint API). Tria un model de xat general."
+  },
+  "reviewPromptText": {
+    "message": "T'agrada Dual Subtitles? Una valoració breu ajuda altres persones a trobar-lo."
+  },
+  "reviewRateBtn": {
+    "message": "Valora"
+  },
+  "reviewFeedbackBtn": {
+    "message": "Comentaris"
   }
 }

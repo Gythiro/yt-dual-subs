@@ -2152,5 +2152,14 @@
   },
   "byoErrProtoIncompatible": {
     "message": "Mô hình này không hỗ trợ giao thức trò chuyện tiêu chuẩn tại đây (vd. không có system prompt hoặc dùng API endpoint khác). Hãy chọn mô hình trò chuyện chung."
+  },
+  "reviewPromptText": {
+    "message": "Thấy Dual Subtitles hữu ích? Một đánh giá ngắn giúp nhiều người biết đến hơn."
+  },
+  "reviewRateBtn": {
+    "message": "Đánh giá"
+  },
+  "reviewFeedbackBtn": {
+    "message": "Góp ý"
   }
 }

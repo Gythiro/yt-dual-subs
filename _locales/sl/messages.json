@@ -2156,5 +2156,14 @@
   },
   "byoErrProtoIncompatible": {
     "message": "Ta model tukaj ne podpira običajnega protokola klepeta (npr. brez sistemskega poziva ali druga končna točka API). Izberite splošni model klepeta."
+  },
+  "reviewPromptText": {
+    "message": "Vam je Dual Subtitles všeč? Kratka ocena pomaga drugim."
+  },
+  "reviewRateBtn": {
+    "message": "Oceni"
+  },
+  "reviewFeedbackBtn": {
+    "message": "Mnenje"
   }
 }

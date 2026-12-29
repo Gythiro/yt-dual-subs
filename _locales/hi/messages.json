@@ -2156,5 +2156,14 @@
   },
   "byoErrProtoIncompatible": {
     "message": "यह मॉडल यहाँ मानक चैट प्रोटोकॉल समर्थित नहीं करता (जैसे सिस्टम प्रॉम्प्ट नहीं या अलग API एंडपॉइंट)। इसके बजाय कोई सामान्य चैट मॉडल चुनें।"
+  },
+  "reviewPromptText": {
+    "message": "Dual Subtitles पसंद आया? एक छोटी रेटिंग दूसरों की मदद करती है।"
+  },
+  "reviewRateBtn": {
+    "message": "रेट करें"
+  },
+  "reviewFeedbackBtn": {
+    "message": "सुझाव"
   }
 }

@@ -2152,5 +2152,14 @@
   },
   "byoErrProtoIncompatible": {
     "message": "Dieses Modell unterstützt hier nicht das übliche Chat-Protokoll (z. B. kein System-Prompt oder anderer API-Endpunkt). Wähle stattdessen ein allgemeines Chat-Modell."
+  },
+  "reviewPromptText": {
+    "message": "Gefällt dir Dual Subtitles? Eine kurze Bewertung hilft anderen."
+  },
+  "reviewRateBtn": {
+    "message": "Bewerten"
+  },
+  "reviewFeedbackBtn": {
+    "message": "Feedback"
   }
 }

@@ -400,6 +400,7 @@ let terminalEpoch = -1;
   let debounceTimer = null;
   let lastSource = "";
   let lastTransSource = "";
+  let reviewCountedVid = "";
   let lastReqToken = 0;
   const DEBOUNCE_MS = 450;
 
@@ -1619,6 +1620,13 @@ let terminalEpoch = -1;
     if (selectionInside(transEl)) { pendingTrans = next; pendingNote = !!note; return; }
     pendingTrans = null;
     paintTrans(next, !!note);
+    if (next && !note && next !== "…" && settings.enabled && !cueSameLang &&
+        cueVideoId && cueVideoId !== reviewCountedVid) {
+      reviewCountedVid = cueVideoId;
+      extCall(() => chrome.runtime.sendMessage({ type: "bumpReviewUse", videoId: cueVideoId }, () => {
+        if (chrome.runtime.lastError) { /* ignore */ }
+      }));
+    }
     updateEmptyState();
   }
 
