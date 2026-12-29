@@ -434,6 +434,10 @@
           <p data-en><b>Quiet rating prompt &amp; expanded 44-locale summaries.</b> After 14 days and 15+ translated videos (with no active warning or other banner), a compact dismissible rating prompt appears in the popup footer and hides permanently on any action. All 44 localized store summaries now describe AI, read-aloud, and SRT export within 132 characters.</p>
           <p data-zh><b>克制的可关闭评分提示与 44 语简介优化。</b>安装满 14 天且至少观看 15 个双语视频、且当前无任何警告或其他横幅时，弹窗底部才会出现紧凑评分提示，点击任一操作永久关闭。全部 44 门语言简介均已精简补全 AI、朗读与 SRT 导出关键词（≤132 字符）。</p>
         </li>
+        <li><span class="tag fix"><span data-en>FIXED</span><span data-zh>修复</span></span>
+          <p data-en><b>ElevenLabs account-based voice discovery.</b> Removed retired hard-coded ElevenLabs stock voice IDs; voices and their human names are now discovered directly from your account via <code>/v2/voices</code> (with automatic 404 fallback and cross-language caching across Settings and the popup).</p>
+          <p data-zh><b>ElevenLabs 改为动态拉取账号音色。</b>移除了即将退役的硬编码预设音色 ID，改为直接通过 <code>/v2/voices</code> 读取账号可用音色与真实名称（支持空音色自动探测、404 自动回退，以及在设置页与弹窗间跨语言缓存展示）。</p>
+        </li>
       </ul>
       <p class="more"><a href="https://github.com/Gythiro/yt-dual-subs/releases/tag/v4.1.2" target="_blank" rel="noopener"><span data-en>Full release notes on GitHub →</span><span data-zh>GitHub 查看完整发布说明 →</span></a></p>
     </section>
