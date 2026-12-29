@@ -799,7 +799,7 @@
     "message": "Send feedback or report a bug"
   },
   "ftReview": {
-    "message": "Rate it on the Chrome Web Store"
+    "message": "Rate this extension"
   },
   "optNeedKey": {
     "message": "No key yet — this provider cannot be used until you add one."

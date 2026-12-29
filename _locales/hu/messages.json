@@ -799,7 +799,7 @@
     "message": "Visszajelzés küldése vagy hiba jelentése"
   },
   "ftReview": {
-    "message": "Értékeld a Chrome Web Store-ban"
+    "message": "Bővítmény értékelése"
   },
   "optNeedKey": {
     "message": "Még nincs kulcs — ez a szolgáltató addig nem használható, amíg nem adsz hozzá egyet."

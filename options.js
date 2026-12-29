@@ -1993,11 +1993,20 @@ async function onDiagCopy() {
 // turned away instead of looking like a dead control. Nothing else on this
 // page can open it, so the address is spelled out in that message: it is the
 // one place a viewer can still get there by hand.
-const SHORTCUTS_URL = "chrome://extensions/shortcuts";
+const IS_EDGE_BROWSER = /\bEdg\//.test(navigator.userAgent || "");
+const SHORTCUTS_URL = IS_EDGE_BROWSER
+  ? "edge://extensions/shortcuts"
+  : "chrome://extensions/shortcuts";
 
 function openShortcutsPage() {
   const fail = $("optShortcutsFail");
-  const refused = () => { if (fail) fail.hidden = false; };
+  const refused = () => {
+    if (!fail) return;
+    if (IS_EDGE_BROWSER && typeof fail.textContent === "string") {
+      fail.textContent = fail.textContent.replace("chrome://extensions/shortcuts", "edge://extensions/shortcuts");
+    }
+    fail.hidden = false;
+  };
   if (fail) fail.hidden = true;
   try {
     chrome.tabs.create({ url: SHORTCUTS_URL }, () => {

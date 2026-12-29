@@ -693,7 +693,7 @@
     "message": "フィードバック送信・不具合報告"
   },
   "ftReview": {
-    "message": "Chrome Web Storeで評価する"
+    "message": "この拡張機能を評価する"
   },
   "optNeedKey": {
     "message": "キーがまだありません。追加するまでこのプロバイダーは使えません。"

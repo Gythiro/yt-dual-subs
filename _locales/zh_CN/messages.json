@@ -799,7 +799,7 @@
     "message": "反馈问题 / 报 bug"
   },
   "ftReview": {
-    "message": "去 Chrome 商店评分"
+    "message": "去扩展商店评分"
   },
   "optNeedKey": {
     "message": "还没填 Key，这个服务商暂时用不了。"

@@ -3118,12 +3118,28 @@ function popupLang() {
 // Footer links. Built here rather than hard-coded in the markup so the site
 // links carry the UI language (a Chinese user landing on the English page was a
 // real bug once) and everything stays in one place.
+const CHROME_EXT_ID = "ndifcigakimmibkgeabchfaolhjpcmge";
 const STORE_URL =
-  "https://chromewebstore.google.com/detail/dual-subtitles-for-youtub/ndifcigakimmibkgeabchfaolhjpcmge";
+  "https://chromewebstore.google.com/detail/dual-subtitles-for-youtub/" + CHROME_EXT_ID;
 const EDGE_STORE_URL = "";
 
+function isEdgeStoreBuild() {
+  try {
+    const m = chrome.runtime && chrome.runtime.getManifest ? chrome.runtime.getManifest() : null;
+    const upd = (m && typeof m.update_url === "string") ? m.update_url : "";
+    return /edge\.microsoft\.com/i.test(upd);
+  } catch (_e) { return false; }
+}
+
 function activeStoreUrl() {
-  if (EDGE_STORE_URL && /\bEdg\//.test(navigator.userAgent || "")) return EDGE_STORE_URL;
+  const id = (chrome.runtime && typeof chrome.runtime.id === "string") ? chrome.runtime.id : "";
+  if (isEdgeStoreBuild()) {
+    if (EDGE_STORE_URL) return EDGE_STORE_URL;
+    if (/^[a-p]{32}$/.test(id)) return "https://microsoftedge.microsoft.com/addons/detail/" + id;
+  }
+  if (EDGE_STORE_URL && /\bEdg\//.test(navigator.userAgent || "") && id !== CHROME_EXT_ID) {
+    return EDGE_STORE_URL;
+  }
   return STORE_URL + "/reviews";
 }
 
