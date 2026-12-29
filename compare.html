@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="en" data-title-en="Compare — Dual Subtitles for YouTube™ vs Alternatives" data-title-zh="方案对比 — Dual Subtitles for YouTube™ 与其他双语字幕工具">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" href="assets/icon.png">
+<title>Compare — Dual Subtitles for YouTube™ vs Alternatives</title>
+<link rel="canonical" href="https://gythiro.github.io/yt-dual-subs/compare.html">
+<link rel="alternate" hreflang="en" href="https://gythiro.github.io/yt-dual-subs/compare.html?lang=en">
+<link rel="alternate" hreflang="zh" href="https://gythiro.github.io/yt-dual-subs/compare.html?lang=zh">
+<link rel="alternate" hreflang="x-default" href="https://gythiro.github.io/yt-dual-subs/compare.html">
+<meta name="description" content="A factual comparison of Dual Subtitles for YouTube™ against Language Reactor, Dualsub, and subscription translation extensions — covering overlap, pricing, bring-your-own-key AI, read-aloud, summaries, and privacy." data-desc-en="A factual comparison of Dual Subtitles for YouTube™ against Language Reactor, Dualsub, and subscription translation extensions — covering overlap, pricing, bring-your-own-key AI, read-aloud, summaries, and privacy." data-desc-zh="客观对比 Dual Subtitles for YouTube™ 与 Language Reactor、Dualsub 及订阅制翻译扩展：单层不重叠、价格、自带 API Key、朗读、视频总结与隐私边界。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dual Subtitles for YouTube">
+<meta property="og:title" content="Compare — Dual Subtitles for YouTube™ vs Alternatives">
+<meta property="og:description" content="Factual comparison of Dual Subtitles for YouTube™ with Language Reactor, Dualsub, and subscription translation extensions.">
+<meta property="og:url" content="https://gythiro.github.io/yt-dual-subs/compare.html">
+<meta property="og:image" content="https://gythiro.github.io/yt-dual-subs/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A YouTube player showing one subtitle box with an English line above its Chinese translation.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Compare — Dual Subtitles for YouTube™ vs Alternatives">
+<meta name="twitter:description" content="Factual comparison of Dual Subtitles for YouTube™ with Language Reactor, Dualsub, and subscription translation extensions.">
+<meta name="twitter:image" content="https://gythiro.github.io/yt-dual-subs/assets/og.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "name": "Compare Dual Subtitles for YouTube™ vs Alternatives",
+      "url": "https://gythiro.github.io/yt-dual-subs/compare.html",
+      "description": "A factual comparison of Dual Subtitles for YouTube™ against Language Reactor, Dualsub, and subscription translation extensions.",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "Dual Subtitles for YouTube™",
+        "url": "https://gythiro.github.io/yt-dual-subs/"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the best free alternative to YouTube™ Dual Subtitles or Dualsub?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Dual Subtitles for YouTube™ is a clean-room, Manifest V3 extension that renders the original and translated captions in one non-overlapping layer, offers free YouTube and Google sentence-rebuilt translation, and lets you optionally bring your own API key across 14 cloud providers or a local Ollama server with no account or subscription."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is Dual Subtitles for YouTube™ different from Language Reactor?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Language Reactor focuses on active vocabulary study across YouTube and Netflix with built-in dictionaries and word lists. Dual Subtitles for YouTube™ focuses on a clean, customizable single-layer subtitle experience on YouTube and Shorts, with free sentence-aligned translation, optional own-key AI translation, read-aloud, video chapter summaries, SRT export, and no account required."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need a subscription to use AI translation on YouTube?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The extension itself is free with no paid tier. You can stay on the built-in free engines, opt in to the community shared AI translation pool, or plug in your own API key (billed directly by your chosen provider) or run a local model such as Ollama."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  :root{
+    --bg:#0A0A0F;
+    --bg-2:#0E0E15;
+    --card:#15151F;
+    --ink:#FFFFFF;
+    --muted:#A6A6B8;
+    --muted-2:#7F7F93;
+    --line:rgba(255,255,255,0.10);
+    --line-2:rgba(255,255,255,0.16);
+    --accent:#8571FF;
+    --accent-2:#FF4D8D;
+    --translation:#FFC24B;
+    --ok:#4ade80;
+    --warn:#FFB84D;
+    --grad:linear-gradient(105deg,#7B61FF 0%,#9E5CFF 45%,#FF4D8D 100%);
+    --grad-on:linear-gradient(105deg,#755CF2 0%,#8F53E7 45%,#CE3E72 100%);
+    --radius:10px;
+    --radius-lg:16px;
+    --maxw:1040px;
+    font-synthesis-weight:none;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;overflow-y:scroll}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,system-ui,"Helvetica Neue",Arial,sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  img{max-width:100%;height:auto;display:block}
+  a{color:inherit;text-decoration:none}
+  h1,h2,h3{margin:0;font-weight:700;letter-spacing:-0.02em;line-height:1.15}
+  p{margin:0}
+  ::selection{background:rgba(123,97,255,0.35)}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+
+  [data-zh]{display:none}
+  html[lang="zh"] [data-en]{display:none}
+  html[lang="zh"] [data-zh]{display:inline}
+  html[lang="zh"] p[data-zh],
+  html[lang="zh"] h1[data-zh],
+  html[lang="zh"] h2[data-zh],
+  html[lang="zh"] h3[data-zh],
+  html[lang="zh"] div[data-zh],
+  html[lang="zh"] li[data-zh]{display:block}
+
+  html{scroll-padding-top:76px}
+
+  .nav{position:sticky;top:0;z-index:50;backdrop-filter:saturate(140%) blur(12px);background:rgba(10,10,15,0.72);border-bottom:1px solid var(--line)}
+  .nav .wrap,footer .wrap{max-width:1160px}
+  .nav-in{display:flex;align-items:center;gap:20px;height:64px}
+  .brand{display:flex;align-items:center;gap:11px;font-weight:700;letter-spacing:-0.02em;font-size:16px;white-space:nowrap;flex:none}
+  .brand img{width:30px;height:30px;border-radius:8px}
+  .brand .tm{font-size:0.7em;vertical-align:super;color:var(--muted-2);font-weight:600}
+  .nav-links{display:flex;align-items:center;gap:18px;margin-left:8px;flex:none}
+  .nav-links>a,.nav-links>.nav-drop{display:flex;align-items:center}
+  .nav-links a{color:var(--muted);font-size:14.5px;font-weight:500;white-space:nowrap;padding:5px 0}
+  .nav-links a:hover{color:var(--ink)}
+  .nav-right{margin-left:auto;display:flex;align-items:center;gap:12px}
+  .lang-toggle{display:inline-flex;align-items:center;border:1px solid var(--line-2);border-radius:999px;overflow:hidden;background:rgba(255,255,255,0.03);height:36px;flex:none}
+  .lang-toggle button{appearance:none;border:0;background:transparent;color:var(--muted);font-size:13px;font-weight:700;padding:0 13px;height:100%;cursor:pointer;font-family:inherit;transition:color .15s,background .15s;white-space:nowrap}
+  .lang-toggle button:hover{color:var(--ink)}
+  .lang-toggle button.active{color:#fff;background:var(--grad-on);box-shadow:0 2px 10px rgba(123,97,255,0.4)}
+
+  .hero{position:relative;text-align:center;padding:60px 0 36px;overflow:hidden}
+  .bloom{position:absolute;inset:0;pointer-events:none;z-index:0}
+  .bloom::before{content:"";position:absolute;top:-140px;left:50%;transform:translateX(-50%);width:820px;height:520px;max-width:130vw;background:radial-gradient(50% 50% at 50% 50%,rgba(123,97,255,0.26),rgba(123,97,255,0) 70%);filter:blur(10px)}
+  .hero-in{position:relative;z-index:1}
+  .hero h1{font-size:clamp(30px,5vw,48px);letter-spacing:-0.035em;margin:0 auto;max-width:22ch}
+  .hero h1 .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{max-width:62ch;margin:16px auto 0;color:var(--muted);font-size:clamp(16px,2vw,18px)}
+
+  main{padding:12px 0 64px}
+  .card{position:relative;border:1px solid var(--line);border-radius:var(--radius-lg);background:var(--card);padding:26px 28px;margin-bottom:20px}
+  .card.primary{border-color:transparent;background:linear-gradient(var(--card),var(--card)) padding-box,var(--grad) border-box;border:1.5px solid transparent;box-shadow:0 10px 44px rgba(123,97,255,0.14)}
+  .card h2{font-size:22px;margin-bottom:12px}
+  .card p{color:var(--muted);font-size:15.5px;margin-top:10px}
+  .card p a,.note a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+  .card p b{color:var(--ink)}
+
+  .tbl-wrap{overflow-x:auto;margin-top:16px;border:1px solid var(--line);border-radius:12px;background:var(--bg-2)}
+  table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:720px}
+  thead th{text-align:left;padding:14px 14px;color:var(--ink);font-weight:700;background:#1a1a26;border-bottom:1px solid var(--line-2);vertical-align:bottom}
+  thead th.ours{color:#fff;background:#201d36}
+  tbody td{padding:13px 14px;color:var(--muted);border-bottom:1px solid var(--line);vertical-align:top;line-height:1.5}
+  tbody tr:last-child td{border-bottom:0}
+  tbody td.feat{color:var(--ink);font-weight:600;width:22%}
+  tbody td.ours{color:var(--ink);background:rgba(123,97,255,0.08)}
+  .yes{color:var(--ok);font-weight:700}
+  .mid{color:var(--warn);font-weight:600}
+  .no{color:var(--muted-2)}
+
+  .grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}
+  .pick{border:1px solid var(--line);border-radius:12px;background:var(--bg-2);padding:20px 22px}
+  .pick h3{font-size:17px;color:var(--ink);margin-bottom:8px}
+  .pick p{font-size:15px;color:var(--muted);margin:0}
+
+  .faq{margin-top:16px;display:grid;gap:12px}
+  .faq details{border:1px solid var(--line);border-radius:12px;background:var(--bg-2);padding:16px 20px}
+  .faq summary{cursor:pointer;font-weight:600;color:var(--ink);list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary svg{flex:none;color:var(--muted);transition:transform .18s}
+  .faq details[open] summary svg{transform:rotate(180deg)}
+  .faq details p{margin-top:10px;font-size:15px;color:var(--muted)}
+
+  .note{font-size:13.5px;color:var(--muted-2);margin-top:14px;line-height:1.6}
+  .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:42px;padding:0 20px;border-radius:var(--radius);background:var(--grad-on);color:#fff;font-size:14px;font-weight:700;border:0;cursor:pointer;box-shadow:0 6px 20px rgba(123,97,255,0.32);transition:transform .12s ease}
+  .btn:hover{transform:translateY(-1px)}
+  .ghost{display:inline-flex;align-items:center;gap:8px;padding:0 16px;height:42px;border:1px solid var(--line-2);border-radius:var(--radius);color:var(--ink);font-size:14px;font-weight:600;transition:border-color .15s,background .15s;background:transparent;cursor:pointer;font-family:inherit;white-space:nowrap}
+  .ghost:hover{border-color:rgba(255,255,255,0.34);background:rgba(255,255,255,0.04)}
+  .btn.sm{height:40px;padding:0 18px;font-size:14px;white-space:nowrap}
+
+  footer{border-top:1px solid var(--line);background:var(--bg-2);padding:56px 0 40px}
+  .foot-top{display:flex;flex-wrap:wrap;gap:28px;justify-content:space-between;align-items:flex-start}
+  .foot-brand{max-width:320px}
+  .foot-brand .brand{margin-bottom:12px}
+  .foot-brand p{color:var(--muted-2);font-size:14px}
+  .foot-links{display:flex;gap:56px;flex-wrap:wrap}
+  .foot-col h3{font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted-2);font-weight:700;margin:0 0 14px}
+  .foot-col a{display:block;color:var(--muted);font-size:14.5px;margin-bottom:10px;font-weight:500}
+  .foot-col a:hover{color:var(--ink)}
+  .foot-bottom{margin-top:44px;padding-top:24px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center}
+  .foot-bottom .ver{font-size:13px;color:var(--muted-2);font-family:ui-monospace,Menlo,Consolas,monospace}
+  .disclaimer{font-size:13px;color:var(--muted-2);max-width:640px;line-height:1.6}
+
+  .nav-burger{display:none;width:40px;height:40px;border:1px solid var(--line-2);border-radius:var(--radius);background:transparent;color:var(--ink);cursor:pointer;align-items:center;justify-content:center;flex:none;padding:0}
+  .nav-burger:hover{background:rgba(255,255,255,0.04)}
+  .nav-menu{display:none;position:absolute;top:64px;left:0;right:0;background:rgba(10,10,15,0.97);backdrop-filter:saturate(140%) blur(14px);border-bottom:1px solid var(--line);padding:6px 24px 12px}
+  .nav-menu a{display:block;padding:13px 2px;color:var(--muted);font-size:15.5px;font-weight:600;border-bottom:1px solid var(--line)}
+  .nav-menu a:last-child{border-bottom:0}
+  .nav-menu a:hover{color:var(--ink)}
+  .nav-menu.open{display:block}
+
+  @media (max-width:1199px){.nav-right .ghost{display:none}}
+  @media (max-width:1039px){.nav-links{display:none}.nav-burger{display:inline-flex}}
+  @media (max-width:900px){.foot-links{gap:32px}}
+  @media (max-width:740px){.grid-2{grid-template-columns:1fr}}
+  @media (max-width:560px){
+    .wrap{padding:0 18px}
+    .actions .btn,.actions .ghost{width:100%}
+    .nav-in{gap:10px}
+    .brand .tm{display:none}
+    .brand{font-size:15px}
+    .lang-toggle button{padding:0 10px}
+    .nav .btn.sm{display:none}
+  }
+
+  .nav-drop{position:relative}
+  .nav-drop-btn{display:inline-flex;align-items:center;gap:5px;background:transparent;border:0;line-height:inherit;
+    padding:5px 0;font-family:inherit;font-size:14.5px;font-weight:500;color:var(--muted);
+    cursor:pointer;white-space:nowrap;transition:color .15s}
+  .nav-drop-btn:hover,.nav-drop.open .nav-drop-btn{color:var(--ink)}
+  .nav-drop-btn svg{transition:transform .18s}
+  .nav-drop.open .nav-drop-btn svg{transform:rotate(180deg)}
+  .nav-drop-menu{display:none;position:absolute;top:calc(100% + 14px);left:-14px;min-width:220px;
+    background:rgba(14,14,21,0.98);backdrop-filter:saturate(140%) blur(14px);
+    border:1px solid var(--line-2);border-radius:12px;padding:6px;
+    box-shadow:0 18px 44px rgba(0,0,0,.5)}
+  .nav-drop.open .nav-drop-menu{display:block}
+  .nav-drop-menu a{display:block;padding:9px 12px;border-radius:8px;color:var(--muted);
+    font-size:14.5px;font-weight:500;white-space:nowrap}
+  .nav-drop-menu a:hover{color:var(--ink);background:rgba(255,255,255,.06)}
+  a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent, #8571FF); outline-offset: 3px; border-radius: 6px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; } }
+  .lang-toggle button:focus-visible { outline-offset: -2px; }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="./"><img src="assets/icon.png" alt="Dual Subtitles for YouTube icon" width="30" height="30">Dual Subtitles<span class="tm">for YouTube™</span></a>
+    <div class="nav-links">
+      <a href="./#how"><span data-en>How it works</span><span data-zh>工作原理</span></a>
+      <a href="./#features"><span data-en>Features</span><span data-zh>功能特性</span></a>
+      <a href="./#privacy"><span data-en>Privacy</span><span data-zh>隐私</span></a>
+      <a href="./#faq"><span data-en>FAQ</span><span data-zh>常见问题</span></a>
+      <div class="nav-drop">
+        <button type="button" class="nav-drop-btn" id="helpBtn" aria-expanded="false"
+                aria-controls="helpMenu" onclick="toggleHelp()">
+          <span data-en>Help</span><span data-zh>帮助</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="nav-drop-menu" id="helpMenu">
+          <a href="guide.html"><span data-en>Own-key setup guide</span><span data-zh>自带 Key 教程</span></a>
+          <a href="compare.html"><span data-en>Compare alternatives</span><span data-zh>方案对比</span></a>
+          <a href="youtube-subtitles-fix.html"><span data-en>Subtitles troubleshooting</span><span data-zh>字幕排障指南</span></a>
+          <a href="roadmap.html"><span data-en>Roadmap</span><span data-zh>开发计划</span></a>
+          <a href="updated.html"><span data-en>Changelog</span><span data-zh>更新日志</span></a>
+          <a href="feedback.html"><span data-en>Feedback &amp; support</span><span data-zh>反馈与支持</span></a>
+        </div>
+      </div>
+    </div>
+    <div class="nav-right">
+      <div class="lang-toggle" id="lang-toggle-group" role="group" aria-label="Language">
+        <button type="button" id="lang-en" onclick="setLang('en', true)">EN</button>
+        <button type="button" id="lang-zh" onclick="setLang('zh', true)">中文</button>
+      </div>
+      <a class="ghost" href="https://github.com/Gythiro/yt-dual-subs" target="_blank" rel="noopener">
+        <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+        GitHub
+      </a>
+      <a class="btn sm" href="https://chromewebstore.google.com/detail/dual-subtitles-for-youtub/ndifcigakimmibkgeabchfaolhjpcmge" target="_blank" rel="noopener">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9.2" stroke="#fff" stroke-width="1.6"/><circle cx="12" cy="12" r="3.4" stroke="#fff" stroke-width="1.6"/><path d="M12 8.6h8.4M8.9 13.7 4.7 20.4M15.1 13.7 10.9 20.4" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <span data-en>Add to Chrome</span><span data-zh>添加到 Chrome</span>
+      </a>
+      <button type="button" class="nav-burger" id="navBurger" aria-label="Menu" aria-expanded="false" onclick="toggleMenu()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="nav-menu" id="navMenu">
+    <a href="./#how"><span data-en>How it works</span><span data-zh>工作原理</span></a>
+    <a href="./#features"><span data-en>Features</span><span data-zh>功能特性</span></a>
+    <a href="./#privacy"><span data-en>Privacy</span><span data-zh>隐私</span></a>
+    <a href="./#faq"><span data-en>FAQ</span><span data-zh>常见问题</span></a>
+    <a href="guide.html"><span data-en>Own-key setup guide</span><span data-zh>自带 Key 教程</span></a>
+    <a href="compare.html"><span data-en>Compare alternatives</span><span data-zh>方案对比</span></a>
+    <a href="youtube-subtitles-fix.html"><span data-en>Subtitles troubleshooting</span><span data-zh>字幕排障指南</span></a>
+    <a href="roadmap.html"><span data-en>Roadmap</span><span data-zh>开发计划</span></a>
+    <a href="updated.html"><span data-en>Changelog</span><span data-zh>更新日志</span></a>
+    <a href="feedback.html"><span data-en>Feedback &amp; support</span><span data-zh>反馈与支持</span></a>
+    <a href="https://github.com/Gythiro/yt-dual-subs" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="bloom" aria-hidden="true"></div>
+  <div class="wrap hero-in">
+    <h1 data-en>Dual Subtitles for YouTube™ <span class="g">vs Alternatives</span></h1>
+    <h1 data-zh>Dual Subtitles for YouTube™ <span class="g">与其他方案对比</span></h1>
+    <p class="sub" data-en>Different subtitle extensions solve different problems. Here is a straightforward comparison based on public features and pricing models, so you can pick the tool that actually fits how you watch.</p>
+    <p class="sub" data-zh>不同的双语字幕扩展各有侧重。下面按公开功能与收费方式做一张直白的对比表，方便你按自己的观看习惯选。</p>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <section class="card primary">
+      <h2 data-en>Side-by-side overview</h2>
+      <h2 data-zh>核心能力一览</h2>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th><span data-en>Dimension</span><span data-zh>对比维度</span></th>
+              <th class="ours"><span data-en>Dual Subtitles for YouTube™</span><span data-zh>Dual Subtitles for YouTube™</span></th>
+              <th><span data-en>Language Reactor</span><span data-zh>Language Reactor</span></th>
+              <th><span data-en>Dualsub</span><span data-zh>Dualsub</span></th>
+              <th><span data-en>Subscription translators</span><span data-zh>订阅制通用翻译扩展</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="feat"><span data-en>Sites covered</span><span data-zh>支持站点</span></td>
+              <td class="ours"><span data-en>YouTube &amp; Shorts</span><span data-zh>YouTube 与 Shorts</span></td>
+              <td><span data-en>YouTube &amp; Netflix</span><span data-zh>YouTube 与 Netflix</span></td>
+              <td><span data-en>YouTube</span><span data-zh>YouTube</span></td>
+              <td><span data-en>Web pages, PDFs, multiple video sites</span><span data-zh>网页、PDF、多视频平台</span></td>
+            </tr>
+            <tr>
+              <td class="feat"><span data-en>Single non-overlapping layer</span><span data-zh>单层不重叠渲染</span></td>
+              <td class="ours"><span class="yes" data-en>Yes — hides native layer, whole-sentence timing</span><span class="yes" data-zh>支持——隐藏原生字幕层，整句切换</span></td>
+              <td><span class="yes" data-en>Yes (study overlay / side panel)</span><span data-zh>支持（学习浮层 / 侧栏）</span></td>
+              <td><span class="mid" data-en>Varies with YouTube DOM changes</span><span class="mid" data-zh>受 YouTube 页面结构改动影响</span></td>
+              <td><span class="mid" data-en>Varies by site and player</span><span class="mid" data-zh>因站点与播放器而异</span></td>
+            </tr>
+            <tr>
+              <td class="feat"><span data-en>Price &amp; account</span><span data-zh>价格与账号</span></td>
+              <td class="ours"><span class="yes" data-en>Free, no account, no paid tier</span><span class="yes" data-zh>免费，无账号，无付费档位</span></td>
+              <td><span class="mid" data-en>Freemium (Pro subscription)</span><span class="mid" data-zh>免费 + 付费会员</span></td>
+              <td><span class="mid" data-en>Basic free, paid options in newer forks</span><span class="mid" data-zh>基础免费，部分功能收费</span></td>
+              <td><span class="mid" data-en>Monthly / annual subscription for AI</span><span class="mid" data-zh>AI 功能通常按月 / 年订阅</span></td>
+            </tr>
+            <tr>
+              <td class="feat"><span data-en>Bring-your-own AI key</span><span data-zh>自带 AI Key</span></td>
+              <td class="ours"><span class="yes" data-en>14 cloud providers + local Ollama / OpenAI-compatible</span><span class="yes" data-zh>14 家云端服务商 + 本机 Ollama / 兼容接口</span></td>
+              <td><span class="no" data-en>Built-in quota / Pro tier</span><span class="no" data-zh>使用自带额度或会员档</span></td>
+              <td><span class="no" data-en>Primarily machine translation</span><span class="no" data-zh>以基础机翻为主</span></td>
+              <td><span class="mid" data-en>Often restricted or gated by tier</span><span class="mid" data-zh>部分产品限制或需会员解锁</span></td>
+            </tr>
+            <tr>
+              <td class="feat"><span data-en>Read-aloud (dubbing)</span><span data-zh>译文朗读</span></td>
+              <td class="ours"><span class="yes" data-en>Browser voices (free) + 5 cloud TTS providers</span><span class="yes" data-zh>浏览器内置音色（免费）+ 5 家云端语音</span></td>
+              <td><span class="mid" data-en>Pronunciation focus on clicked lines</span><span class="mid" data-zh>偏重单词 / 单句跟读</span></td>
+              <td><span class="no" data-en>Not a core feature</span><span class="no" data-zh>非核心功能</span></td>
+              <td><span class="mid" data-en>Usually paid add-on</span><span data-zh>通常属付费功能</span></td>
+            </tr>
+            <tr>
+              <td class="feat"><span data-en>Video chapter summary</span><span data-zh>视频章节总结</span></td>
+              <td class="ours"><span class="yes" data-en>Yes — with your key or local Ollama</span><span class="yes" data-zh>支持——走自己的 Key 或本机 Ollama</span></td>
+              <td><span class="no" data-en>Not included</span><span class="no" data-zh>不提供</span></td>
+              <td><span class="no" data-en>Not included</span><span class="no" data-zh>不提供</span></td>
+              <td><span class="mid" data-en>Often requires subscription</span><span class="mid" data-zh>通常需订阅</span></td>
+            </tr>
+            <tr>
+              <td class="feat"><span data-en>SRT export</span><span data-zh>导出 SRT</span></td>
+              <td class="ours"><span class="yes" data-en>Original, translation, or bilingual (optional own-key)</span><span class="yes" data-zh>原文、译文或双语（可选走自带 Key）</span></td>
+              <td><span class="mid" data-en>Export options (some gated to Pro)</span><span class="mid" data-zh>提供导出（部分限会员）</span></td>
+              <td><span class="mid" data-en>Basic subtitle download</span><span class="mid" data-zh>基础字幕下载</span></td>
+              <td><span class="mid" data-en>Varies by product</span><span class="mid" data-zh>视具体产品而定</span></td>
+            </tr>
+            <tr>
+              <td class="feat"><span data-en>Shared AI translations</span><span data-zh>共享 AI 译文池</span></td>
+              <td class="ours"><span class="yes" data-en>Optional beta (off by default, 4-hex prefix)</span><span class="yes" data-zh>可选测试版（默认关闭，仅传 4 位哈希前缀）</span></td>
+              <td><span class="no" data-en>Not available</span><span class="no" data-zh>不提供</span></td>
+              <td><span class="no" data-en>Not available</span><span class="no" data-zh>不提供</span></td>
+              <td><span class="no" data-en>Not community-owned</span><span class="no" data-zh>非社区共享模式</span></td>
+            </tr>
+            <tr>
+              <td class="feat"><span data-en>Tracking &amp; source code</span><span data-zh>统计追踪与源码</span></td>
+              <td class="ours"><span class="yes" data-en>No extension analytics; source-available (non-commercial, v4.1.1+)</span><span class="yes" data-zh>扩展无统计分析；源码公开（非商用许可，v4.1.1+）</span></td>
+              <td><span class="no" data-en>Closed source, account-based</span><span class="no" data-zh>闭源，需账号体系</span></td>
+              <td><span class="no" data-en>Closed source</span><span class="no" data-zh>闭源</span></td>
+              <td><span class="no" data-en>Mostly closed source, cloud account</span><span class="no" data-zh>多为闭源并依赖云端账号</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note" data-en>Public information changes over time; details above reflect typical capabilities and pricing structures rather than exhaustive audits of third-party products. Releases of Dual Subtitles for YouTube™ up to v4.1.0 remain under MIT.</p>
+      <p class="note" data-zh>第三方产品的公开功能与定价可能随版本变化，上表按常见形态做客观梳理。Dual Subtitles for YouTube™ v4.1.0 及更早版本仍保留原 MIT 许可。</p>
+    </section>
+
+    <section class="card">
+      <h2 data-en>Which one should you pick?</h2>
+      <h2 data-zh>按需求怎么选更合适</h2>
+      <div class="grid-2">
+        <div class="pick">
+          <h3 data-en>Pick Dual Subtitles for YouTube™ if…</h3>
+          <h3 data-zh>适合用 Dual Subtitles for YouTube™ 的情况</h3>
+          <p data-en>You mainly watch YouTube and Shorts, want clean non-overlapping bilingual captions with no account required, care about privacy and readable code, or prefer plugging in your own low-cost API key or local Ollama model instead of paying a monthly subscription.</p>
+          <p data-zh>你主要在 YouTube 和 Shorts 看视频，希望装上就能看到不重叠的双语字幕、不想注册账号，或者宁可接自己的低价 API Key / 本机 Ollama，也不想按月交会员费。</p>
+        </div>
+        <div class="pick">
+          <h3 data-en>Pick another tool if…</h3>
+          <h3 data-zh>适合考虑其他工具的情况</h3>
+          <p data-en>You need built-in pop-up dictionaries and spaced-repetition flashcards across Netflix (Language Reactor fits well), or you want one single extension that translates web articles, PDFs, e-books, and multiple streaming sites all at once.</p>
+          <p data-zh>如果你在 Netflix 上需要内置查词和生词复习本，Language Reactor 更对口；如果你希望用一个扩展同时翻译网页、PDF、电子书和多个视频站，通用全能翻译工具会更省心。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 data-en>Common switching questions</h2>
+      <h2 data-zh>切换时常见的问题</h2>
+      <div class="faq">
+        <details open>
+          <summary><span data-en>What is the best alternative when an older YouTube dual-subtitle extension breaks?</span><span data-zh>老牌双语字幕扩展失效或重叠后怎么替换？</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+          <p data-en>Disable the old extension first so two subtitle layers do not fight each other, then install Dual Subtitles for YouTube™. If you are seeing overlap or stalled auto-translate, check the <a href="youtube-subtitles-fix.html">troubleshooting guide</a>.</p>
+          <p data-zh>先停用旧扩展以免两层字幕打架，再安装 Dual Subtitles for YouTube™。如果遇到字幕重叠或自动翻译卡住，可以先看<a href="youtube-subtitles-fix.html">字幕排障指南</a>。</p>
+        </details>
+        <details>
+          <summary><span data-en>Do I have to configure an API key right away?</span><span data-zh>装完一定要马上填 API Key 吗？</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+          <p data-en>No. It works out of the box using YouTube’s own whole-track translation and Google’s sentence-rebuilt fallback. When you want higher-quality contextual AI translation or chapter summaries, follow the <a href="guide.html">own-key setup guide</a>.</p>
+          <p data-zh>不用。默认就能直接用 YouTube 自带整轨翻译和 Google 智能整句兜底。以后想要更自然的上下文 AI 翻译或视频总结时，再照着<a href="guide.html">自带 Key 教程</a>接上就行。</p>
+        </details>
+      </div>
+      <div class="actions">
+        <a class="btn" href="https://chromewebstore.google.com/detail/dual-subtitles-for-youtub/ndifcigakimmibkgeabchfaolhjpcmge" target="_blank" rel="noopener"><span data-en>Add to Chrome — Free</span><span data-zh>添加到 Chrome — 免费</span></a>
+        <a class="ghost" href="guide.html"><span data-en>Own-key setup guide</span><span data-zh>自带 Key 教程</span></a>
+        <a class="ghost" href="youtube-subtitles-fix.html"><span data-en>Troubleshooting guide</span><span data-zh>字幕排障指南</span></a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a href="./" class="brand"><img src="assets/icon.png" alt="Dual Subtitles for YouTube icon" width="30" height="30">Dual Subtitles<span class="tm">for YouTube™</span></a>
+        <p data-en>Bilingual subtitles for YouTube — the original language and your translation together in one clean, non-overlapping layer.</p>
+        <p data-zh>YouTube 的双语字幕——原文和你的译文同处一层，不会叠在一起糊成一团。</p>
+      </div>
+      <div class="foot-links">
+        <div class="foot-col">
+          <h3><span data-en>Product</span><span data-zh>产品</span></h3>
+          <a href="https://chromewebstore.google.com/detail/dual-subtitles-for-youtub/ndifcigakimmibkgeabchfaolhjpcmge" target="_blank" rel="noopener">Chrome Web Store</a>
+          <a href="./#how"><span data-en>How it works</span><span data-zh>工作原理</span></a>
+          <a href="./#features"><span data-en>Features</span><span data-zh>功能特性</span></a>
+          <a href="./#faq"><span data-en>FAQ</span><span data-zh>常见问题</span></a>
+          <a href="guide.html"><span data-en>Own-key setup guide</span><span data-zh>自带 Key 教程</span></a>
+          <a href="compare.html"><span data-en>Compare alternatives</span><span data-zh>方案对比</span></a>
+          <a href="youtube-subtitles-fix.html"><span data-en>Subtitles troubleshooting</span><span data-zh>字幕排障指南</span></a>
+          <a href="roadmap.html"><span data-en>Roadmap</span><span data-zh>开发计划</span></a>
+          <a href="updated.html"><span data-en>Changelog</span><span data-zh>更新日志</span></a>
+          <a href="feedback.html"><span data-en>Feedback &amp; support</span><span data-zh>反馈与支持</span></a>
+        </div>
+        <div class="foot-col">
+          <h3><span data-en>Source code</span><span data-zh>源码与许可</span></h3>
+          <a href="https://github.com/Gythiro/yt-dual-subs" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://github.com/Gythiro/yt-dual-subs/blob/main/LICENSE" target="_blank" rel="noopener"><span data-en>Non-commercial license</span><span data-zh>非商用许可</span></a>
+          <a href="./#privacy"><span data-en>Privacy</span><span data-zh>隐私</span></a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span class="ver">v4.1.1 · Chromium 111+ · Manifest V3</span>
+      <p class="disclaimer" data-en>Not affiliated with, endorsed by, or sponsored by YouTube or Google LLC. "YouTube" is a trademark of Google LLC, used here only to describe compatibility.</p>
+      <p class="disclaimer" data-zh>本站与本扩展非 YouTube 或 Google LLC 官方出品，与其无任何关联，亦未获其背书或赞助。「YouTube」是 Google LLC 的商标，此处仅用于说明兼容性。</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var ARIA = [
+    ["lang-toggle-group", "Language", "语言"],
+    ["navBurger", "Menu", "菜单"]
+  ];
+  var setAria = function (lang) {
+    ARIA.forEach(function (row) {
+      var el = document.getElementById(row[0]);
+      if (el) el.setAttribute("aria-label", lang === "zh" ? row[2] : row[1]);
+    });
+  };
+  var STORAGE_KEY = "dsfy-lang";
+  var params = new URLSearchParams(location.search);
+
+  window.setLang = function (lang, persist) {
+    if (lang !== "zh") lang = "en";
+    document.documentElement.setAttribute("lang", lang);
+    var t = document.documentElement.getAttribute(lang === "zh" ? "data-title-zh" : "data-title-en");
+    if (t) document.title = t;
+    var d = document.querySelector('meta[name="description"]');
+    if (d) { var dv = d.getAttribute(lang === "zh" ? "data-desc-zh" : "data-desc-en"); if (dv) d.setAttribute("content", dv); }
+    var enBtn = document.getElementById("lang-en");
+    var zhBtn = document.getElementById("lang-zh");
+    if (enBtn) enBtn.classList.toggle("active", lang === "en");
+    if (zhBtn) zhBtn.classList.toggle("active", lang === "zh");
+    if (enBtn) enBtn.setAttribute("aria-pressed", lang === "en" ? "true" : "false");
+    if (zhBtn) zhBtn.setAttribute("aria-pressed", lang === "zh" ? "true" : "false");
+    setAria(lang);
+    if (persist) { try { localStorage.setItem(STORAGE_KEY, lang); } catch (e) {} }
+    try { var u = new URL(location.href); if (u.searchParams.get("lang") !== lang) { u.searchParams.set("lang", lang); history.replaceState(null, "", u.pathname + u.search + u.hash); } } catch (e) {}
+  };
+
+  window.toggleMenu = function () {
+    var m = document.getElementById("navMenu");
+    var b = document.getElementById("navBurger");
+    if (!m) return;
+    var open = !m.classList.contains("open");
+    m.classList.toggle("open", open);
+    if (b) b.setAttribute("aria-expanded", open ? "true" : "false");
+  };
+  var navMenuEl = document.getElementById("navMenu");
+  if (navMenuEl) navMenuEl.addEventListener("click", function (e) {
+    if (e.target && e.target.closest && e.target.closest("a")) window.toggleMenu();
+  });
+  document.addEventListener("click", function (e) {
+    var mm = document.getElementById("navMenu");
+    if (mm && mm.classList.contains("open") && e.target && e.target.closest && !e.target.closest("#navMenu, #navBurger")) window.toggleMenu();
+  });
+
+  var lang = params.get("lang");
+  if (lang !== "zh" && lang !== "en") {
+    try { lang = localStorage.getItem(STORAGE_KEY); } catch (e) {}
+  }
+  if (lang !== "zh" && lang !== "en") {
+    lang = (navigator.language || "").toLowerCase().indexOf("zh") === 0 ? "zh" : "en";
+  }
+  window.setLang(lang);
+})();
+</script>
+
+<!-- Cloudflare Web Analytics (cookieless, no personal data) --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9a291d0094db4643a7f4795a003e2419"}'></script><!-- End Cloudflare Web Analytics -->
+
+<script>
+(function () {
+  var drop = document.querySelector(".nav-drop");
+  window.toggleHelp = function () {
+    if (!drop) return;
+    var open = !drop.classList.contains("open");
+    drop.classList.toggle("open", open);
+    var b = document.getElementById("helpBtn");
+    if (b) b.setAttribute("aria-expanded", open ? "true" : "false");
+  };
+  document.addEventListener("click", function (e) {
+    if (!drop || !drop.classList.contains("open")) return;
+    if (!drop.contains(e.target)) window.toggleHelp();
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") {
+      var mm = document.getElementById("navMenu");
+      if (mm && mm.classList.contains("open")) { window.toggleMenu(); var bb = document.getElementById("navBurger"); if (bb) bb.focus(); return; }
+    }
+    if (e.key === "Escape" && drop && drop.classList.contains("open")) {
+      window.toggleHelp();
+      var b = document.getElementById("helpBtn");
+      if (b) b.focus();
+    }
+  });
+})();
+</script>
+</body>
+</html>

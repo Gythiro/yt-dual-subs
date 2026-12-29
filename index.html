@@ -26,6 +26,66 @@
 <meta name="twitter:description" content="A free, source-available Chrome and Edge extension that shows the original language and your translation together as a single, non-overlapping subtitle layer on every YouTube video.">
 <meta name="twitter:image" content="https://gythiro.github.io/yt-dual-subs/assets/og.png">
 <meta name="google-site-verification" content="ntm8sJQODSKTGupy_ClPUO9-YWm4VlE0yaUUz0T4YYY" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "Dual Subtitles for YouTube™",
+      "applicationCategory": "BrowserApplication",
+      "operatingSystem": "Chrome, Edge, Chromium 111+",
+      "softwareVersion": "4.1.1",
+      "url": "https://gythiro.github.io/yt-dual-subs/",
+      "downloadUrl": "https://chromewebstore.google.com/detail/dual-subtitles-for-youtub/ndifcigakimmibkgeabchfaolhjpcmge",
+      "description": "A free, source-available Chrome and Edge extension that displays original and translated YouTube captions together in one non-overlapping layer, with optional own-key AI translation across 14 cloud providers or local Ollama, read-aloud, video chapter summaries, 50 target languages, and 44 interface languages.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "license": "https://github.com/Gythiro/yt-dual-subs/blob/main/LICENSE"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is my caption data private?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The extension has no analytics, no tracking, and no accounts. Caption text is sent only to services you choose: the translation service in use, plus the speech provider if read-aloud is on and the provider configured for summaries."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does it cost anything?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. There is no paid tier, no subscription, and no account required. The built-in engines are free; optional own-key API usage is billed directly by your chosen provider."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which browsers does it work on?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Chrome, Edge, and other Chromium-based browsers on version 111 or newer."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why do translations sometimes pause or not show up?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Free public endpoints from YouTube or Google may briefly rate-limit heavy use or shared IPs. The extension shows an honest ellipsis while backing off and retries automatically; adding your own API key or local Ollama server avoids public rate limits."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
 <style>
   :root{
     --bg:#0A0A0F;
@@ -434,6 +494,8 @@
         </button>
         <div class="nav-drop-menu" id="helpMenu">
           <a href="guide.html"><span data-en>Own-key setup guide</span><span data-zh>自带 Key 教程</span></a>
+          <a href="compare.html"><span data-en>Compare alternatives</span><span data-zh>方案对比</span></a>
+          <a href="youtube-subtitles-fix.html"><span data-en>Subtitles troubleshooting</span><span data-zh>字幕排障指南</span></a>
           <a href="roadmap.html"><span data-en>Roadmap</span><span data-zh>开发计划</span></a>
           <a href="updated.html"><span data-en>Changelog</span><span data-zh>更新日志</span></a>
           <a href="feedback.html"><span data-en>Feedback &amp; support</span><span data-zh>反馈与支持</span></a>
@@ -464,6 +526,8 @@
     <a href="#privacy"><span data-en>Privacy</span><span data-zh>隐私</span></a>
     <a href="#faq"><span data-en>FAQ</span><span data-zh>常见问题</span></a>
     <a href="guide.html"><span data-en>Own-key setup guide</span><span data-zh>自带 Key 教程</span></a>
+    <a href="compare.html"><span data-en>Compare alternatives</span><span data-zh>方案对比</span></a>
+    <a href="youtube-subtitles-fix.html"><span data-en>Subtitles troubleshooting</span><span data-zh>字幕排障指南</span></a>
     <a href="roadmap.html"><span data-en>Roadmap</span><span data-zh>开发计划</span></a>
     <a href="updated.html"><span data-en>Changelog</span><span data-zh>更新日志</span></a>
     <a href="feedback.html"><span data-en>Feedback &amp; support</span><span data-zh>反馈与支持</span></a>
@@ -918,6 +982,8 @@
           <a href="#features"><span data-en>Features</span><span data-zh>功能特性</span></a>
           <a href="#faq"><span data-en>FAQ</span><span data-zh>常见问题</span></a>
           <a href="guide.html"><span data-en>Own-key setup guide</span><span data-zh>自带 Key 教程</span></a>
+          <a href="compare.html"><span data-en>Compare alternatives</span><span data-zh>方案对比</span></a>
+          <a href="youtube-subtitles-fix.html"><span data-en>Subtitles troubleshooting</span><span data-zh>字幕排障指南</span></a>
           <a href="roadmap.html"><span data-en>Roadmap</span><span data-zh>开发计划</span></a>
           <a href="updated.html"><span data-en>Changelog</span><span data-zh>更新日志</span></a>
           <a href="feedback.html"><span data-en>Feedback &amp; support</span><span data-zh>反馈与支持</span></a>

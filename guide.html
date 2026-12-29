@@ -9,13 +9,13 @@
 <link rel="alternate" hreflang="en" href="https://gythiro.github.io/yt-dual-subs/guide.html?lang=en">
 <link rel="alternate" hreflang="zh" href="https://gythiro.github.io/yt-dual-subs/guide.html?lang=zh">
 <link rel="alternate" hreflang="x-default" href="https://gythiro.github.io/yt-dual-subs/guide.html">
-<meta name="description" content="How to plug your own LLM or DeepL API key into Dual Subtitles for YouTube™ — what it costs, where the key hides, and what to do when it fails." data-desc-en="How to plug your own LLM or DeepL API key into Dual Subtitles for YouTube™ — what it costs, where the key hides, and what to do when it fails." data-desc-zh="怎样把你自己的 LLM 或 DeepL API Key 接进 Dual Subtitles for YouTube™：要花多少钱、Key 存在哪里、出问题了怎么办。">
+<meta name="description" content="How to plug your own Gemini, DeepSeek, OpenAI, Claude, DeepL, or local Ollama API key into Dual Subtitles for YouTube™ — what it costs, where the key stays, and how to fix errors." data-desc-en="How to plug your own Gemini, DeepSeek, OpenAI, Claude, DeepL, or local Ollama API key into Dual Subtitles for YouTube™ — what it costs, where the key stays, and how to fix errors." data-desc-zh="怎样把你自己的 Gemini、DeepSeek、OpenAI、Claude、DeepL 或本机 Ollama API Key 接进 Dual Subtitles for YouTube™：费用、存放位置与排障方法。">
 <!-- Link preview. Title and description are this page's own, so there is one
      place to change them. Card image is script-generated. -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Dual Subtitles for YouTube">
 <meta property="og:title" content="Use your own key — Dual Subtitles for YouTube™">
-<meta property="og:description" content="How to plug your own LLM or DeepL API key into Dual Subtitles for YouTube™ — what it costs, where the key hides, and what to do when it fails.">
+<meta property="og:description" content="How to plug your own Gemini, DeepSeek, OpenAI, Claude, DeepL, or local Ollama API key into Dual Subtitles for YouTube™.">
 <meta property="og:url" content="https://gythiro.github.io/yt-dual-subs/guide.html">
 <meta property="og:image" content="https://gythiro.github.io/yt-dual-subs/assets/og.png">
 <meta property="og:image:width" content="1200">
@@ -23,8 +23,33 @@
 <meta property="og:image:alt" content="A YouTube player showing one subtitle box with an English line above its Chinese translation.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Use your own key — Dual Subtitles for YouTube™">
-<meta name="twitter:description" content="How to plug your own LLM or DeepL API key into Dual Subtitles for YouTube™ — what it costs, where the key hides, and what to do when it fails.">
+<meta name="twitter:description" content="How to plug your own Gemini, DeepSeek, OpenAI, Claude, DeepL, or local Ollama API key into Dual Subtitles for YouTube™.">
 <meta name="twitter:image" content="https://gythiro.github.io/yt-dual-subs/assets/og.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "Use your own AI or DeepL API key in Dual Subtitles for YouTube™",
+  "description": "Configure one of 14 cloud providers or a local Ollama server for context-aware YouTube bilingual subtitles, read-aloud, and chapter summaries.",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "name": "Pick a provider",
+      "text": "Open extension Settings → Translation service and select one of the 14 supported cloud providers or a local OpenAI-compatible server such as Ollama or LM Studio."
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Paste your API key locally",
+      "text": "Paste your API key into the provider field. It stays in chrome.storage.local on your own device and is never synced or sent to the developer."
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Test and select a model",
+      "text": "Grant the single provider domain permission when prompted by Chrome, fetch the live model list, test the connection, and switch the popup engine to your own key."
+    }
+  ]
+}
+</script>
 <style>
   :root{
     --bg:#0A0A0F;
@@ -304,6 +329,8 @@
         </button>
         <div class="nav-drop-menu" id="helpMenu">
           <a href="guide.html"><span data-en>Own-key setup guide</span><span data-zh>自带 Key 教程</span></a>
+          <a href="compare.html"><span data-en>Compare alternatives</span><span data-zh>方案对比</span></a>
+          <a href="youtube-subtitles-fix.html"><span data-en>Subtitles troubleshooting</span><span data-zh>字幕排障指南</span></a>
           <a href="roadmap.html"><span data-en>Roadmap</span><span data-zh>开发计划</span></a>
           <a href="updated.html"><span data-en>Changelog</span><span data-zh>更新日志</span></a>
           <a href="feedback.html"><span data-en>Feedback &amp; support</span><span data-zh>反馈与支持</span></a>
@@ -334,6 +361,8 @@
     <a href="./#privacy"><span data-en>Privacy</span><span data-zh>隐私</span></a>
     <a href="./#faq"><span data-en>FAQ</span><span data-zh>常见问题</span></a>
     <a href="guide.html"><span data-en>Own-key setup guide</span><span data-zh>自带 Key 教程</span></a>
+    <a href="compare.html"><span data-en>Compare alternatives</span><span data-zh>方案对比</span></a>
+    <a href="youtube-subtitles-fix.html"><span data-en>Subtitles troubleshooting</span><span data-zh>字幕排障指南</span></a>
     <a href="roadmap.html"><span data-en>Roadmap</span><span data-zh>开发计划</span></a>
     <a href="updated.html"><span data-en>Changelog</span><span data-zh>更新日志</span></a>
     <a href="feedback.html"><span data-en>Feedback &amp; support</span><span data-zh>反馈与支持</span></a>
@@ -957,6 +986,8 @@
           <a href="./#features"><span data-en>Features</span><span data-zh>功能特性</span></a>
           <a href="./#faq"><span data-en>FAQ</span><span data-zh>常见问题</span></a>
           <a href="guide.html"><span data-en>Own-key setup guide</span><span data-zh>自带 Key 教程</span></a>
+          <a href="compare.html"><span data-en>Compare alternatives</span><span data-zh>方案对比</span></a>
+          <a href="youtube-subtitles-fix.html"><span data-en>Subtitles troubleshooting</span><span data-zh>字幕排障指南</span></a>
           <a href="roadmap.html"><span data-en>Roadmap</span><span data-zh>开发计划</span></a>
           <a href="updated.html"><span data-en>Changelog</span><span data-zh>更新日志</span></a>
           <a href="feedback.html"><span data-en>Feedback &amp; support</span><span data-zh>反馈与支持</span></a>
