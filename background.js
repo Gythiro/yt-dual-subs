@@ -1010,7 +1010,9 @@ function byoSend(texts, targetLang) {
     const t = await resolveByo({ meter });
     return withNetRetry(() => (t.provider.kind === "deepl"
       ? deeplTranslate(texts, targetLang, t)
-      : llmTranslate(texts, targetLang, t)));
+      : PROVIDERS.isQwenMtModel(t.provider, t.endpoint, t.model)
+        ? qwenMtTranslate(texts, targetLang, t)
+        : llmTranslate(texts, targetLang, t)));
   });
 }
 
@@ -1083,6 +1085,10 @@ async function byoAlignedSend(texts, targetLang, meter) {
         return { aligned: true, values };
       }
       const whole = await deeplTranslate([texts.join(" ")], targetLang, t);
+      return { aligned: false, translated: whole[0] || "" };
+    }
+    if (PROVIDERS.isQwenMtModel(t.provider, t.endpoint, t.model)) {
+      const whole = await qwenMtTranslate([texts.join(" ")], targetLang, t);
       return { aligned: false, translated: whole[0] || "" };
     }
     const values = await llmAligned(texts, targetLang, t);
@@ -2057,7 +2063,9 @@ async function byoExportSend(groups, targetLang, meter) {
   const t = await resolveByo({ meter });
   return withNetRetry(() => (t.provider.kind === "deepl"
     ? deeplExport(groups, targetLang, t)
-    : llmExport(groups, targetLang, t)));
+    : PROVIDERS.isQwenMtModel(t.provider, t.endpoint, t.model)
+      ? qwenMtExport(groups, targetLang, t)
+      : llmExport(groups, targetLang, t)));
 }
 
 // One chunk = one solo job on the byo lane, so a download obeys the same pacing
@@ -2129,7 +2137,8 @@ function sumOnceMessages(chunk, targetLang) {
 // and saying so beats a 404 dressed up as a connection failure.
 async function sumLlm(messages, meter) {
   const target = await resolveByo({ meter });
-  if (target.provider.kind !== "llm") {
+  if (target.provider.kind !== "llm" ||
+      PROVIDERS.isQwenMtModel(target.provider, target.endpoint, target.model)) {
     throw tag(new Error("summary needs a chat model"), { needLlm: true, code: "needLlm" });
   }
   const out = await llmOnce([""], "", target, {
@@ -2237,6 +2246,115 @@ async function sumJobChecked(messages, targetLang, label, usageTo) {
 // translating into a neighbouring one. Every code here was checked against the
 // live /v2/languages list (110 targets, 2026-07-27).
 const DEEPL_TARGETS = LANGS.deeplTargets();
+const QWEN_MT_TARGETS = LANGS.qwenMtTargets();
+const QWEN_MT_CONCURRENCY = 3;
+
+function isUnsupportedLangError(detail) {
+  return /(?:unsupported|invalid|unknown)\s+(?:target_|source_)?lang(?:uage)?|(?:target_lang|source_lang)[^\n]{0,40}(?:unsupported|invalid|not\s+supported)|暂不支持[^\n]{0,16}语/i
+    .test(String(detail || ""));
+}
+
+async function qwenMtOnce(text, targetLang, target) {
+  const tl = QWEN_MT_TARGETS[targetLang];
+  if (!tl) {
+    throw tag(new Error("qwen-mt target unsupported"), {
+      unsupportedTarget: true, code: "unsupportedTarget"
+    });
+  }
+  const headers = Object.assign(
+    { "Content-Type": "application/json" },
+    target.key ? { Authorization: "Bearer " + target.key } : {},
+    target.provider.extraHeaders || {}
+  );
+  const body = {
+    model: target.model,
+    messages: [{ role: "user", content: String(text == null ? "" : text).replace(/\s*\n\s*/g, " ") }],
+    stream: false,
+    translation_options: { source_lang: "auto", target_lang: tl }
+  };
+  let res;
+  try {
+    res = await fetch(target.endpoint + "/chat/completions", {
+      method: "POST",
+      headers,
+      body: JSON.stringify(body),
+      signal: AbortSignal.timeout(BYO_TIMEOUT_MS)
+    });
+  } catch (e) {
+    throw fetchErrorToTag(e, "qwen-mt");
+  }
+  if (res.status === 400 || res.status === 422) {
+    const clone = typeof res.clone === "function" ? res.clone() : null;
+    const rawDetail = clone ? await bodyDetail(clone) : "";
+    if (rawDetail && isUnsupportedLangError(rawDetail)) {
+      throw tag(new Error("qwen-mt target unsupported"), {
+        unsupportedTarget: true, code: "unsupportedTarget", detail: rawDetail, httpStatus: res.status
+      });
+    }
+  }
+  await throwForStatus(res, "qwen-mt");
+
+  let data;
+  try {
+    data = await res.json();
+  } catch (_e) {
+    const ct = (res.headers.get("content-type") || "").toLowerCase();
+    if (ct.includes("html") || ct.includes("text/plain")) {
+      throw tag(new Error("qwen-mt answered with a page, not JSON"),
+        { badShape: true, code: "notApi" });
+    }
+    throw tag(new Error("qwen-mt bad json"), { badShape: true, code: "badShape" });
+  }
+  meterAdd(target.meter, data && data.usage);
+  const choice = data && data.choices && data.choices[0];
+  const msg = (choice && choice.message) || null;
+  const content = stripThinking(normalizeMsgContent(msg && msg.content)).text;
+  if (!content) {
+    throw tag(new Error("qwen-mt bad shape"), { badShape: true, code: "badShape" });
+  }
+  return content;
+}
+
+async function qwenMtTranslate(texts, targetLang, target) {
+  if (!texts.length) return [];
+  const out = new Array(texts.length).fill("");
+  const work = [];
+  for (let i = 0; i < texts.length; i++) {
+    const s = String(texts[i] == null ? "" : texts[i]).trim();
+    if (s) work.push({ i, text: s });
+  }
+  if (!work.length) return out;
+  if (work.length === 1) {
+    out[work[0].i] = await qwenMtOnce(work[0].text, targetLang, target);
+    return out;
+  }
+  let cursor = 0;
+  let firstErr = null;
+  async function worker() {
+    while (cursor < work.length && !firstErr) {
+      const item = work[cursor++];
+      try {
+        out[item.i] = await qwenMtOnce(item.text, targetLang, target);
+      } catch (e) {
+        if (!firstErr) firstErr = e;
+        return;
+      }
+    }
+  }
+  const nWorkers = Math.min(QWEN_MT_CONCURRENCY, work.length);
+  const workers = [];
+  for (let k = 0; k < nWorkers; k++) workers.push(worker());
+  await Promise.all(workers);
+  if (firstErr) throw firstErr;
+  return out;
+}
+
+async function qwenMtExport(groups, targetLang, target) {
+  if (!groups.length) return [];
+  const flat = [];
+  for (const g of groups) for (const s of g) flat.push(s);
+  return reshapeLike(await qwenMtTranslate(flat, targetLang, target), groups);
+}
 
 // context (optional) is sent along but not translated — DeepL uses it to
 // disambiguate short fragments. That is what makes aligned mode possible here.
@@ -3085,6 +3203,10 @@ async function byoTest(targetLang) {
       });
     }
     const out = await deeplTranslate(["Hello."], targetLang, t);
+    return { sample: out[0] };
+  }
+  if (PROVIDERS.isQwenMtModel(t.provider, t.endpoint, t.model)) {
+    const out = await qwenMtTranslate(["Hello."], targetLang, t);
     return { sample: out[0] };
   }
   const out = await llmTranslate(["Hello."], targetLang, t, { ignoreCustomPrompt: true });
@@ -4435,7 +4557,7 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
       try {
         const t = await resolveByo({ needModel: false });
         configured = true;
-        kind = t.provider.kind;
+        kind = PROVIDERS.isQwenMtModel(t.provider, t.endpoint, t.model) ? "mt" : t.provider.kind;
         name = t.provider.short || t.provider.name || t.provider.id;
         // The worker has no locale table; the content script does. Send the
         // key so the confirm sentence can say "Browser", not 「浏览器」.

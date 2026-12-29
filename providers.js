@@ -383,6 +383,20 @@
   }
 
   // Endpoint for a resolved config. DeepL Free keys end in ":fx".
+  // Qwen-MT text translation models require a single user message and
+  // translation_options instead of system prompts or chat batch numbering.
+  const QWEN_MT_RE = /^qwen-mt-(?:plus|turbo|flash|lite)(?:$|[-.])/i;
+  function isQwenMtModel(provider, endpoint, modelId) {
+    const id = String(modelId || "").trim();
+    if (!id || !QWEN_MT_RE.test(id)) return false;
+    const pid = provider && provider.id;
+    if (pid === "qwen") return true;
+    if (pid === "custom" && /(?:^|\/\/|\.)aliyuncs\.com(?:[:/]|$)/i.test(String(endpoint || ""))) {
+      return true;
+    }
+    return false;
+  }
+
   function endpointFor(provider, cfg) {
     if (!provider) return "";
     if (provider.kind === "deepl") {
@@ -1255,6 +1269,7 @@
     siteFor,
     parseCustomBase,
     endpointFor,
+    isQwenMtModel,
     usableModels,
     normalizeVertexModelId,
     isTextOnlyModalities,

@@ -23,61 +23,61 @@
 
   const LANGS = [
     // ---- the sixteen that shipped through 3.5 ---------------------------
-    { code: "zh-CN", native: "中文（简体）", en: "Simplified Chinese", deepl: "ZH-HANS" },
-    { code: "zh-TW", native: "中文（繁體）", en: "Traditional Chinese", deepl: "ZH-HANT" },
-    { code: "en", native: "English", en: "English", deepl: "EN-US" },
-    { code: "ja", native: "日本語", en: "Japanese", deepl: "JA" },
-    { code: "ko", native: "한국어", en: "Korean", deepl: "KO" },
-    { code: "es", native: "Español", en: "Spanish", deepl: "ES" },
-    { code: "fr", native: "Français", en: "French", deepl: "FR" },
-    { code: "de", native: "Deutsch", en: "German", deepl: "DE" },
-    { code: "ru", native: "Русский", en: "Russian", deepl: "RU" },
-    { code: "pt", native: "Português", en: "Portuguese", deepl: "PT-BR" },
-    { code: "it", native: "Italiano", en: "Italian", deepl: "IT" },
-    { code: "ar", native: "العربية", en: "Arabic", deepl: "AR" },
-    { code: "hi", native: "हिन्दी", en: "Hindi", deepl: "HI" },
-    { code: "id", native: "Bahasa Indonesia", en: "Indonesian", deepl: "ID" },
-    { code: "th", native: "ไทย", en: "Thai", deepl: "TH" },
-    { code: "vi", native: "Tiếng Việt", en: "Vietnamese", deepl: "VI" },
+    { code: "zh-CN", native: "中文（简体）", en: "Simplified Chinese", deepl: "ZH-HANS", qwenMt: "zh" },
+    { code: "zh-TW", native: "中文（繁體）", en: "Traditional Chinese", deepl: "ZH-HANT", qwenMt: "zh_tw" },
+    { code: "en", native: "English", en: "English", deepl: "EN-US", qwenMt: "en" },
+    { code: "ja", native: "日本語", en: "Japanese", deepl: "JA", qwenMt: "ja" },
+    { code: "ko", native: "한국어", en: "Korean", deepl: "KO", qwenMt: "ko" },
+    { code: "es", native: "Español", en: "Spanish", deepl: "ES", qwenMt: "es" },
+    { code: "fr", native: "Français", en: "French", deepl: "FR", qwenMt: "fr" },
+    { code: "de", native: "Deutsch", en: "German", deepl: "DE", qwenMt: "de" },
+    { code: "ru", native: "Русский", en: "Russian", deepl: "RU", qwenMt: "ru" },
+    { code: "pt", native: "Português", en: "Portuguese", deepl: "PT-BR", qwenMt: "pt" },
+    { code: "it", native: "Italiano", en: "Italian", deepl: "IT", qwenMt: "it" },
+    { code: "ar", native: "العربية", en: "Arabic", deepl: "AR", qwenMt: "ar" },
+    { code: "hi", native: "हिन्दी", en: "Hindi", deepl: "HI", qwenMt: "hi" },
+    { code: "id", native: "Bahasa Indonesia", en: "Indonesian", deepl: "ID", qwenMt: "id" },
+    { code: "th", native: "ไทย", en: "Thai", deepl: "TH", qwenMt: "th" },
+    { code: "vi", native: "Tiếng Việt", en: "Vietnamese", deepl: "VI", qwenMt: "vi" },
 
     // ---- added in 3.6 ---------------------------------------------------
-    { code: "nl", native: "Nederlands", en: "Dutch", deepl: "NL" },
-    { code: "pl", native: "Polski", en: "Polish", deepl: "PL" },
-    { code: "tr", native: "Türkçe", en: "Turkish", deepl: "TR" },
-    { code: "uk", native: "Українська", en: "Ukrainian", deepl: "UK" },
-    { code: "sv", native: "Svenska", en: "Swedish", deepl: "SV" },
-    { code: "da", native: "Dansk", en: "Danish", deepl: "DA" },
-    { code: "no", native: "Norsk", en: "Norwegian", deepl: "NB" },
-    { code: "fi", native: "Suomi", en: "Finnish", deepl: "FI" },
-    { code: "cs", native: "Čeština", en: "Czech", deepl: "CS" },
-    { code: "el", native: "Ελληνικά", en: "Greek", deepl: "EL" },
-    { code: "hu", native: "Magyar", en: "Hungarian", deepl: "HU" },
-    { code: "ro", native: "Română", en: "Romanian", deepl: "RO" },
-    { code: "bg", native: "Български", en: "Bulgarian", deepl: "BG" },
-    { code: "sk", native: "Slovenčina", en: "Slovak", deepl: "SK" },
-    { code: "sl", native: "Slovenščina", en: "Slovenian", deepl: "SL" },
-    { code: "hr", native: "Hrvatski", en: "Croatian", deepl: "HR" },
-    { code: "sr", native: "Српски", en: "Serbian", deepl: "SR" },
-    { code: "lt", native: "Lietuvių", en: "Lithuanian", deepl: "LT" },
-    { code: "lv", native: "Latviešu", en: "Latvian", deepl: "LV" },
-    { code: "et", native: "Eesti", en: "Estonian", deepl: "ET" },
+    { code: "nl", native: "Nederlands", en: "Dutch", deepl: "NL", qwenMt: "nl" },
+    { code: "pl", native: "Polski", en: "Polish", deepl: "PL", qwenMt: "pl" },
+    { code: "tr", native: "Türkçe", en: "Turkish", deepl: "TR", qwenMt: "tr" },
+    { code: "uk", native: "Українська", en: "Ukrainian", deepl: "UK", qwenMt: "uk" },
+    { code: "sv", native: "Svenska", en: "Swedish", deepl: "SV", qwenMt: "sv" },
+    { code: "da", native: "Dansk", en: "Danish", deepl: "DA", qwenMt: "da" },
+    { code: "no", native: "Norsk", en: "Norwegian", deepl: "NB", qwenMt: "nb" },
+    { code: "fi", native: "Suomi", en: "Finnish", deepl: "FI", qwenMt: "fi" },
+    { code: "cs", native: "Čeština", en: "Czech", deepl: "CS", qwenMt: "cs" },
+    { code: "el", native: "Ελληνικά", en: "Greek", deepl: "EL", qwenMt: "el" },
+    { code: "hu", native: "Magyar", en: "Hungarian", deepl: "HU", qwenMt: "hu" },
+    { code: "ro", native: "Română", en: "Romanian", deepl: "RO", qwenMt: "ro" },
+    { code: "bg", native: "Български", en: "Bulgarian", deepl: "BG", qwenMt: "bg" },
+    { code: "sk", native: "Slovenčina", en: "Slovak", deepl: "SK", qwenMt: "sk" },
+    { code: "sl", native: "Slovenščina", en: "Slovenian", deepl: "SL", qwenMt: "sl" },
+    { code: "hr", native: "Hrvatski", en: "Croatian", deepl: "HR", qwenMt: "hr" },
+    { code: "sr", native: "Српски", en: "Serbian", deepl: "SR", qwenMt: "sr" },
+    { code: "lt", native: "Lietuvių", en: "Lithuanian", deepl: "LT", qwenMt: "lt" },
+    { code: "lv", native: "Latviešu", en: "Latvian", deepl: "LV", qwenMt: "lv" },
+    { code: "et", native: "Eesti", en: "Estonian", deepl: "ET", qwenMt: "et" },
     // "iw", not "he": that is the code YouTube's own caption list uses, and
     // Google's endpoint accepts both — so this is the one that keeps the
     // whole-track path working as well as the client-side one.
-    { code: "iw", native: "עברית", en: "Hebrew", deepl: "HE" },
-    { code: "fa", native: "فارسی", en: "Persian", deepl: "FA" },
-    { code: "bn", native: "বাংলা", en: "Bengali", deepl: "BN" },
-    { code: "ta", native: "தமிழ்", en: "Tamil", deepl: "TA" },
-    { code: "te", native: "తెలుగు", en: "Telugu", deepl: "TE" },
-    { code: "mr", native: "मराठी", en: "Marathi", deepl: "MR" },
-    { code: "ur", native: "اردو", en: "Urdu", deepl: "UR" },
-    { code: "ms", native: "Bahasa Melayu", en: "Malay", deepl: "MS" },
-    { code: "fil", native: "Filipino", en: "Filipino", deepl: "TL" },
-    { code: "sw", native: "Kiswahili", en: "Swahili", deepl: "SW" },
-    { code: "af", native: "Afrikaans", en: "Afrikaans", deepl: "AF" },
-    { code: "ca", native: "Català", en: "Catalan", deepl: "CA" },
-    { code: "eu", native: "Euskara", en: "Basque", deepl: "EU" },
-    { code: "is", native: "Íslenska", en: "Icelandic", deepl: "IS" }
+    { code: "iw", native: "עברית", en: "Hebrew", deepl: "HE", qwenMt: "he" },
+    { code: "fa", native: "فارسی", en: "Persian", deepl: "FA", qwenMt: "fa" },
+    { code: "bn", native: "বাংলা", en: "Bengali", deepl: "BN", qwenMt: "bn" },
+    { code: "ta", native: "தமிழ்", en: "Tamil", deepl: "TA", qwenMt: "ta" },
+    { code: "te", native: "తెలుగు", en: "Telugu", deepl: "TE", qwenMt: "te" },
+    { code: "mr", native: "मराठी", en: "Marathi", deepl: "MR", qwenMt: "mr" },
+    { code: "ur", native: "اردو", en: "Urdu", deepl: "UR", qwenMt: "ur" },
+    { code: "ms", native: "Bahasa Melayu", en: "Malay", deepl: "MS", qwenMt: "ms" },
+    { code: "fil", native: "Filipino", en: "Filipino", deepl: "TL", qwenMt: "tl" },
+    { code: "sw", native: "Kiswahili", en: "Swahili", deepl: "SW", qwenMt: "sw" },
+    { code: "af", native: "Afrikaans", en: "Afrikaans", deepl: "AF", qwenMt: "af" },
+    { code: "ca", native: "Català", en: "Catalan", deepl: "CA", qwenMt: "ca" },
+    { code: "eu", native: "Euskara", en: "Basque", deepl: "EU", qwenMt: "eu" },
+    { code: "is", native: "Íslenska", en: "Icelandic", deepl: "IS", qwenMt: "is" }
   ];
 
   // What a fresh install offers. Exactly the sixteen that shipped through 3.5,
@@ -180,6 +180,11 @@
     deeplTargets: () => {
       const out = Object.create(null);
       for (const l of LANGS) if (l.deepl) out[l.code] = l.deepl;
+      return out;
+    },
+    qwenMtTargets: () => {
+      const out = Object.create(null);
+      for (const l of LANGS) if (l.qwenMt) out[l.code] = l.qwenMt;
       return out;
     }
   };
