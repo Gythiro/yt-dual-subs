@@ -171,6 +171,10 @@ function cfgRefresh() {
 }
 
 chrome.storage.onChanged.addListener((changes, area) => {
+  if (area === "local") {
+    if ("ttsKeys" in changes) elevenAutoVoiceCache.clear();
+    return;
+  }
   if (area !== "sync") return;
   let byoChanged = false;
   for (const k of ["engine", "byoProvider", "byoModel", "byoBaseUrl"]) {
@@ -217,6 +221,7 @@ chrome.storage.onChanged.addListener((changes, area) => {
     if (!(k in changes)) continue;
     const v = changes[k].newValue;
     cfg[k] = typeof v === "string" ? v : cfg[k];
+    if (k === "ttsVoice" || k === "ttsProvider") elevenAutoVoiceCache.clear();
   }
   if ("byoModelBy" in changes) {
     const v = changes.byoModelBy.newValue;
@@ -2892,7 +2897,7 @@ async function ttsThrowForStatus(res) {
   // fields, and the read-aloud card has neither. A retired ElevenLabs voice id
   // (404, and the id is in the path) sent the reader off to check two controls
   // they cannot see, past the one control that is actually wrong.
-  if (!res.ok) throw tag(new Error("tts http " + res.status), { code: "refused", detail: detail });
+  if (!res.ok) throw tag(new Error("tts http " + res.status), { code: "refused", status: res.status, detail: detail });
 }
 
 // The most of a line that qwen3-tts-flash will accept, cut where a listener
@@ -3027,6 +3032,7 @@ async function ttsSynthesize(text, t, targetLang) {
       }
     };
   } else if (kind === "elevenlabs") {
+    if (!t.voice) throw tag(new Error("no elevenlabs voice selected"), { code: "refused" });
     req = {
       url: t.provider.baseUrl + "/v1/text-to-speech/" + encodeURIComponent(t.voice) +
         "?output_format=mp3_44100_128",
@@ -3188,17 +3194,59 @@ async function ttsTest(voiceOverride, asked) {
   if (voiceOverride && PROVIDERS.tts.voiceOwned(t.provider, voiceOverride)) {
     t.voice = voiceOverride;
   }
+  let fetchedCatalog = null;
+  if (t.provider.kind === "elevenlabs" && !t.voice) {
+    fetchedCatalog = await fetchElevenLabsVoices(t, 5);
+    if (!fetchedCatalog.voices.length) {
+      throw tag(new Error("no elevenlabs voices available"), { code: "refused" });
+    }
+    t.voice = fetchedCatalog.voices[0];
+  }
   // A sentence in the language being READ, not "Hi." — the point is to hear
   // this voice speak your language, and an English probe passes on a voice
   // that then mangles the first real subtitle.
   const line = (self.YTDS_LANGS && self.YTDS_LANGS.sample(targetLang)) || "Hi.";
   const started = Date.now();
-  const b64 = await withTtsRetry(() => ttsSynthesize(line, t, targetLang));
+  let b64;
+  try {
+    b64 = await withTtsRetry(() => ttsSynthesize(line, t, targetLang));
+  } catch (err) {
+    if (t.provider.kind === "elevenlabs" && err && err.status === 404 && !fetchedCatalog) {
+      let cat = null;
+      try { cat = await fetchElevenLabsVoices(t, 5); } catch (_e) { /* keep original 404 */ }
+      const alt = cat && cat.voices.find((v) => v !== t.voice);
+      if (!alt) throw err;
+      fetchedCatalog = cat;
+      t.voice = alt;
+      b64 = await withTtsRetry(() => ttsSynthesize(line, t, targetLang));
+    } else {
+      throw err;
+    }
+  }
+  if (fetchedCatalog) rememberElevenAutoVoice(fetchedCatalog.forKey, t.voice);
   const pad = b64.endsWith("==") ? 2 : b64.endsWith("=") ? 1 : 0;
   const bytes = Math.floor(b64.length * 3 / 4) - pad;
   // The audio rides back so the settings page can play what it just paid for.
-  return { bytes, ms: Date.now() - started, voice: t.voice, b64,
+  const out = { bytes, ms: Date.now() - started, voice: t.voice, b64,
     mime: ttsMime(t.provider) };
+  if (fetchedCatalog) {
+    out.voices = fetchedCatalog.voices;
+    out.names = fetchedCatalog.names;
+    out.forKey = fetchedCatalog.forKey;
+    out.forBase = fetchedCatalog.forBase;
+  }
+  return out;
+}
+
+const elevenAutoVoiceCache = new Map();
+const ELEVEN_AUTO_VOICE_MAX = 16;
+function rememberElevenAutoVoice(fp, voiceId) {
+  if (!fp || !voiceId) return;
+  elevenAutoVoiceCache.delete(fp);
+  elevenAutoVoiceCache.set(fp, voiceId);
+  if (elevenAutoVoiceCache.size > ELEVEN_AUTO_VOICE_MAX) {
+    elevenAutoVoiceCache.delete(elevenAutoVoiceCache.keys().next().value);
+  }
 }
 
 // Speech for one subtitle line, as base64 the content script can turn into a
@@ -3228,6 +3276,23 @@ async function ttsSpeak(text, targetLang, urgent) {
   if (t.provider.kind === "local-speech") {
     return { local: true, voice: t.voice, lang: targetLang || "", cached: false };
   }
+  let elevenFp = "";
+  if (t.provider.kind === "elevenlabs" && !t.voice) {
+    elevenFp = await keyFingerprint(t.key);
+    let picked = (elevenFp && elevenAutoVoiceCache.get(elevenFp)) || "";
+    if (!picked) {
+      const cat = await fetchElevenLabsVoices(t, 1);
+      if (!cat.voices.length) {
+        throw tag(new Error("no elevenlabs voices available"), { code: "refused" });
+      }
+      picked = cat.voices[0];
+      rememberElevenAutoVoice(cat.forKey || elevenFp, picked);
+      if (cfg.ttsProvider === "elevenlabs" && !cfg.ttsVoice) {
+        try { chrome.storage.sync.set({ ttsVoice: picked }); } catch (_e) { /* best-effort */ }
+      }
+    }
+    t.voice = picked;
+  }
   // The language is part of the identity: the same line synthesized under a
   // different target is different audio (Google even bakes it into the voice).
   // The model and the address are part of what produced this audio. Without
@@ -3256,8 +3321,24 @@ async function ttsSpeak(text, targetLang, urgent) {
     urgent: !!urgent,
     // No cacheKey: TTS has its own store below. Handing one to the lane would
     // file audio under a translation namespace.
-    send: () => withTtsRetry(() => ttsSynthesize(line, t, targetLang))
-      .then((out) => [out]),
+    send: () => withTtsRetry(async () => {
+      try {
+        return await ttsSynthesize(line, t, targetLang);
+      } catch (err) {
+        if (t.provider.kind !== "elevenlabs" || !err || err.status !== 404) throw err;
+        const staleVoice = t.voice;
+        let cat = null;
+        try { cat = await fetchElevenLabsVoices(t, 1); } catch (_e) { /* keep original 404 */ }
+        const alt = cat && cat.voices.find((v) => v !== staleVoice);
+        if (!alt) throw err;
+        rememberElevenAutoVoice(cat.forKey || elevenFp, alt);
+        t.voice = alt;
+        if (cfg.ttsProvider === "elevenlabs" && cfg.ttsVoice === staleVoice) {
+          try { chrome.storage.sync.set({ ttsVoice: alt }); } catch (_e) { /* best-effort */ }
+        }
+        return await ttsSynthesize(line, t, targetLang);
+      }
+    }).then((out) => [out]),
     resolve, reject
   }));
   TTS_CACHE.set(key, b64);
@@ -3605,6 +3686,51 @@ function ttsCatalogBase(t) {
 // that is empty on a train, and the built-in family list is the answer when
 // this fails. Google filters server-side; Azure returns everything it has and
 // is narrowed here, which is why the result is cached rather than re-fetched.
+async function fetchElevenLabsVoices(t, maxPages) {
+  const p = t.provider;
+  const limit = maxPages || 5;
+  // 100 is the largest page the endpoint serves, and a library of cloned
+  // voices goes past it. Without following the token the menu stopped at the
+  // first hundred and everything after it looked deleted. Bounded at five
+  // pages: a request per page against a 15s timeout each, and five hundred
+  // entries is already more than a dropdown can be read at.
+  // A Set, not an array: a page that repeats — see the token check below —
+  // must not put the same voice in the menu twice, and neither must an
+  // overlap between two pages of a library someone is editing while we walk
+  // it. Insertion order is kept, so the list is still the endpoint's order.
+  const seen = new Set();
+  const names = {};
+  let token = "";
+  let res;
+  for (let page = 0; page < limit; page++) {
+    try {
+      res = await fetch(p.baseUrl + "/v2/voices?page_size=100" +
+        (token ? "&next_page_token=" + encodeURIComponent(token) : ""),
+        { headers: { "xi-api-key": t.key }, signal: AbortSignal.timeout(TTS_TIMEOUT_MS) });
+    } catch (e) {
+      throw fetchErrorToTag(e, "voices");
+    }
+    await ttsThrowForStatus(res);
+    const data = await res.json().catch(() => null);
+    for (const v of (data && data.voices) || []) {
+      if (!v || !v.voice_id) continue;
+      seen.add(v.voice_id);
+      // The id is opaque; the service just told us what it is called. Losing
+      // that turns the picker into a column of tokens.
+      if (v.name) names[v.voice_id] = String(v.name);
+    }
+    const next = (data && data.has_more && data.next_page_token) || "";
+    // A server that does not recognise the parameter answers page one again,
+    // and hands back the same token with it. Following that asks five times
+    // for one page and lists every voice five times — worse than the
+    // truncation this loop replaced. The token has to move for us to.
+    if (!next || next === token) break;
+    token = next;
+  }
+  return { voices: [...seen], names: names, listable: true,
+    forKey: await keyFingerprint(t.key), forBase: ttsCatalogBase(t) };
+}
+
 async function ttsVoices(asked) {
   // Same two races the test button had, and it got neither fix at the time:
   // the provider dropdown does not write on change, and cfg refreshes on a
@@ -3666,45 +3792,7 @@ async function ttsVoices(asked) {
   }
 
   if (p.kind === "elevenlabs") {
-    // 100 is the largest page the endpoint serves, and a library of cloned
-    // voices goes past it. Without following the token the menu stopped at the
-    // first hundred and everything after it looked deleted. Bounded at five
-    // pages: a request per page against a 15s timeout each, and five hundred
-    // entries is already more than a dropdown can be read at.
-    // A Set, not an array: a page that repeats — see the token check below —
-    // must not put the same voice in the menu twice, and neither must an
-    // overlap between two pages of a library someone is editing while we walk
-    // it. Insertion order is kept, so the list is still the endpoint's order.
-    const seen = new Set();
-    const names = {};
-    let token = "";
-    for (let page = 0; page < 5; page++) {
-      try {
-        res = await fetch(p.baseUrl + "/v2/voices?page_size=100" +
-          (token ? "&next_page_token=" + encodeURIComponent(token) : ""),
-          { headers: { "xi-api-key": t.key }, signal: AbortSignal.timeout(TTS_TIMEOUT_MS) });
-      } catch (e) {
-        throw fetchErrorToTag(e, "voices");
-      }
-      await ttsThrowForStatus(res);
-      const data = await res.json().catch(() => null);
-      for (const v of (data && data.voices) || []) {
-        if (!v || !v.voice_id) continue;
-        seen.add(v.voice_id);
-        // The id is opaque; the service just told us what it is called. Losing
-        // that turns the picker into a column of tokens.
-        if (v.name) names[v.voice_id] = String(v.name);
-      }
-      const next = (data && data.has_more && data.next_page_token) || "";
-      // A server that does not recognise the parameter answers page one again,
-      // and hands back the same token with it. Following that asks five times
-      // for one page and lists every voice five times — worse than the
-      // truncation this loop replaced. The token has to move for us to.
-      if (!next || next === token) break;
-      token = next;
-    }
-    return { voices: [...seen], names: names, listable: true,
-      forKey: await keyFingerprint(t.key), forBase: ttsCatalogBase(t) };
+    return await fetchElevenLabsVoices(t, 5);
   }
   // azure-speech
   try {
@@ -4846,7 +4934,8 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
       .then(cfgRefresh)
       .then(() => ttsTest(msg.voice, { provider: msg.provider, targetLang: msg.targetLang }))
       .then((r) => sendResponse({ ok: true, bytes: r.bytes, ms: r.ms, voice: r.voice,
-        b64: r.b64, mime: r.mime, local: r.local, lang: r.lang }))
+        b64: r.b64, mime: r.mime, local: r.local, lang: r.lang,
+        voices: r.voices, names: r.names, forKey: r.forKey, forBase: r.forBase }))
       .catch((err) => sendResponse({
         ok: false,
         code: (err && err.code) || "failed",

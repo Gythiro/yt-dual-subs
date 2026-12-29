@@ -2571,8 +2571,13 @@ const fetchedVoices = Object.create(null);   // providerId -> [voice id]
 // than appending to it, and there is a way back.
 let voiceCatalogue = "family";          // "family" | "language"
 
+function voiceCatalogKind(p, lang) {
+  return p && p.voicesCrossLang ? "v" : "v " + (lang || "");
+}
+
 function ttsVoiceChoices(p) {
-  if (voiceCatalogue === "language" && (fetchedVoices[p.id] || []).length) {
+  if ((voiceCatalogue === "language" || !(p.voices || []).length) &&
+      (fetchedVoices[p.id] || []).length) {
     return fetchedVoices[p.id].slice();
   }
   return (p.voices || []).slice();
@@ -2718,7 +2723,9 @@ function paintTtsVoices(p) {
   }
   const preview = $("ttsPreview");
   if (preview) preview.disabled = p.localVoices && !choices.length;
-  const inLanguage = !p.localVoices && voiceCatalogue === "language" &&
+  const hasFamily = (p.voices || []).length > 0;
+  const inLanguage = !p.localVoices &&
+    (voiceCatalogue === "language" || !hasFamily) &&
     (fetchedVoices[p.id] || []).length > 0;
   const add = (parent, v) => {
     const o = document.createElement("option");
@@ -2762,6 +2769,14 @@ function paintTtsVoices(p) {
     }
   } else {
     choices.forEach((v) => add(sel, v));
+    if (!hasFamily && !choices.length) {
+      const ph = document.createElement("option");
+      ph.value = "";
+      ph.textContent = t("popupVoiceNone", "未选音色");
+      ph.disabled = true;
+      ph.selected = true;
+      sel.appendChild(ph);
+    }
   }
   const want = state.ttsVoice || p.defaultVoice || "";
   // A voice fetched on an earlier visit is one the engine honours but that is
@@ -2796,11 +2811,11 @@ function paintTtsVoices(p) {
   const row = $("ttsFetchRow");
   if (row) row.hidden = !p.listVoices;
   const back = $("ttsBackToFamily");
-  if (back) back.hidden = !inLanguage;
+  if (back) back.hidden = !inLanguage || !hasFamily;
   const fetchBtn = $("ttsFetchVoices");
   // Offering "fetch" again while its own result is on screen invites a second
   // round trip for the same answer.
-  if (fetchBtn) fetchBtn.hidden = inLanguage;
+  if (fetchBtn) fetchBtn.hidden = inLanguage && hasFamily;
   // Nothing to key, nothing to test: the browser is already installed.
   const keyField = $("ttsKey");
   if (keyField) {
@@ -3110,8 +3125,8 @@ function initReadaloud() {
   // and are asked for fresh every time, being both free to read and liable to
   // change under us.)
   if (!cur.localVoices) {
-    catalogRestore("v " + (state.targetLang || ""), cur.id, (items, names) => {
-      const now = P.tts.get(state.ttsProvider) || P.tts.list[0];
+    catalogRestore(voiceCatalogKind(cur, state.targetLang), cur.id, (items, names) => {
+      const now = ttsProvider() || P.tts.get(state.ttsProvider) || P.tts.list[0];
       if (!now || now.id !== cur.id) return;      // moved on while we asked
       for (const k in (names || {})) fetchedVoiceNames[k] = names[k];
       fetchedVoices[cur.id] = items;
@@ -3169,6 +3184,16 @@ function initReadaloud() {
     // say. Without this it kept the previous panel's wording.
     paintTtsUse();
     renderList();          // the highlight on the left follows the draft
+    if (!p.localVoices && !p.custom && (p.voicesCrossLang || !(p.voices || []).length)) {
+      catalogRestore(voiceCatalogKind(p, state.targetLang), p.id, (items, names) => {
+        const now = ttsProvider();
+        if (!now || now.id !== p.id) return;
+        for (const k in (names || {})) fetchedVoiceNames[k] = names[k];
+        fetchedVoices[p.id] = items;
+        if (items.length) voiceCatalogue = "language";
+        paintTtsVoices(p);
+      });
+    }
   });
   $("ttsModelSel").addEventListener("change", () => {
     const p = ttsProvider();
@@ -3340,14 +3365,14 @@ function initReadaloud() {
         const extra = P.tts.mergeFetched(p, resp.voices);
         for (const k in (resp.names || {})) fetchedVoiceNames[k] = resp.names[k];
         fetchedVoices[p.id] = extra;
-        // Pinned to the LANGUAGE it was fetched for, so that rides in the key
-        // too — a Chinese catalogue must not be handed back for Japanese.
-        catalogSave("v " + (state.targetLang || ""), p.id, resp, extra, resp.names);
+        // Pinned to the LANGUAGE it was fetched for (except cross-language
+        // account catalogues like ElevenLabs).
+        catalogSave(voiceCatalogKind(p, state.targetLang), p.id, resp, extra, resp.names);
         if (extra.length) voiceCatalogue = "language";
         paintTtsVoices(p);
         // Say what changed and what it costs, not "more". These voices work for
         // the language they were fetched for and no other.
-        if (p.custom) {
+        if (p.custom || p.voicesCrossLang) {
           // Not "for this language" and not "switch back": a custom server's
           // voices are neither language-scoped nor a second tier over a family.
           showTtsVoiceMsg(extra.length
@@ -3455,6 +3480,13 @@ function initReadaloud() {
           return;
         }
         if (!resp.b64) { showTtsMsg(errText(resp.code), "err", resp && resp.detail); done(); return; }
+        if (resp.voices && resp.voices.length) {
+          for (const k in (resp.names || {})) fetchedVoiceNames[k] = resp.names[k];
+          fetchedVoices[p.id] = resp.voices;
+          catalogSave(voiceCatalogKind(p, state.targetLang), p.id, resp, resp.voices, resp.names);
+          voiceCatalogue = "language";
+          paintTtsVoices(p);
+        }
         playPreview(resp, done);
       })
       .catch((err) => { showTtsMsg(errText((err && err.code) || "failed"), "err"); done(); });
@@ -3530,6 +3562,17 @@ function initReadaloud() {
             }
             if (resp && resp.ok) {
               freshenTtsModels(p);
+              if (resp.voices && resp.voices.length) {
+                for (const k in (resp.names || {})) fetchedVoiceNames[k] = resp.names[k];
+                fetchedVoices[p.id] = resp.voices;
+                catalogSave(voiceCatalogKind(p, state.targetLang), p.id, resp, resp.voices, resp.names);
+                voiceCatalogue = "language";
+                if (resp.voice && resp.voice !== state.ttsVoice) {
+                  state.ttsVoice = resp.voice;
+                  chrome.storage.sync.set({ ttsVoice: resp.voice });
+                }
+                paintTtsVoices(p);
+              }
               const kb = Math.max(1, Math.round((resp.bytes || 0) / 1024));
               showTtsMsg(tsub("ttsTestOk", [String(kb), voiceLabel(resp.voice || "")],
                 "连接成功：试音 " + kb + " KB（" + (resp.voice || "") + "）"), "ok");
@@ -3685,19 +3728,20 @@ function initCrossPageSync() {
         // language change made the menu lie: long ids the engine would now
         // refuse, listed as if choosable. Back to the family, which is the
         // catalogue that follows the reader; fetching again is one click.
-        if (voiceCatalogue === "language") {
-          voiceCatalogue = "family";
-          for (const k in fetchedVoices) delete fetchedVoices[k];
-          // The message element directly — showTtsVoiceMsg is a local of the
-          // wiring function, not reachable from this listener. Calling it
-          // here threw a ReferenceError that the listener swallowed, the
-          // repaint below never ran, and the voided catalogue stayed on
-          // screen looking exactly as if this branch did not exist. (A syntax
-          // check passing does not mean the scope is right.)
-          const vm = $("ttsVoiceMsg");
-          if (vm) { vm.textContent = ""; vm.hidden = true; }
-        }
         const shownTts = ttsProvider();
+        if (voiceCatalogue === "language") {
+          for (const k in fetchedVoices) {
+            const pk = P.tts.get(k);
+            if (!(pk && pk.voicesCrossLang)) delete fetchedVoices[k];
+          }
+          if (!(shownTts && shownTts.voicesCrossLang)) {
+            voiceCatalogue = "family";
+            // The message element directly — showTtsVoiceMsg is a local of the
+            // wiring function, not reachable from this listener.
+            const vm = $("ttsVoiceMsg");
+            if (vm) { vm.textContent = ""; vm.hidden = true; }
+          }
+        }
         if (shownTts) paintTtsVoices(shownTts);
       }
       if (c.byoProvider) {

@@ -655,30 +655,9 @@
   //   Google full — the engine generation, which is the real difference between
   //                 cmn-CN-Wavenet-A and cmn-CN-Standard-A
   // Anything else is returned untouched rather than mangled into a guess.
-  // The nine ElevenLabs ids this extension ships are that service's own
-  // long-standing defaults, and every one of them has a name people know it
-  // by. Without this the menu is nine twenty-character tokens, which read as
-  // "the voices are all garbled" — exactly what an opaque id looks like when
-  // the row beside it says Achernar.
-  const ELEVEN_NAMES = {
-    "21m00Tcm4TlvDq8ikWAM": ["Rachel", "f"],
-    "AZnzlk1XvdvUeBnXmlld": ["Domi", "f"],
-    "EXAVITQu4vr4xnSDxMaL": ["Bella", "f"],
-    "ErXwobaYiN019PkySvjV": ["Antoni", "m"],
-    "MF3mGyEYCl7XYWbV9V6O": ["Elli", "f"],
-    "TxGEqnHWrfWFTfGW9XjX": ["Josh", "m"],
-    "VR6AewLTigWG4xSOukaG": ["Arnold", "m"],
-    "pNInz6obpgDQGcFmaJgB": ["Adam", "m"],
-    "yoZ06aMxZJJ28mfd3POQ": ["Sam", "m"]
-  };
-
+  // (ElevenLabs voice names arrive with the account's /v2/voices catalogue.)
   function ttsVoiceLabel(voiceId, langNativeName, genderWord) {
     const id = String(voiceId || "");
-    const el = ELEVEN_NAMES[id];
-    if (el) {
-      const g = genderWord ? genderWord(el[1]) : "";
-      return g ? el[0] + " · " + g : el[0];
-    }
     // Azure numbers its revisions inside the name — Xiaoxiao2, JennyV2 — so the
     // name part has to admit digits here exactly as the shape check does, or a
     // voice that is accepted for speaking is still shown as a raw id.
@@ -1142,15 +1121,14 @@
       // cheaper/faster, v3 is the newest and the reason this picker exists.
       models: ["eleven_multilingual_v2", "eleven_turbo_v2_5",
                "eleven_flash_v2_5", "eleven_v3"],
-      // Voice ids, not names — ElevenLabs identifies by id and the label comes
-      // from the list endpoint. These are the documented stock voices.
-      voices: [
-        "21m00Tcm4TlvDq8ikWAM", "AZnzlk1XvdvUeBnXmlld", "EXAVITQu4vr4xnSDxMaL",
-        "ErXwobaYiN019PkySvjV", "MF3mGyEYCl7XYWbV9V6O", "TxGEqnHWrfWFTfGW9XjX",
-        "VR6AewLTigWG4xSOukaG", "pNInz6obpgDQGcFmaJgB", "yoZ06aMxZJJ28mfd3POQ"
-      ],
-      defaultVoice: "21m00Tcm4TlvDq8ikWAM",
+      // Voices are discovered from the user's account via /v2/voices rather
+      // than hard-coded, because stock default IDs retire over time and
+      // replacement library voices vary by plan tier. Account voices work
+      // across languages, so their cached catalogue is not scoped per language.
+      voices: [],
+      defaultVoice: "",
       listVoices: true,
+      voicesCrossLang: true,
       keyHint: "sk_…",
       keyUrl: "https://elevenlabs.io/app/settings/api-keys",
       pricingUrl: "https://elevenlabs.io/pricing",

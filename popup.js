@@ -1028,6 +1028,16 @@ async function paintTtsCard() {
         // list is part of what it offers.
         const recents = await recentsRead(RECENT_VOICES);
         if (gen !== ttsPaintGen) return;
+        if (current && !current.localVoices) {
+          const hit = await cachedCatalog(voiceCatalogKind(current, state.targetLang), current.id);
+          if (gen !== ttsPaintGen) return;
+          if (hit && hit.items && hit.items.length) {
+            cachedVoiceFirst[current.id] = hit.items[0];
+            for (const k in (hit.names || {})) cachedVoiceNames[k] = hit.names[k];
+          } else {
+            delete cachedVoiceFirst[current.id];
+          }
+        }
         paintTtsVoicePick(usable, current, (got && got.ttsVoice) || "", recents, speaks);
       }
     }
@@ -1087,7 +1097,16 @@ async function paintTtsCard() {
 // key, grouped per provider once there is more than one — choosing a voice is
 // choosing its provider (values are "providerId|voice", never bare: voice
 // names can repeat across providers).
+// Cached human names & first discovered voice for dynamic account catalogues.
+const cachedVoiceNames = Object.create(null);
+const cachedVoiceFirst = Object.create(null);
+
+function voiceCatalogKind(p, lang) {
+  return p && p.voicesCrossLang ? "v" : "v " + (lang || "");
+}
+
 function ttsVoiceLabel(v) {
+  if (cachedVoiceNames[v]) return cachedVoiceNames[v];
   try {
     return self.YTDS_PROVIDERS.tts.voiceLabel(v, (code) => {
       const info = self.YTDS_LANGS && self.YTDS_LANGS.get(code);
@@ -1108,7 +1127,7 @@ function voiceInUse(p, storedVoice, have) {
   if (!p) return "";
   if (storedVoice && ttsVoiceUsableHere(p, storedVoice)) return storedVoice;
   const list = have || familyVoices(p);
-  return p.localVoices ? (list[0] || "") : (p.defaultVoice || list[0] || "");
+  return p.localVoices ? (list[0] || "") : (p.defaultVoice || list[0] || cachedVoiceFirst[p.id] || "");
 }
 
 // One family's own voices: the machine's list for the browser engine, what we
@@ -2084,11 +2103,14 @@ async function voiceMenuItems(p) {
   // What this key fetched on the settings page. The machine's own voices are
   // never cached — they are asked for fresh, and they belong to this machine.
   if (!p.localVoices) {
-    const hit = await cachedCatalog("v " + (state.targetLang || ""), p.id);
+    const hit = await cachedCatalog(voiceCatalogKind(p, state.targetLang), p.id);
     if (hit) {
       (hit.items || []).forEach((v) => {
         add(v);
-        if (hit.names && hit.names[v]) names[v] = hit.names[v];
+        if (hit.names && hit.names[v]) {
+          names[v] = hit.names[v];
+          cachedVoiceNames[v] = hit.names[v];
+        }
       });
     }
   }
