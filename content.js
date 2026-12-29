@@ -6217,7 +6217,9 @@ let terminalEpoch = -1;
   let poolLoadedToastForVid = "";
   let poolTargetLangMemo = "";
   let pendingPoolReport = null;
+  const POOL_SHORTS_DEBOUNCE_MS = 1800;
   let poolLookupSeq = 0;
+  let poolLookupTimer = null;
   const poolCueMap = new Map();
   let poolCueFps = [];
   const poolPending = new Map();
@@ -6250,6 +6252,7 @@ let terminalEpoch = -1;
 
   function resetPoolState(flushFirst, keepChoices) {
     poolLookupSeq++;
+    if (poolLookupTimer) { clearTimeout(poolLookupTimer); poolLookupTimer = null; }
     if (pendingPoolReport) {
       flushPendingPoolReport();
     }
@@ -6330,7 +6333,8 @@ let terminalEpoch = -1;
     return POOL.pickBestVariant(variants, skip);
   }
 
-  async function startPoolLookup() {
+  function startPoolLookup() {
+    if (poolLookupTimer) { clearTimeout(poolLookupTimer); poolLookupTimer = null; }
     if (!POOL || !settings.poolRead || cueSameLang ||
         (cueTrackKind !== "asr" && cueTrackKind !== "manual") ||
         !cueList || !cueList.length || !cueVideoId) return;
@@ -6340,8 +6344,25 @@ let terminalEpoch = -1;
     const myVid = cueVideoId;
     const myLang = settings.targetLang;
     const mySeq = ++poolLookupSeq;
+    if (isShorts()) {
+      poolLookupTimer = setTimeout(() => {
+        poolLookupTimer = null;
+        if (orphaned || mySeq !== poolLookupSeq || myEpoch !== cueEpoch ||
+            myVid !== cueVideoId || !settings.poolRead || cueSameLang ||
+            settings.targetLang !== myLang) return;
+        runPoolLookupNow(myEpoch, myVid, myLang, mySeq, srcLang);
+      }, POOL_SHORTS_DEBOUNCE_MS);
+      return;
+    }
+    runPoolLookupNow(myEpoch, myVid, myLang, mySeq, srcLang);
+  }
+
+  async function runPoolLookupNow(myEpoch, myVid, myLang, mySeq, srcLang) {
+    if (orphaned || mySeq !== poolLookupSeq || myEpoch !== cueEpoch ||
+        myVid !== cueVideoId || !settings.poolRead || cueSameLang ||
+        settings.targetLang !== myLang) return;
     const trackFp = await ensurePoolFingerprints();
-    if (!trackFp || mySeq !== poolLookupSeq || myEpoch !== cueEpoch ||
+    if (orphaned || !trackFp || mySeq !== poolLookupSeq || myEpoch !== cueEpoch ||
         myVid !== cueVideoId || !settings.poolRead || cueSameLang ||
         settings.targetLang !== myLang) return;
     extCall(() => chrome.runtime.sendMessage({
@@ -6352,7 +6373,7 @@ let terminalEpoch = -1;
       trackFp,
       targetLang: myLang
     }, (resp) => {
-      if (chrome.runtime.lastError || mySeq !== poolLookupSeq ||
+      if (orphaned || chrome.runtime.lastError || mySeq !== poolLookupSeq ||
           myEpoch !== cueEpoch || myVid !== cueVideoId ||
           !settings.poolRead || cueSameLang || settings.targetLang !== myLang) return;
       if (!resp || !resp.ok || !Array.isArray(resp.variants) || !resp.variants.length) return;

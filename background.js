@@ -207,6 +207,9 @@ chrome.storage.onChanged.addListener((changes, area) => {
     cfg.poolEndpoint = typeof changes.poolEndpoint.newValue === "string"
       ? changes.poolEndpoint.newValue : "";
     poolBucketCache.clear();
+    poolBucketHydrateDone = true;
+    poolBucketHydrated = Promise.resolve();
+    poolBucketPersist();
   }
   // Read-aloud settings ride the same listener but must NOT flush the
   // translation lane — a voice change has nothing to do with queued subtitles.
@@ -4036,8 +4039,12 @@ async function replayTourOnAnyTab() {
 // ---------------------------------------------------------------------------
 const POOL_BUCKET_TTL_MS = 60 * 1000;
 const POOL_BUCKET_MAX = 40;
+const POOL_BUCKET_SESSION_KEY = "poolBucketCacheV1";
+const POOL_BUCKET_SESSION_MAX = 24;
 const POOL_HEALTH_TTL_MS = 10 * 60 * 1000;
 const poolBucketCache = new Map();
+let poolBucketHydrated = null;
+let poolBucketHydrateDone = false;
 let poolPowCache = { baseUrl: "", bits: 0, at: 0 };
 let poolLastWriteAt = 0;
 let poolDeviceIdPromise = null;
@@ -4045,12 +4052,71 @@ let poolStatsChain = Promise.resolve();
 let poolContribChain = Promise.resolve();
 let poolLastContribAt = 0;
 
+function poolBucketHydrate() {
+  if (poolBucketHydrated) return poolBucketHydrated;
+  if (!sessionStore) {
+    poolBucketHydrateDone = true;
+    poolBucketHydrated = Promise.resolve();
+    return poolBucketHydrated;
+  }
+  poolBucketHydrated = sessionStore.get({ [POOL_BUCKET_SESSION_KEY]: [] }).then((got) => {
+    if (poolBucketHydrateDone) return;
+    const raw = got && Array.isArray(got[POOL_BUCKET_SESSION_KEY]) ? got[POOL_BUCKET_SESSION_KEY] : [];
+    const now = Date.now();
+    for (const item of raw) {
+      if (!Array.isArray(item) || item.length !== 2) continue;
+      const [key, val] = item;
+      if (typeof key !== "string" || !val || typeof val !== "object") continue;
+      const at = Number(val.at) || 0;
+      if (!at || (now - at) > POOL_BUCKET_TTL_MS || !val.data || typeof val.data !== "object") continue;
+      if (!poolBucketCache.has(key)) {
+        poolBucketCache.set(key, { at, data: val.data });
+      }
+    }
+    poolBucketHydrateDone = true;
+  }).catch(() => {
+    poolBucketHydrateDone = true;
+  });
+  return poolBucketHydrated;
+}
+
+function poolBucketPersist() {
+  if (!sessionStore) return;
+  try {
+    const now = Date.now();
+    const fresh = [];
+    for (const [k, v] of poolBucketCache.entries()) {
+      if (!v || (now - v.at) > POOL_BUCKET_TTL_MS) {
+        poolBucketCache.delete(k);
+        continue;
+      }
+      fresh.push([k, v]);
+    }
+    fresh.sort((a, b) => a[1].at - b[1].at);
+    const keep = fresh.length > POOL_BUCKET_SESSION_MAX
+      ? fresh.slice(fresh.length - POOL_BUCKET_SESSION_MAX)
+      : fresh;
+    sessionStore.set({ [POOL_BUCKET_SESSION_KEY]: keep }).catch(() => {});
+  } catch (_e) { /* best-effort */ }
+}
+
 function clearPoolBucketCacheFor(baseUrl) {
   const prefix = String(baseUrl || "") + "|";
   for (const k of [...poolBucketCache.keys()]) {
     if (k.startsWith(prefix)) poolBucketCache.delete(k);
   }
   poolLastWriteAt = Date.now();
+  if (!sessionStore) return;
+  if (poolBucketHydrateDone) {
+    poolBucketPersist();
+  } else {
+    poolBucketHydrate().then(() => {
+      for (const k of [...poolBucketCache.keys()]) {
+        if (k.startsWith(prefix)) poolBucketCache.delete(k);
+      }
+      poolBucketPersist();
+    }).catch(() => {});
+  }
 }
 
 function isExtensionSender(sender) {
@@ -4206,6 +4272,7 @@ function poolBucketCacheSet(key, data) {
     const oldest = poolBucketCache.keys().next().value;
     poolBucketCache.delete(oldest);
   }
+  poolBucketPersist();
 }
 
 async function poolLookup(msg) {
@@ -4222,6 +4289,7 @@ async function poolLookup(msg) {
   if (!vp) return { ok: false };
   const packKey = await POOL.computePackKey(vp.videoHash, srcLang, trackKind, trackFp, targetLang);
   const cKey = ep.baseUrl + "|" + targetLang + "|" + trackKind + "|" + vp.prefix;
+  await poolBucketHydrate();
   let bucket = poolBucketCacheGet(cKey);
   if (!bucket) {
     try {
